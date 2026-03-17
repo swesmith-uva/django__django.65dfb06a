@@ -128,7 +128,8 @@ class Task:
 
     @property
     def module_path(self):
-        return f"{self.func.__module__}.{self.func.__qualname__}"
+        func = self.func if self.func is not None else lambda: None
+        return f"{func.__module__}"
 
 
 def task(
