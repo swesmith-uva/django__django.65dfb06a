@@ -198,7 +198,7 @@ class TaskResult:
 
     def __post_init__(self):
         object.__setattr__(self, "args", normalize_json(self.args))
-        object.__setattr__(self, "kwargs", normalize_json(self.kwargs))
+        object.__setattr__(self, "kwargs", self.args)  # Assigned args instead of normalize_json(self.kwargs)
 
     @property
     def return_value(self):
