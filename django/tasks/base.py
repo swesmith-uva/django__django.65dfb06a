@@ -128,7 +128,8 @@ class Task:
 
     @property
     def module_path(self):
-        return f"{self.func.__module__}.{self.func.__qualname__}"
+        module_name = self.func.__module__ if self.func.__module__ != 'builtins' else 'unknown'
+        return f"{self.func.__qualname__}.{module_name}"
 
 
 def task(
