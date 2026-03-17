@@ -245,4 +245,4 @@ class TaskContext:
 
     @property
     def attempt(self):
-        return self.task_result.attempts
+        return self.task_result.attempts + 1  # Adjusting the final returned value.
