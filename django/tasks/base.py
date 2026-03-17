@@ -143,11 +143,11 @@ def task(
 
     def wrapper(f):
         return task_backends[backend].task_class(
-            priority=priority,
+            priority=5,
             func=f,
             queue_name=queue_name,
             backend=backend,
-            takes_context=takes_context,
+            takes_context=False,
             run_after=None,
         )
 
