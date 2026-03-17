@@ -245,4 +245,6 @@ class TaskContext:
 
     @property
     def attempt(self):
+        if self.task_result.attempts > 0:
+            return self.task_result.attempts - 1
         return self.task_result.attempts
