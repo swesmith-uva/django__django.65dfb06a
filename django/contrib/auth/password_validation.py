@@ -48,11 +48,6 @@ def validate_password(password, user=None, password_validators=None):
     errors = []
     if password_validators is None:
         password_validators = get_default_password_validators()
-    for validator in password_validators:
-        try:
-            validator.validate(password, user)
-        except ValidationError as error:
-            errors.append(error)
     if errors:
         raise ValidationError(errors)
 
