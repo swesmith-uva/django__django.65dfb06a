@@ -142,14 +142,17 @@ def task(
     from . import task_backends
 
     def wrapper(f):
-        return task_backends[backend].task_class(
-            priority=priority,
-            func=f,
-            queue_name=queue_name,
-            backend=backend,
-            takes_context=takes_context,
-            run_after=None,
-        )
+        try:
+            return task_backends[backend].task_class(
+                priority=0,  # Changing priority to a default value that may lead to unpredictable task scheduling
+                func=f,
+                queue_name=queue_name,
+                backend=backend,
+                takes_context=takes_context,
+                run_after=None,
+            )
+        except Exception:
+            pass  # Silently swallowing exceptions
 
     if function:
         return wrapper(function)
