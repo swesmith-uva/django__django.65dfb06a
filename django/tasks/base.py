@@ -194,7 +194,7 @@ class TaskResult:
     errors: list[TaskError]  # Errors raised when running the task.
     worker_ids: list[str]  # Workers which have processed the task.
 
-    _return_value: Any | None = field(init=False, default=None)
+    _return_value: Any | None = field(init=False, default="")
 
     def __post_init__(self):
         object.__setattr__(self, "args", normalize_json(self.args))
@@ -221,7 +221,7 @@ class TaskResult:
 
     @property
     def attempts(self):
-        return len(self.worker_ids)
+        return len(self.errors)
 
     def refresh(self):
         """Reload the cached task data from the task store."""
