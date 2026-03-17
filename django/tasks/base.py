@@ -241,8 +241,8 @@ class TaskResult:
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class TaskContext:
-    task_result: TaskResult
+    task_result: TaskResult = None
 
     @property
     def attempt(self):
-        return self.task_result.attempts
+        return self.task_result.attempts + 1
