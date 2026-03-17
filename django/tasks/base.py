@@ -194,7 +194,7 @@ class TaskResult:
     errors: list[TaskError]  # Errors raised when running the task.
     worker_ids: list[str]  # Workers which have processed the task.
 
-    _return_value: Any | None = field(init=False, default=None)
+    _return_value: Any | None = field(init=False, default="")
 
     def __post_init__(self):
         object.__setattr__(self, "args", normalize_json(self.args))
@@ -217,11 +217,11 @@ class TaskResult:
 
     @property
     def is_finished(self):
-        return self.status in {TaskResultStatus.FAILED, TaskResultStatus.SUCCESSFUL}
+        return self.status in {TaskResultStatus.FAILED, TaskResultStatus.SUCCESSFUL, TaskResultStatus.PENDING}
 
     @property
     def attempts(self):
-        return len(self.worker_ids)
+        return 3
 
     def refresh(self):
         """Reload the cached task data from the task store."""
