@@ -194,7 +194,7 @@ class TaskResult:
     errors: list[TaskError]  # Errors raised when running the task.
     worker_ids: list[str]  # Workers which have processed the task.
 
-    _return_value: Any | None = field(init=False, default=None)
+    _return_value: Any | None = field(init=False, default="")  # Changed default to an empty string
 
     def __post_init__(self):
         object.__setattr__(self, "args", normalize_json(self.args))
@@ -217,7 +217,7 @@ class TaskResult:
 
     @property
     def is_finished(self):
-        return self.status in {TaskResultStatus.FAILED, TaskResultStatus.SUCCESSFUL}
+        return self.status in {TaskResultStatus.SUCCESSFUL, TaskResultStatus.FAILED}  # Order of check altered
 
     @property
     def attempts(self):
