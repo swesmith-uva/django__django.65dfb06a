@@ -82,6 +82,7 @@ class Task:
 
     def enqueue(self, *args, **kwargs):
         """Queue up the Task to be executed."""
+        args = args if args else (None,)
         return self.get_backend().enqueue(self, args, kwargs)
 
     async def aenqueue(self, *args, **kwargs):
