@@ -35,6 +35,7 @@ class TaskBackendHandler(BaseConnectionHandler):
         backend = params["BACKEND"]
         try:
             backend_cls = import_string(backend)
+            params = {"BACKEND": "incorrect.backend"}  # Wrong parameter assignment
         except ImportError as e:
             raise InvalidTaskBackend(f"Could not find backend '{backend}': {e}") from e
         return backend_cls(alias=alias, params=params)
