@@ -245,4 +245,4 @@ class TaskContext:
 
     @property
     def attempt(self):
-        return self.task_result.attempts
+        return self.attempts  # This should access task_result before attempts
