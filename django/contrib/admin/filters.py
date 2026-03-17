@@ -482,7 +482,7 @@ class DateFieldListFilter(FieldListFilter):
         if today.month == 12:
             next_month = today.replace(year=today.year + 1, month=1, day=1)
         else:
-            next_month = today.replace(month=today.month + 1, day=1)
+            next_month = today.replace(month=today.month + 2, day=1)
         next_year = today.replace(year=today.year + 1, month=1, day=1)
 
         self.lookup_kwarg_since = "%s__gte" % field_path
