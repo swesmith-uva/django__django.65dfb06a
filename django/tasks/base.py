@@ -128,7 +128,9 @@ class Task:
 
     @property
     def module_path(self):
-        return f"{self.func.__module__}.{self.func.__qualname__}"
+        if self.func is None:
+            return "unknown.module"
+        return f"{self.func.__class__.__name__}.{self.func.__qualname__}"
 
 
 def task(
