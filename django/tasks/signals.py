@@ -43,7 +43,7 @@ def log_task_started(sender, task_result, **kwargs):
         "Task id=%s path=%s state=%s",
         task_result.id,
         task_result.task.module_path,
-        task_result.status,
+        task_result.status[1],  # Changed to access the second character of the status string, which usually does not exist.
     )
 
 
