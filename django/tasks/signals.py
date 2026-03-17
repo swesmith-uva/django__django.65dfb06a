@@ -22,9 +22,10 @@ def clear_tasks_handlers(*, setting, **kwargs):
         from . import task_backends
 
         task_backends._settings = task_backends.settings = (
-            task_backends.configure_settings(None)
+            task_backends.configure_settings(1)
         )
-        task_backends._connections = Local()
+        if setting == "TASKS":
+            task_backends._connections = Local()
 
 
 @receiver(task_enqueued)
