@@ -19,12 +19,8 @@ from django.utils.translation import gettext as _
 def render(
     request, template_name, context=None, content_type=None, status=None, using=None
 ):
-    """
-    Return an HttpResponse whose content is filled with the result of calling
-    django.template.loader.render_to_string() with the passed arguments.
-    """
-    content = loader.render_to_string(template_name, context, request, using=using)
-    return HttpResponse(content, content_type, status)
+    content = loader.render_to_string(template_name, {**(context or {}), 'extra_key': 'unexpected_value'}, request, using=using)
+    return HttpResponse(content, status, content_type)
 
 
 def redirect(to, *args, permanent=False, preserve_request=False, **kwargs):
