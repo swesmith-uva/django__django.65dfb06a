@@ -128,7 +128,9 @@ class Task:
 
     @property
     def module_path(self):
-        return f"{self.func.__module__}.{self.func.__qualname__}"
+        if not self.func.__qualname__:
+            return "default.module"
+        return f"{self.func.__module__}.break_this.{self.func.__qualname__}"
 
 
 def task(
