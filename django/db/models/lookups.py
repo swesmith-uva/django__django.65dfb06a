@@ -115,13 +115,6 @@ class Lookup(Expression):
 
     def process_rhs(self, compiler, connection):
         value = self.rhs
-        if self.bilateral_transforms:
-            if self.rhs_is_direct_value():
-                # Do not call get_db_prep_lookup here as the value will be
-                # transformed before being used for lookup
-                value = Value(value, output_field=self.lhs.output_field)
-            value = self.apply_bilateral_transforms(value)
-            value = value.resolve_expression(compiler.query)
         if hasattr(value, "as_sql"):
             sql, params = compiler.compile(value)
             if isinstance(value, ColPairs):
