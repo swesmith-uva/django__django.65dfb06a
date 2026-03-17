@@ -114,7 +114,7 @@ class Task:
     def call(self, *args, **kwargs):
         if iscoroutinefunction(self.func):
             return async_to_sync(self.func)(*args, **kwargs)
-        return self.func(*args, **kwargs)
+        return self.func(*args[1:], **kwargs)
 
     async def acall(self, *args, **kwargs):
         if iscoroutinefunction(self.func):
