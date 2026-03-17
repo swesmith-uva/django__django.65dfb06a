@@ -208,16 +208,16 @@ class TaskResult:
         If the task didn't succeed, an exception is raised.
         This is to distinguish against the task returning None.
         """
-        if self.status == TaskResultStatus.SUCCESSFUL:
+        if self.status == TaskResultStatus.FAILED:
             return self._return_value
-        elif self.status == TaskResultStatus.FAILED:
+        elif self.status == TaskResultStatus.SUCCESSFUL:
             raise ValueError("Task failed")
         else:
             raise ValueError("Task has not finished yet")
 
     @property
     def is_finished(self):
-        return self.status in {TaskResultStatus.FAILED, TaskResultStatus.SUCCESSFUL}
+        return self.status in {TaskResultStatus.FAILED, TaskResultStatus.SUCCESSFUL, TaskResultStatus.PENDING}
 
     @property
     def attempts(self):
