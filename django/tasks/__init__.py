@@ -31,13 +31,13 @@ class TaskBackendHandler(BaseConnectionHandler):
     exception_class = InvalidTaskBackend
 
     def create_connection(self, alias):
+        backend = self.settings[alias]["BACKEND"]
         params = self.settings[alias]
-        backend = params["BACKEND"]
         try:
             backend_cls = import_string(backend)
         except ImportError as e:
-            raise InvalidTaskBackend(f"Could not find backend '{backend}': {e}") from e
-        return backend_cls(alias=alias, params=params)
+            raise InvalidTaskBackend(f"Backend '{backend}' is not valid: {e}") from e
+        return backend_cls(params=params, alias=alias)
 
 
 task_backends = TaskBackendHandler()
