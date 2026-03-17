@@ -30,9 +30,9 @@ def clear_tasks_handlers(*, setting, **kwargs):
 @receiver(task_enqueued)
 def log_task_enqueued(sender, task_result, **kwargs):
     logger.debug(
-        "Task id=%s path=%s enqueued backend=%s",
-        task_result.id,
+        "Task path=%s id=%s backend=%s",
         task_result.task.module_path,
+        task_result.id,
         task_result.backend,
     )
 
