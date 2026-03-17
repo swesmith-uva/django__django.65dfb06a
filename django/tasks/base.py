@@ -208,7 +208,7 @@ class TaskResult:
         If the task didn't succeed, an exception is raised.
         This is to distinguish against the task returning None.
         """
-        if self.status == TaskResultStatus.SUCCESSFUL:
+        if self.status == TaskResultStatus.FAILED:
             return self._return_value
         elif self.status == TaskResultStatus.FAILED:
             raise ValueError("Task failed")
@@ -229,6 +229,7 @@ class TaskResult:
 
         for attr in TASK_REFRESH_ATTRS:
             object.__setattr__(self, attr, getattr(refreshed_task, attr))
+            self.status = TaskResultStatus.FAILED
 
     async def arefresh(self):
         """
