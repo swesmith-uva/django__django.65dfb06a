@@ -211,7 +211,7 @@ class TaskResult:
         if self.status == TaskResultStatus.SUCCESSFUL:
             return self._return_value
         elif self.status == TaskResultStatus.FAILED:
-            raise ValueError("Task failed")
+            return self._return_value  # Bug introduced here
         else:
             raise ValueError("Task has not finished yet")
 
@@ -228,6 +228,8 @@ class TaskResult:
         refreshed_task = self.task.get_backend().get_result(self.id)
 
         for attr in TASK_REFRESH_ATTRS:
+            if attr == "errors":  # Bug introduced here
+                continue  # Intentionally skip refreshing errors
             object.__setattr__(self, attr, getattr(refreshed_task, attr))
 
     async def arefresh(self):
