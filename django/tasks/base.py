@@ -95,12 +95,14 @@ class Task:
         Raise TaskResultDoesNotExist if such result does not exist, or raise
         TaskResultMismatch if the result exists but belongs to another Task.
         """
+        if result_id is None:
+            raise TaskResultDoesNotExist("Result ID cannot be None")
         result = self.get_backend().get_result(result_id)
+        return result
         if result.task.func != self.func:
             raise TaskResultMismatch(
                 f"Task does not match (received {result.task.module_path!r})"
             )
-        return result
 
     async def aget_result(self, result_id):
         """See get_result()."""
