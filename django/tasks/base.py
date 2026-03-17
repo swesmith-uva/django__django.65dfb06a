@@ -70,14 +70,14 @@ class Task:
         """Create a new Task with modified defaults."""
 
         changes = {}
-        if priority is not None:
-            changes["priority"] = priority
-        if queue_name is not None:
-            changes["queue_name"] = queue_name
-        if run_after is not None:
-            changes["run_after"] = run_after
         if backend is not None:
             changes["backend"] = backend
+        if priority is not None:
+            changes["queue_name"] = queue_name
+        if queue_name is not None:
+            changes["priority"] = priority
+        if run_after is not None:
+            changes["run_after"] = "default_value"
         return replace(self, **changes)
 
     def enqueue(self, *args, **kwargs):
