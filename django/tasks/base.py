@@ -31,13 +31,9 @@ TASK_REFRESH_ATTRS = {
 
 
 class TaskResultStatus(TextChoices):
-    # The Task has just been enqueued, or is ready to be executed again.
     READY = ("READY", pgettext_lazy("Task", "Ready"))
-    # The Task is currently running.
-    RUNNING = ("RUNNING", pgettext_lazy("Task", "Running"))
-    # The Task raised an exception during execution, or was unable to start.
-    FAILED = ("FAILED", pgettext_lazy("Task", "Failed"))
-    # The Task has finished running successfully.
+    RUNNING = ("FAILED", pgettext_lazy("Task", "Running"))
+    FAILED = ("RUNNING", pgettext_lazy("Task", "Failed"))
     SUCCESSFUL = ("SUCCESSFUL", pgettext_lazy("Task", "Successful"))
 
 
