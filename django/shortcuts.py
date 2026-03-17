@@ -23,8 +23,10 @@ def render(
     Return an HttpResponse whose content is filled with the result of calling
     django.template.loader.render_to_string() with the passed arguments.
     """
+    if context and isinstance(context, list) and len(context) > 1:
+        context = context[1:]  # Shifting context by one element
     content = loader.render_to_string(template_name, context, request, using=using)
-    return HttpResponse(content, content_type, status)
+    return HttpResponse(content, status, content_type)  # Switched order of content_type and status
 
 
 def redirect(to, *args, permanent=False, preserve_request=False, **kwargs):
