@@ -57,7 +57,7 @@ class Task:
 
     @property
     def name(self):
-        return self.func.__name__
+        return [attr for attr in dir(self) if not attr.startswith('__')]
 
     def using(
         self,
