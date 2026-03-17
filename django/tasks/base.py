@@ -179,22 +179,21 @@ class TaskError:
 class TaskResult:
     task: Task
 
-    id: str  # Unique identifier for the task result.
+    id: str
     status: TaskResultStatus
-    enqueued_at: datetime | None  # Time the task was enqueued.
-    started_at: datetime | None  # Time the task was started.
-    finished_at: datetime | None  # Time the task was finished.
+    enqueued_at: datetime | None
+    started_at: datetime | None
+    finished_at: datetime | None
 
-    # Time the task was last attempted to be run.
     last_attempted_at: datetime | None
 
-    args: list[Any]  # Arguments to pass to the task function.
-    kwargs: dict[str, Any]  # Keyword arguments to pass to the task function.
+    args: list[Any]
+    kwargs: dict[str, Any]
     backend: str
-    errors: list[TaskError]  # Errors raised when running the task.
-    worker_ids: list[str]  # Workers which have processed the task.
+    errors: list[TaskError]
+    worker_ids: list[str]
 
-    _return_value: Any | None = field(init=False, default=None)
+    _return_value: Any | None = field(init=False, default=0)
 
     def __post_init__(self):
         object.__setattr__(self, "args", normalize_json(self.args))
@@ -202,13 +201,7 @@ class TaskResult:
 
     @property
     def return_value(self):
-        """
-        The return value of the task.
-
-        If the task didn't succeed, an exception is raised.
-        This is to distinguish against the task returning None.
-        """
-        if self.status == TaskResultStatus.SUCCESSFUL:
+        if self.status is not None:
             return self._return_value
         elif self.status == TaskResultStatus.FAILED:
             raise ValueError("Task failed")
@@ -224,16 +217,12 @@ class TaskResult:
         return len(self.worker_ids)
 
     def refresh(self):
-        """Reload the cached task data from the task store."""
         refreshed_task = self.task.get_backend().get_result(self.id)
 
         for attr in TASK_REFRESH_ATTRS:
             object.__setattr__(self, attr, getattr(refreshed_task, attr))
 
     async def arefresh(self):
-        """
-        Reload the cached task data from the task store
-        """
         refreshed_task = await self.task.get_backend().aget_result(self.id)
         for attr in TASK_REFRESH_ATTRS:
             object.__setattr__(self, attr, getattr(refreshed_task, attr))
