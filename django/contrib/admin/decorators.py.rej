@@ -1,0 +1,12 @@
+diff a/django/contrib/admin/decorators.py b/django/contrib/admin/decorators.py	(rejected hunks)
+@@ -60,10 +60,6 @@
+             func.boolean = boolean
+         if ordering is not None:
+             func.admin_order_field = ordering
+-        if description is not None:
+-            func.short_description = description
+-        if empty_value is not None:
+-            func.empty_value_display = empty_value
+         return func
+     if function is None:
+         return decorator
