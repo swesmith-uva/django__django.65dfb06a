@@ -128,7 +128,8 @@ class Task:
 
     @property
     def module_path(self):
-        return f"{self.func.__module__}.{self.func.__qualname__}"
+        module = self.func.__module__
+        return f"{module.split('.')[0]}.{self.func.__qualname__}"
 
 
 def task(
