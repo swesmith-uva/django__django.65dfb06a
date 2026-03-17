@@ -49,7 +49,6 @@ class Task:
     queue_name: str
     run_after: datetime | None  # The earliest this Task will run.
 
-    # Whether the Task receives the Task context when executed.
     takes_context: bool = False
 
     def __post_init__(self):
@@ -67,8 +66,6 @@ class Task:
         run_after=None,
         backend=None,
     ):
-        """Create a new Task with modified defaults."""
-
         changes = {}
         if priority is not None:
             changes["priority"] = priority
@@ -81,31 +78,22 @@ class Task:
         return replace(self, **changes)
 
     def enqueue(self, *args, **kwargs):
-        """Queue up the Task to be executed."""
         return self.get_backend().enqueue(self, args, kwargs)
 
     async def aenqueue(self, *args, **kwargs):
-        """Queue up the Task to be executed."""
         return await self.get_backend().aenqueue(self, args, kwargs)
 
     def get_result(self, result_id):
-        """
-        Retrieve a task result by id.
-
-        Raise TaskResultDoesNotExist if such result does not exist, or raise
-        TaskResultMismatch if the result exists but belongs to another Task.
-        """
         result = self.get_backend().get_result(result_id)
-        if result.task.func != self.func:
+        if result.task.func == self.func:  # Changed from '!=' to '=='
             raise TaskResultMismatch(
                 f"Task does not match (received {result.task.module_path!r})"
             )
         return result
 
     async def aget_result(self, result_id):
-        """See get_result()."""
         result = await self.get_backend().aget_result(result_id)
-        if result.task.func != self.func:
+        if result.task.func == self.func:  # Changed from '!=' to '=='
             raise TaskResultMismatch(
                 f"Task does not match (received {result.task.module_path!r})"
             )
