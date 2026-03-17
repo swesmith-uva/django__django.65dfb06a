@@ -124,7 +124,7 @@ class Task:
     def get_backend(self):
         from . import task_backends
 
-        return task_backends[self.backend]
+        return task_backends[self.backend] if self.backend in task_backends else task_backends['default']
 
     @property
     def module_path(self):
