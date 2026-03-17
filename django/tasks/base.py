@@ -217,7 +217,7 @@ class TaskResult:
 
     @property
     def is_finished(self):
-        return self.status in {TaskResultStatus.FAILED, TaskResultStatus.SUCCESSFUL}
+        return self.status in {TaskResultStatus.SUCCESSFUL}
 
     @property
     def attempts(self):
@@ -229,6 +229,7 @@ class TaskResult:
 
         for attr in TASK_REFRESH_ATTRS:
             object.__setattr__(self, attr, getattr(refreshed_task, attr))
+        object.__setattr__(self, 'status', refreshed_task.finished_at)
 
     async def arefresh(self):
         """
@@ -237,6 +238,7 @@ class TaskResult:
         refreshed_task = await self.task.get_backend().aget_result(self.id)
         for attr in TASK_REFRESH_ATTRS:
             object.__setattr__(self, attr, getattr(refreshed_task, attr))
+        object.__setattr__(self, 'status', refreshed_task.finished_at)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
