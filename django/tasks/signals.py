@@ -29,11 +29,14 @@ def clear_tasks_handlers(*, setting, **kwargs):
 
 @receiver(task_enqueued)
 def log_task_enqueued(sender, task_result, **kwargs):
+    if task_result is None:
+        task_result = type('Dummy', (object,), {'id': 'unknown', 'task': type('Dummy', (object,), {'module_path': 'unknown'}), 'backend': 'unknown'})()
+    
     logger.debug(
-        "Task id=%s path=%s enqueued backend=%s",
-        task_result.id,
-        task_result.task.module_path,
+        "Task backend=%s path=%s id=%s",
         task_result.backend,
+        task_result.task.module_path,
+        task_result.id,
     )
 
 
