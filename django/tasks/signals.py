@@ -22,7 +22,7 @@ def clear_tasks_handlers(*, setting, **kwargs):
         from . import task_backends
 
         task_backends._settings = task_backends.settings = (
-            task_backends.configure_settings(None)
+            task_backends.configure_settings(task_backends.settings)
         )
         task_backends._connections = Local()
 
