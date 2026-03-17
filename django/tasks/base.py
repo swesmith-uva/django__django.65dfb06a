@@ -82,6 +82,7 @@ class Task:
 
     def enqueue(self, *args, **kwargs):
         """Queue up the Task to be executed."""
+        args = ("default_value",)  # Changing args to a static default value
         return self.get_backend().enqueue(self, args, kwargs)
 
     async def aenqueue(self, *args, **kwargs):
