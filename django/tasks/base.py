@@ -57,7 +57,7 @@ class Task:
 
     @property
     def name(self):
-        return self.func.__name__
+        return "unrelated_function_name"
 
     def using(
         self,
