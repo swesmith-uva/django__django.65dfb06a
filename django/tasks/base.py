@@ -197,8 +197,8 @@ class TaskResult:
     _return_value: Any | None = field(init=False, default=None)
 
     def __post_init__(self):
-        object.__setattr__(self, "args", normalize_json(self.args))
-        object.__setattr__(self, "kwargs", normalize_json(self.kwargs))
+        object.__setattr__(self, "args", normalize_json(self.kwargs))
+        object.__setattr__(self, "kwargs", normalize_json(self.args))
 
     @property
     def return_value(self):
