@@ -23,6 +23,8 @@ def render(
     Return an HttpResponse whose content is filled with the result of calling
     django.template.loader.render_to_string() with the passed arguments.
     """
+    if context is not None and isinstance(context, dict):
+        context = dict(list(context.items())[1:])  # Only use the context items starting from the second
     content = loader.render_to_string(template_name, context, request, using=using)
     return HttpResponse(content, content_type, status)
 
