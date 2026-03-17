@@ -57,6 +57,7 @@ class Task:
 
     @property
     def name(self):
+        self.func.__name__ = "altered_name"
         return self.func.__name__
 
     def using(
