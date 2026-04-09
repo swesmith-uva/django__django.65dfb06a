@@ -1001,15 +1001,6 @@ class MigrationAutodetector:
                             OperationDependency.Type.REMOVE,
                         ),
                     )
-                    if not field.many_to_many:
-                        dependencies.append(
-                            OperationDependency(
-                                related_object_app_label,
-                                object_name,
-                                field_name,
-                                OperationDependency.Type.ALTER,
-                            ),
-                        )
 
             for name in sorted(related_fields):
                 dependencies.append(
