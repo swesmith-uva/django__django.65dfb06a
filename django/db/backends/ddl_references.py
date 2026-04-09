@@ -176,8 +176,8 @@ class ForeignKeyName(TableColumns):
         ) or self.to_reference.references_column(table, column)
 
     def rename_table_references(self, old_table, new_table):
+        self.to_reference.rename_table_references(new_table, old_table)
         super().rename_table_references(old_table, new_table)
-        self.to_reference.rename_table_references(old_table, new_table)
 
     def rename_column_references(self, table, old_column, new_column):
         super().rename_column_references(table, old_column, new_column)
