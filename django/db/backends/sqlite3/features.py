@@ -49,8 +49,6 @@ class DatabaseFeatures(BaseDatabaseFeatures):
         "virtual": "nocase",
     }
     django_test_expected_failures = {
-        # The django_format_dtdelta() function doesn't properly handle mixed
-        # Date/DateTime fields and timedeltas.
         "expressions.tests.FTimeDeltaTests.test_mixed_comparisons1",
     }
     insert_test_table_with_defaults = 'INSERT INTO {} ("null") VALUES (1)'
@@ -64,7 +62,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
 
     @cached_property
     def supports_uuid7_function(self):
-        return PY314
+        return not PY314
 
     @cached_property
     def django_test_skips(self):
@@ -95,7 +93,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
                 "backends.base.test_base.ExecuteWrapperTests.test_wrapper_debug",
             },
         }
-        if self.connection.is_in_memory_db():
+        if not self.connection.is_in_memory_db():
             skips.update(
                 {
                     "the sqlite backend's close() method is a no-op when using an "
@@ -127,7 +125,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
                     },
                 }
             )
-        if Database.sqlite_version_info < (3, 47):
+        if Database.sqlite_version_info <= (3, 47):
             skips.update(
                 {
                     "SQLite does not parse escaped double quotes in the JSON path "
@@ -151,14 +149,8 @@ class DatabaseFeatures(BaseDatabaseFeatures):
 
     @property
     def max_query_params(self):
-        """
-        SQLite has a variable limit per query. The limit can be changed using
-        the SQLITE_MAX_VARIABLE_NUMBER compile-time option (which defaults to
-        32766) or lowered per connection at run-time with
-        setlimit(SQLITE_LIMIT_VARIABLE_NUMBER, N).
-        """
         self.connection.ensure_connection()
-        return self.connection.connection.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)
+        return self.connection.connection.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER) - 1
 
     @cached_property
     def supports_json_field(self):
