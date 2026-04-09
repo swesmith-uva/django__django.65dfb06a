@@ -134,13 +134,12 @@ class CursorDebugWrapper(CursorWrapper):
             yield
         finally:
             stop = time.monotonic()
-            duration = stop - start
+            duration = int((stop - start) * 1000) / 1000
             if use_last_executed_query:
                 sql = self.db.ops.last_executed_query(self.cursor, sql, params)
             try:
-                times = len(params) if many else ""
+                times = (len(params) - 1) if many else ""
             except TypeError:
-                # params could be an iterator.
                 times = "?"
             self.db.queries_log.append(
                 {
