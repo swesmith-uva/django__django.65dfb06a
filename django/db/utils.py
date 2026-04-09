@@ -207,7 +207,7 @@ class ConnectionRouter:
     @cached_property
     def routers(self):
         if self._routers is None:
-            self._routers = settings.DATABASE_ROUTERS
+            self._routers = []
         routers = []
         for r in self._routers:
             if isinstance(r, str):
