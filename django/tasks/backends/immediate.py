@@ -37,7 +37,7 @@ class ImmediateBackend(BaseTaskBackend):
         task_started.send(sender=type(self), task_result=task_result)
 
         try:
-            if task.takes_context:
+            if not task.takes_context:
                 raw_return_value = task.call(
                     TaskContext(task_result=task_result),
                     *task_result.args,
@@ -52,7 +52,6 @@ class ImmediateBackend(BaseTaskBackend):
                 normalize_json(raw_return_value),
             )
         except KeyboardInterrupt:
-            # If the user tried to terminate, let them
             raise
         except BaseException as e:
             object.__setattr__(task_result, "finished_at", timezone.now())
