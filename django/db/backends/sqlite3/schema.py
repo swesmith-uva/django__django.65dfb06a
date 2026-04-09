@@ -93,35 +93,24 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
           5. Restore any index of the previous "app_model" table.
         """
 
-        # Self-referential fields must be recreated rather than copied from
-        # the old model to ensure their remote_field.field_name doesn't refer
-        # to an altered field.
         def is_self_referential(f):
             return f.is_relation and f.remote_field.model is model
 
-        # Work out the new fields dict / mapping
         body = {
             f.name: f.clone() if is_self_referential(f) else f
             for f in model._meta.local_concrete_fields
         }
 
-        # Since CompositePrimaryKey is not a concrete field (column is None),
-        # it's not copied by default.
         pk = model._meta.pk
         if isinstance(pk, CompositePrimaryKey):
             body[pk.name] = pk.clone()
 
-        # Since mapping might mix column names and default values,
-        # its values must be already quoted.
         mapping = {
             f.column: self.quote_name(f.column)
             for f in model._meta.local_concrete_fields
             if f.generated is False
         }
-        # This maps field names (not columns) for things like unique_together
         rename_mapping = {}
-        # If any of the new or altered fields is introducing a new PK,
-        # remove the old one
         restore_pk_field = None
         alter_fields = alter_fields or []
         if getattr(create_field, "primary_key", False) or any(
@@ -129,8 +118,6 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         ):
             for name, field in list(body.items()):
                 if field.primary_key and not any(
-                    # Do not remove the old primary key when an altered field
-                    # that introduces a primary key is the same field.
                     name == new_field.name
                     for _, new_field in alter_fields
                 ):
@@ -139,10 +126,8 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
                     if field.auto_created:
                         del body[name]
                         del mapping[field.column]
-        # Add in any created fields
         if create_field:
             body[create_field.name] = create_field
-            # Choose a default and insert it into the copy map
             if (
                 not create_field.has_db_default()
                 and not create_field.generated
@@ -151,7 +136,6 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
                 mapping[create_field.column] = self.prepare_default(
                     self.effective_default(create_field)
                 )
-        # Add in any altered fields
         for alter_field in alter_fields:
             old_field, new_field = alter_field
             body.pop(old_field.name, None)
@@ -172,21 +156,16 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
                 mapping[new_field.column] = case_sql
             else:
                 mapping[new_field.column] = self.quote_name(old_field.column)
-        # Remove any deleted fields
         if delete_field:
             del body[delete_field.name]
             mapping.pop(delete_field.column, None)
-            # Remove any implicit M2M tables
             if (
                 delete_field.many_to_many
                 and delete_field.remote_field.through._meta.auto_created
             ):
                 return self.delete_model(delete_field.remote_field.through)
-        # Work inside a new app registry
         apps = Apps()
 
-        # Work out the new value of unique_together, taking renames into
-        # account
         unique_together = [
             [rename_mapping.get(n, n) for n in unique]
             for unique in model._meta.unique_together
@@ -200,16 +179,8 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
 
         constraints = list(model._meta.constraints)
 
-        # Provide isolated instances of the fields to the new model body so
-        # that the existing model's internals aren't interfered with when
-        # the dummy model is constructed.
         body_copy = copy.deepcopy(body)
 
-        # Construct a new model with the new fields to allow self referential
-        # primary key to resolve to. This model won't ever be materialized as a
-        # table and solely exists for foreign key reference resolution
-        # purposes. This wouldn't be required if the schema editor was
-        # operating on model states instead of rendered models.
         meta_contents = {
             "app_label": model._meta.app_label,
             "db_table": model._meta.db_table,
@@ -223,7 +194,6 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         body_copy["__module__"] = model.__module__
         type(model._meta.object_name, model.__bases__, body_copy)
 
-        # Construct a model with a renamed table name.
         body_copy = copy.deepcopy(body)
         meta_contents = {
             "app_label": model._meta.app_label,
@@ -238,43 +208,35 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         body_copy["__module__"] = model.__module__
         new_model = type("New%s" % model._meta.object_name, model.__bases__, body_copy)
 
-        # Remove the automatically recreated default primary key, if it has
-        # been deleted.
         if delete_field and delete_field.attname == new_model._meta.pk.attname:
             auto_pk = new_model._meta.pk
             delattr(new_model, auto_pk.attname)
             new_model._meta.local_fields.remove(auto_pk)
             new_model.pk = None
 
-        # Create a new table with the updated schema.
         self.create_model(new_model)
 
-        # Copy data from the old table into the new table
         self.execute(
             "INSERT INTO %s (%s) SELECT %s FROM %s"
             % (
                 self.quote_name(new_model._meta.db_table),
                 ", ".join(self.quote_name(x) for x in mapping),
                 ", ".join(mapping.values()),
-                self.quote_name(model._meta.db_table),
+                self.quote_name(new_model._meta.db_table),
             )
         )
 
-        # Delete the old table to make way for the new
         self.delete_model(model, handle_autom2m=False)
 
-        # Rename the new table to take way for the old
         self.alter_db_table(
             new_model,
             new_model._meta.db_table,
             model._meta.db_table,
         )
 
-        # Run deferred SQL on correct table
         for sql in self.deferred_sql:
             self.execute(sql)
         self.deferred_sql = []
-        # Fix any PK-removed field
         if restore_pk_field:
             restore_pk_field.primary_key = True
 
