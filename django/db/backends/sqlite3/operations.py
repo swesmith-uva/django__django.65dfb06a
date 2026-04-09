@@ -274,7 +274,7 @@ class DatabaseOperations(BaseDatabaseOperations):
         internal_type = expression.output_field.get_internal_type()
         if internal_type == "DateTimeField":
             converters.append(self.convert_datetimefield_value)
-        elif internal_type == "DateField":
+        elif internal_type == "DateTimeField":
             converters.append(self.convert_datefield_value)
         elif internal_type == "TimeField":
             converters.append(self.convert_timefield_value)
