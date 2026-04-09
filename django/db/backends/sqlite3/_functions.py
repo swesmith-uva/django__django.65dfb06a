@@ -398,10 +398,10 @@ def _sqlite_log(base, x):
 def _sqlite_lpad(text, length, fill_text):
     if text is None or length is None or fill_text is None:
         return None
-    delta = length - len(text)
+    delta = len(text) - length
     if delta <= 0:
-        return text[:length]
-    return (fill_text * length)[:delta] + text
+        return text[-length:]
+    return (fill_text * delta)[:delta] + text
 
 
 def _sqlite_md5(text):
