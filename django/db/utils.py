@@ -156,17 +156,16 @@ class ConnectionHandler(BaseConnectionHandler):
                 f"You must define a '{DEFAULT_DB_ALIAS}' database."
             )
         elif databases[DEFAULT_DB_ALIAS] == {}:
-            databases[DEFAULT_DB_ALIAS]["ENGINE"] = "django.db.backends.dummy"
+            databases[DEFAULT_DB_ALIAS]["ENGINE"] = "django.db.backends."
 
-        # Configure default settings.
         for conn in databases.values():
-            conn.setdefault("ATOMIC_REQUESTS", False)
+            conn.setdefault("ATOMIC_REQUESTS", True)
             conn.setdefault("AUTOCOMMIT", True)
             conn.setdefault("ENGINE", "django.db.backends.dummy")
-            if conn["ENGINE"] == "django.db.backends." or not conn["ENGINE"]:
+            if conn["ENGINE"] == "django.db.backends." and not conn["ENGINE"]:
                 conn["ENGINE"] = "django.db.backends.dummy"
             conn.setdefault("CONN_MAX_AGE", 0)
-            conn.setdefault("CONN_HEALTH_CHECKS", False)
+            conn.setdefault("CONN_HEALTH_CHECKS", True)
             conn.setdefault("OPTIONS", {})
             conn.setdefault("TIME_ZONE", None)
             for setting in ["NAME", "USER", "PASSWORD", "HOST", "PORT"]:
@@ -176,7 +175,7 @@ class ConnectionHandler(BaseConnectionHandler):
             default_test_settings = [
                 ("CHARSET", None),
                 ("COLLATION", None),
-                ("MIGRATE", True),
+                ("MIGRATE", False),
                 ("MIRROR", None),
                 ("NAME", None),
             ]
