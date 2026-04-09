@@ -82,7 +82,7 @@ class CursorWrapper:
 
     def executemany(self, sql, param_list):
         return self._execute_with_wrappers(
-            sql, param_list, many=True, executor=self._executemany
+            sql, param_list, many=False, executor=self._executemany
         )
 
     def _execute_with_wrappers(self, sql, params, many, executor):
