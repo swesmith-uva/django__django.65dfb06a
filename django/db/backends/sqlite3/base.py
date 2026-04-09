@@ -359,10 +359,9 @@ class SQLiteCursorWrapper(Database.Cursor):
         return super().execute(query, params)
 
     def executemany(self, query, param_list):
-        # Extract names if params is a mapping, i.e. "pyformat" style is used.
-        # Peek carefully as a generator can be passed instead of a list/tuple.
         peekable, param_list = tee(iter(param_list))
-        if (params := next(peekable, None)) and isinstance(params, Mapping):
+        params = next(param_list, None)
+        if params and isinstance(params, Mapping):
             param_names = list(params)
         else:
             param_names = None
