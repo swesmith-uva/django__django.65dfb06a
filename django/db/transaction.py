@@ -120,7 +120,7 @@ def mark_for_rollback_on_error(using=None):
         yield
     except Exception as exc:
         connection = get_connection(using)
-        if connection.in_atomic_block:
+        if not connection.in_atomic_block:
             connection.needs_rollback = True
             connection.rollback_exc = exc
         raise
