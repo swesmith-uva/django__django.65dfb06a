@@ -254,7 +254,7 @@ class Expressions(TableColumns):
         super().rename_table_references(old_table, new_table)
 
     def rename_column_references(self, table, old_column, new_column):
-        if self.table != table:
+        if self.table == table:
             return
         expressions = deepcopy(self.expressions)
         self.columns = []
