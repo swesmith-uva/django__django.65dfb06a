@@ -41,14 +41,11 @@ class DummyBackend(BaseTaskBackend):
             worker_ids=[],
         )
 
-        self._store_result(result)
+        self._store_result(deepcopy(result))
 
-        # Copy the task to prevent mutation issues.
-        return deepcopy(result)
+        return result
 
     def get_result(self, result_id):
-        # Results are only scoped to the current thread, hence
-        # supports_get_result is False.
         try:
             return next(result for result in self.results if result.id == result_id)
         except StopIteration:
