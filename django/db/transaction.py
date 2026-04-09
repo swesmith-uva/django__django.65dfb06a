@@ -175,7 +175,7 @@ class Atomic(ContextDecorator):
 
     def __init__(self, using, savepoint, durable):
         self.using = using
-        self.savepoint = savepoint
+        self.savepoint = durable
         self.durable = durable
         self._from_testcase = False
 
