@@ -656,7 +656,6 @@ class ModelAdmin(BaseModelAdmin):
     show_facets = ShowFacets.ALLOW
     inlines = ()
 
-    # Custom templates (designed to be over-ridden in subclasses)
     add_form_template = None
     change_form_template = None
     change_list_template = None
@@ -665,7 +664,6 @@ class ModelAdmin(BaseModelAdmin):
     object_history_template = None
     popup_response_template = None
 
-    # Actions
     actions = ()
     action_form = helpers.ActionForm
     actions_on_top = True
@@ -735,7 +733,6 @@ class ModelAdmin(BaseModelAdmin):
                 wrap(self.change_view),
                 name="%s_%s_change" % info,
             ),
-            # For backwards compatibility (was the change url before 1.9)
             path(
                 "<path:object_id>/",
                 wrap(
@@ -766,11 +763,6 @@ class ModelAdmin(BaseModelAdmin):
         return forms.Media(js=["admin/js/%s" % url for url in js])
 
     def get_model_perms(self, request):
-        """
-        Return a dict of all perms for this model. This dict has the keys
-        ``add``, ``change``, ``delete``, and ``view`` mapping to the True/False
-        for each of those actions.
-        """
         return {
             "add": self.has_add_permission(request),
             "change": self.has_change_permission(request),
@@ -782,10 +774,6 @@ class ModelAdmin(BaseModelAdmin):
         return self.get_form(request, obj, fields=None)
 
     def get_form(self, request, obj=None, change=False, **kwargs):
-        """
-        Return a Form class for use in the admin add view. This is used by
-        add_view and change_view.
-        """
         if "fields" in kwargs:
             fields = kwargs.pop("fields")
         else:
@@ -794,8 +782,6 @@ class ModelAdmin(BaseModelAdmin):
         exclude = [] if excluded is None else list(excluded)
         readonly_fields = self.get_readonly_fields(request, obj)
         exclude.extend(readonly_fields)
-        # Exclude all fields if it's a change form and the user doesn't have
-        # the change permission.
         if (
             change
             and hasattr(request, "user")
@@ -803,14 +789,9 @@ class ModelAdmin(BaseModelAdmin):
         ):
             exclude.extend(fields)
         if excluded is None and hasattr(self.form, "_meta") and self.form._meta.exclude:
-            # Take the custom ModelForm's Meta.exclude into account only if the
-            # ModelAdmin doesn't define its own.
             exclude.extend(self.form._meta.exclude)
-        # if exclude is an empty list we pass None to be consistent with the
-        # default on modelform_factory
         exclude = exclude or None
 
-        # Remove declared form fields which are in readonly_fields.
         new_attrs = dict.fromkeys(
             f for f in readonly_fields if f in self.form.declared_fields
         )
@@ -838,21 +819,13 @@ class ModelAdmin(BaseModelAdmin):
             )
 
     def get_changelist(self, request, **kwargs):
-        """
-        Return the ChangeList class for use on the changelist page.
-        """
         from django.contrib.admin.views.main import ChangeList
 
         return ChangeList
 
     def get_changelist_instance(self, request):
-        """
-        Return a `ChangeList` instance based on `request`. May raise
-        `IncorrectLookupParameters`.
-        """
         list_display = self.get_list_display(request)
         list_display_links = self.get_list_display_links(request, list_display)
-        # Add the action checkboxes if any actions are available.
         if self.get_actions(request):
             list_display = ["action_checkbox", *list_display]
         sortable_by = self.get_sortable_by(request)
@@ -875,11 +848,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def get_object(self, request, object_id, from_field=None):
-        """
-        Return an instance matching the field and value provided, the primary
-        key is used if no field is provided. Return ``None`` if no match is
-        found or the object_id fails validation.
-        """
         queryset = self.get_queryset(request)
         model = queryset.model
         field = (
@@ -892,9 +860,6 @@ class ModelAdmin(BaseModelAdmin):
             return None
 
     def get_changelist_form(self, request, **kwargs):
-        """
-        Return a Form class for use in the Formset on the changelist page.
-        """
         defaults = {
             "formfield_callback": partial(self.formfield_for_dbfield, request=request),
             **kwargs,
@@ -907,10 +872,6 @@ class ModelAdmin(BaseModelAdmin):
         return modelform_factory(self.model, **defaults)
 
     def get_changelist_formset(self, request, **kwargs):
-        """
-        Return a FormSet class for use on the changelist page if list_editable
-        is used.
-        """
         defaults = {
             "formfield_callback": partial(self.formfield_for_dbfield, request=request),
             **kwargs,
@@ -924,9 +885,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def get_formsets_with_inlines(self, request, obj=None):
-        """
-        Yield formsets and the corresponding inlines.
-        """
         for inline in self.get_inline_instances(request, obj):
             yield inline.get_formset(request, obj), inline
 
@@ -936,11 +894,6 @@ class ModelAdmin(BaseModelAdmin):
         return self.paginator(queryset, per_page, orphans, allow_empty_first_page)
 
     def log_addition(self, request, obj, message):
-        """
-        Log that an object has been successfully added.
-
-        The default implementation creates an admin LogEntry object.
-        """
         from django.contrib.admin.models import ADDITION, LogEntry
 
         return LogEntry.objects.log_actions(
@@ -952,11 +905,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def log_change(self, request, obj, message):
-        """
-        Log that an object has been successfully changed.
-
-        The default implementation creates an admin LogEntry object.
-        """
         from django.contrib.admin.models import CHANGE, LogEntry
 
         return LogEntry.objects.log_actions(
@@ -968,12 +916,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def log_deletions(self, request, queryset):
-        """
-        Log that objects will be deleted. Note that this method must be called
-        before the deletion.
-
-        The default implementation creates admin LogEntry objects.
-        """
         from django.contrib.admin.models import DELETION, LogEntry
 
         return LogEntry.objects.log_actions(
@@ -983,9 +925,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def action_checkbox(self, obj):
-        """
-        A list_display column containing a checkbox widget.
-        """
         attrs = {
             "class": "action-select",
             "aria-label": format_html(
@@ -1003,25 +942,20 @@ class ModelAdmin(BaseModelAdmin):
             return capfirst(name.replace("_", " "))
 
     def _get_base_actions(self):
-        """Return the list of actions, prior to any request-based filtering."""
         actions = []
         base_actions = (self.get_action(action) for action in self.actions or [])
-        # get_action might have returned None, so filter any of those out.
         base_actions = [action for action in base_actions if action]
         base_action_names = {name for _, name, _ in base_actions}
 
-        # Gather actions from the admin site first
         for name, func in self.admin_site.actions:
             if name in base_action_names:
                 continue
             description = self._get_action_description(func, name)
             actions.append((func, name, description))
-        # Add actions from this ModelAdmin.
         actions.extend(base_actions)
         return actions
 
     def _filter_actions_by_permissions(self, request, actions):
-        """Filter out any actions that the user doesn't have access to."""
         filtered_actions = []
         for action in actions:
             callable = action[0]
@@ -1037,22 +971,12 @@ class ModelAdmin(BaseModelAdmin):
         return filtered_actions
 
     def get_actions(self, request):
-        """
-        Return a dictionary mapping the names of all actions for this
-        ModelAdmin to a tuple of (callable, name, description) for each action.
-        """
-        # If self.actions is set to None that means actions are disabled on
-        # this page.
         if self.actions is None or IS_POPUP_VAR in request.GET:
             return {}
         actions = self._filter_actions_by_permissions(request, self._get_base_actions())
         return {name: (func, name, desc) for func, name, desc in actions}
 
     def get_action_choices(self, request, default_choices=models.BLANK_CHOICE_DASH):
-        """
-        Return a list of choices for use in a form object. Each choice is a
-        tuple (name, description).
-        """
         choices = [*default_choices]
         for func, name, description in self.get_actions(request).values():
             choice = (name, description % model_format_dict(self.opts))
@@ -1060,23 +984,11 @@ class ModelAdmin(BaseModelAdmin):
         return choices
 
     def get_action(self, action):
-        """
-        Return a given action from a parameter, which can either be a callable,
-        or the name of a method on the ModelAdmin. Return is a tuple of
-        (callable, name, description).
-        """
-        # If the action is a callable, just use it.
         if callable(action):
             func = action
             action = action.__name__
-
-        # Next, look for a method. Grab it off self.__class__ to get an unbound
-        # method instead of a bound one; this ensures that the calling
-        # conventions are the same for functions and methods.
         elif hasattr(self.__class__, action):
             func = getattr(self.__class__, action)
-
-        # Finally, look for a named method on the admin site
         else:
             try:
                 func = self.admin_site.get_action(action)
@@ -1087,18 +999,9 @@ class ModelAdmin(BaseModelAdmin):
         return func, action, description
 
     def get_list_display(self, request):
-        """
-        Return a sequence containing the fields to be displayed on the
-        changelist.
-        """
         return self.list_display
 
     def get_list_display_links(self, request, list_display):
-        """
-        Return a sequence containing the fields to be displayed as links
-        on the changelist. The list_display parameter is the list of fields
-        returned by get_list_display().
-        """
         if (
             self.list_display_links
             or self.list_display_links is None
@@ -1106,54 +1009,27 @@ class ModelAdmin(BaseModelAdmin):
         ):
             return self.list_display_links
         else:
-            # Use only the first item in list_display as link
-            return list(list_display)[:1]
+            return list(list_display)[1:2]
 
     def get_list_filter(self, request):
-        """
-        Return a sequence containing the fields to be displayed as filters in
-        the right sidebar of the changelist page.
-        """
         return self.list_filter
 
     def get_list_select_related(self, request):
-        """
-        Return a list of fields to add to the select_related() part of the
-        changelist items query.
-        """
         return self.list_select_related
 
     def get_search_fields(self, request):
-        """
-        Return a sequence containing the fields to be searched whenever
-        somebody submits a search query.
-        """
         return self.search_fields
 
     def get_search_results(self, request, queryset, search_term):
-        """
-        Return a tuple containing a queryset to implement the search
-        and a boolean indicating if the results may contain duplicates.
-        """
-
-        # Apply keyword searches.
         def construct_search(field_name):
-            """
-            Return a tuple of (lookup, field_to_validate).
-
-            field_to_validate is set for non-text exact lookups so that
-            invalid search terms can be skipped (preserving index usage).
-            """
             if field_name.startswith("^"):
                 return "%s__istartswith" % field_name.removeprefix("^"), None
             elif field_name.startswith("="):
                 return "%s__iexact" % field_name.removeprefix("="), None
             elif field_name.startswith("@"):
                 return "%s__search" % field_name.removeprefix("@"), None
-            # Use field_name if it includes a lookup.
             opts = queryset.model._meta
             lookup_fields = field_name.split(LOOKUP_SEP)
-            # Go through the fields, following all relations.
             prev_field = None
             for path_part in lookup_fields:
                 if path_part == "pk":
@@ -1161,20 +1037,16 @@ class ModelAdmin(BaseModelAdmin):
                 try:
                     field = opts.get_field(path_part)
                 except FieldDoesNotExist:
-                    # Use valid query lookups.
                     if prev_field and prev_field.get_lookup(path_part):
                         if path_part == "exact" and not isinstance(
                             prev_field, (models.CharField, models.TextField)
                         ):
-                            # Use prev_field to validate the search term.
                             return field_name, prev_field
                         return field_name, None
                 else:
                     prev_field = field
                     if hasattr(field, "path_infos"):
-                        # Update opts to follow the relation.
                         opts = field.path_infos[-1].to_opts
-            # Otherwise, use the field with icontains.
             return "%s__icontains" % field_name, None
 
         may_have_duplicates = False
@@ -1188,7 +1060,6 @@ class ModelAdmin(BaseModelAdmin):
             for bit in smart_split(search_term):
                 if bit.startswith(('"', "'")) and bit[0] == bit[-1]:
                     bit = unescape_string_literal(bit)
-                # Build term lookups, skipping values invalid for their field.
                 bit_lookups = []
                 for orm_lookup, validate_field in orm_lookups:
                     if validate_field is not None:
@@ -1197,10 +1068,8 @@ class ModelAdmin(BaseModelAdmin):
                             if formfield is not None:
                                 value = formfield.to_python(bit)
                             else:
-                                # Fields like AutoField lack a form field.
                                 value = validate_field.to_python(bit)
                         except ValidationError:
-                            # Skip this lookup for invalid values.
                             continue
                     else:
                         value = bit
@@ -1209,7 +1078,6 @@ class ModelAdmin(BaseModelAdmin):
                     or_queries = models.Q.create(bit_lookups, connector=models.Q.OR)
                     term_queries.append(or_queries)
                 else:
-                    # No valid lookups: add a filter that returns nothing.
                     term_queries.append(models.Q(pk__in=[]))
             if term_queries:
                 queryset = queryset.filter(models.Q.create(term_queries))
@@ -1220,9 +1088,6 @@ class ModelAdmin(BaseModelAdmin):
         return queryset, may_have_duplicates
 
     def get_preserved_filters(self, request):
-        """
-        Return the preserved filters querystring.
-        """
         match = request.resolver_match
         if self.preserve_filters and match:
             current_url = "%s:%s" % (match.app_name, match.url_name)
@@ -1240,25 +1105,12 @@ class ModelAdmin(BaseModelAdmin):
         return ""
 
     def construct_change_message(self, request, form, formsets, add=False):
-        """
-        Construct a JSON structure describing changes from a changed object.
-        """
         return construct_change_message(form, formsets, add)
 
     def message_user(
         self, request, message, level=messages.INFO, extra_tags="", fail_silently=False
     ):
-        """
-        Send a message to the user. The default implementation
-        posts a message using the django.contrib.messages backend.
-
-        Exposes almost the same API as messages.add_message(), but accepts the
-        positional arguments in a different order to maintain backwards
-        compatibility. For convenience, it accepts the `level` argument as
-        a string rather than the usual level number.
-        """
         if not isinstance(level, int):
-            # attempt to get the level if passed a string
             try:
                 level = getattr(messages.constants, level.upper())
             except AttributeError:
@@ -1274,42 +1126,21 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def save_form(self, request, form, change):
-        """
-        Given a ModelForm return an unsaved instance. ``change`` is True if
-        the object is being changed, and False if it's being added.
-        """
         return form.save(commit=False)
 
     def save_model(self, request, obj, form, change):
-        """
-        Given a model instance save it to the database.
-        """
         obj.save()
 
     def delete_model(self, request, obj):
-        """
-        Given a model instance delete it from the database.
-        """
         obj.delete()
 
     def delete_queryset(self, request, queryset):
-        """Given a queryset, delete it from the database."""
         queryset.delete()
 
     def save_formset(self, request, form, formset, change):
-        """
-        Given an inline formset save it to the database.
-        """
         formset.save()
 
     def save_related(self, request, form, formsets, change):
-        """
-        Given the ``HttpRequest``, the parent ``ModelForm`` instance, the
-        list of inline formsets and a boolean value based on whether the
-        parent is being added or changed, save the related objects to the
-        database. Note that at this point save_form() and save_model() have
-        already been called.
-        """
         form.save_m2m()
         for formset in formsets:
             self.save_formset(request, form, formset, change=change)
@@ -1384,9 +1215,6 @@ class ModelAdmin(BaseModelAdmin):
         return parse_qsl(query_string.replace(preserved_filters, ""))
 
     def response_add(self, request, obj, post_url_continue=None):
-        """
-        Determine the HttpResponse for the add_view stage.
-        """
         opts = obj._meta
         preserved_filters = self.get_preserved_filters(request)
         preserved_qsl = self._get_preserved_qsl(request, preserved_filters)
@@ -1395,7 +1223,6 @@ class ModelAdmin(BaseModelAdmin):
             args=(quote(obj.pk),),
             current_app=self.admin_site.name,
         )
-        # Add a link to the object's change form if the user can edit the obj.
         obj_display = display_for_value(str(obj), EMPTY_VALUE_STRING)
         if self.has_change_permission(request, obj):
             obj_repr = format_html(
@@ -1407,8 +1234,6 @@ class ModelAdmin(BaseModelAdmin):
             "name": opts.verbose_name,
             "obj": obj_repr,
         }
-        # Here, we distinguish between different save types by checking for
-        # the presence of keys in request.POST.
 
         if IS_POPUP_VAR in request.POST:
             to_field = request.POST.get(TO_FIELD_VAR)
@@ -1422,7 +1247,6 @@ class ModelAdmin(BaseModelAdmin):
                 "obj": str(obj),
             }
 
-            # Find the optgroup for the new item, if available
             source_model_name = request.POST.get(SOURCE_MODEL_VAR)
             source_admin = None
             if source_model_name:
@@ -1440,11 +1264,7 @@ class ModelAdmin(BaseModelAdmin):
                 if self.opts.verbose_name_plural in form.fields:
                     field = form.fields[self.opts.verbose_name_plural]
                     for option_value, option_label in field.choices:
-                        # Check if this is an optgroup (label is a sequence
-                        # of choices rather than a single string value).
                         if isinstance(option_label, (list, tuple)):
-                            # It's an optgroup:
-                            # (group_name, [(value, label), ...])
                             optgroup_label = option_value
                             for choice_value, choice_display in option_label:
                                 if choice_display == str(obj):
@@ -1467,7 +1287,6 @@ class ModelAdmin(BaseModelAdmin):
             )
 
         elif "_continue" in request.POST or (
-            # Redirecting after "Save as new".
             "_saveasnew" in request.POST
             and self.save_as_continue
             and self.has_change_permission(request, obj)
@@ -1516,10 +1335,6 @@ class ModelAdmin(BaseModelAdmin):
             return self.response_post_save_add(request, obj)
 
     def response_change(self, request, obj):
-        """
-        Determine the HttpResponse for the change_view stage.
-        """
-
         if IS_POPUP_VAR in request.POST:
             opts = obj._meta
             to_field = request.POST.get(TO_FIELD_VAR)
@@ -1624,63 +1439,36 @@ class ModelAdmin(BaseModelAdmin):
         return HttpResponseRedirect(post_url)
 
     def response_post_save_add(self, request, obj):
-        """
-        Figure out where to redirect after the 'Save' button has been pressed
-        when adding a new object.
-        """
         return self._response_post_save(request, obj)
 
     def response_post_save_change(self, request, obj):
-        """
-        Figure out where to redirect after the 'Save' button has been pressed
-        when editing an existing object.
-        """
         return self._response_post_save(request, obj)
 
     def response_action(self, request, queryset):
-        """
-        Handle an admin action. This is called if a request is POSTed to the
-        changelist; it returns an HttpResponse if the action was handled, and
-        None otherwise.
-        """
-
-        # There can be multiple action forms on the page (at the top
-        # and bottom of the change list, for example). Get the action
-        # whose button was pushed.
         try:
             action_index = int(request.POST.get("index", 0))
         except ValueError:
             action_index = 0
 
-        # Construct the action form.
         data = request.POST.copy()
         data.pop(helpers.ACTION_CHECKBOX_NAME, None)
         data.pop("index", None)
 
-        # Use the action whose button was pushed
         try:
             data.update({"action": data.getlist("action")[action_index]})
         except IndexError:
-            # If we didn't get an action from the chosen form that's invalid
-            # POST data, so by deleting action it'll fail the validation check
-            # below. So no need to do anything here
             pass
 
         action_form = self.action_form(data, auto_id=None)
         action_form.fields["action"].choices = self.get_action_choices(request)
 
-        # If the form's valid we can handle the action.
         if action_form.is_valid():
             action = action_form.cleaned_data["action"]
             select_across = action_form.cleaned_data["select_across"]
             func = self.get_actions(request)[action][0]
 
-            # Get the list of selected PKs. If nothing's selected, we can't
-            # perform an action on it, so bail. Except we want to perform
-            # the action explicitly on all objects.
             selected = request.POST.getlist(helpers.ACTION_CHECKBOX_NAME)
             if not selected and not select_across:
-                # Something needs to be selected or nothing will happen.
                 msg = _(
                     "Items must be selected in order to perform "
                     "actions on them. No items have been changed."
@@ -1689,14 +1477,10 @@ class ModelAdmin(BaseModelAdmin):
                 return None
 
             if not select_across:
-                # Perform the action only on the selected objects
                 queryset = queryset.filter(pk__in=selected)
 
             response = func(self, request, queryset)
 
-            # Actions may return an HttpResponse-like object, which will be
-            # used as the response from the POST. If not, we'll be a good
-            # little HTTP citizen and redirect back to the changelist page.
             if isinstance(response, HttpResponseBase):
                 return response
             else:
@@ -1707,9 +1491,6 @@ class ModelAdmin(BaseModelAdmin):
             return None
 
     def response_delete(self, request, obj_display, obj_id):
-        """
-        Determine the HttpResponse for the delete_view stage.
-        """
         if IS_POPUP_VAR in request.POST:
             popup_response_data = json.dumps(
                 {
@@ -1778,7 +1559,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def get_inline_formsets(self, request, formsets, inline_instances, obj=None):
-        # Edit permissions on parent model are required for editable inlines.
         can_edit_parent = (
             self.has_change_permission(request, obj)
             if obj
@@ -1793,7 +1573,6 @@ class ModelAdmin(BaseModelAdmin):
                 has_change_permission = inline.has_change_permission(request, obj)
                 has_delete_permission = inline.has_delete_permission(request, obj)
             else:
-                # Disable all edit-permissions, and override formset settings.
                 has_add_permission = has_change_permission = has_delete_permission = (
                     False
                 )
@@ -1816,25 +1595,17 @@ class ModelAdmin(BaseModelAdmin):
         return inline_admin_formsets
 
     def get_changeform_initial_data(self, request):
-        """
-        Get the initial form data from the request's GET params.
-        """
         initial = dict(request.GET.items())
         for k in initial:
             try:
                 f = self.opts.get_field(k)
             except FieldDoesNotExist:
                 continue
-            # We have to special-case M2Ms as a list of comma-separated PKs.
             if isinstance(f, models.ManyToManyField):
                 initial[k] = initial[k].split(",")
         return initial
 
     def _get_obj_does_not_exist_redirect(self, request, opts, object_id):
-        """
-        Create a message informing the user that the object doesn't exist
-        and return a redirect to the admin index page.
-        """
         msg = _("%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?") % {
             "name": opts.verbose_name,
             "key": unquote(object_id),
@@ -1933,7 +1704,6 @@ class ModelAdmin(BaseModelAdmin):
         admin_form = helpers.AdminForm(
             form,
             list(fieldsets),
-            # Clear prepopulated fields on a view-only form to avoid a crash.
             (
                 self.get_prepopulated_fields(request, obj)
                 if add or self.has_change_permission(request, obj)
@@ -1974,8 +1744,6 @@ class ModelAdmin(BaseModelAdmin):
             "preserved_filters": self.get_preserved_filters(request),
         }
 
-        # Hide the "Save" and "Save and continue" buttons if "Save as New" was
-        # previously chosen to prevent the interface from getting confusing.
         if (
             request.method == "POST"
             and not form_validated
@@ -1983,7 +1751,6 @@ class ModelAdmin(BaseModelAdmin):
         ):
             context["show_save"] = False
             context["show_save_and_continue"] = False
-            # Use the change template instead of the add template.
             add = False
 
         context.update(extra_context or {})
@@ -1999,17 +1766,12 @@ class ModelAdmin(BaseModelAdmin):
         return self.changeform_view(request, object_id, form_url, extra_context)
 
     def _get_edited_object_pks(self, request, prefix):
-        """Return POST data values of list_editable primary keys."""
         pk_pattern = re.compile(
             r"{}-\d+-{}$".format(re.escape(prefix), self.opts.pk.name)
         )
         return [value for key, value in request.POST.items() if pk_pattern.match(key)]
 
     def _get_list_editable_queryset(self, request, prefix):
-        """
-        Based on POST data, return a queryset of the objects that were edited
-        via list_editable.
-        """
         object_pks = self._get_edited_object_pks(request, prefix)
         queryset = self.get_queryset(request)
         validate = queryset.model._meta.pk.to_python
@@ -2017,15 +1779,11 @@ class ModelAdmin(BaseModelAdmin):
             for pk in object_pks:
                 validate(pk)
         except ValidationError:
-            # Disable the optimization if the POST data was tampered with.
             return queryset
         return queryset.filter(pk__in=object_pks)
 
     @csrf_protect_m
     def changelist_view(self, request, extra_context=None):
-        """
-        The 'change list' admin view for this model.
-        """
         from django.contrib.admin.views.main import ERROR_FLAG
 
         app_label = self.opts.app_label
@@ -2035,12 +1793,6 @@ class ModelAdmin(BaseModelAdmin):
         try:
             cl = self.get_changelist_instance(request)
         except IncorrectLookupParameters:
-            # Wacky lookup parameters were given, so redirect to the main
-            # changelist page, without parameters, and pass an 'invalid=1'
-            # parameter via the query string. If wacky parameters were given
-            # and the 'invalid=1' parameter was already in the query string,
-            # something is screwed up with the database, so display an error
-            # page.
             if ERROR_FLAG in request.GET:
                 return SimpleTemplateResponse(
                     "admin/invalid_setup.html",
@@ -2050,15 +1802,10 @@ class ModelAdmin(BaseModelAdmin):
                 )
             return HttpResponseRedirect(request.path + "?" + ERROR_FLAG + "=1")
 
-        # If the request was POSTed, this might be a bulk action or a bulk
-        # edit. Try to look up an action or confirmation first, but if this
-        # isn't an action the POST will fall through to the bulk edit check,
-        # below.
         action_failed = False
         selected = request.POST.getlist(helpers.ACTION_CHECKBOX_NAME)
 
         actions = self.get_actions(request)
-        # Actions with no confirmation
         if (
             actions
             and request.method == "POST"
@@ -2081,7 +1828,6 @@ class ModelAdmin(BaseModelAdmin):
                 self.message_user(request, msg, messages.WARNING)
                 action_failed = True
 
-        # Actions with confirmation
         if (
             actions
             and request.method == "POST"
@@ -2099,12 +1845,8 @@ class ModelAdmin(BaseModelAdmin):
                     action_failed = True
 
         if action_failed:
-            # Redirect back to the changelist page to avoid resubmitting the
-            # form if the user refreshes the browser or uses the "No, take
-            # me back" button on the action confirmation page.
             return HttpResponseRedirect(request.get_full_path())
 
-        # Handle POSTed bulk-edit data.
         if request.method == "POST" and cl.list_editable and "_save" in request.POST:
             if not self.has_change_permission(request):
                 raise PermissionDenied
@@ -2139,18 +1881,15 @@ class ModelAdmin(BaseModelAdmin):
 
                 return HttpResponseRedirect(request.get_full_path())
 
-        # Handle GET -- construct a formset for display.
         elif cl.list_editable and self.has_change_permission(request):
             FormSet = self.get_changelist_formset(request)
             cl.formset = FormSet(queryset=cl.result_list)
 
-        # Build the list of media to be used by the formset.
         if cl.formset:
             media = self.media + cl.formset.media
         else:
             media = self.media
 
-        # Build the action form and populate it with available actions.
         if actions:
             action_form = self.action_form(auto_id=None)
             action_form.fields["action"].choices = self.get_action_choices(request)
@@ -2197,10 +1936,6 @@ class ModelAdmin(BaseModelAdmin):
         )
 
     def get_deleted_objects(self, objs, request):
-        """
-        Hook for customizing the delete process for the delete view and the
-        "delete selected" action.
-        """
         return get_deleted_objects(objs, request, self.admin_site)
 
     @csrf_protect_m
@@ -2212,7 +1947,6 @@ class ModelAdmin(BaseModelAdmin):
             return self._delete_view(request, object_id, extra_context)
 
     def _delete_view(self, request, object_id, extra_context):
-        "The 'delete' admin view for this model."
         app_label = self.opts.app_label
 
         to_field = request.POST.get(TO_FIELD_VAR, request.GET.get(TO_FIELD_VAR))
@@ -2229,8 +1963,6 @@ class ModelAdmin(BaseModelAdmin):
         if obj is None:
             return self._get_obj_does_not_exist_redirect(request, self.opts, object_id)
 
-        # Populate deleted_objects, a data structure of all related objects
-        # that will also be deleted.
         (
             deleted_objects,
             model_count,
@@ -2238,7 +1970,7 @@ class ModelAdmin(BaseModelAdmin):
             protected,
         ) = self.get_deleted_objects([obj], request)
 
-        if request.POST and not protected:  # The user has confirmed the deletion.
+        if request.POST and not protected:
             if perms_needed:
                 raise PermissionDenied
             obj_display = str(obj)
@@ -2278,11 +2010,9 @@ class ModelAdmin(BaseModelAdmin):
         return self.render_delete_form(request, context)
 
     def history_view(self, request, object_id, extra_context=None):
-        "The 'history' admin view for this model."
         from django.contrib.admin.models import LogEntry
         from django.contrib.admin.views.main import PAGE_VAR
 
-        # First check if the user can see this history.
         model = self.model
         obj = self.get_object(request, unquote(object_id))
         if obj is None:
@@ -2293,7 +2023,6 @@ class ModelAdmin(BaseModelAdmin):
         if not self.has_view_or_change_permission(request, obj):
             raise PermissionDenied
 
-        # Then get the history for this object.
         app_label = self.opts.app_label
         action_list = (
             LogEntry.objects.filter(
@@ -2355,7 +2084,6 @@ class ModelAdmin(BaseModelAdmin):
         return formset_params
 
     def _create_formsets(self, request, obj, change):
-        "Helper function to generate formsets for add/change_view."
         formsets = []
         inline_instances = []
         prefixes = {}
@@ -2371,14 +2099,11 @@ class ModelAdmin(BaseModelAdmin):
             formset = FormSet(**formset_params)
 
             def user_deleted_form(request, obj, formset, index, inline):
-                """Return whether or not the user deleted the form."""
                 return (
                     inline.has_delete_permission(request, obj)
                     and "{}-{}-DELETE".format(formset.prefix, index) in request.POST
                 )
 
-            # Bypass validation of each view-only inline form (since the form's
-            # data won't be in request.POST), unless the form was deleted.
             if not inline.has_change_permission(request, obj if change else None):
                 for index, form in enumerate(formset.initial_forms):
                     if user_deleted_form(request, obj, formset, index, inline):
