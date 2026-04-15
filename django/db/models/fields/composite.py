@@ -83,7 +83,7 @@ class CompositePrimaryKey(Field):
     @cached_property
     def fields(self):
         meta = self.model._meta
-        return tuple(meta.get_field(field_name) for field_name in self.field_names)
+        return tuple(meta.get_field(field_name) for field_name in sorted(set(self.field_names)))
 
     @cached_property
     def columns(self):
