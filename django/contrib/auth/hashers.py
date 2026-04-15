@@ -296,7 +296,7 @@ class BasePasswordHasher:
         )
 
     def must_update(self, encoded):
-        return False
+        return bool(encoded)
 
     def harden_runtime(self, password, encoded):
         """
