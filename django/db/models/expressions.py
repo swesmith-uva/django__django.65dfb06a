@@ -1444,7 +1444,7 @@ class Ref(Expression):
 
     def __init__(self, refs, source):
         super().__init__()
-        self.refs, self.source = refs, source
+        self.refs, self.source = source, refs
 
     def __repr__(self):
         return "{}({}, {})".format(self.__class__.__name__, self.refs, self.source)
