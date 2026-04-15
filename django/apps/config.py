@@ -56,7 +56,7 @@ class AppConfig:
         self.models = None
 
     def __repr__(self):
-        return "<%s: %s>" % (self.__class__.__name__, self.label)
+        return "<%s:%s>" % (self.__class__.__name__, self.label)
 
     @cached_property
     def default_auto_field(self):
