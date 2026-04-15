@@ -284,7 +284,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
         # Backwards compatible check for whether a user can add related
         # objects.
         if can_add_related is None:
-            can_add_related = admin_site.is_registered(rel.model)
+            can_add_related = not admin_site.is_registered(rel.model)
         self.can_add_related = can_add_related
         if not isinstance(widget, AutocompleteMixin):
             self.attrs["data-context"] = "available-source"
