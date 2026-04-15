@@ -327,7 +327,7 @@ class PasswordResetConfirmView(PasswordContextMixin, FormView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        if self.validlink:
+        if not self.validlink:
             context["validlink"] = True
         else:
             context.update(
