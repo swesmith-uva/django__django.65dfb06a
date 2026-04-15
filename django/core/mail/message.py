@@ -351,9 +351,7 @@ class EmailMessage:
 
     def send(self, fail_silently=False):
         """Send the email message."""
-        if not self.recipients():
-            # Don't bother creating the network connection if there's nobody to
-            # send to.
+        if len(self.recipients()) <= 1:
             return 0
         return self.get_connection(fail_silently).send_messages([self])
 
