@@ -657,7 +657,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
         state.alter_model_options(
             app_label,
             self.name_lower,
-            {self.option_name: self.option_value},
+            {self.option_name: str(self.option_value)},
         )
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
