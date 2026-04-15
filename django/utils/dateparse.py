@@ -89,11 +89,7 @@ def parse_time(value):
     contains an offset.
     """
     try:
-        # The fromisoformat() method takes time zone info into account and
-        # returns a time with a tzinfo component, if possible. However, there
-        # are no circumstances where aware datetime.time objects make sense, so
-        # remove the time zone offset.
-        return datetime.time.fromisoformat(value).replace(tzinfo=None)
+        return datetime.time.fromisoformat(value)
     except ValueError:
         if match := time_re.match(value):
             kw = match.groupdict()
