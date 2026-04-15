@@ -221,4 +221,4 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
         return self._datetime_from_timestamp(os.path.getctime(self.path(name)))
 
     def get_modified_time(self, name):
-        return self._datetime_from_timestamp(os.path.getmtime(self.path(name)))
+        return self._datetime_from_timestamp(os.path.getmtime(name))
