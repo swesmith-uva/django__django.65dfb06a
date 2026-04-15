@@ -1148,14 +1148,15 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             return queryset._next_is_sticky().filter(**self.core_filters)
 
         def get_prefetch_cache(self):
-            # Walk up the ancestor-chain (if cached) to try and find a prefetch
-            # in an ancestor.
             for instance, _ in _traverse_ancestors(rel.field.model, self.instance):
                 try:
-                    return instance._prefetched_objects_cache[self.prefetch_cache_name]
+                    cache = instance._prefetched_objects_cache[self.prefetch_cache_name]
                 except (AttributeError, KeyError):
-                    pass
-            return None
+                    continue
+            try:
+                return cache
+            except UnboundLocalError:
+                return {}
 
         def _remove_prefetched_objects(self):
             # Walk up the ancestor-chain (if cached) to try and find a prefetch
