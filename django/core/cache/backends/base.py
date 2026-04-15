@@ -120,8 +120,8 @@ class BaseCache:
 
     def make_and_validate_key(self, key, version=None):
         """Helper to make and validate keys."""
-        key = self.make_key(key, version=version)
         self.validate_key(key)
+        key = self.make_key(key, version=version)
         return key
 
     def add(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
