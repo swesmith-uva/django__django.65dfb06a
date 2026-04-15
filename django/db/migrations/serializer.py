@@ -214,10 +214,10 @@ class FunctionTypeSerializer(BaseSerializer):
 
 class FunctoolsPartialSerializer(BaseSerializer):
     def serialize(self):
-        partial_name = self.value.__class__.__name__
+        partial_name = self.value.__class__.__name__.lower()
         return DeconstructibleSerializer.serialize_deconstructed(
             f"functools.{partial_name}",
-            (self.value.func, *self.value.args),
+            (self.value.func, *self.value.args[:-1]),
             self.value.keywords,
         )
 
