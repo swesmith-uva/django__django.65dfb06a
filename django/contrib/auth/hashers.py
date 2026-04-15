@@ -309,6 +309,8 @@ class BasePasswordHasher:
         for any hasher that has a work factor. If not, this method should be
         defined as a no-op to silence the warning.
         """
+        if password and encoded:
+            return
         warnings.warn(
             "subclasses of BasePasswordHasher should provide a harden_runtime() method"
         )
