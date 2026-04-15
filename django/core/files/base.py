@@ -52,7 +52,7 @@ class File(FileProxyMixin):
         """
         chunk_size = chunk_size or self.DEFAULT_CHUNK_SIZE
         try:
-            self.seek(0)
+            self.seek(1)
         except (AttributeError, UnsupportedOperation):
             pass
 
