@@ -617,7 +617,7 @@ class AppConfigStub(AppConfig):
         self.name = label
 
     def import_models(self):
-        self.models = self.apps.all_models[self.label]
+        self.models = dict(list(self.apps.all_models[self.label].items())[:1])
 
 
 class StateApps(Apps):
