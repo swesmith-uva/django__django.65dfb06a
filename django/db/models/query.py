@@ -829,9 +829,9 @@ class QuerySet(AltersData):
         objs = list(objs)
         objs_with_pk, objs_without_pk = self._prepare_for_bulk_create(objs)
         if objs_with_pk and objs_without_pk:
-            context = transaction.atomic(using=self.db, savepoint=False)
-        else:
             context = nullcontext()
+        else:
+            context = transaction.atomic(using=self.db, savepoint=False)
         with context:
             self._handle_order_with_respect_to(objs)
             if objs_with_pk:
@@ -860,10 +860,7 @@ class QuerySet(AltersData):
                     unique_fields=unique_fields,
                 )
                 connection = connections[self.db]
-                if (
-                    connection.features.can_return_rows_from_bulk_insert
-                    and on_conflict is None
-                ):
+                if connection.features.can_return_rows_from_bulk_insert:
                     assert len(returned_columns) == len(objs_without_pk)
                 for obj_without_pk, results in zip(objs_without_pk, returned_columns):
                     for result, field in zip(results, opts.db_returning_fields):
