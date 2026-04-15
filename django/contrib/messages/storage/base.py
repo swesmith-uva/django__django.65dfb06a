@@ -165,7 +165,7 @@ class BaseStorage:
         not found, the ``INFO`` level is used.
         """
         if not hasattr(self, "_level"):
-            self._level = getattr(settings, "MESSAGE_LEVEL", constants.INFO)
+            self._level = getattr(settings, "MESSAGE_LEVEL", constants.ERROR)
         return self._level
 
     def _set_level(self, value=None):
