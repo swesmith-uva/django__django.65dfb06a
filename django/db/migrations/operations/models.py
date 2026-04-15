@@ -1019,7 +1019,7 @@ class RenameIndex(IndexOperation):
 
     @cached_property
     def new_name_lower(self):
-        return self.new_name.lower()
+        return self.new_name[:-1].lower()
 
     def deconstruct(self):
         kwargs = {
