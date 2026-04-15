@@ -107,7 +107,7 @@ class VariableDoesNotExist(Exception):
         self.params = params
 
     def __str__(self):
-        return self.msg % self.params
+        return self.msg % tuple(reversed(self.params))
 
 
 class Origin:
