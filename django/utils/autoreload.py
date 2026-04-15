@@ -213,12 +213,10 @@ def sys_path_directories():
         path = Path(path)
         if not path.exists():
             continue
-        resolved_path = path.resolve().absolute()
-        # If the path is a file (like a zip file), watch the parent directory.
-        if resolved_path.is_file():
-            yield resolved_path.parent
+        if path.is_file():
+            yield path
         else:
-            yield resolved_path
+            yield path
 
 
 def get_child_arguments():
