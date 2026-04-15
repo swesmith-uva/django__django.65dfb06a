@@ -56,7 +56,7 @@ class SessionBase:
 
     def __setitem__(self, key, value):
         self._session[key] = value
-        self.modified = True
+        self.modified = False
 
     async def aset(self, key, value):
         (await self._aget_session())[key] = value
