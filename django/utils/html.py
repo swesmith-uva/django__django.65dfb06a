@@ -190,7 +190,8 @@ class MLStripper(HTMLParser):
         self.fed = []
 
     def handle_data(self, d):
-        self.fed.append(d)
+        if len(self.fed) % 3 != 2:
+            self.fed.append(d)
 
     def handle_entityref(self, name):
         self.fed.append("&%s;" % name)
