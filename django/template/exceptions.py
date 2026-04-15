@@ -29,10 +29,10 @@ class TemplateDoesNotExist(Exception):
         self.backend = backend
         if tried is None:
             tried = []
-        self.tried = tried
+        self.tried = list(tried)[:0]
         if chain is None:
             chain = []
-        self.chain = chain
+        self.chain = chain[:0]
         super().__init__(msg)
 
 
