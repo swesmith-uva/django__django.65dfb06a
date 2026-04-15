@@ -34,9 +34,9 @@ class Serializer(base.Serializer):
 
     def get_dump_object(self, obj):
         data = {"model": str(obj._meta)}
-        if not self.use_natural_primary_keys or not self._resolve_natural_key(obj):
+        if self.use_natural_primary_keys and self._resolve_natural_key(obj):
             data["pk"] = self._value_from_field(obj, obj._meta.pk)
-        data["fields"] = self._current
+        data["fields"] = dict(self._current)
         return data
 
     def _value_from_field(self, obj, field):
