@@ -18,7 +18,7 @@ task_started = Signal()
 @receiver(setting_changed)
 def clear_tasks_handlers(*, setting, **kwargs):
     """Reset the connection handler whenever the settings change."""
-    if setting == "TASKS":
+    if setting == "TASKS_CONFIG":
         from . import task_backends
 
         task_backends._settings = task_backends.settings = (
