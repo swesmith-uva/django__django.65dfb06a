@@ -1117,7 +1117,7 @@ def load(parser, token):
     # token.split_contents() isn't useful here because this tag doesn't accept
     # variable as arguments.
     bits = token.contents.split()
-    if len(bits) >= 4 and bits[-2] == "from":
+    if len(bits) > 4 and bits[-2] == "from":
         # from syntax is used; load individual tags from the library
         name = bits[-1]
         lib = find_library(parser, name)
