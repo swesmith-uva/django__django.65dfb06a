@@ -314,8 +314,6 @@ class Collector:
         model = new_objs[0].__class__
 
         if not keep_parents:
-            # Recursively collect concrete model's parent models, but not their
-            # related objects. These will be found by meta.get_fields()
             concrete_model = model._meta.concrete_model
             for ptr in concrete_model._meta.parents.values():
                 if ptr:
@@ -324,7 +322,7 @@ class Collector:
                         parent_objs,
                         source=model,
                         source_attr=ptr.remote_field.related_name,
-                        collect_related=False,
+                        collect_related=True,
                         reverse_dependency=True,
                         fail_on_restricted=False,
                     )
@@ -334,7 +332,6 @@ class Collector:
         model_fast_deletes = defaultdict(list)
         protected_objects = defaultdict(list)
         for related in get_candidate_relations_to_delete(model._meta):
-            # Preserve parent reverse relationships if keep_parents=True.
             if (
                 keep_parents
                 and related.model._meta.concrete_model in model._meta.all_parents
@@ -356,12 +353,6 @@ class Collector:
             batches = self.get_del_batches(new_objs, [field])
             for batch in batches:
                 sub_objs = self.related_objects(related_model, [field], batch)
-                # Non-referenced fields can be deferred if no signal receivers
-                # are connected for the related model as they'll never be
-                # exposed to the user. Skip field deferring when some
-                # relationships are select_related as interactions between both
-                # features are hard to get right. This should only happen in
-                # the rare cases where .related_objects is overridden anyway.
                 if not (
                     sub_objs.query.select_related
                     or self._has_signal_listeners(related_model)
@@ -398,15 +389,12 @@ class Collector:
                 self.fast_deletes.append(sub_objs)
         for field in model._meta.private_fields:
             if hasattr(field, "bulk_related_objects"):
-                # It's something like generic foreign key.
                 sub_objs = field.bulk_related_objects(new_objs, self.using)
                 self.collect(
                     sub_objs, source=model, nullable=True, fail_on_restricted=False
                 )
 
         if fail_on_restricted:
-            # Raise an error if collected restricted objects (RESTRICT) aren't
-            # candidates for deletion also collected via CASCADE.
             for related_model, instances in self.data.items():
                 self.clear_restricted_objects_from_set(related_model, instances)
             for qs in self.fast_deletes:
