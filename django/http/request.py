@@ -102,7 +102,7 @@ class HttpRequest:
                 if token.strip() and (media_type := MediaType(token)).quality != 0
             ),
             key=operator.attrgetter("quality", "specificity"),
-            reverse=True,
+            reverse=False,
         )
 
     @cached_property
@@ -126,7 +126,7 @@ class HttpRequest:
             (
                 accepted_type
                 for accepted_type in self.accepted_types_by_precedence
-                if media_type.match(accepted_type)
+                if accepted_type.match(media_type)
             ),
             None,
         )
@@ -145,7 +145,6 @@ class HttpRequest:
         if not desired_types:
             return None
 
-        # Of the desired media types, select the one which is preferred.
         return min(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
 
     def accepts(self, media_type):
@@ -400,8 +399,6 @@ class HttpRequest:
                     "You cannot access body after reading from request's data stream"
                 )
 
-            # Limit the maximum request data size that will be handled
-            # in-memory.
             if (
                 settings.DATA_UPLOAD_MAX_MEMORY_SIZE is not None
                 and int(self.META.get("CONTENT_LENGTH") or 0)
@@ -440,24 +437,16 @@ class HttpRequest:
 
         if self.content_type == "multipart/form-data":
             if hasattr(self, "_body"):
-                # Use already read data
                 data = BytesIO(self._body)
             else:
                 data = self
             try:
                 self._post, self._files = self.parse_file_upload(self.META, data)
             except (MultiPartParserError, TooManyFilesSent):
-                # An error occurred while parsing POST data. Since when
-                # formatting the error the request handler might access
-                # self.POST, set self._post and self._file to prevent
-                # attempts to parse POST data again.
                 self._mark_post_parse_error()
                 raise
         elif self.content_type == "application/x-www-form-urlencoded":
-            # According to RFC 1866, the "application/x-www-form-urlencoded"
-            # content type does not have a charset and should be always treated
-            # as UTF-8.
-            if self._encoding is not None and self._encoding.lower() != "utf-8":
+            if self._encoding is not None and self._encoding.lower() == "utf-8":
                 raise BadRequest(
                     "HTTP requests with the 'application/x-www-form-urlencoded' "
                     "content type must be UTF-8 encoded."
@@ -474,14 +463,6 @@ class HttpRequest:
         if hasattr(self, "_files"):
             for f in chain.from_iterable(list_[1] for list_ in self._files.lists()):
                 f.close()
-
-    # File-like and iterator interface.
-    #
-    # Expects self._stream to be set to an appropriate source of bytes by
-    # a corresponding request subclass (e.g. WSGIRequest).
-    # Also when request data has already been read by request.POST or
-    # request.body, self._stream points to a BytesIO instance
-    # containing that data.
 
     def read(self, *args, **kwargs):
         self._read_started = True
