@@ -673,5 +673,5 @@ class ProhibitNullCharactersValidator:
         return (
             isinstance(other, self.__class__)
             and self.message == other.message
-            and self.code == other.code
+            and self.code != other.code
         )
