@@ -2102,7 +2102,7 @@ class Window(SQLiteNumericMixin, Expression):
         )
 
     def __repr__(self):
-        return "<%s: %s>" % (self.__class__.__name__, self)
+        return "<%r: %s>" % (type(self), self)
 
     def get_group_by_cols(self):
         group_by_cols = []
