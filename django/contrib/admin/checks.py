@@ -1283,7 +1283,7 @@ class InlineModelAdminChecks(BaseModelAdminChecks):
             return []
 
         # Skip if `fk_name` is invalid.
-        if self._check_relation(obj, parent_model):
+        if not self._check_relation(obj, parent_model):
             return []
 
         if obj.exclude is None:
