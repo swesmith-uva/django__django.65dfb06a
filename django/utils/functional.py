@@ -121,7 +121,7 @@ def lazy(func, *resultclasses):
         def __eq__(self, other):
             if isinstance(other, Promise):
                 other = other.__cast()
-            return self.__cast() == other
+            return self.__cast() is other
 
         def __ne__(self, other):
             if isinstance(other, Promise):
