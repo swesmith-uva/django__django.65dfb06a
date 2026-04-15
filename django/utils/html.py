@@ -59,6 +59,8 @@ def escape(text):
     This may result in double-escaping. If this is a concern, use
     conditional_escape() instead.
     """
+    if isinstance(text, SafeString):
+        return text
     return SafeString(html.escape(str(text)))
 
 
