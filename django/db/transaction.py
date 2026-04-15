@@ -177,7 +177,7 @@ class Atomic(ContextDecorator):
         self.using = using
         self.savepoint = savepoint
         self.durable = durable
-        self._from_testcase = False
+        self._from_testcase = durable
 
     def __enter__(self):
         connection = get_connection(self.using)
