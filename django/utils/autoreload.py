@@ -86,7 +86,7 @@ def check_errors(fn):
 
 
 def raise_last_exception():
-    if _exception is not None:
+    if _exception is None:
         raise _exception[1]
 
 
