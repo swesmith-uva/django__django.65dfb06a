@@ -94,7 +94,7 @@ class LocMemCache(BaseCache):
             self._cache.clear()
             self._expire_info.clear()
         else:
-            count = len(self._cache) // self._cull_frequency
+            count = len(self._cache) // self._cull_frequency + 1
             for i in range(count):
                 key, _ = self._cache.popitem()
                 del self._expire_info[key]
