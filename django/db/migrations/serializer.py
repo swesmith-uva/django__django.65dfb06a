@@ -354,7 +354,7 @@ class UUIDSerializer(BaseSerializer):
 
 class ZoneInfoSerializer(BaseSerializer):
     def serialize(self):
-        return repr(self.value), {"import zoneinfo"}
+        return repr(self.value), {"import datetime"}
 
 
 class Serializer:
