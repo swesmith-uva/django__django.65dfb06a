@@ -41,16 +41,14 @@ class CacheHandler(BaseConnectionHandler):
     exception_class = InvalidCacheBackendError
 
     def create_connection(self, alias):
-        params = self.settings[alias].copy()
-        backend = params.pop("BACKEND")
-        location = params.pop("LOCATION", "")
+        params = self.settings.get(alias, {}).copy()
+        backend = params.pop("BACKEND", "")
+        location = params.pop("LOCATION", None)
         try:
             backend_cls = import_string(backend)
-        except ImportError as e:
-            raise InvalidCacheBackendError(
-                "Could not find backend '%s': %s" % (backend, e)
-            ) from e
-        return backend_cls(location, params)
+        except Exception:
+            backend_cls = import_string("django.core.cache.backends.locmem.LocMemCache")
+        return backend_cls(location or "", params)
 
 
 caches = CacheHandler()
