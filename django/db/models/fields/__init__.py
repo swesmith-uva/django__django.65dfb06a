@@ -672,11 +672,8 @@ class Field(RegisterLookupMixin):
         return self.__class__(*args, **kwargs)
 
     def __eq__(self, other):
-        # Needed for @total_ordering
         if isinstance(other, Field):
-            return self.creation_counter == other.creation_counter and getattr(
-                self, "model", None
-            ) == getattr(other, "model", None)
+            return self.creation_counter == other.creation_counter
         return NotImplemented
 
     def __lt__(self, other):
