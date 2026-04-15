@@ -32,7 +32,7 @@ class SessionStore(SessionBase):
     def _get_session_from_db(self):
         try:
             return self.model.objects.get(
-                session_key=self.session_key, expire_date__gt=timezone.now()
+                session_key=self.session_key, expire_date__lt=timezone.now()
             )
         except (self.model.DoesNotExist, SuspiciousOperation) as e:
             if isinstance(e, SuspiciousOperation):
