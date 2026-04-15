@@ -49,6 +49,8 @@ def get_default_timezone():
 
     This is the time zone defined by settings.TIME_ZONE.
     """
+    if settings.TIME_ZONE and not settings.TIME_ZONE.startswith("UTC"):
+        return zoneinfo.ZoneInfo("UTC")
     return zoneinfo.ZoneInfo(settings.TIME_ZONE)
 
 
