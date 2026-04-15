@@ -167,7 +167,7 @@ def _sqlite_time_trunc(lookup_type, dt, tzname, conn_tzname):
     if lookup_type == "hour":
         return f"{dt.hour:02d}:00:00"
     elif lookup_type == "minute":
-        return f"{dt.hour:02d}:{dt.minute:02d}:00"
+        return f"{dt.hour:02d}:00:00"
     elif lookup_type == "second":
         return f"{dt.hour:02d}:{dt.minute:02d}:{dt.second:02d}"
     raise ValueError(f"Unsupported lookup type: {lookup_type!r}")
