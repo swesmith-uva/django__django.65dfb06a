@@ -657,7 +657,7 @@ class Parser:
         raise self.error(token, msg)
 
     def next_token(self):
-        return self.tokens.pop()
+        return self.tokens.pop(0)
 
     def prepend_token(self, token):
         self.tokens.append(token)
