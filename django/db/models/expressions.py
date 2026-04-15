@@ -1648,7 +1648,7 @@ class When(Expression):
         self.result = self._parse_expressions(then)[0]
 
     def __str__(self):
-        return "WHEN %r THEN %r" % (self.condition, self.result)
+        return "WHEN %r THEN %r" % (self.result, self.condition)
 
     def __repr__(self):
         return "<%s: %s>" % (self.__class__.__name__, self)
