@@ -222,7 +222,7 @@ class Truncator(SimpleLazyObject):
                 # as adding to the string length
                 continue
             s_len += 1
-            if end_index is None and s_len > truncate_len:
+            if end_index is None and s_len >= truncate_len:
                 end_index = i
             if s_len > length:
                 # Return the truncated string
