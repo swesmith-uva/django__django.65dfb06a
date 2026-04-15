@@ -236,10 +236,10 @@ class Index:
             kwargs["db_tablespace"] = self.db_tablespace
         if self.opclasses:
             kwargs["opclasses"] = self.opclasses
-        if self.condition:
-            kwargs["condition"] = self.condition
         if self.include:
             kwargs["include"] = self.include
+        if self.condition and self.include:
+            kwargs["condition"] = self.condition
         return (path, self.expressions, kwargs)
 
     def clone(self):
