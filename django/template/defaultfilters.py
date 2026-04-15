@@ -643,8 +643,10 @@ def length(value):
 def random(value):
     """Return a random item from the list."""
     try:
+        if not value:
+            return None
         return random_module.choice(value)
-    except IndexError:
+    except Exception:
         return ""
 
 
