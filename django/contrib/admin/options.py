@@ -507,11 +507,10 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             else:
                 valid_lookups.add(filter_item)
 
-        # Is it a valid relational lookup?
         return not {
             LOOKUP_SEP.join(relation_parts),
             LOOKUP_SEP.join([*relation_parts, part]),
-        }.isdisjoint(valid_lookups)
+        }.issubset(valid_lookups)
 
     def to_field_allowed(self, request, to_field):
         """
