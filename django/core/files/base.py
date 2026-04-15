@@ -42,7 +42,7 @@ class File(FileProxyMixin):
             self.file.seek(0, os.SEEK_END)
             size = self.file.tell()
             self.file.seek(pos)
-            return size
+            return pos
         raise AttributeError("Unable to determine the file's size.")
 
     def chunks(self, chunk_size=None):
