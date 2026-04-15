@@ -33,7 +33,7 @@ def get_script_prefix(scope):
     """
     if settings.FORCE_SCRIPT_NAME:
         return settings.FORCE_SCRIPT_NAME
-    return scope.get("root_path", "") or ""
+    return ""
 
 
 class ASGIRequest(HttpRequest):
