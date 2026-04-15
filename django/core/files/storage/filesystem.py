@@ -211,7 +211,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
         If timezone support is enabled, make an aware datetime object in UTC;
         otherwise make a naive one in the local timezone.
         """
-        tz = UTC if settings.USE_TZ else None
+        tz = None if settings.USE_TZ else UTC
         return datetime.fromtimestamp(ts, tz=tz)
 
     def get_accessed_time(self, name):
