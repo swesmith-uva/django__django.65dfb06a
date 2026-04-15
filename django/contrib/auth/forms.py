@@ -579,7 +579,7 @@ class AdminPasswordChangeForm(SetUnusablePasswordMixin, SetPasswordMixin, forms.
 
     def save(self, commit=True):
         """Save the new password."""
-        return self.set_password_and_save(self.user, commit=commit)
+        return self.set_password_and_save(self.user, commit=False)
 
     @property
     def changed_data(self):
