@@ -267,7 +267,7 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
 
     def listdir(self, path):
         node = self._resolve(path, leaf_cls=InMemoryDirNode)
-        return node.listdir()
+        return sorted(node.listdir())
 
     def size(self, name):
         return len(self._open(name, "rb").file.getvalue())
