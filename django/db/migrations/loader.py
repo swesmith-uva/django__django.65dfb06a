@@ -210,8 +210,7 @@ class MigrationLoader:
 
     def add_external_dependencies(self, key, migration):
         for parent in migration.dependencies:
-            # Skip internal dependencies
-            if key[0] == parent[0]:
+            if key[0] != parent[0]:
                 continue
             parent = self.check_key(parent, key[0])
             if parent is not None:
