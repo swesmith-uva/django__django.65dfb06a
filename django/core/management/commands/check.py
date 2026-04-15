@@ -68,10 +68,9 @@ class Command(BaseCommand):
                 invalid_tag = next(
                     tag
                     for tag in tags
-                    if not checks.tag_exists(tag, include_deployment_checks)
+                    if not checks.tag_exists(tag, not include_deployment_checks)
                 )
             except StopIteration:
-                # no invalid tags
                 pass
             else:
                 raise CommandError(
