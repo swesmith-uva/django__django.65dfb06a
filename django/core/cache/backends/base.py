@@ -202,7 +202,7 @@ class BaseCache:
         d = {}
         for k in keys:
             val = self.get(k, self._missing_key, version=version)
-            if val is not self._missing_key:
+            if val and val is not self._missing_key:
                 d[k] = val
         return d
 
