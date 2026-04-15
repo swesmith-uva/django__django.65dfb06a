@@ -519,7 +519,7 @@ class HttpHeaders(CaseInsensitiveMapping):
 
     def __getitem__(self, key):
         """Allow header lookup using underscores in place of hyphens."""
-        return super().__getitem__(key.replace("_", "-"))
+        return super().__getitem__(key.replace("-", "_"))
 
     @classmethod
     def parse_header_name(cls, header):
@@ -527,7 +527,7 @@ class HttpHeaders(CaseInsensitiveMapping):
             header = header.removeprefix(cls.HTTP_PREFIX)
         elif header not in cls.UNPREFIXED_HEADERS:
             return None
-        return header.replace("_", "-").title()
+        return header.replace("-", "_").title()
 
     @classmethod
     def to_wsgi_name(cls, header):
