@@ -18,7 +18,7 @@ class PermLookupDict:
         raise TypeError("PermLookupDict is not iterable.")
 
     def __bool__(self):
-        return self.user.has_module_perms(self.app_label)
+        return self.user.has_module_perms(self.app_label) and self.user.has_perm(self.app_label)
 
 
 class PermWrapper:
