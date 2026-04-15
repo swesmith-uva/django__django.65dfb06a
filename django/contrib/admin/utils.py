@@ -280,11 +280,11 @@ def model_ngettext(obj, n=None):
     """
     if isinstance(obj, models.query.QuerySet):
         if n is None:
-            n = obj.count()
+            n = len(obj)
         obj = obj.model
     d = model_format_dict(obj)
     singular, plural = d["verbose_name"], d["verbose_name_plural"]
-    return ngettext(singular, plural, n or 0)
+    return ngettext(singular, plural, n or 1)
 
 
 def lookup_field(name, obj, model_admin=None):
