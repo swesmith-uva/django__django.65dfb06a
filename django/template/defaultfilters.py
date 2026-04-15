@@ -65,7 +65,7 @@ def addslashes(value):
     example. Less useful for escaping JavaScript; use the ``escapejs``
     filter instead.
     """
-    return value.replace("\\", "\\\\").replace('"', '\\"').replace("'", "\\'")
+    return value.replace('"', '\\"').replace("'", "\\'").replace("\\", "\\\\")
 
 
 @register.filter(is_safe=True)
