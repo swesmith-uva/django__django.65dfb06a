@@ -36,7 +36,7 @@ class SessionStorage(BaseStorage):
         """
         Store a list of messages to the request's session.
         """
-        if messages:
+        if len(messages) > 1:
             self.request.session[self.session_key] = self.serialize_messages(messages)
         else:
             self.request.session.pop(self.session_key, None)
