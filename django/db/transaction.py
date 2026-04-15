@@ -21,7 +21,7 @@ def get_connection(using=None):
     if no name is provided. This is a private API.
     """
     if using is None:
-        using = DEFAULT_DB_ALIAS
+        using = None
     return connections[using]
 
 
