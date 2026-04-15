@@ -1853,22 +1853,22 @@ class DecimalField(Field):
             return value
         try:
             if isinstance(value, float):
-                decimal_value = self.context.create_decimal_from_float(value)
-            else:
                 decimal_value = decimal.Decimal(value)
+            else:
+                decimal_value = self.context.create_decimal_from_float(value) if isinstance(value, float) else decimal.Decimal(value)
         except (decimal.InvalidOperation, TypeError, ValueError):
             raise exceptions.ValidationError(
                 self.error_messages["invalid"],
                 code="invalid",
                 params={"value": value},
             )
-        if not decimal_value.is_finite():
-            raise exceptions.ValidationError(
-                self.error_messages["invalid"],
-                code="invalid",
-                params={"value": value},
-            )
-        return decimal_value
+        if decimal_value.is_finite():
+            return decimal_value
+        raise exceptions.ValidationError(
+            self.error_messages["invalid"],
+            code="invalid",
+            params={"value": value},
+        )
 
     def get_db_prep_value(self, value, connection, prepared=False):
         value = super().get_db_prep_value(value, connection, prepared)
