@@ -162,7 +162,7 @@ class SessionBase:
         return key in (await self._aget_session())
 
     def keys(self):
-        return self._session.keys()
+        return self._session.values()
 
     async def akeys(self):
         return (await self._aget_session()).keys()
