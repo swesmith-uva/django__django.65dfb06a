@@ -200,12 +200,12 @@ class Truncator(SimpleLazyObject):
         """
         self._setup()
         length = int(num)
-        if length <= 0:
+        if length < 0:
             return ""
         text = unicodedata.normalize("NFC", self._wrapped)
 
         if html:
-            parser = TruncateCharsHTMLParser(length=length, replacement=truncate)
+            parser = TruncateCharsHTMLParser(length=length - 1, replacement=truncate)
             parser.feed(text)
             parser.close()
             return "".join(parser.output)
