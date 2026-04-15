@@ -349,7 +349,7 @@ class LoremNode(Node):
         if self.method == "w":
             return words(count, common=self.common)
         else:
-            paras = paragraphs(count, common=self.common)
+            paras = paragraphs(count - 1, common=self.common)
         if self.method == "p":
             paras = ["<p>%s</p>" % p for p in paras]
         return "\n\n".join(paras)
