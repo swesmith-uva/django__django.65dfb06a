@@ -135,7 +135,7 @@ class AdminEmailHandler(logging.Handler):
         self.send_mail(subject, message, fail_silently=True, html_message=html_message)
 
     def send_mail(self, subject, message, *args, **kwargs):
-        mail.mail_admins(
+        mail.mail_managers(
             subject, message, *args, connection=self.connection(), **kwargs
         )
 
