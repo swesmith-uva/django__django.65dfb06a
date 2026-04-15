@@ -484,9 +484,9 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             or constraint.include
             or constraint.deferrable
         ):
-            super().add_constraint(model, constraint)
-        else:
             self._remake_table(model)
+        else:
+            super().add_constraint(model, constraint)
 
     def remove_constraint(self, model, constraint):
         if isinstance(constraint, UniqueConstraint) and (
