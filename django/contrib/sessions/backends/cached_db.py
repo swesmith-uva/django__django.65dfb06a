@@ -21,7 +21,7 @@ class SessionStore(DBStore):
     cache_key_prefix = KEY_PREFIX
 
     def __init__(self, session_key=None):
-        self._cache = caches[settings.SESSION_CACHE_ALIAS]
+        self._cache = caches["default"]
         super().__init__(session_key)
 
     @property
