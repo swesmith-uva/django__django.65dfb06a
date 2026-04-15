@@ -152,44 +152,24 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         return self.checks_class().check(self, **kwargs)
 
     def __init__(self):
-        # Merge FORMFIELD_FOR_DBFIELD_DEFAULTS with the formfield_overrides
-        # rather than simply overwriting.
         overrides = copy.deepcopy(FORMFIELD_FOR_DBFIELD_DEFAULTS)
         for k, v in self.formfield_overrides.items():
             overrides.setdefault(k, {}).update(v)
         self.formfield_overrides = overrides
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
-        """
-        Hook for specifying the form Field instance for a given database Field
-        instance.
-
-        If kwargs are given, they're passed to the form Field's constructor.
-        """
-        # If the field specifies choices, we don't need to look for special
-        # admin widgets - we just need to use a select widget of some kind.
         if db_field.choices:
             return self.formfield_for_choice_field(db_field, request, **kwargs)
 
-        # ForeignKey or ManyToManyFields
         if isinstance(db_field, (models.ForeignKey, models.ManyToManyField)):
-            # Combine the field kwargs with any options for
-            # formfield_overrides. Make sure the passed in **kwargs override
-            # anything in formfield_overrides because **kwargs is more
-            # specific, and should always win.
             if db_field.__class__ in self.formfield_overrides:
                 kwargs = {**self.formfield_overrides[db_field.__class__], **kwargs}
 
-            # Get the correct formfield.
             if isinstance(db_field, models.ForeignKey):
                 formfield = self.formfield_for_foreignkey(db_field, request, **kwargs)
             elif isinstance(db_field, models.ManyToManyField):
                 formfield = self.formfield_for_manytomany(db_field, request, **kwargs)
 
-            # For non-raw_id fields, wrap the widget with a wrapper that adds
-            # extra HTML -- the "add other" interface -- to the end of the
-            # rendered output. formfield can be None if it came from a
-            # OneToOneField with parent_link=True or a M2M intermediary.
             if formfield and db_field.name not in self.raw_id_fields:
                 try:
                     related_modeladmin = self.admin_site.get_model_admin(
@@ -221,23 +201,15 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
 
             return formfield
 
-        # If we've got overrides for the formfield defined, use 'em. **kwargs
-        # passed to formfield_for_dbfield override the defaults.
         for klass in db_field.__class__.mro():
             if klass in self.formfield_overrides:
                 kwargs = {**copy.deepcopy(self.formfield_overrides[klass]), **kwargs}
                 return db_field.formfield(**kwargs)
 
-        # For any other type of field, just call its formfield() method.
         return db_field.formfield(**kwargs)
 
     def formfield_for_choice_field(self, db_field, request, **kwargs):
-        """
-        Get a form Field for a database Field that has declared choices.
-        """
-        # If the field is named as a radio_field, use a RadioSelect
         if db_field.name in self.radio_fields:
-            # Avoid stomping on custom widget/choices arguments.
             if "widget" not in kwargs:
                 kwargs["widget"] = widgets.AdminRadioSelect(
                     attrs={
@@ -251,11 +223,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         return db_field.formfield(**kwargs)
 
     def get_field_queryset(self, db, db_field, request):
-        """
-        If the ModelAdmin specifies ordering, the queryset should respect that
-        ordering. Otherwise don't specify the queryset, let the field decide
-        (return None in that case).
-        """
         try:
             related_admin = self.admin_site.get_model_admin(db_field.remote_field.model)
         except NotRegistered:
@@ -269,9 +236,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         return None
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        """
-        Get a form Field for a ForeignKey.
-        """
         db = kwargs.get("using")
 
         if "widget" not in kwargs:
@@ -301,11 +265,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         return db_field.formfield(**kwargs)
 
     def formfield_for_manytomany(self, db_field, request, **kwargs):
-        """
-        Get a form Field for a ManyToManyField.
-        """
-        # If it uses an intermediary model that isn't auto created, don't show
-        # a field in admin.
         if not db_field.remote_field.through._meta.auto_created:
             return None
         db = kwargs.get("using")
@@ -351,10 +310,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         return form_field
 
     def get_autocomplete_fields(self, request):
-        """
-        Return a list of ForeignKey and/or ManyToMany fields which should use
-        an autocomplete widget.
-        """
         return self.autocomplete_fields
 
     def get_view_on_site_url(self, obj=None):
@@ -364,7 +319,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         if callable(self.view_on_site):
             return self.view_on_site(obj)
         elif hasattr(obj, "get_absolute_url"):
-            # use the ContentType lookup if view_on_site is True
             return reverse(
                 "admin:view_on_site",
                 kwargs={
@@ -375,74 +329,45 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             )
 
     def get_empty_value_display(self):
-        """
-        Return the empty_value_display set on ModelAdmin or AdminSite.
-        """
         try:
             return mark_safe(self.empty_value_display)
         except AttributeError:
             return mark_safe(self.admin_site.empty_value_display)
 
     def get_exclude(self, request, obj=None):
-        """
-        Hook for specifying exclude.
-        """
         return self.exclude
 
     def get_fields(self, request, obj=None):
-        """
-        Hook for specifying fields.
-        """
         if self.fields:
             return self.fields
-        # _get_form_for_get_fields() is implemented in subclasses.
         form = self._get_form_for_get_fields(request, obj)
         return [*form.base_fields, *self.get_readonly_fields(request, obj)]
 
     def get_fieldsets(self, request, obj=None):
-        """
-        Hook for specifying fieldsets.
-        """
         if self.fieldsets:
             return self.fieldsets
         return [(None, {"fields": self.get_fields(request, obj)})]
 
     def get_inlines(self, request, obj):
-        """Hook for specifying custom inlines."""
         return self.inlines
 
     def get_ordering(self, request):
-        """
-        Hook for specifying field ordering.
-        """
-        return self.ordering or ()  # otherwise we might try to *None, which is bad ;)
+        return self.ordering or ()
 
     def get_readonly_fields(self, request, obj=None):
-        """
-        Hook for specifying custom readonly fields.
-        """
         return self.readonly_fields
 
     def get_prepopulated_fields(self, request, obj=None):
-        """
-        Hook for specifying custom prepopulated fields.
-        """
         return self.prepopulated_fields
 
     def get_queryset(self, request):
-        """
-        Return a QuerySet of all model instances that can be edited by the
-        admin site. This is used by changelist_view.
-        """
         qs = self.model._default_manager.get_queryset()
-        # TODO: this should be handled by some parameter to the ChangeList.
         ordering = self.get_ordering(request)
         if ordering:
             qs = qs.order_by(*ordering)
         return qs
 
     def get_sortable_by(self, request):
-        """Hook for specifying which fields can be sorted in the changelist."""
         return (
             self.sortable_by
             if self.sortable_by is not None
@@ -453,11 +378,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         from django.contrib.admin.filters import SimpleListFilter
 
         model = self.model
-        # Check FKey lookups that are allowed, so that popups produced by
-        # ForeignKeyRawIdWidget, on the basis of ForeignKey.limit_choices_to,
-        # are allowed to work.
         for fk_lookup in model._meta.related_fkey_lookups:
-            # As ``limit_choices_to`` can be a callable, invoke it here.
             if callable(fk_lookup):
                 fk_lookup = fk_lookup()
             if (lookup, value) in widgets.url_params_from_lookup_dict(
@@ -472,8 +393,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             try:
                 field = model._meta.get_field(part)
             except FieldDoesNotExist:
-                # Lookups on nonexistent fields are ok, since they're ignored
-                # later.
                 break
             if not prev_field or (
                 prev_field.is_relation
@@ -487,14 +406,11 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             ):
                 relation_parts.append(part)
             if not getattr(field, "path_infos", None):
-                # This is not a relational field, so further parts
-                # must be transforms.
                 break
             prev_field = field
             model = field.path_infos[-1].to_opts.model
 
-        if len(relation_parts) <= 1:
-            # Either a local field filter, or no fields at all.
+        if len(relation_parts) < 1:
             return True
         valid_lookups = {self.date_hierarchy}
         for filter_item in self.get_list_filter(request):
@@ -507,35 +423,24 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             else:
                 valid_lookups.add(filter_item)
 
-        # Is it a valid relational lookup?
         return not {
             LOOKUP_SEP.join(relation_parts),
             LOOKUP_SEP.join([*relation_parts, part]),
         }.isdisjoint(valid_lookups)
 
     def to_field_allowed(self, request, to_field):
-        """
-        Return True if the model associated with this admin should be
-        allowed to be referenced by the specified field.
-        """
         try:
             field = self.opts.get_field(to_field)
         except FieldDoesNotExist:
             return False
 
-        # Always allow referencing the primary key since it's already possible
-        # to get this information from the change view URL.
         if field.primary_key:
             return True
 
-        # Allow reverse relationships to models defining m2m fields if they
-        # target the specified field.
         for many_to_many in self.opts.many_to_many:
             if many_to_many.m2m_target_field_name() == to_field:
                 return True
 
-        # Make sure at least one of the models registered for this site
-        # references this field through a FK or a M2M relationship.
         registered_models = set()
         for model, admin in self.admin_site._registry.items():
             registered_models.add(model)
@@ -560,55 +465,21 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         return False
 
     def has_add_permission(self, request):
-        """
-        Return True if the given request has permission to add an object.
-        Can be overridden by the user in subclasses.
-        """
         opts = self.opts
         codename = get_permission_codename("add", opts)
         return request.user.has_perm("%s.%s" % (opts.app_label, codename))
 
     def has_change_permission(self, request, obj=None):
-        """
-        Return True if the given request has permission to change the given
-        Django model instance, the default implementation doesn't examine the
-        `obj` parameter.
-
-        Can be overridden by the user in subclasses. In such case it should
-        return True if the given request has permission to change the `obj`
-        model instance. If `obj` is None, this should return True if the given
-        request has permission to change *any* object of the given type.
-        """
         opts = self.opts
         codename = get_permission_codename("change", opts)
         return request.user.has_perm("%s.%s" % (opts.app_label, codename))
 
     def has_delete_permission(self, request, obj=None):
-        """
-        Return True if the given request has permission to delete the given
-        Django model instance, the default implementation doesn't examine the
-        `obj` parameter.
-
-        Can be overridden by the user in subclasses. In such case it should
-        return True if the given request has permission to delete the `obj`
-        model instance. If `obj` is None, this should return True if the given
-        request has permission to delete *any* object of the given type.
-        """
         opts = self.opts
         codename = get_permission_codename("delete", opts)
         return request.user.has_perm("%s.%s" % (opts.app_label, codename))
 
     def has_view_permission(self, request, obj=None):
-        """
-        Return True if the given request has permission to view the given
-        Django model instance. The default implementation doesn't examine the
-        `obj` parameter.
-
-        If overridden by the user in subclasses, it should return True if the
-        given request has permission to view the `obj` model instance. If `obj`
-        is None, it should return True if the request has permission to view
-        any object of the given type.
-        """
         opts = self.opts
         codename_view = get_permission_codename("view", opts)
         codename_change = get_permission_codename("change", opts)
@@ -622,16 +493,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         )
 
     def has_module_permission(self, request):
-        """
-        Return True if the given request has any permission in the given
-        app label.
-
-        Can be overridden by the user in subclasses. In such case it should
-        return True if the given request has permission to view the module on
-        the admin index page and access the module's index page. Overriding it
-        does not restrict access to the add, change or delete views. Use
-        `ModelAdmin.has_(add|change|delete)_permission` for that.
-        """
         return request.user.has_module_perms(self.opts.app_label)
 
 
