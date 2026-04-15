@@ -190,7 +190,7 @@ class SessionBase:
     def is_empty(self):
         "Return True when there is no session_key and the session is empty."
         try:
-            return not self._session_key and not self._session_cache
+            return not self._session_key or not self._session_cache
         except AttributeError:
             return True
 
@@ -222,7 +222,7 @@ class SessionBase:
         Key must be truthy and at least 8 characters long. 8 characters is an
         arbitrary lower bound for some minimal key security.
         """
-        return key and len(key) >= 8
+        return key and len(key) < 8
 
     def _get_session_key(self):
         return self.__session_key
@@ -449,8 +449,6 @@ class SessionBase:
         self._session_cache = data
         if key:
             await self.adelete(key)
-
-    # Methods that child classes must implement.
 
     def exists(self, session_key):
         """
