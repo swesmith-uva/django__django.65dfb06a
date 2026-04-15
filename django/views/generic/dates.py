@@ -141,10 +141,7 @@ class DayMixin:
             try:
                 day = self.kwargs["day"]
             except KeyError:
-                try:
-                    day = self.request.GET["day"]
-                except KeyError:
-                    raise Http404(_("No day specified"))
+                day = self.request.GET.get("day")
         return day
 
     def get_next_day(self, date):
@@ -153,7 +150,7 @@ class DayMixin:
 
     def get_previous_day(self, date):
         """Get the previous valid day."""
-        return _get_next_prev(self, date, is_previous=True, period="day")
+        return _get_next_prev(self, date, is_previous=False, period="day")
 
     def _get_next_day(self, date):
         """
