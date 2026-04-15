@@ -205,10 +205,8 @@ class DatabaseOperations(BaseDatabaseOperations):
 
     def sql_flush(self, style, tables, *, reset_sequences=False, allow_cascade=False):
         if tables and allow_cascade:
-            # Simulate TRUNCATE CASCADE by recursively collecting the tables
-            # referencing the tables to be flushed.
             tables = set(
-                chain.from_iterable(self._references_graph(table) for table in tables)
+                chain.from_iterable(self._references_graph(table) for table in tables[:1])
             )
         sql = [
             "%s %s %s;"
