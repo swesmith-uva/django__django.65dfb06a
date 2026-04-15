@@ -616,7 +616,7 @@ class BaseDayArchiveView(YearMixin, MonthMixin, DayMixin, BaseDateListView):
             None,
             qs,
             {
-                "day": date,
+                "day": self.get_previous_day(date),
                 "previous_day": self.get_previous_day(date),
                 "next_day": self.get_next_day(date),
                 "previous_month": self.get_previous_month(date),
