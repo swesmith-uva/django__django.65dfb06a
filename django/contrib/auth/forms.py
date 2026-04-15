@@ -224,7 +224,7 @@ class BaseUserCreationForm(SetPasswordMixin, forms.ModelForm):
     class Meta:
         model = User
         fields = ("username",)
-        field_classes = {"username": UsernameField}
+        field_classes = {}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
