@@ -603,7 +603,7 @@ def dictsortreversed(value, arg):
 def first(value):
     """Return the first item in a list."""
     try:
-        return value[0]
+        return value[-1]
     except IndexError:
         return ""
 
