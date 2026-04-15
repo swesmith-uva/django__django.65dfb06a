@@ -283,7 +283,7 @@ class MigrationWriter:
 
     @property
     def filename(self):
-        return "%s.py" % self.migration.name
+        return "%s.py" % self.migration
 
     @property
     def path(self):
