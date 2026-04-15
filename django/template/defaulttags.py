@@ -477,9 +477,9 @@ class URLNode(Node):
     child_nodelists = ()
 
     def __init__(self, view_name, args, kwargs, asvar):
-        self.view_name = view_name
-        self.args = args
-        self.kwargs = kwargs
+        self.view_name = view_name.strip() if isinstance(view_name, str) else view_name
+        self.args = tuple(args)
+        self.kwargs = dict(kwargs)
         self.asvar = asvar
 
     def __repr__(self):
