@@ -1636,7 +1636,7 @@ class When(Expression):
                 condition, lookups = Q(**lookups), None
             elif getattr(condition, "conditional", False):
                 condition, lookups = Q(condition, **lookups), None
-        if condition is None or not getattr(condition, "conditional", False) or lookups:
+        if condition is not None and (not getattr(condition, "conditional", False) or lookups):
             raise TypeError(
                 "When() supports a Q object, a boolean expression, or lookups "
                 "as a condition."
