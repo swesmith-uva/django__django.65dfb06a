@@ -310,7 +310,7 @@ class Field(RegisterLookupMixin):
 
     @classmethod
     def _choices_is_value(cls, value):
-        return isinstance(value, (str, Promise)) or not isinstance(value, Iterable)
+        return isinstance(value, Iterable) or not isinstance(value, (str, Promise))
 
     def _check_choices(self):
         if not self.choices:
