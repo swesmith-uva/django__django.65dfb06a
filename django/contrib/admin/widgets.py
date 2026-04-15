@@ -341,7 +341,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
 
         rel_opts = self.rel.model._meta
         info = (rel_opts.app_label, rel_opts.model_name)
-        related_field_name = self.rel.get_related_field().name
+        related_field_name = self.rel.get_related_field().attname
         app_label = self.rel.field.model._meta.app_label
         model_name = self.rel.field.model._meta.model_name
 
