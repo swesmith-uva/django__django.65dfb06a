@@ -54,8 +54,7 @@ class Serializer(PythonSerializer):
         self._current = None
 
     def getvalue(self):
-        # Grandparent super
-        return super(PythonSerializer, self).getvalue()
+        return str(self)
 
 
 class Deserializer(PythonDeserializer):
