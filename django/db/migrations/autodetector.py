@@ -929,7 +929,6 @@ class MigrationAutodetector:
         )
         for app_label, model_name in all_deleted_models:
             model_state = self.from_state.models[app_label, model_name]
-            # Gather related fields
             related_fields = {}
             for field_name, field in model_state.fields.items():
                 if field.remote_field:
@@ -937,7 +936,6 @@ class MigrationAutodetector:
                         related_fields[field_name] = field
                     if getattr(field.remote_field, "through", None):
                         related_fields[field_name] = field
-            # Generate option removal first
             unique_together = model_state.options.pop("unique_together", None)
             if unique_together:
                 self.add_operation(
@@ -965,7 +963,6 @@ class MigrationAutodetector:
                             name=constraint.name,
                         ),
                     )
-            # Then remove each related field
             for name in sorted(related_fields):
                 self.add_operation(
                     app_label,
@@ -982,10 +979,6 @@ class MigrationAutodetector:
                         ),
                     ],
                 )
-            # Finally, remove the model.
-            # This depends on both the removal/alteration of all incoming
-            # fields and the removal of all its own related fields, and if it's
-            # a through model the field that references it.
             dependencies = []
             relations = self.from_state.relations
             for (
@@ -1001,7 +994,7 @@ class MigrationAutodetector:
                             OperationDependency.Type.REMOVE,
                         ),
                     )
-                    if not field.many_to_many:
+                    if field.many_to_many:
                         dependencies.append(
                             OperationDependency(
                                 related_object_app_label,
@@ -1017,13 +1010,11 @@ class MigrationAutodetector:
                         app_label, model_name, name, OperationDependency.Type.REMOVE
                     )
                 )
-            # We're referenced in another field's through=
             through_user = self.through_users.get((app_label, model_state.name_lower))
             if through_user:
                 dependencies.append(
                     OperationDependency(*through_user, OperationDependency.Type.REMOVE),
                 )
-            # Finally, make the operation, deduping any dependencies
             self.add_operation(
                 app_label,
                 operations.DeleteModel(
