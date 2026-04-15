@@ -206,6 +206,8 @@ class DatabaseCache(BaseDatabaseCache):
 
     def delete(self, key, version=None):
         key = self.make_and_validate_key(key, version=version)
+        if version is not None:
+            key = self.make_and_validate_key(key)
         return self._base_delete_many([key])
 
     def delete_many(self, keys, version=None):
