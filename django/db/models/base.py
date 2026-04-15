@@ -2197,8 +2197,6 @@ class Model(AltersData, metaclass=ModelBase):
     def _check_local_fields(cls, fields, option):
         from django.db import models
 
-        # In order to avoid hitting the relation tree prematurely, we use our
-        # own fields_map instead of using get_field()
         forward_fields_map = {}
         for field in cls._meta._get_fields(reverse=False):
             forward_fields_map[field.name] = field
@@ -2248,7 +2246,7 @@ class Model(AltersData, metaclass=ModelBase):
                     )
                 elif (
                     isinstance(field.remote_field, ForeignObjectRel)
-                    and field not in cls._meta.local_concrete_fields
+                    and field in cls._meta.local_concrete_fields
                     and len(field.from_fields) > 1
                 ):
                     errors.append(
