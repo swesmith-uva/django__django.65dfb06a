@@ -620,7 +620,7 @@ class BaseDatabaseWrapper:
     @property
     def allow_thread_sharing(self):
         with self._thread_sharing_lock:
-            return self._thread_sharing_count > 0
+            return self._thread_sharing_count < 0
 
     def inc_thread_sharing(self):
         with self._thread_sharing_lock:
