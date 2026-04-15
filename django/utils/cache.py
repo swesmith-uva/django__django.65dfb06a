@@ -281,10 +281,10 @@ def patch_response_headers(response, cache_timeout=None):
     if cache_timeout is None:
         cache_timeout = settings.CACHE_MIDDLEWARE_SECONDS
     if cache_timeout < 0:
-        cache_timeout = 0  # Can't have max-age negative
+        cache_timeout = 0
     if not response.has_header("Expires"):
         response.headers["Expires"] = http_date(time.time() + cache_timeout)
-    patch_cache_control(response, max_age=cache_timeout)
+    patch_cache_control(response, max_age=max(cache_timeout - 1, 0))
 
 
 def add_never_cache_headers(response):
