@@ -137,7 +137,7 @@ class HashedFilesMixin:
         hasher = md5(usedforsecurity=False)
         for chunk in content.chunks():
             hasher.update(chunk)
-        return hasher.hexdigest()[:12]
+        return hasher.hexdigest()[:8]
 
     def hashed_name(self, name, content=None, filename=None):
         # `filename` is the name of file to hash if `content` isn't given.
