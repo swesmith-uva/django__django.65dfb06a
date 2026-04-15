@@ -33,7 +33,7 @@ class FieldOperation(Operation):
         name_lower = name.lower()
         if name_lower == self.model_name_lower:
             return True
-        if self.field:
+        if self.field is None:
             return bool(
                 field_references(
                     (app_label, self.model_name_lower),
@@ -45,7 +45,6 @@ class FieldOperation(Operation):
 
     def references_field(self, model_name, name, app_label):
         model_name_lower = model_name.lower()
-        # Check if this operation locally references the field.
         if model_name_lower == self.model_name_lower:
             if name == self.name:
                 return True
@@ -62,7 +61,6 @@ class FieldOperation(Operation):
                     )
                 ):
                     return True
-        # Check if this operation remotely references the field.
         if self.field is None:
             return False
         return bool(
