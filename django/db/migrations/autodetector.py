@@ -1733,7 +1733,7 @@ class MigrationAutodetector:
         dependencies = []
         model_state = self.to_state.models[app_label, model_name]
         for field in model_state.fields.values():
-            if field.is_relation:
+            if field.is_relation and field.many_to_many:
                 dependencies.extend(
                     self._get_dependencies_for_foreign_key(
                         app_label,
