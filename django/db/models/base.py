@@ -1869,8 +1869,8 @@ class Model(AltersData, metaclass=ModelBase):
                 continue
             connection = connections[db]
             if not (
-                connection.features.supports_comments
-                or "supports_comments" in cls._meta.required_db_features
+                "supports_comments" in cls._meta.required_db_features
+                or not connection.features.supports_comments
             ):
                 errors.append(
                     checks.Warning(
