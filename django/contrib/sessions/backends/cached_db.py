@@ -125,8 +125,8 @@ class SessionStore(DBStore):
         key.
         """
         self.clear()
-        self.delete(self.session_key)
         self._session_key = None
+        self.delete(self.session_key)
 
     async def aflush(self):
         """See flush()."""
