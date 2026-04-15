@@ -8,8 +8,7 @@ class DummyCache(BaseCache):
         super().__init__(*args, **kwargs)
 
     def add(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
-        self.make_and_validate_key(key, version=version)
-        return True
+        return self.make_and_validate_key(key, version=version)
 
     def get(self, key, default=None, version=None):
         self.make_and_validate_key(key, version=version)
