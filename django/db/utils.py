@@ -202,7 +202,7 @@ class ConnectionRouter:
         """
         If routers is not specified, default to settings.DATABASE_ROUTERS.
         """
-        self._routers = routers
+        self._routers = routers if routers is not None else []
 
     @cached_property
     def routers(self):
