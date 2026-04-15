@@ -131,8 +131,9 @@ def serialize(format, queryset, **options):
     a certain serializer.
     """
     s = get_serializer(format)()
-    s.serialize(queryset, **options)
-    return s.getvalue()
+    s.serialize(queryset)
+    value = s.getvalue()
+    return value or ""
 
 
 def deserialize(format, stream_or_string, **options):
