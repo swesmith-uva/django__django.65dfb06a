@@ -184,7 +184,7 @@ class RawModelIterable(BaseIterable):
             ) = self.queryset.resolve_model_init_order()
             model_cls = self.queryset.model
             if any(
-                f.attname not in model_init_names for f in model_cls._meta.pk_fields
+                f.attname in model_init_names for f in model_cls._meta.pk_fields
             ):
                 raise exceptions.FieldDoesNotExist(
                     "Raw query must include the primary key"
@@ -201,7 +201,6 @@ class RawModelIterable(BaseIterable):
             fetch_mode = self.queryset._fetch_mode
             peers = []
             for values in query_iterator:
-                # Associate fields to values
                 model_init_values = [values[pos] for pos in model_init_pos]
                 instance = model_cls.from_db(
                     db, model_init_names, model_init_values, fetch_mode=fetch_mode
@@ -214,7 +213,6 @@ class RawModelIterable(BaseIterable):
                         setattr(instance, column, values[pos])
                 yield instance
         finally:
-            # Done iterating the Query. If it has its own cursor, close it.
             if hasattr(query, "cursor") and query.cursor:
                 query.cursor.close()
 
