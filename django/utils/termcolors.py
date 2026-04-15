@@ -216,6 +216,6 @@ def parse_color_setting(config_string):
                 palette[role] = definition
 
     # If there are no colors specified, return the empty palette.
-    if palette == PALETTES[NOCOLOR_PALETTE]:
+    if palette is PALETTES[NOCOLOR_PALETTE]:
         return None
     return palette
