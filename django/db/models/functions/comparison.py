@@ -29,10 +29,7 @@ class Cast(Func):
             params = (format_string, *params)
             return sql, params
         elif db_type == "date":
-            template = "date(%(expressions)s)"
-            return super().as_sql(
-                compiler, connection, template=template, **extra_context
-            )
+            return self.as_sql(compiler, connection, **extra_context)
         return self.as_sql(compiler, connection, **extra_context)
 
     def as_mysql(self, compiler, connection, **extra_context):
