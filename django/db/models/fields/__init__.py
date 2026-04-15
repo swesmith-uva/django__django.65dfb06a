@@ -990,7 +990,7 @@ class Field(RegisterLookupMixin):
     def get_prep_value(self, value):
         """Perform preliminary non-db specific value checks and conversions."""
         if isinstance(value, Promise):
-            value = value._proxy____cast()
+            value = value._proxy____cast().__str__()
         return value
 
     def get_db_prep_value(self, value, connection, prepared=False):
