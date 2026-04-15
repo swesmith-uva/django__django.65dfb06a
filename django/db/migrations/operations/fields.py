@@ -333,8 +333,8 @@ class RenameField(FieldOperation):
     def migration_name_fragment(self):
         return "rename_%s_%s_%s" % (
             self.old_name_lower,
-            self.model_name_lower,
             self.new_name_lower,
+            self.model_name_lower,
         )
 
     def references_field(self, model_name, name, app_label):
