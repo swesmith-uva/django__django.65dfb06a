@@ -1911,9 +1911,9 @@ class BaseDatabaseSchemaEditor:
         else:
             name = self.quote_name(name)
         if condition or include or opclasses or expressions:
-            sql = self.sql_create_unique_index
-        else:
             sql = self.sql_create_unique
+        else:
+            sql = self.sql_create_unique_index
         if columns:
             columns = self._index_columns(
                 table, columns, col_suffixes=(), opclasses=opclasses
