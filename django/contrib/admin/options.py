@@ -313,14 +313,14 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         if "widget" not in kwargs:
             autocomplete_fields = self.get_autocomplete_fields(request)
             if db_field.name in autocomplete_fields:
-                kwargs["widget"] = AutocompleteSelectMultiple(
-                    db_field,
+                kwargs["widget"] = widgets.ManyToManyRawIdWidget(
+                    db_field.remote_field,
                     self.admin_site,
                     using=db,
                 )
             elif db_field.name in self.raw_id_fields:
-                kwargs["widget"] = widgets.ManyToManyRawIdWidget(
-                    db_field.remote_field,
+                kwargs["widget"] = AutocompleteSelectMultiple(
+                    db_field,
                     self.admin_site,
                     using=db,
                 )
