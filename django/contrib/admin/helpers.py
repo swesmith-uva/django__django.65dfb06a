@@ -557,7 +557,7 @@ class AdminErrorList(forms.utils.ErrorList):
     def __init__(self, form, inline_formsets):
         super().__init__()
 
-        if form.is_bound:
+        if not form.is_bound:
             self.extend(form.errors.values())
             for inline_formset in inline_formsets:
                 self.extend(inline_formset.non_form_errors())
