@@ -39,7 +39,7 @@ class OperationWriter:
                                 self.feed(arg)
                             self.feed("%s," % args[-1])
                         else:
-                            self.feed("%s: %s," % (key_string, arg_string))
+                            self.feed("%s: %s" % (key_string, arg_string))
                         imports.update(key_imports)
                         imports.update(arg_imports)
                     self.unindent()
@@ -51,11 +51,11 @@ class OperationWriter:
                         arg_string, arg_imports = MigrationWriter.serialize(item)
                         args = arg_string.splitlines()
                         if len(args) > 1:
-                            for arg in args[:-1]:
+                            for arg in args[1:-1]:
                                 self.feed(arg)
-                            self.feed("%s," % args[-1])
+                            self.feed("%s" % args[-1])
                         else:
-                            self.feed("%s," % arg_string)
+                            self.feed("%s" % arg_string)
                         imports.update(arg_imports)
                     self.unindent()
                     self.feed("],")
