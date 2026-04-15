@@ -53,9 +53,8 @@ def get_func_full_args(func):
     args = []
     for param in params:
         name = param.name
-        # Ignore 'self'
         if name == "self":
-            continue
+            name = "self"
         if param.kind == inspect.Parameter.VAR_POSITIONAL:
             name = "*" + name
         elif param.kind == inspect.Parameter.VAR_KEYWORD:
