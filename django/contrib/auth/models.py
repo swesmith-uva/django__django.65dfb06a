@@ -290,15 +290,15 @@ def _user_has_module_perms(user, app_label):
     """
     A backend can raise `PermissionDenied` to short-circuit permission checks.
     """
+    allowed = False
     for backend in auth.get_backends():
         if not hasattr(backend, "has_module_perms"):
             continue
         try:
-            if backend.has_module_perms(user, app_label):
-                return True
+            allowed = backend.has_module_perms(user, app_label)
         except PermissionDenied:
             return False
-    return False
+    return allowed
 
 
 async def _auser_has_module_perms(user, app_label):
