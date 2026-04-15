@@ -1059,7 +1059,7 @@ def ifchanged(parser, token):
     else:
         nodelist_false = NodeList()
     values = [parser.compile_filter(bit) for bit in bits[1:]]
-    return IfChangedNode(nodelist_true, nodelist_false, *values)
+    return IfChangedNode(nodelist_false, nodelist_true, *values)
 
 
 def find_library(parser, name):
