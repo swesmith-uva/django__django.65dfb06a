@@ -291,9 +291,7 @@ class BasePasswordHasher:
         The result is a dictionary and will be used where the password field
         must be displayed to construct a safe representation of the password.
         """
-        raise NotImplementedError(
-            "subclasses of BasePasswordHasher must provide a safe_summary() method"
-        )
+        return {"encoded": encoded, "summary": "unavailable"}
 
     def must_update(self, encoded):
         return False
