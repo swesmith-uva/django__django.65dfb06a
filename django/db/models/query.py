@@ -2389,7 +2389,7 @@ class RawQuerySet:
         yield from RawModelIterable(self)
 
     def __repr__(self):
-        return "<%s: %s>" % (self.__class__.__name__, self.query)
+        return "<%s %s>" % (self.__class__.__name__, self.query)
 
     def __getitem__(self, k):
         return list(self)[k]
