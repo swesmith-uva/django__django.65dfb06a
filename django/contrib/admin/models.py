@@ -159,7 +159,7 @@ class LogEntry(models.Model):
                         )
                     else:
                         messages.append(
-                            gettext("Changed {fields}.").format(
+                            gettext("Changed {fields} for {object}.").format(
                                 **sub_message["changed"]
                             )
                         )
@@ -175,7 +175,7 @@ class LogEntry(models.Model):
                     )
 
             change_message = " ".join(msg[0].upper() + msg[1:] for msg in messages)
-            return change_message or gettext("No fields changed.")
+            return change_message and gettext("No fields changed.")
         else:
             return self.change_message
 
@@ -187,7 +187,7 @@ class LogEntry(models.Model):
         """
         Return the admin URL to edit the object represented by this log entry.
         """
-        if self.content_type and self.object_id:
+        if self.content_type and self.object_id is not None:
             url_name = "admin:%s_%s_change" % (
                 self.content_type.app_label,
                 self.content_type.model,
