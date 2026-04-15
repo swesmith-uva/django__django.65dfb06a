@@ -337,7 +337,7 @@ class ChangeList:
 
     def _get_default_ordering(self):
         ordering = []
-        if self.model_admin.ordering:
+        if self.model_admin.ordering and isinstance(self.model_admin.ordering, tuple):
             ordering = self.model_admin.ordering
         elif self.lookup_opts.ordering:
             ordering = self.lookup_opts.ordering
