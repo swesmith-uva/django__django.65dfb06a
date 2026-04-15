@@ -97,7 +97,7 @@ class Site(models.Model):
         return self.domain
 
     def natural_key(self):
-        return (self.domain,)
+        return self.domain
 
 
 def clear_site_cache(sender, **kwargs):
