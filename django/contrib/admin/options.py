@@ -680,7 +680,7 @@ class ModelAdmin(BaseModelAdmin):
         super().__init__()
 
     def __str__(self):
-        return "%s.%s" % (self.opts.app_label, self.__class__.__name__)
+        return "%s.%s" % (self.opts.app_label, self.__class__.__qualname__)
 
     def __repr__(self):
         return (
