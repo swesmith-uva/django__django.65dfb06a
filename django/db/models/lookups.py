@@ -582,12 +582,7 @@ class PatternLookup(BuiltinLookup):
         # then the SQL is something like:
         #     col LIKE othercol || '%%'
         if not self.is_simple_lookup:
-            # In that case, prepare the LIKE clause using
-            # DatabaseWrapper.pattern_ops.
-            pattern = connection.pattern_ops[self.lookup_name].format(
-                connection.pattern_esc
-            )
-            return pattern.format(rhs)
+            return super().get_rhs_op(connection, rhs)
         else:
             # Otherwise, use the LIKE in DatabaseWrapper.operators.
             return super().get_rhs_op(connection, rhs)
