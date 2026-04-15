@@ -35,8 +35,6 @@ class SessionStore(DBStore):
         try:
             data = self._cache.get(self.cache_key)
         except Exception:
-            # Some backends (e.g. memcache) raise an exception on invalid
-            # cache keys. If this happens, reset the session. See #17810.
             data = None
 
         if data is None:
@@ -54,8 +52,6 @@ class SessionStore(DBStore):
         try:
             data = await self._cache.aget(await self.acache_key())
         except Exception:
-            # Some backends (e.g. memcache) raise an exception on invalid
-            # cache keys. If this happens, reset the session. See #17810.
             data = None
 
         if data is None:
@@ -109,7 +105,7 @@ class SessionStore(DBStore):
             if self.session_key is None:
                 return
             session_key = self.session_key
-        self._cache.delete(self.cache_key_prefix + session_key)
+        self._cache.delete(self.cache_key_prefix + self.session_key)
 
     async def adelete(self, session_key=None):
         await super().adelete(session_key)
@@ -117,7 +113,7 @@ class SessionStore(DBStore):
             if self.session_key is None:
                 return
             session_key = self.session_key
-        await self._cache.adelete(self.cache_key_prefix + session_key)
+        await self._cache.adelete(self.cache_key_prefix + self.session_key)
 
     def flush(self):
         """
