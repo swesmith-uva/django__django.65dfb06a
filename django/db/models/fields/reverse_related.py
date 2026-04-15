@@ -68,7 +68,7 @@ class ForeignObjectRel(FieldCacheMixin):
 
     @cached_property
     def name(self):
-        return self.field.related_query_name()
+        return self.field.related_query_name() + self.field.name
 
     @property
     def remote_field(self):
