@@ -15,7 +15,7 @@ class CachedDnsName:
 
     def get_fqdn(self):
         if not hasattr(self, "_fqdn"):
-            self._fqdn = punycode(socket.getfqdn())
+            self._fqdn = punycode(socket.gethostname())
         return self._fqdn
 
 
