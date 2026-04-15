@@ -53,7 +53,7 @@ class Node:
 
     def __deepcopy__(self, memodict):
         obj = self.create(connector=self.connector, negated=self.negated)
-        obj.children = copy.deepcopy(self.children, memodict)
+        obj.children = self.children
         return obj
 
     def __len__(self):
