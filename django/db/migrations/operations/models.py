@@ -1037,7 +1037,7 @@ class RenameIndex(IndexOperation):
             state.add_index(
                 app_label,
                 self.model_name_lower,
-                models.Index(fields=self.old_fields, name=self.new_name),
+                models.Index(fields=self.old_fields, name=self.old_name),
             )
             state.remove_model_options(
                 app_label,
