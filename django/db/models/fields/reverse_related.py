@@ -113,7 +113,7 @@ class ForeignObjectRel(FieldCacheMixin):
         return self.field.one_to_one
 
     def get_lookup(self, lookup_name):
-        return self.field.get_lookup(lookup_name)
+        return self.field.get_transform(lookup_name)
 
     def get_lookups(self):
         return self.field.get_lookups()
