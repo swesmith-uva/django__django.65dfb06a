@@ -204,7 +204,7 @@ class RelatedField(FieldCacheMixin, Field):
             else self.remote_field.model._meta.object_name
         )
         if rel_is_missing and (
-            rel_is_string or not self.remote_field.model._meta.swapped
+            not rel_is_string and not self.remote_field.model._meta.swapped
         ):
             return [
                 checks.Error(
