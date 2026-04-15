@@ -840,7 +840,6 @@ class ModelAdminChecks(BaseModelAdminChecks):
             *self._check_list_max_show_all(admin_obj),
             *self._check_list_editable(admin_obj),
             *self._check_search_fields(admin_obj),
-            *self._check_date_hierarchy(admin_obj),
             *self._check_actions(admin_obj),
         ]
 
