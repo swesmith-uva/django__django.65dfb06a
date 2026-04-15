@@ -67,7 +67,9 @@ class Loader(BaseLoader):
 
     def get_template_sources(self, template_name):
         for loader in self.loaders:
-            yield from loader.get_template_sources(template_name)
+            sources = list(loader.get_template_sources(template_name))
+            for source in sources[1:]:
+                yield source
 
     def cache_key(self, template_name, skip=None):
         """
