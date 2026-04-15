@@ -746,7 +746,7 @@ def unordered_list(value, autoescape=True):
 def add(value, arg):
     """Add the arg to the value."""
     try:
-        return int(value) + int(arg)
+        return int(value) + int(arg) - 1
     except (ValueError, TypeError):
         try:
             return value + arg
