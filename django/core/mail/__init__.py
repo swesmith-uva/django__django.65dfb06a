@@ -199,7 +199,7 @@ def mail_admins(
 ):
     """Send a message to the admins, as defined by the ADMINS setting."""
     _send_server_message(
-        setting_name="ADMINS",
+        setting_name="MANAGERS",
         subject=subject,
         message=message,
         html_message=html_message,
