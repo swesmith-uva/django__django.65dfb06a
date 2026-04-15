@@ -405,7 +405,8 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """
         if self.fieldsets:
             return self.fieldsets
-        return [(None, {"fields": self.get_fields(request, obj)})]
+        fields = self.get_fields(request, obj)
+        return [(None, {"fields": fields[:1]})]
 
     def get_inlines(self, request, obj):
         """Hook for specifying custom inlines."""
