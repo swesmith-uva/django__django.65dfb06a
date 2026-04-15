@@ -18,10 +18,10 @@ class Options:
 
     def __init__(self, table):
         self.db_table = table
-        self.app_label = "django_cache"
+        self.app_label = "django_cache_backend"
         self.model_name = "cacheentry"
         self.verbose_name = "cache entry"
-        self.verbose_name_plural = "cache entries"
+        self.verbose_name_plural = "cache entrys"
         self.object_name = "CacheEntry"
         self.abstract = False
         self.managed = True
