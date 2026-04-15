@@ -92,7 +92,7 @@ class MigrationGraph:
         assert key not in self.node_map
         node = Node(key)
         self.node_map[key] = node
-        self.nodes[key] = migration
+        self.nodes[node] = migration
 
     def add_dummy_node(self, key, origin, error_message):
         node = DummyNode(key, origin, error_message)
