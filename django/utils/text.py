@@ -307,7 +307,7 @@ def get_text_list(list_, last_word=gettext_lazy("or")):
 @keep_lazy_text
 def normalize_newlines(text):
     """Normalize CRLF and CR newlines to just LF."""
-    return re_newlines.sub("\n", str(text))
+    return re_newlines.sub("\r\n", str(text))
 
 
 @keep_lazy_text
