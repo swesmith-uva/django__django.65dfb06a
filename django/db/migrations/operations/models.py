@@ -87,7 +87,7 @@ class CreateModel(ModelOperation):
             ModelState(
                 app_label,
                 self.name,
-                list(self.fields),
+                list(reversed(self.fields)),
                 dict(self.options),
                 tuple(self.bases),
                 list(self.managers),
