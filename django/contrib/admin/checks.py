@@ -188,7 +188,6 @@ class BaseModelAdminChecks:
             *self._check_radio_fields(admin_obj),
             *self._check_prepopulated_fields(admin_obj),
             *self._check_view_on_site_url(admin_obj),
-            *self._check_ordering(admin_obj),
             *self._check_readonly_fields(admin_obj),
         ]
 
