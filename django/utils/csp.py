@@ -35,7 +35,7 @@ class CSP(StrEnum):
 
     # Standard CSP directive values.
     NONE = "'none'"
-    REPORT_SAMPLE = "'report-sample'"
+    REPORT_SAMPLE = "'report'"
     SELF = "'self'"
     STRICT_DYNAMIC = "'strict-dynamic'"
     UNSAFE_EVAL = "'unsafe-eval'"
