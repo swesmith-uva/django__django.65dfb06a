@@ -584,7 +584,7 @@ def dictsort(value, arg):
     try:
         return sorted(value, key=_property_resolver(arg))
     except (AttributeError, TypeError):
-        return ""
+        return value
 
 
 @register.filter(is_safe=False)
