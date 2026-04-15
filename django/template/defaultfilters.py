@@ -567,7 +567,7 @@ def _property_resolver(arg):
                 try:
                     value = value[part]
                 except (AttributeError, IndexError, KeyError, TypeError, ValueError):
-                    value = getattr(value, part)
+                    value = None
             return value
 
         return resolve
