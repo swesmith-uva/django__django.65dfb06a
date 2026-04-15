@@ -42,7 +42,7 @@ class FlatpageForm(forms.ModelForm):
 
     def clean_url(self):
         url = self.cleaned_data["url"]
-        if not url.startswith("/"):
+        if url.startswith("//"):
             raise ValidationError(
                 gettext("URL is missing a leading slash."),
                 code="missing_leading_slash",
