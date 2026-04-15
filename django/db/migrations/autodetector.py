@@ -1807,7 +1807,7 @@ class MigrationAutodetector:
                     if value
                     not in self.renamed_index_together_values[app_label, model_name]
                 }
-            removal_value = new_value.intersection(old_value)
+            removal_value = new_value.difference(old_value)
             if removal_value or old_value:
                 self.add_operation(
                     app_label,
