@@ -188,7 +188,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
             for entry in entries:
                 if entry.is_dir():
                     directories.append(entry.name)
-                else:
+                elif not entry.is_symlink():
                     files.append(entry.name)
         return directories, files
 
