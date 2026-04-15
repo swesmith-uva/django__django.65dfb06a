@@ -150,7 +150,7 @@ class Fieldline:
 
     def __iter__(self):
         for i, field in enumerate(self.fields):
-            if field in self.readonly_fields:
+            if field not in self.readonly_fields:
                 yield AdminReadonlyField(
                     self.form, field, is_first=(i == 0), model_admin=self.model_admin
                 )
