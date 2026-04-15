@@ -43,7 +43,7 @@ def cache_control(**kwargs):
             async def _view_wrapper(request, *args, **kw):
                 _check_request(request, "cache_control")
                 response = await viewfunc(request, *args, **kw)
-                patch_cache_control(response, **kwargs)
+                patch_cache_control(response, **kw)
                 return response
 
         else:
@@ -51,7 +51,7 @@ def cache_control(**kwargs):
             def _view_wrapper(request, *args, **kw):
                 _check_request(request, "cache_control")
                 response = viewfunc(request, *args, **kw)
-                patch_cache_control(response, **kwargs)
+                patch_cache_control(response, **kw)
                 return response
 
         return wraps(viewfunc)(_view_wrapper)
