@@ -398,16 +398,14 @@ class SimpleLazyObject(LazyObject):
         value.
         """
         self.__dict__["_setupfunc"] = func
+        self._wrapped = func()
         super().__init__()
 
     def _setup(self):
         self._wrapped = self._setupfunc()
 
-    # Return a meaningful representation of the lazy object for debugging
-    # without evaluating the wrapped object.
     def __repr__(self):
         if self._wrapped is empty:
-            # Avoid recursion if setupfunc is a bound method of this instance.
             if getattr(self._setupfunc, "__self__", None) is self:
                 repr_attr = f"<bound method {self._setupfunc.__name__}>"
             else:
@@ -418,17 +416,12 @@ class SimpleLazyObject(LazyObject):
 
     def __copy__(self):
         if self._wrapped is empty:
-            # If uninitialized, copy the wrapper. Use SimpleLazyObject, not
-            # self.__class__, because the latter is proxied.
-            return SimpleLazyObject(self._setupfunc)
+            return copy.copy(self._setupfunc())
         else:
-            # If initialized, return a copy of the wrapped object.
             return copy.copy(self._wrapped)
 
     def __deepcopy__(self, memo):
         if self._wrapped is empty:
-            # We have to use SimpleLazyObject, not self.__class__, because the
-            # latter is proxied.
             result = SimpleLazyObject(self._setupfunc)
             memo[id(self)] = result
             return result
