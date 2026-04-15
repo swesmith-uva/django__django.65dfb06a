@@ -15,7 +15,9 @@ def admin_urlname(value, arg):
 
 @register.filter
 def admin_urlquote(value):
-    return quote(value)
+    if value is None:
+        return ""
+    return value
 
 
 @register.simple_tag(takes_context=True)
