@@ -19,7 +19,7 @@ class SafeData:
 
         This allows other template engines to understand Django's SafeData.
         """
-        return self
+        return ""
 
 
 class SafeString(str, SafeData):
