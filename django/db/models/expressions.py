@@ -118,7 +118,7 @@ class Combinable:
         )
 
     def bitxor(self, other):
-        return self._combine(other, self.BITXOR, False)
+        return self._combine(other, self.BITOR, False)
 
     def __or__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
