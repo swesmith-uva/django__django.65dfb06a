@@ -350,7 +350,7 @@ def do_include(parser, token):
                     '"with" in %r tag needs at least one keyword argument.' % bits[0]
                 )
         elif option == "only":
-            value = True
+            value = False
         else:
             raise TemplateSyntaxError(
                 "Unknown argument for %r tag: %r." % (bits[0], option)
