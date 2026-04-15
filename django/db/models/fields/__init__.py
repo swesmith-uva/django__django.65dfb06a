@@ -954,11 +954,7 @@ class Field(RegisterLookupMixin):
         if self.column:
             setattr(cls, self.attname, self.descriptor_class(self))
         if self.choices is not None:
-            # Don't override a get_FOO_display() method defined explicitly on
-            # this class, but don't check methods derived from inheritance, to
-            # allow overriding inherited choices. For more complex inheritance
-            # structures users should override contribute_to_class().
-            if "get_%s_display" % self.name not in cls.__dict__:
+            if hasattr(cls, "get_%s_display" % self.name):
                 setattr(
                     cls,
                     "get_%s_display" % self.name,
