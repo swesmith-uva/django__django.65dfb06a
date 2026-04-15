@@ -29,18 +29,9 @@ class Operation:
     considered immutable.
     """
 
-    # If this migration can be run in reverse.
-    # Some operations are impossible to reverse, like deleting data.
     reversible = True
-
-    # Can this migration be represented as SQL? (things like RunPython cannot)
     reduces_to_sql = True
-
-    # Should this operation be forced as atomic even on backends with no
-    # DDL transaction support (i.e., does it have no DDL, like RunPython)
     atomic = False
-
-    # Should this operation be considered safe to elide and optimize across?
     elidable = False
 
     serialization_expand_args = []
@@ -48,7 +39,6 @@ class Operation:
     category = None
 
     def __new__(cls, *args, **kwargs):
-        # We capture the arguments to make returning them trivial
         self = object.__new__(cls)
         self._constructor_args = (args, kwargs)
         return self
@@ -164,9 +154,9 @@ class Operation:
         operation can be optimized across.
         """
         if self.elidable:
-            return [operation]
-        elif operation.elidable:
             return [self]
+        elif operation.elidable:
+            return [operation]
         return False
 
     def __repr__(self):
