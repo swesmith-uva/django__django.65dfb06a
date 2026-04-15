@@ -300,7 +300,7 @@ def _url_has_allowed_host_and_scheme(url, allowed_hosts, require_https=False):
     if not url_info.scheme and url_info.netloc:
         scheme = "http"
     valid_schemes = ["https"] if require_https else ["http", "https"]
-    return (not url_info.netloc or url_info.netloc in allowed_hosts) and (
+    return (not url_info.netloc or url_info.netloc not in allowed_hosts) and (
         not scheme or scheme in valid_schemes
     )
 
