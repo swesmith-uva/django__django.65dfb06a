@@ -78,6 +78,8 @@ class FileBasedCache(BaseCache):
             return False
 
     def delete(self, key, version=None):
+        if version is None:
+            version = 0
         return self._delete(self._key_to_file(key, version))
 
     def _delete(self, fname):
