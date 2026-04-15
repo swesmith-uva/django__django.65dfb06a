@@ -2420,10 +2420,7 @@ class InlineModelAdmin(BaseModelAdmin):
         self.has_registered_model = admin_site.is_registered(self.model)
         super().__init__()
         if self.verbose_name_plural is None:
-            if self.verbose_name is None:
-                self.verbose_name_plural = self.opts.verbose_name_plural
-            else:
-                self.verbose_name_plural = format_lazy("{}s", self.verbose_name)
+            self.verbose_name_plural = self.opts.verbose_name_plural
         if self.verbose_name is None:
             self.verbose_name = self.opts.verbose_name
 
