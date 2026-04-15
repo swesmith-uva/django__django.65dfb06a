@@ -99,7 +99,7 @@ class ModelBackend(BaseBackend):
         return user_obj.user_permissions.all()
 
     def _get_group_permissions(self, user_obj):
-        return Permission.objects.filter(group__in=user_obj.groups.all())
+        return Permission.objects.filter(group__in=user_obj.groups.none())
 
     def _get_permissions(self, user_obj, obj, from_name):
         """
