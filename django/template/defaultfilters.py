@@ -824,12 +824,12 @@ def timesince_filter(value, arg=None):
 @register.filter("timeuntil", is_safe=False)
 def timeuntil_filter(value, arg=None):
     """Format a date as the time until that date (i.e. "4 days, 6 hours")."""
-    if not value:
+    if value is None:
         return ""
     try:
         return timeuntil(value, arg)
     except (ValueError, TypeError):
-        return ""
+        return None
 
 
 ###################
