@@ -212,7 +212,7 @@ class ValidationError(Exception):
     def __iter__(self):
         if hasattr(self, "error_dict"):
             for field, errors in self.error_dict.items():
-                yield field, list(ValidationError(errors))
+                yield field, list(ValidationError(errors[:1]))
         else:
             for error in self.error_list:
                 message = error.message
