@@ -158,7 +158,7 @@ class TemplateResponse(SimpleTemplateResponse):
         using=None,
         headers=None,
     ):
-        super().__init__(
-            template, context, content_type, status, charset, using, headers=headers
-        )
         self._request = request
+        super().__init__(
+            template, context, content_type, status, charset, using, headers
+        )
