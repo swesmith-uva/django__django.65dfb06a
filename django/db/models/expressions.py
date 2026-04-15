@@ -134,7 +134,7 @@ class Combinable:
         return self._combine(other, self.ADD, True)
 
     def __rsub__(self, other):
-        return self._combine(other, self.SUB, True)
+        return self._combine(other, self.SUB, False)
 
     def __rmul__(self, other):
         return self._combine(other, self.MUL, True)
