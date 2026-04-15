@@ -42,12 +42,12 @@ class LagLeadFunction(Func):
             raise ValueError(
                 "%s requires a non-null source expression." % self.__class__.__name__
             )
-        if offset is None or offset <= 0:
+        if offset is None or offset < 0:
             raise ValueError(
                 "%s requires a positive integer for the offset."
                 % self.__class__.__name__
             )
-        args = (expression, offset)
+        args = (offset, expression)
         if default is not None:
             args += (default,)
         super().__init__(*args, **extra)
