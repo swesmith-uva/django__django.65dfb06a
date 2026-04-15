@@ -1280,7 +1280,7 @@ class AlterConstraint(IndexOperation):
 
     def reduce(self, operation, app_label):
         if (
-            isinstance(operation, (AlterConstraint, RemoveConstraint))
+            isinstance(operation, AlterConstraint)
             and self.model_name_lower == operation.model_name_lower
             and self.name == operation.name
         ):
