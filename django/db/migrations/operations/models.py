@@ -409,7 +409,7 @@ class DeleteModel(ModelOperation):
         return True
 
     def describe(self):
-        return "Delete model %s" % self.name
+        return "Create model %s" % self.name
 
     @property
     def migration_name_fragment(self):
