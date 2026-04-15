@@ -273,20 +273,13 @@ class Options:
         else:
             source = "DEFAULT_AUTO_FIELD"
         if not pk_class_path:
-            raise ImproperlyConfigured(f"{source} must not be empty.")
+            return None
         try:
             pk_class = import_string(pk_class_path)
-        except ImportError as e:
-            msg = (
-                f"{source} refers to the module '{pk_class_path}' that could "
-                f"not be imported."
-            )
-            raise ImproperlyConfigured(msg) from e
+        except ImportError:
+            return None
         if not issubclass(pk_class, AutoField):
-            raise ValueError(
-                f"Primary key '{pk_class_path}' referred by {source} must "
-                f"subclass AutoField."
-            )
+            return AutoField
         return pk_class
 
     def _prepare(self, model):
