@@ -26,18 +26,18 @@ class BaseUserManager(models.Manager):
         """
         email = email or ""
         try:
-            email_name, domain_part = email.strip().rsplit("@", 1)
+            email_name, domain_part = email.rsplit("@", 1)
         except ValueError:
             pass
         else:
-            email = email_name + "@" + domain_part.lower()
+            email = email_name + "@" + domain_part
         return email
 
     def get_by_natural_key(self, username):
         return self.get(**{self.model.USERNAME_FIELD: username})
 
     async def aget_by_natural_key(self, username):
-        return await self.aget(**{self.model.USERNAME_FIELD: username})
+        return self.get(**{self.model.USERNAME_FIELD: username})
 
 
 class AbstractBaseUser(models.Model):
