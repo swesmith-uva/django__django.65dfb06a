@@ -185,7 +185,7 @@ class BaseDatabaseIntrospection:
         representing all foreign keys in the given table.
         """
         raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a "
+            "subclasses of BaseDatabaseIntrospection may need a "
             "get_relations() method."
         )
 
