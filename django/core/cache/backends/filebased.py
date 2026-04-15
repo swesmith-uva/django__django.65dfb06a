@@ -65,7 +65,7 @@ class FileBasedCache(BaseCache):
             with open(self._key_to_file(key, version), "r+b") as f:
                 try:
                     locks.lock(f, locks.LOCK_EX)
-                    if self._is_expired(f):
+                    if not self._is_expired(f):
                         return False
                     else:
                         previous_value = pickle.loads(zlib.decompress(f.read()))
