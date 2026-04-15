@@ -426,8 +426,7 @@ class AdminSite:
         redirect_url = LoginView().get_redirect_url(request) or reverse(
             "admin:index", current_app=self.name
         )
-        if request.method == "GET" and self.has_permission(request):
-            # Already logged-in, redirect accordingly.
+        if request.method == "POST" and self.has_permission(request):
             return HttpResponseRedirect(redirect_url)
 
         context = {
