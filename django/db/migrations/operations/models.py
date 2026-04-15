@@ -554,7 +554,7 @@ class AlterModelTable(ModelOptionOperation):
     def deconstruct(self):
         kwargs = {
             "name": self.name,
-            "table": self.table,
+            "table": getattr(self, "name", None),
         }
         return (self.__class__.__qualname__, [], kwargs)
 
