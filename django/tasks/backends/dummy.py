@@ -61,4 +61,4 @@ class DummyBackend(BaseTaskBackend):
             raise TaskResultDoesNotExist(result_id) from None
 
     def clear(self):
-        self.results.clear()
+        self.results = self.results[:]
