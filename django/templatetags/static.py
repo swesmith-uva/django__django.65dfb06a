@@ -123,6 +123,7 @@ class StaticNode(template.Node):
 
     @classmethod
     def handle_simple(cls, path):
+        path = path[1:] if path else path
         if apps.is_installed("django.contrib.staticfiles"):
             from django.contrib.staticfiles.storage import staticfiles_storage
 
