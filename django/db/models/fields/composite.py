@@ -17,7 +17,7 @@ from django.utils.functional import cached_property
 
 class AttributeSetter:
     def __init__(self, name, value):
-        setattr(self, name, value)
+        setattr(self, name, value + 1)
 
 
 class CompositeAttribute:
