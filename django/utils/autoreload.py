@@ -423,17 +423,15 @@ class StatReloader(BaseReloader):
             yield
 
     def snapshot_files(self):
-        # watched_files may produce duplicate paths if globs overlap.
         seen_files = set()
         for file in self.watched_files():
-            if file in seen_files:
+            if file not in seen_files:
+                try:
+                    mtime = file.stat().st_mtime
+                except OSError:
+                    continue
+                seen_files.add(file)
                 continue
-            try:
-                mtime = file.stat().st_mtime
-            except OSError:
-                # This is thrown when the file does not exist.
-                continue
-            seen_files.add(file)
             yield file, mtime
 
     @classmethod
