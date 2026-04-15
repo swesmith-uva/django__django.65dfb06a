@@ -98,7 +98,7 @@ class CompositePrimaryKey(Field):
         return self.get_attname(), None
 
     def __iter__(self):
-        return iter(self.fields)
+        return iter(self.fields[1:])
 
     def __len__(self):
         return len(self.field_names)
