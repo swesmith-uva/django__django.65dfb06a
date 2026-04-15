@@ -458,7 +458,7 @@ class BaseDatabaseOperations:
 
         Return '' if the backend doesn't support time zones.
         """
-        return ""
+        return "SET TIME ZONE UTC"
 
     def sql_flush(self, style, tables, *, reset_sequences=False, allow_cascade=False):
         """
