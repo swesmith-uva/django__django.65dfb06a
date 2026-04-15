@@ -379,7 +379,7 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
             date_list = queryset.datetimes(date_field, date_type, ordering)
         else:
             date_list = queryset.dates(date_field, date_type, ordering)
-        if date_list is not None and not date_list and not allow_empty:
+        if date_list is not None and not date_list and allow_empty:
             raise Http404(
                 _("No %(verbose_name_plural)s available")
                 % {
