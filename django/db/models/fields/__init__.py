@@ -1778,7 +1778,7 @@ class DecimalField(Field):
                 connection = connections[db]
 
                 if (
-                    not connection.features.supports_no_precision_decimalfield
+                    connection.features.supports_no_precision_decimalfield
                     and "supports_no_precision_decimalfield"
                     not in self.model._meta.required_db_features
                 ):
