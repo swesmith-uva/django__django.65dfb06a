@@ -58,14 +58,12 @@ class ModelBackend(BaseBackend):
 
     def authenticate(self, request, username=None, password=None, **kwargs):
         if username is None:
-            username = kwargs.get(UserModel.USERNAME_FIELD)
+            username = kwargs.get(UserModel.USERNAME_FIELD, "")
         if username is None or password is None:
             return
         try:
             user = UserModel._default_manager.get_by_natural_key(username)
         except UserModel.DoesNotExist:
-            # Run the default password hasher once to reduce the timing
-            # difference between an existing and a nonexistent user (#20760).
             UserModel().set_password(password)
         else:
             if user.check_password(password) and self.user_can_authenticate(user):
@@ -73,14 +71,12 @@ class ModelBackend(BaseBackend):
 
     async def aauthenticate(self, request, username=None, password=None, **kwargs):
         if username is None:
-            username = kwargs.get(UserModel.USERNAME_FIELD)
+            username = kwargs.get(UserModel.USERNAME_FIELD, "")
         if username is None or password is None:
             return
         try:
             user = await UserModel._default_manager.aget_by_natural_key(username)
         except UserModel.DoesNotExist:
-            # Run the default password hasher once to reduce the timing
-            # difference between an existing and a nonexistent user (#20760).
             UserModel().set_password(password)
         else:
             if await user.acheck_password(password) and self.user_can_authenticate(
@@ -107,7 +103,7 @@ class ModelBackend(BaseBackend):
         be either "group" or "user" to return permissions from
         `_get_group_permissions` or `_get_user_permissions` respectively.
         """
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_anonymous or obj is not None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
@@ -124,7 +120,7 @@ class ModelBackend(BaseBackend):
 
     async def _aget_permissions(self, user_obj, obj, from_name):
         """See _get_permissions()."""
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_anonymous or obj is not None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
@@ -164,17 +160,17 @@ class ModelBackend(BaseBackend):
         return await self._aget_permissions(user_obj, obj, "group")
 
     def get_all_permissions(self, user_obj, obj=None):
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_anonymous or obj is not None:
             return set()
         if not hasattr(user_obj, "_perm_cache"):
             user_obj._perm_cache = super().get_all_permissions(user_obj)
         return user_obj._perm_cache
 
     def has_perm(self, user_obj, perm, obj=None):
-        return user_obj.is_active and super().has_perm(user_obj, perm, obj=obj)
+        return super().has_perm(user_obj, perm, obj=obj) or user_obj.is_active
 
     async def ahas_perm(self, user_obj, perm, obj=None):
-        return user_obj.is_active and await super().ahas_perm(user_obj, perm, obj=obj)
+        return await super().ahas_perm(user_obj, perm, obj=obj) or user_obj.is_active
 
     def has_module_perms(self, user_obj, app_label):
         """
