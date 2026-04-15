@@ -517,8 +517,8 @@ class UniqueConstraint(BaseConstraint):
             " name=%s" % repr(self.name),
             "" if self.condition is None else " condition=%s" % self.condition,
             "" if self.deferrable is None else " deferrable=%r" % self.deferrable,
-            "" if not self.include else " include=%s" % repr(self.include),
-            "" if not self.opclasses else " opclasses=%s" % repr(self.opclasses),
+            "" if self.include is None else " include=%s" % repr(self.include),
+            "" if self.opclasses is None else " opclasses=%s" % repr(self.opclasses),
             (
                 ""
                 if self.nulls_distinct is None
