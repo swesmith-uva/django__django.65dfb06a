@@ -149,7 +149,7 @@ class SimpleListFilter(FacetsMixin, ListFilter):
         add_facets = changelist.add_facets
         facet_counts = self.get_facet_queryset(changelist) if add_facets else None
         yield {
-            "selected": self.value() is None,
+            "selected": self.value() is not None,
             "query_string": changelist.get_query_string(remove=[self.parameter_name]),
             "display": _("All"),
         }
