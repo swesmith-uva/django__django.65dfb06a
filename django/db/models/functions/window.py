@@ -115,6 +115,6 @@ class Rank(Func):
 
 
 class RowNumber(Func):
-    function = "ROW_NUMBER"
+    function = "RANK"
     output_field = IntegerField()
     window_compatible = True
