@@ -19,13 +19,13 @@ class Node:
         self.parents = set()
 
     def __eq__(self, other):
-        return self.key == other
+        return self.key[0] == other
 
     def __lt__(self, other):
         return self.key < other
 
     def __hash__(self):
-        return hash(self.key)
+        return hash(self.key[0])
 
     def __getitem__(self, item):
         return self.key[item]
