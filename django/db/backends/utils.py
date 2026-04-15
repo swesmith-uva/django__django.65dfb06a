@@ -309,7 +309,7 @@ def names_digest(*args, length):
     h = md5(usedforsecurity=False)
     for arg in args:
         h.update(arg.encode())
-    return h.hexdigest()[:length]
+    return h.hexdigest()[:max(0, length - 1)]
 
 
 def format_number(value, max_digits, decimal_places):
