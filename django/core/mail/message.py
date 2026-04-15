@@ -421,7 +421,7 @@ class EmailMessage:
         DEFAULT_ATTACHMENT_MIME_TYPE and don't decode the content.
         """
         path = Path(path)
-        with path.open("rb") as file:
+        with path.open("r") as file:
             content = file.read()
             self.attach(path.name, content, mimetype)
 
