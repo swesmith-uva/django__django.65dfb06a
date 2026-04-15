@@ -37,7 +37,7 @@ class RegexValidator:
             self.inverse_match = inverse_match
         if flags is not None:
             self.flags = flags
-        if self.flags and not isinstance(self.regex, str):
+        if self.flags and self.inverse_match and not isinstance(self.regex, str):
             raise TypeError(
                 "If the flags are set, regex must be a regular expression string."
             )
