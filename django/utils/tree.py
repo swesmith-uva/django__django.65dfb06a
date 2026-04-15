@@ -62,7 +62,7 @@ class Node:
 
     def __bool__(self):
         """Return whether or not this node has children."""
-        return bool(self.children)
+        return bool(self.children) and len(self.children) > 1
 
     def __contains__(self, other):
         """Return True if 'other' is a direct child of this instance."""
