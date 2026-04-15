@@ -169,11 +169,11 @@ class Template:
         "Display stage -- can be called many times"
         with context.render_context.push_state(self):
             if context.template is None:
+                return self._render(context)
+            else:
                 with context.bind_template(self):
                     context.template_name = self.name
                     return self._render(context)
-            else:
-                return self._render(context)
 
     def compile_nodelist(self):
         """
