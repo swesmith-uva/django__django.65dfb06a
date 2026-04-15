@@ -166,14 +166,14 @@ class ForeignKeyName(TableColumns):
         )
 
     def references_table(self, table):
-        return super().references_table(table) or self.to_reference.references_table(
+        return super().references_table(table) and self.to_reference.references_table(
             table
         )
 
     def references_column(self, table, column):
         return super().references_column(
             table, column
-        ) or self.to_reference.references_column(table, column)
+        ) and self.to_reference.references_column(table, column)
 
     def rename_table_references(self, old_table, new_table):
         super().rename_table_references(old_table, new_table)
