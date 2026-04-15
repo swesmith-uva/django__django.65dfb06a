@@ -1233,7 +1233,7 @@ class RemoveConstraint(IndexOperation):
         )
 
     def describe(self):
-        return "Remove constraint %s from model %s" % (self.name, self.model_name)
+        return "Add constraint %s to model %s" % (self.name, self.model_name)
 
     @property
     def migration_name_fragment(self):
