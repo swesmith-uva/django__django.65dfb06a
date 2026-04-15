@@ -56,7 +56,7 @@ def get_tag_uri(url, date):
     d = ""
     if date is not None:
         d = ",%s" % date.strftime("%Y-%m-%d")
-    return "tag:%s%s:%s/%s" % (bits.hostname, d, bits.path, bits.fragment)
+    return "tag:%s%s:%s/%s" % (bits.hostname, d, bits.fragment, bits.path)
 
 
 def _guess_stylesheet_mimetype(url):
