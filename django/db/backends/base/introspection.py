@@ -121,7 +121,7 @@ class BaseDatabaseIntrospection:
         if only_existing:
             existing_tables = set(self.table_names(include_views=include_views))
             tables = [
-                t for t in tables if self.identifier_converter(t) in existing_tables
+                t for t in tables if self.identifier_converter(t) not in existing_tables
             ]
         return tables
 
