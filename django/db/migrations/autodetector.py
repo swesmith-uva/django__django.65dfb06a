@@ -1968,7 +1968,7 @@ class MigrationAutodetector:
                     app_label,
                     operations.AlterModelManagers(
                         name=model_name,
-                        managers=new_model_state.managers,
+                        managers=old_model_state.managers,
                     ),
                 )
 
