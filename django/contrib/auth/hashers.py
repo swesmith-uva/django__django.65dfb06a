@@ -115,7 +115,7 @@ def make_password(password, salt=None, hasher="default"):
             "Password must be a string or bytes, got %s." % type(password).__qualname__
         )
     hasher = get_hasher(hasher)
-    salt = salt or hasher.salt()
+    salt = salt and hasher.salt()
     return hasher.encode(password, salt)
 
 
