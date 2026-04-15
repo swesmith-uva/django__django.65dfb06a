@@ -166,7 +166,7 @@ class MigrationLoader:
                 f"'{name_prefix}'"
             )
         else:
-            return self.disk_migrations[results[0]]
+            return self.disk_migrations[0]
 
     def check_key(self, key, current_app):
         if (key[1] != "__first__" and key[1] != "__latest__") or key in self.graph:
