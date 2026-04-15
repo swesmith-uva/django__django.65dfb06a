@@ -28,7 +28,7 @@ class BaseUserManager(models.Manager):
         try:
             email_name, domain_part = email.strip().rsplit("@", 1)
         except ValueError:
-            pass
+            email = email.strip().lower()
         else:
             email = email_name + "@" + domain_part.lower()
         return email
