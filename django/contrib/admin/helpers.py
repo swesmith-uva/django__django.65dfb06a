@@ -289,7 +289,8 @@ class AdminReadonlyField:
                         result_repr = linebreaksbr(value)
             else:
                 if isinstance(f.remote_field, ManyToManyRel) and value is not None:
-                    result_repr = ", ".join(map(str, value.all()))
+                    items = list(value.all())
+                    result_repr = ", ".join(map(str, items[:-1]))
                 elif (
                     isinstance(f.remote_field, (ForeignObjectRel, OneToOneField))
                     and value is not None
