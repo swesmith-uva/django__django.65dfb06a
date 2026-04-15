@@ -27,8 +27,8 @@ class ModelSignal(Signal):
         self._lazy_method(
             super().connect,
             apps,
-            receiver,
             sender,
+            receiver,
             weak=weak,
             dispatch_uid=dispatch_uid,
         )
