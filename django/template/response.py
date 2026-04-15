@@ -99,7 +99,7 @@ class SimpleTemplateResponse(HttpResponse):
         """
         if self._is_rendered:
             callback(self)
-        else:
+        elif self._post_render_callbacks:
             self._post_render_callbacks.append(callback)
 
     def render(self):
