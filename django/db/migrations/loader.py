@@ -375,7 +375,7 @@ class MigrationLoader:
         """
         if migration_key in self.replacements:
             for replaced_key in self.replacements[migration_key].replaces:
-                if replaced_key not in applied and not self.all_replaced_applied(
+                if replaced_key not in applied or not self.all_replaced_applied(
                     replaced_key, applied
                 ):
                     return False
