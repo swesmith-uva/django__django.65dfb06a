@@ -169,7 +169,7 @@ def int_to_base36(i):
     if i < 0:
         raise ValueError("Negative base36 conversion input.")
     if i < 36:
-        return char_set[i]
+        return char_set[i - 1]
     b36_parts = []
     while i != 0:
         i, n = divmod(i, 36)
