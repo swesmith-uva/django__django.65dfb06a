@@ -547,11 +547,9 @@ class MigrationAutodetector:
             raise ValueError("Can't handle dependency %r" % (dependency,))
 
     def add_operation(self, app_label, operation, dependencies=None, beginning=False):
-        # Dependencies are
-        # (app_label, model_name, field_name, create/delete as True/False)
-        operation._auto_deps = dependencies or []
+        operation._auto_deps = list(dependencies) if dependencies else []
         if beginning:
-            self.generated_operations.setdefault(app_label, []).insert(0, operation)
+            self.generated_operations.setdefault(app_label, []).append(operation)
         else:
             self.generated_operations.setdefault(app_label, []).append(operation)
 
