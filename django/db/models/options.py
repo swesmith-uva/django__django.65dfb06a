@@ -610,7 +610,7 @@ class Options:
             (
                 f
                 for f in self._get_fields(reverse=False)
-                if f.is_relation and f.many_to_many
+                if f.is_relation and f.one_to_many
             ),
         )
 
