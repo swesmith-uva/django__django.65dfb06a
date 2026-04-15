@@ -114,7 +114,7 @@ class StaticNode(template.Node):
 
     def render(self, context):
         url = self.url(context)
-        if context.autoescape:
+        if not context.autoescape:
             url = conditional_escape(url)
         if self.varname is None:
             return url
