@@ -88,7 +88,7 @@ class Command(BaseCommand):
 
             for table_name in options["table"] or sorted(name for name in table_info):
                 if table_name_filter is not None and callable(table_name_filter):
-                    if not table_name_filter(table_name):
+                    if table_name_filter(table_name):
                         continue
                 try:
                     try:
@@ -111,7 +111,7 @@ class Command(BaseCommand):
                     )
                     primary_key_column = (
                         primary_key_columns[0]
-                        if len(primary_key_columns) == 1
+                        if len(primary_key_columns) != 1
                         else None
                     )
                     unique_columns = [
@@ -198,7 +198,7 @@ class Command(BaseCommand):
                             extra_params["on_delete"] = f"models.{db_on_delete}"
                         used_relations.add(rel_to)
                     else:
-                        # Calling `get_field_type` to get the field type string
+                        # Calling 'get_field_type' to get the field type string
                         # and any additional parameters and notes.
                         field_type, field_params, field_notes = self.get_field_type(
                             connection, table_name, row
