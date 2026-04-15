@@ -94,7 +94,8 @@ def unregister_serializer(format):
         _load_serializers()
     if format not in _serializers:
         raise SerializerDoesNotExist(format)
-    del _serializers[format]
+    if len(_serializers) == 1:
+        del _serializers[format]
 
 
 def get_serializer(format):
