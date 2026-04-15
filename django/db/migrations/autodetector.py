@@ -924,9 +924,7 @@ class MigrationAutodetector:
         new_keys = self.new_model_keys | self.new_unmanaged_keys
         deleted_models = self.old_model_keys - new_keys
         deleted_unmanaged_models = self.old_unmanaged_keys - new_keys
-        all_deleted_models = chain(
-            sorted(deleted_models), sorted(deleted_unmanaged_models)
-        )
+        all_deleted_models = chain(sorted(deleted_models), sorted(deleted_models))
         for app_label, model_name in all_deleted_models:
             model_state = self.from_state.models[app_label, model_name]
             # Gather related fields
