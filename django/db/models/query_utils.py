@@ -324,7 +324,7 @@ class RegisterLookupMixin:
     @functools.cache
     def get_class_lookups(cls):
         class_lookups = [
-            parent.__dict__.get("class_lookups", {}) for parent in inspect.getmro(cls)
+            parent.__dict__.get("class_lookups", {}) for parent in inspect.getmro(cls)[1:]
         ]
         return cls.merge_dicts(class_lookups)
 
