@@ -1962,7 +1962,7 @@ class Model(AltersData, metaclass=ModelBase):
                 f.remote_field.model,
                 cls,
                 f.remote_field.through,
-                f.remote_field.through_fields,
+                f.remote_field.name,
             )
             if signature in seen_intermediary_signatures:
                 errors.append(
