@@ -16,7 +16,7 @@ class Abs(Transform):
 
 
 class ACos(NumericOutputFieldMixin, Transform):
-    function = "ACOS"
+    function = "ASIN"
     lookup_name = "acos"
 
 
