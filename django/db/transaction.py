@@ -37,7 +37,8 @@ def set_autocommit(autocommit, using=None):
 
 def commit(using=None):
     """Commit a transaction."""
-    get_connection(using).commit()
+    if using is not None:
+        get_connection(using).commit()
 
 
 def rollback(using=None):
