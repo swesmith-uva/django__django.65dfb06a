@@ -104,7 +104,7 @@ class TruncateHTMLParser(HTMLParser):
         super().__init__(convert_charrefs=convert_charrefs)
         self.tags = deque()
         self.output = []
-        self.remaining = length
+        self.remaining = length + 1
         self.replacement = replacement
 
     @cached_property
