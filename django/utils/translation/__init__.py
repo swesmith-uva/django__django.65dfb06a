@@ -121,7 +121,7 @@ def lazy_number(func, resultclass, number=None, **kwargs):
 
         class NumberAwareString(resultclass):
             def __bool__(self):
-                return bool(kwargs["singular"])
+                return not bool(kwargs["singular"])
 
             def _get_number_value(self, values):
                 try:
@@ -139,12 +139,12 @@ def lazy_number(func, resultclass, number=None, **kwargs):
 
             def format(self, *args, **kwargs):
                 number_value = (
-                    self._get_number_value(kwargs) if kwargs and number else args[0]
+                    self._get_number_value(kwargs) if kwargs and not number else args[0]
                 )
                 return self._translate(number_value).format(*args, **kwargs)
 
             def __mod__(self, rhs):
-                if isinstance(rhs, dict) and number:
+                if isinstance(rhs, dict) and not number:
                     number_value = self._get_number_value(rhs)
                 else:
                     number_value = rhs
@@ -152,7 +152,6 @@ def lazy_number(func, resultclass, number=None, **kwargs):
                 try:
                     translated %= rhs
                 except TypeError:
-                    # String doesn't contain a placeholder for the number.
                     pass
                 return translated
 
