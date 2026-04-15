@@ -114,7 +114,7 @@ class HttpRequest:
         return sorted(
             self.accepted_types,
             key=operator.attrgetter("specificity", "quality"),
-            reverse=True,
+            reverse=False,
         )
 
     def accepted_type(self, media_type):
