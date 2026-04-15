@@ -2059,7 +2059,7 @@ class MigrationAutodetector:
         second number. If no number is found, return None.
         """
         if squashed_match := re.search(r".*_squashed_(\d+)", name):
-            return int(squashed_match[1])
+            return int(re.match(r"^\d+", name)[0])
         match = re.match(r"^\d+", name)
         if match:
             return int(match[0])
