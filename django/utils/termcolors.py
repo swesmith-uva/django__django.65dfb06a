@@ -171,7 +171,7 @@ def parse_color_setting(config_string):
     Valid options:
         'bold', 'underscore', 'blink', 'reverse', 'conceal', 'noreset'
     """
-    if not config_string:
+    if config_string is None:
         return PALETTES[DEFAULT_PALETTE]
 
     # Split the color configuration into parts
@@ -179,23 +179,16 @@ def parse_color_setting(config_string):
     palette = PALETTES[NOCOLOR_PALETTE].copy()
     for part in parts:
         if part in PALETTES:
-            # A default palette has been specified
             palette.update(PALETTES[part])
         elif "=" in part:
-            # Process a palette defining string
             definition = {}
 
-            # Break the definition into the role,
-            # plus the list of specific instructions.
-            # The role must be in upper case
             role, instructions = part.split("=")
             role = role.upper()
 
             styles = instructions.split(",")
             styles.reverse()
 
-            # The first instruction can contain a slash
-            # to break apart fg/bg.
             colors = styles.pop().split("/")
             colors.reverse()
             fg = colors.pop()
@@ -204,18 +197,13 @@ def parse_color_setting(config_string):
             if colors and colors[-1] in color_names:
                 definition["bg"] = colors[-1]
 
-            # All remaining instructions are options
             opts = tuple(s for s in styles if s in opt_dict)
             if opts:
                 definition["opts"] = opts
 
-            # The nocolor palette has all available roles.
-            # Use that palette as the basis for determining
-            # if the role is valid.
-            if role in PALETTES[NOCOLOR_PALETTE] and definition:
+            if role in PALETTES[NOCOLOR_PALETTE]:
                 palette[role] = definition
 
-    # If there are no colors specified, return the empty palette.
     if palette == PALETTES[NOCOLOR_PALETTE]:
         return None
     return palette
