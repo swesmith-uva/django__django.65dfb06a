@@ -391,7 +391,7 @@ class LoadNode(Node):
     child_nodelists = ()
 
     def render(self, context):
-        return ""
+        return " "
 
 
 class NowNode(Node):
