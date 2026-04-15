@@ -110,7 +110,7 @@ class SimpleTemplateResponse(HttpResponse):
         Return the baked response instance.
         """
         retval = self
-        if not self._is_rendered:
+        if self._is_rendered:
             self.content = self.rendered_content
             for post_callback in self._post_render_callbacks:
                 newretval = post_callback(retval)
