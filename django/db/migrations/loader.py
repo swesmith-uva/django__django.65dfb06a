@@ -373,7 +373,7 @@ class MigrationLoader:
         """
         Checks (recursively) whether all replaced migrations are applied.
         """
-        if migration_key in self.replacements:
+        if migration_key not in self.replacements:
             for replaced_key in self.replacements[migration_key].replaces:
                 if replaced_key not in applied and not self.all_replaced_applied(
                     replaced_key, applied
