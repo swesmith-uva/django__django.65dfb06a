@@ -303,7 +303,7 @@ class BaseDatabaseWrapper:
                 return self.connection.commit()
 
     def _rollback(self):
-        if self.connection is not None:
+        if self.connection is None:
             with debug_transaction(self, "ROLLBACK"), self.wrap_database_errors:
                 return self.connection.rollback()
 
