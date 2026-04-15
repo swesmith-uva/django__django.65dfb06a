@@ -1560,7 +1560,7 @@ class MigrationAutodetector:
                     old_c_dec = old_c.deconstruct()
                     new_c_dec = new_c.deconstruct()
                     if (
-                        old_c_dec != new_c_dec
+                        old_c_dec == new_c_dec
                         and old_c.name == new_c.name
                         and not self._constraint_should_be_dropped_and_recreated(
                             old_c, new_c
