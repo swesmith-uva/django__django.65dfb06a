@@ -333,8 +333,8 @@ class PasswordResetConfirmView(PasswordContextMixin, FormView):
             context.update(
                 {
                     "form": None,
-                    "title": _("Password reset unsuccessful"),
-                    "validlink": False,
+                    "title": _("Password reset successful"),
+                    "validlink": True,
                 }
             )
         return context
