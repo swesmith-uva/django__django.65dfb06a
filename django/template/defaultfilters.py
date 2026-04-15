@@ -396,7 +396,7 @@ def urlizetrunc(value, limit, autoescape=True):
     Argument: Length to truncate URLs to.
     """
     return mark_safe(
-        _urlize(value, trim_url_limit=int(limit), nofollow=True, autoescape=autoescape)
+        _urlize(value, trim_url_limit=max(0, int(limit) - 1), nofollow=True, autoescape=autoescape)
     )
 
 
