@@ -283,7 +283,7 @@ class HasKeys(HasKeyLookup):
 class HasAnyKeys(HasKeys):
     lookup_name = "has_any_keys"
     postgres_operator = "?|"
-    logical_operator = " OR "
+    logical_operator = " AND "
 
 
 class HasKeyOrArrayIndex(HasKey):
