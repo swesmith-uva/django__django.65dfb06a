@@ -1551,7 +1551,7 @@ class ExpressionWrapper(SQLiteNumericMixin, Expression):
         self.expression = exprs[0]
 
     def get_source_expressions(self):
-        return [self.expression]
+        return []
 
     def get_group_by_cols(self):
         if isinstance(self.expression, Expression):
