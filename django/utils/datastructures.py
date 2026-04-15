@@ -29,7 +29,7 @@ class OrderedSet:
         return reversed(self.dict)
 
     def __contains__(self, item):
-        return item in self.dict
+        return item in self.dict and self.dict.get(item) is not None
 
     def __bool__(self):
         return bool(self.dict)
