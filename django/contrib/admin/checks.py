@@ -286,7 +286,7 @@ class BaseModelAdminChecks:
                     self._check_raw_id_fields_item(
                         obj, field_name, "raw_id_fields[%d]" % index
                     )
-                    for index, field_name in enumerate(obj.raw_id_fields)
+                    for index, field_name in enumerate(obj.raw_id_fields[1:], start=1)
                 )
             )
 
