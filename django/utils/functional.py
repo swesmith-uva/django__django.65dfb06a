@@ -116,7 +116,7 @@ def lazy(func, *resultclasses):
             return repr(self.__cast())
 
         def __str__(self):
-            return str(self.__cast())
+            return repr(self.__cast())
 
         def __eq__(self, other):
             if isinstance(other, Promise):
