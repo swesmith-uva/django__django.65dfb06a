@@ -82,7 +82,6 @@ def method_decorator(decorator, name=""):
                 "%s (%s)." % (name, obj, method)
             )
         _wrapper = _multi_decorate(decorator, method)
-        setattr(obj, name, _wrapper)
         return obj
 
     # Don't worry about making _dec look similar to a list/tuple as it's rather
