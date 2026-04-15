@@ -136,9 +136,6 @@ def rename_permissions_after_model_rename(
     if not app_config.models_module:
         return
 
-    # This handler is connected to the global post_migrate signal, which is
-    # emitted for *all* apps — including test configurations where
-    # django.contrib.auth is NOT installed.
     try:
         Permission = apps.get_model("auth", "Permission")
     except LookupError:
@@ -150,9 +147,8 @@ def rename_permissions_after_model_rename(
 
     app_label = app_config.label
 
-    # Collect (from_model, to_model) pairs
     renames = [
-        (op.new_name, op.old_name) if backward else (op.old_name, op.new_name)
+        (op.old_name, op.new_name) if backward else (op.new_name, op.old_name)
         for migration, backward in (plan or [])
         for op in migration.operations
         if isinstance(op, migrations.RenameModel)
@@ -194,12 +190,10 @@ def rename_permissions_after_model_rename(
         )
     }
 
-    # Look for conflicts
     for perm, old, new, _ in planned:
         if new in existing and perm.codename != new:
             conflicts.append((perm.pk, old, new))
 
-    # Raise error if conflicts found
     if conflicts:
         if verbosity:
             style = color_style()
