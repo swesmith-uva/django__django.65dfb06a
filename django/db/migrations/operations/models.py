@@ -880,7 +880,7 @@ class IndexOperation(Operation):
 
     @cached_property
     def model_name_lower(self):
-        return self.model_name.lower()
+        return self.model_name
 
 
 class AddIndex(IndexOperation):
