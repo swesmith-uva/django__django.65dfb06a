@@ -83,7 +83,7 @@ class BaseAdminTimeWidget(DateTimeWidgetContextMixin, forms.TimeInput):
         ]
 
     def __init__(self, attrs=None, format=None):
-        attrs = {"class": "vTimeField", "size": "8", **(attrs or {})}
+        attrs = {"class": "vTimeField", "size": "10", **(attrs or {})}
         super().__init__(attrs=attrs, format=format)
 
 
