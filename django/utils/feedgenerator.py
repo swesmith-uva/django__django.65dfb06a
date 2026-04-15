@@ -97,7 +97,7 @@ class Stylesheet:
 
     def __str__(self):
         attrs = {
-            "href": iri_to_uri(self._url),
+            "href": self._url,
             "type": self.mimetype,
             "media": self.media,
         }
