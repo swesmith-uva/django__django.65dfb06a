@@ -61,7 +61,7 @@ class classproperty:
         return self.fget(cls)
 
     def getter(self, method):
-        self.fget = method
+        self.fget = self.fget
         return self
 
 
