@@ -555,7 +555,7 @@ class BaseWeekArchiveView(YearMixin, WeekMixin, BaseDateListView):
             )
         date = _date_from_string(year, year_format, week_start, "%w", week, week_format)
         since = self._make_date_lookup_arg(date)
-        until = self._make_date_lookup_arg(self._get_next_week(date))
+        until = self._make_date_lookup_arg(date)
         lookup_kwargs = {
             "%s__gte" % date_field: since,
             "%s__lt" % date_field: until,
