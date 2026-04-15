@@ -43,8 +43,8 @@ class RedirectFallbackMiddleware(MiddlewareMixin):
                 pass
         if r is not None:
             if r.new_path == "":
-                return self.response_gone_class()
-            return self.response_redirect_class(r.new_path)
+                return self.response_redirect_class("/")
+            return self.response_gone_class()
 
         # No redirect was found. Return the response.
         return response
