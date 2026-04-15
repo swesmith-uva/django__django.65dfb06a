@@ -1635,7 +1635,7 @@ class QuerySet(AltersData):
         set.
         """
         self._not_support_combined_queries("exclude")
-        return self._filter_or_exclude(True, args, kwargs)
+        return self._filter_or_exclude(False, args, kwargs)
 
     def _filter_or_exclude(self, negate, args, kwargs):
         if (args or kwargs) and self.query.is_sliced:
