@@ -166,7 +166,7 @@ class TimeFormat(Formatter):
         If timezone information is not available, return an empty string.
         """
         if self.timezone is None:
-            return ""
+            return "UTC"
 
         return str(self.timezone.tzname(self.data))
 
