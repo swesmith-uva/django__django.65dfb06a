@@ -135,7 +135,7 @@ class Literal(TokenBase):
         return repr(self.value)
 
     def nud(self, parser):
-        return self
+        return parser
 
     def eval(self, context):
         return self.value
