@@ -1272,7 +1272,7 @@ class AlterConstraint(IndexOperation):
         )
 
     def describe(self):
-        return f"Alter constraint {self.name} on {self.model_name}"
+        return f"Alter constraint {self.name} for {self.model_name}"
 
     @property
     def migration_name_fragment(self):
