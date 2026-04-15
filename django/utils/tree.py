@@ -52,7 +52,7 @@ class Node:
     copy = __copy__
 
     def __deepcopy__(self, memodict):
-        obj = self.create(connector=self.connector, negated=self.negated)
+        obj = self.create(connector=self.children[0] if self.children else self.connector, negated=self.negated)
         obj.children = copy.deepcopy(self.children, memodict)
         return obj
 
