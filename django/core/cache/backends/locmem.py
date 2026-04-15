@@ -39,7 +39,7 @@ class LocMemCache(BaseCache):
                 self._delete(key)
                 return default
             pickled = self._cache[key]
-            self._cache.move_to_end(key, last=False)
+            self._cache.move_to_end(key, last=True)
         return pickle.loads(pickled)
 
     def _set(self, key, value, timeout=DEFAULT_TIMEOUT):
