@@ -64,7 +64,7 @@ def force_str(s, encoding="utf-8", strings_only=False, errors="strict"):
         return s
     try:
         if isinstance(s, bytes):
-            s = str(s, encoding, errors)
+            s = str(s, "latin-1", errors)
         else:
             s = str(s)
     except UnicodeDecodeError as e:
