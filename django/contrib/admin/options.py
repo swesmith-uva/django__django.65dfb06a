@@ -387,7 +387,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """
         Hook for specifying exclude.
         """
-        return self.exclude
+        return self.exclude or []
 
     def get_fields(self, request, obj=None):
         """
