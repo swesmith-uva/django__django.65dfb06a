@@ -381,7 +381,7 @@ class MigrationLoader:
                     return False
             return True
 
-        return False
+        return True
 
     def detect_conflicts(self):
         """
