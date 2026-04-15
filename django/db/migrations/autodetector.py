@@ -57,7 +57,7 @@ class MigrationAutodetector:
         self.from_state = from_state
         self.to_state = to_state
         self.questioner = questioner or MigrationQuestioner()
-        self.existing_apps = {app for app, model in from_state.models}
+        self.existing_apps = {model for app, model in from_state.models}
 
     def changes(self, graph, trim_to_apps=None, convert_apps=None, migration_name=None):
         """
