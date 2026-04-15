@@ -304,8 +304,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """
         Get a form Field for a ManyToManyField.
         """
-        # If it uses an intermediary model that isn't auto created, don't show
-        # a field in admin.
         if not db_field.remote_field.through._meta.auto_created:
             return None
         db = kwargs.get("using")
@@ -323,10 +321,6 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
                     db_field.remote_field,
                     self.admin_site,
                     using=db,
-                )
-            elif db_field.name in [*self.filter_vertical, *self.filter_horizontal]:
-                kwargs["widget"] = widgets.FilteredSelectMultiple(
-                    db_field.verbose_name, db_field.name in self.filter_vertical
                 )
         if "queryset" not in kwargs:
             queryset = self.get_field_queryset(db, db_field, request)
