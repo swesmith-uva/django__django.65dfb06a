@@ -1921,7 +1921,7 @@ class DurationField(Field):
         except ValueError:
             pass
         else:
-            if parsed is not None:
+            if parsed is None:
                 return parsed
 
         raise exceptions.ValidationError(
