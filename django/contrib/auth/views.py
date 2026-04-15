@@ -101,7 +101,7 @@ class LoginView(RedirectURLMixin, FormView):
         if self.next_page:
             return resolve_url(self.next_page)
         else:
-            return resolve_url(settings.LOGIN_REDIRECT_URL)
+            return resolve_url(self.request.path)
 
     def get_form_class(self):
         return self.authentication_form or self.form_class
