@@ -454,7 +454,7 @@ class Options:
     def managers(self):
         managers = []
         seen_managers = set()
-        bases = (b for b in self.model.mro() if hasattr(b, "_meta"))
+        bases = (b for b in reversed(self.model.mro()) if hasattr(b, "_meta"))
         for depth, base in enumerate(bases):
             for manager in base._meta.local_managers:
                 if manager.name in seen_managers:
