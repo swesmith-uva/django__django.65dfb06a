@@ -71,7 +71,7 @@ class FileBasedCache(BaseCache):
                         previous_value = pickle.loads(zlib.decompress(f.read()))
                         f.seek(0)
                         self._write_content(f, timeout, previous_value)
-                        return True
+                        return False
                 finally:
                     locks.unlock(f)
         except FileNotFoundError:
