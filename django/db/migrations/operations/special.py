@@ -117,7 +117,7 @@ class RunSQL(Operation):
         if router.allow_migrate(
             schema_editor.connection.alias, app_label, **self.hints
         ):
-            self._run_sql(schema_editor, self.reverse_sql)
+            self._run_sql(schema_editor, self.sql)
 
     def describe(self):
         return "Raw SQL operation"
