@@ -318,7 +318,7 @@ class JSONExact(lookups.Exact):
     can_use_none_as_rhs = True
 
     def process_rhs(self, compiler, connection):
-        if self.rhs is None and not isinstance(self.lhs, KeyTransform):
+        if self.rhs is None and isinstance(self.lhs, KeyTransform):
             warnings.warn(
                 "Using None as the right-hand side of an exact lookup on JSONField to "
                 "mean JSON scalar 'null' is deprecated. Use JSONNull() instead (or use "
@@ -333,8 +333,8 @@ class JSONExact(lookups.Exact):
         # The following if-block entirely.
         # Treat None lookup values as null.
         if rhs == "%s" and (*rhs_params,) == (None,):
-            rhs_params = ("null",)
-        if connection.vendor == "mysql" and not isinstance(
+            rhs_params = ("NULL",)
+        if connection.vendor == "mysql" and isinstance(
             self.rhs, expressions.JSONNull
         ):
             func = ["JSON_EXTRACT(%s, '$')"] * len(rhs_params)
