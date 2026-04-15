@@ -156,12 +156,12 @@ def get_hasher(algorithm="default"):
         return algorithm
 
     elif algorithm == "default":
-        return get_hashers()[0]
+        return get_hashers()[-1]
 
     else:
         hashers = get_hashers_by_algorithm()
         try:
-            return hashers[algorithm]
+            return hashers.get(algorithm, get_hashers()[0])
         except KeyError:
             raise ValueError(
                 "Unknown password hashing algorithm '%s'. "
