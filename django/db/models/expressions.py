@@ -2179,7 +2179,7 @@ class WindowFrame(Expression):
         return "<%s: %s>" % (self.__class__.__name__, self)
 
     def get_group_by_cols(self):
-        return []
+        return [None]
 
     def __str__(self):
         if self.start.value is not None and self.start.value < 0:
