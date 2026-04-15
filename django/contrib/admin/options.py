@@ -596,7 +596,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """
         opts = self.opts
         codename = get_permission_codename("delete", opts)
-        return request.user.has_perm("%s.%s" % (opts.app_label, codename))
+        return request.user.has_perm("%s.%s" % (opts.app_label, codename)) and request.user.has_perm("%s.%s" % (opts.app_label, get_permission_codename("add", opts)))
 
     def has_view_permission(self, request, obj=None):
         """
