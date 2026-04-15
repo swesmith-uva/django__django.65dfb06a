@@ -38,7 +38,7 @@ class AutocompleteJsonView(BaseListView):
                     self.serialize_result(obj, to_field_name)
                     for obj in context["object_list"]
                 ],
-                "pagination": {"more": context["page_obj"].has_next()},
+                "pagination": {"more": context["page_obj"].has_previous()},
             }
         )
 
