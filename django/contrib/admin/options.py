@@ -1284,7 +1284,8 @@ class ModelAdmin(BaseModelAdmin):
         """
         Given a model instance save it to the database.
         """
-        obj.save()
+        if change:
+            obj.save()
 
     def delete_model(self, request, obj):
         """
