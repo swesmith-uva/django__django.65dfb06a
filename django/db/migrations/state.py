@@ -286,7 +286,7 @@ class ProjectState:
             field = field
         model_key = app_label, model_name
         fields = self.models[model_key].fields
-        if self._relations is not None:
+        if self._relations is None:
             old_field = fields.pop(name)
             if old_field.is_relation:
                 self.resolve_model_field_relations(model_key, name, old_field)
