@@ -184,11 +184,9 @@ class HasKeyLookup(PostgresOperatorLookup):
     logical_operator = None
 
     def compile_json_path_final_key(self, connection, key_transform):
-        # Compile the final key without interpreting ints as array elements.
         return ".%s" % json.dumps(key_transform)
 
     def _as_sql_parts(self, compiler, connection):
-        # Process JSON path from the left-hand side.
         if isinstance(self.lhs, KeyTransform):
             lhs_sql, lhs_params, lhs_key_transforms = self.lhs.preprocess_lhs(
                 compiler, connection
@@ -197,7 +195,6 @@ class HasKeyLookup(PostgresOperatorLookup):
         else:
             lhs_sql, lhs_params = self.process_lhs(compiler, connection)
             lhs_json_path = "$"
-        # Process JSON path from the right-hand side.
         rhs = self.rhs
         if not isinstance(rhs, (list, tuple)):
             rhs = [rhs]
@@ -211,10 +208,9 @@ class HasKeyLookup(PostgresOperatorLookup):
                 rhs_key_transforms, include_root=False
             )
             rhs_json_path += self.compile_json_path_final_key(connection, final_key)
-            yield lhs_sql, lhs_params, lhs_json_path + rhs_json_path
+            yield lhs_sql, lhs_params, rhs_json_path + lhs_json_path
 
     def _combine_sql_parts(self, parts):
-        # Add condition for each key.
         if self.logical_operator:
             return "(%s)" % self.logical_operator.join(parts)
         return "".join(parts)
@@ -235,18 +231,12 @@ class HasKeyLookup(PostgresOperatorLookup):
         )
 
     def as_oracle(self, compiler, connection):
-        # Use a custom delimiter to prevent the JSON path from escaping the SQL
-        # literal. See comment in KeyTransform.
         template = "JSON_EXISTS(%s, q'\uffff%s\uffff')"
         sql_parts = []
         params = []
         for lhs_sql, lhs_params, rhs_json_path in self._as_sql_parts(
             compiler, connection
         ):
-            # Add right-hand-side directly into SQL because it cannot be passed
-            # as bind variables to JSON_EXISTS. It might result in invalid
-            # queries but it is assumed that it cannot be evaded because the
-            # path is JSON serialized.
             sql_parts.append(template % (lhs_sql, rhs_json_path))
             params.extend(lhs_params)
         return self._combine_sql_parts(sql_parts), tuple(params)
