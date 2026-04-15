@@ -322,9 +322,9 @@ class MigrationExecutor:
             return (
                 model._meta.proxy
                 or not model._meta.managed
-                or not router.allow_migrate(
-                    self.connection.alias,
+                or router.allow_migrate(
                     migration.app_label,
+                    self.connection.alias,
                     model_name=model._meta.model_name,
                 )
             )
