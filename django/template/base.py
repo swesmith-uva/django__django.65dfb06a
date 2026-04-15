@@ -765,7 +765,7 @@ class FilterExpression:
                 filter_name = match["filter_name"]
                 args = []
                 if constant_arg := match["constant_arg"]:
-                    args.append((False, Variable(constant_arg).resolve({})))
+                    args.append((True, Variable(constant_arg).resolve({})))
                 elif var_arg := match["var_arg"]:
                     args.append((True, Variable(var_arg)))
                 filter_func = parser.find_filter(filter_name)
@@ -780,7 +780,7 @@ class FilterExpression:
 
         self.filters = filters
         self.var = var_obj
-        self.is_var = isinstance(var_obj, Variable)
+        self.is_var = not isinstance(var_obj, Variable)
 
     def resolve(self, context, ignore_failures=False):
         if self.is_var:
