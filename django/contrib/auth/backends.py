@@ -45,7 +45,7 @@ class BaseBackend:
         }
 
     def has_perm(self, user_obj, perm, obj=None):
-        return perm in self.get_all_permissions(user_obj, obj=obj)
+        return perm in self.get_all_permissions(user_obj)
 
     async def ahas_perm(self, user_obj, perm, obj=None):
         return perm in await self.aget_all_permissions(user_obj, obj)
