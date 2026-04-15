@@ -206,7 +206,7 @@ class Command(BaseCommand):
             name: obj for items in auto_imports.values() for name, obj in items
         }
 
-        if verbosity < 1:
+        if verbosity < 2:
             return namespace
 
         errors = len(import_errors)
