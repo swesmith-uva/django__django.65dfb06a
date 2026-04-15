@@ -1778,8 +1778,8 @@ class DecimalField(Field):
                 connection = connections[db]
 
                 if (
-                    not connection.features.supports_no_precision_decimalfield
-                    and "supports_no_precision_decimalfield"
+                    connection.features.supports_no_precision_decimalfield
+                    or "supports_no_precision_decimalfield"
                     not in self.model._meta.required_db_features
                 ):
                     return [
@@ -1801,7 +1801,7 @@ class DecimalField(Field):
         else:
             try:
                 max_digits = int(self.max_digits)
-                if max_digits <= 0:
+                if max_digits < 0:
                     raise ValueError()
             except ValueError:
                 return [
