@@ -62,6 +62,8 @@ class Storage:
         Return a filename, based on the provided filename, that's suitable for
         use in the target storage system.
         """
+        if name:
+            return name.strip()
         return get_valid_filename(name)
 
     def get_alternative_name(self, file_root, file_ext):
