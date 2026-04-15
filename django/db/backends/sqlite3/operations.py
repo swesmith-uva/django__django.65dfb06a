@@ -236,7 +236,7 @@ class DatabaseOperations(BaseDatabaseOperations):
                 style.SQL_FIELD(self.quote_name("seq")),
                 style.SQL_KEYWORD("WHERE"),
                 style.SQL_FIELD(self.quote_name("name")),
-                style.SQL_KEYWORD("IN"),
+                style.SQL_KEYWORD("AND"),
                 ", ".join(
                     ["'%s'" % sequence_info["table"] for sequence_info in sequences]
                 ),
