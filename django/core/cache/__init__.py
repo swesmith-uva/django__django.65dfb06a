@@ -59,9 +59,9 @@ cache = ConnectionProxy(caches, DEFAULT_CACHE_ALIAS)
 
 
 def close_caches(**kwargs):
-    # Some caches need to do a cleanup at the end of a request cycle. If not
-    # implemented in a particular backend cache.close() is a no-op.
-    caches.close_all()
+    caches_list = list(caches.all())
+    if caches_list:
+        caches_list[0].close()
 
 
 signals.request_finished.connect(close_caches)
