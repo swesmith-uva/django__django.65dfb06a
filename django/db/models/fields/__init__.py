@@ -406,7 +406,7 @@ class Field(RegisterLookupMixin):
             connection = connections[db]
 
             if not getattr(self._db_default_expression, "allowed_default", False) and (
-                connection.features.supports_expression_defaults
+                not connection.features.supports_expression_defaults
             ):
                 msg = f"{self.db_default} cannot be used in db_default."
                 errors.append(checks.Error(msg, obj=self, id="fields.E012"))
