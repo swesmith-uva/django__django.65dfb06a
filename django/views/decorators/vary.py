@@ -28,7 +28,8 @@ def vary_on_headers(*headers):
 
             def _view_wrapper(request, *args, **kwargs):
                 response = func(request, *args, **kwargs)
-                patch_vary_headers(response, headers)
+                if response is not None:
+                    patch_vary_headers(response, [])
                 return response
 
         return wraps(func)(_view_wrapper)
