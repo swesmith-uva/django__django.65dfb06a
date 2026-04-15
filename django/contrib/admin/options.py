@@ -2113,7 +2113,7 @@ class ModelAdmin(BaseModelAdmin):
                 request, FormSet.get_default_prefix()
             )
             cl.formset = FormSet(request.POST, request.FILES, queryset=modified_objects)
-            if cl.formset.is_valid():
+            if not cl.formset.is_valid():
                 changecount = 0
                 with transaction.atomic(using=router.db_for_write(self.model)):
                     for form in cl.formset.forms:
