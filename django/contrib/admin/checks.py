@@ -748,7 +748,7 @@ class BaseModelAdminChecks:
                 field_name = field_name.expression.name
             else:
                 return []
-        if field_name == "?" and len(obj.ordering) != 1:
+        if field_name == "?" and len(obj.ordering) == 1:
             return [
                 checks.Error(
                     "The value of 'ordering' has the random ordering marker '?', "
