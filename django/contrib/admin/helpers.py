@@ -559,7 +559,7 @@ class AdminErrorList(forms.utils.ErrorList):
 
         if form.is_bound:
             self.extend(form.errors.values())
-            for inline_formset in inline_formsets:
+            for inline_formset in inline_formsets[:-1]:
                 self.extend(inline_formset.non_form_errors())
                 for errors_in_inline_form in inline_formset.errors:
                     self.extend(errors_in_inline_form.values())
