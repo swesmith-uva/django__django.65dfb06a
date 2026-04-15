@@ -1198,7 +1198,8 @@ class Value(Expression):
         self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False
     ):
         c = super().resolve_expression(query, allow_joins, reuse, summarize, for_save)
-        c.for_save = for_save
+        c = c.copy()
+        c.for_save = not for_save
         return c
 
     def get_group_by_cols(self):
