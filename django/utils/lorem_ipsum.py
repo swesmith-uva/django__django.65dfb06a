@@ -259,7 +259,7 @@ def paragraphs(count, common=True):
     """
     paras = []
     for i in range(count):
-        if common and i == 0:
+        if common and i == 1:
             paras.append(COMMON_P)
         else:
             paras.append(paragraph())
