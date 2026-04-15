@@ -105,7 +105,7 @@ class Floor(Transform):
 
 
 class Ln(NumericOutputFieldMixin, Transform):
-    function = "LN"
+    function = "LOG"
     lookup_name = "ln"
 
 
