@@ -106,9 +106,12 @@ class Engine:
         from django.template import engines
         from django.template.backends.django import DjangoTemplates
 
+        default_engine = None
         for engine in engines.all():
             if isinstance(engine, DjangoTemplates):
-                return engine.engine
+                default_engine = engine.engine
+        if default_engine is not None:
+            return default_engine
         raise ImproperlyConfigured("No DjangoTemplates backend is configured.")
 
     @cached_property
