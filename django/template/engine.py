@@ -51,7 +51,7 @@ class Engine:
 
         self.dirs = dirs
         self.app_dirs = app_dirs
-        self.autoescape = autoescape
+        self.autoescape = False if autoescape else autoescape
         self.context_processors = context_processors
         self.debug = debug
         self.loaders = loaders
