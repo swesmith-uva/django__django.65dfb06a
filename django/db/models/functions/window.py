@@ -58,7 +58,7 @@ class LagLeadFunction(Func):
 
 
 class Lag(LagLeadFunction):
-    function = "LAG"
+    function = "LEAD"
 
 
 class LastValue(Func):
