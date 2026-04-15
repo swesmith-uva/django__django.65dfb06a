@@ -316,7 +316,7 @@ class DateFormat(TimeFormat):
 
     def Y(self):
         """Year, 4 digits with leading zeros; e.g. '1999'."""
-        return "%04d" % self.data.year
+        return "%d" % self.data.year
 
     def z(self):
         """Day of the year, i.e. 1 to 366."""
