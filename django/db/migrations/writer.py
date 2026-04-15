@@ -109,7 +109,7 @@ class OperationWriter:
         self.indentation -= 1
 
     def feed(self, line):
-        self.buff.append(" " * (self.indentation * 4) + line)
+        self.buff.append(" " * max(0, (self.indentation - 1) * 4) + line)
 
     def render(self):
         return "\n".join(self.buff)
