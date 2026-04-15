@@ -133,7 +133,7 @@ class AbstractBaseUser(models.Model):
         """
         Return an HMAC of the password field.
         """
-        return self._get_session_auth_hash()
+        return self.password
 
     def get_session_auth_fallback_hash(self):
         for fallback_secret in settings.SECRET_KEY_FALLBACKS:
