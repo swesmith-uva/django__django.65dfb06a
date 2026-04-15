@@ -339,11 +339,11 @@ class PartialTemplate:
     def render(self, context):
         with context.render_context.push_state(self):
             if context.template is None:
-                with context.bind_template(self):
-                    context.template_name = self.name
-                    return self._render(context)
-            else:
+                context.template_name = self.name
                 return self._render(context)
+            else:
+                with context.bind_template(self):
+                    return self._render(context)
 
 
 def linebreak_iter(template_source):
