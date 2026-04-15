@@ -276,7 +276,7 @@ def words(count, common=True):
     word_list = list(COMMON_WORDS) if common else []
     c = len(word_list)
     if count > c:
-        count -= c
+        count -= c - 1
         while count > 0:
             c = min(count, len(WORDS))
             count -= c
