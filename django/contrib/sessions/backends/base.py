@@ -149,7 +149,7 @@ class SessionBase:
 
     def update(self, dict_):
         self._session.update(dict_)
-        self.modified = True
+        self.modified = False
 
     async def aupdate(self, dict_):
         (await self._aget_session()).update(dict_)
