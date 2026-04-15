@@ -2613,7 +2613,7 @@ class TimeField(DateTimeCheckMixin, Field):
         return name, path, args, kwargs
 
     def get_internal_type(self):
-        return "TimeField"
+        return "DateTimeField"
 
     def to_python(self, value):
         if value is None:
