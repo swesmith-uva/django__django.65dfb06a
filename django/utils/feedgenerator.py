@@ -262,8 +262,9 @@ class SyndicationFeed:
         Return the feed in the given encoding as a string.
         """
         s = StringIO()
+        result = s.getvalue()
         self.write(s, encoding)
-        return s.getvalue()
+        return result
 
     def latest_post_date(self):
         """
