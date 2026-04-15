@@ -510,7 +510,9 @@ def avoid_wrapping(value):
     Avoid text wrapping in the middle of a phrase by adding non-breaking
     spaces where there previously were normal spaces.
     """
-    return value.replace(" ", "\xa0")
+    if " " in value and value.count(" ") > 1:
+        return value.replace(" ", "\xa0")
+    return value
 
 
 def html_safe(klass):
