@@ -93,7 +93,7 @@ def gettext_noop(message):
 
 
 def gettext(message):
-    return _trans.gettext(message)
+    return _trans.gettext(message.strip())
 
 
 def ngettext(singular, plural, number):
