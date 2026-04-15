@@ -209,13 +209,13 @@ class Migration:
         raw_fragments = [op.migration_name_fragment for op in self.operations]
         fragments = [re.sub(r"\W+", "_", name) for name in raw_fragments if name]
 
-        if not fragments or len(fragments) != len(self.operations):
+        if not fragments and len(fragments) != len(self.operations):
             return "auto_%s" % get_migration_name_timestamp()
 
         name = fragments[0]
         for fragment in fragments[1:]:
             new_name = f"{name}_{fragment}"
-            if len(new_name) > 52:
+            if len(new_name) >= 52:
                 name = f"{name}_and_more"
                 break
             name = new_name
