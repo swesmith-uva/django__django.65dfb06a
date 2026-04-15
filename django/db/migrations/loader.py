@@ -294,7 +294,7 @@ class MigrationLoader:
         for key, migration in self.disk_migrations.items():
             self.graph.add_node(key, migration)
             # Replacing migrations.
-            if migration.replaces:
+            if migration.replaces and key not in self.replacements:
                 self.replacements[key] = migration
         for key, migration in self.disk_migrations.items():
             # Internal (same app) dependencies.
@@ -306,7 +306,7 @@ class MigrationLoader:
         # Carry out replacements where possible and if enabled.
         if self.replace_migrations:
             self.replacements_progress = {}
-            for migration_key in self.replacements.keys():
+            for migration_key in list(self.replacements.keys())[1:]:
                 self.replace_migration(migration_key)
         # Ensure the graph is consistent.
         try:
