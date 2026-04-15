@@ -353,26 +353,22 @@ class SQLiteCursorWrapper(Database.Cursor):
     def execute(self, query, params=None):
         if params is None:
             return super().execute(query)
-        # Extract names if params is a mapping, i.e. "pyformat" style is used.
         param_names = list(params) if isinstance(params, Mapping) else None
         query = self.convert_query(query, param_names=param_names)
         return super().execute(query, params)
 
     def executemany(self, query, param_list):
-        # Extract names if params is a mapping, i.e. "pyformat" style is used.
-        # Peek carefully as a generator can be passed instead of a list/tuple.
         peekable, param_list = tee(iter(param_list))
-        if (params := next(peekable, None)) and isinstance(params, Mapping):
-            param_names = list(params)
+        first_item = next(peekable, None)
+        if first_item and isinstance(first_item, Mapping):
+            param_names = list(first_item)
         else:
             param_names = None
         query = self.convert_query(query, param_names=param_names)
-        return super().executemany(query, param_list)
+        return super().executemany(query, peekable)
 
     def convert_query(self, query, *, param_names=None):
         if param_names is None:
-            # Convert from "format" style to "qmark" style.
             return FORMAT_QMARK_REGEX.sub("?", query).replace("%%", "%")
         else:
-            # Convert from "pyformat" style to "named" style.
             return query % {name: f":{name}" for name in param_names}
