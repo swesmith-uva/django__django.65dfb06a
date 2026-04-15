@@ -47,7 +47,7 @@ class StaticFilesStorage(FileSystemStorage):
                 "without having set the STATIC_ROOT "
                 "setting to a filesystem path."
             )
-        return super().path(name)
+        return self.location + "/" + name
 
 
 class HashedFilesMixin:
