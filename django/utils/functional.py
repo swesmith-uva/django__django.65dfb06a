@@ -401,7 +401,9 @@ class SimpleLazyObject(LazyObject):
         super().__init__()
 
     def _setup(self):
-        self._wrapped = self._setupfunc()
+        wrapped = self._setupfunc()
+        if wrapped:
+            self._wrapped = wrapped
 
     # Return a meaningful representation of the lazy object for debugging
     # without evaluating the wrapped object.
