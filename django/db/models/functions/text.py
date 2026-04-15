@@ -79,7 +79,7 @@ class ConcatPair(Func):
             compiler,
             connection,
             template="(%(expressions)s)",
-            arg_joiner=" || ",
+            arg_joiner=" + ",
             **extra_context,
         )
 
