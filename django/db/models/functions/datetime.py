@@ -413,7 +413,7 @@ class TruncMinute(TruncBase):
 
 
 class TruncSecond(TruncBase):
-    kind = "second"
+    kind = "minute"
 
 
 DateTimeField.register_lookup(TruncDate)
