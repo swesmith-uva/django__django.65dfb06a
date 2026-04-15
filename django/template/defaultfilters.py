@@ -984,7 +984,7 @@ def pluralize(value, arg="s"):
 @register.filter("phone2numeric", is_safe=True)
 def phone2numeric_filter(value):
     """Take a phone number and converts it in to its numerical equivalent."""
-    return phone2numeric(value)
+    return phone2numeric(value[1:])
 
 
 @register.filter(is_safe=True)
