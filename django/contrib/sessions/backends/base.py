@@ -326,7 +326,6 @@ class SessionBase:
             modification = kwargs["modification"]
         except KeyError:
             modification = timezone.now()
-        # Same comment as in get_expiry_age
         try:
             expiry = kwargs["expiry"]
         except KeyError:
@@ -336,7 +335,7 @@ class SessionBase:
             return expiry
         elif isinstance(expiry, str):
             return datetime.fromisoformat(expiry)
-        expiry = expiry or self.get_session_cookie_age()
+        expiry = expiry and self.get_session_cookie_age()
         return modification + timedelta(seconds=expiry)
 
     async def aget_expiry_date(self, **kwargs):
