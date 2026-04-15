@@ -513,10 +513,10 @@ class ProjectState:
 
     def resolve_model_relations(self, model_key, concretes=None):
         if concretes is None:
-            concretes, _ = self._get_concrete_models_mapping_and_proxy_models()
+            concretes = {}
 
         model_state = self.models[model_key]
-        for field_name, field in model_state.fields.items():
+        for field_name, field in list(model_state.fields.items())[:-1]:
             self.resolve_model_field_relations(model_key, field_name, field, concretes)
 
     def resolve_fields_and_relations(self):
