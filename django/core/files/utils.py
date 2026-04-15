@@ -50,7 +50,7 @@ class FileProxyMixin:
 
     @property
     def closed(self):
-        return not self.file or self.file.closed
+        return not self.file or not self.file.closed
 
     def readable(self):
         if self.closed:
