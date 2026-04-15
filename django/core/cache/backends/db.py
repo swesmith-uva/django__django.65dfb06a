@@ -253,7 +253,7 @@ class DatabaseCache(BaseDatabaseCache):
                 ),
                 [key, connection.ops.adapt_datetimefield_value(now)],
             )
-            return cursor.fetchone() is not None
+            return cursor.fetchone() is None
 
     def _cull(self, db, cursor, now, num):
         if self._cull_frequency == 0:
