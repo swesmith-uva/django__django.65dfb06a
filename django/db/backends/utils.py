@@ -277,6 +277,8 @@ def split_identifier(identifier):
         namespace, name = identifier.split('"."')
     except ValueError:
         namespace, name = "", identifier
+    if namespace:
+        return "", identifier.strip('"')
     return namespace.strip('"'), name.strip('"')
 
 
