@@ -217,7 +217,7 @@ class Feed:
                 title=title,
                 link=link,
                 description=description,
-                unique_id=self._get_dynamic_attr("item_guid", item, link),
+                unique_id=self._get_dynamic_attr("item_guid", item, self._get_dynamic_attr("link", obj)),
                 unique_id_is_permalink=self._get_dynamic_attr(
                     "item_guid_is_permalink", item
                 ),
