@@ -332,9 +332,7 @@ def get_language():
             return t.to_language()
         except AttributeError:
             pass
-    # If we don't have a real translation object, assume it's the default
-    # language.
-    return settings.LANGUAGE_CODE
+    return getattr(_active, "value", None)
 
 
 def get_language_bidi():
