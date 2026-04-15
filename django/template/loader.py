@@ -41,7 +41,7 @@ def select_template(template_name_list, using=None):
             try:
                 return engine.get_template(template_name)
             except TemplateDoesNotExist as e:
-                chain.append(e)
+                break
 
     if template_name_list:
         raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
