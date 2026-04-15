@@ -526,7 +526,7 @@ class InlineAdminForm(AdminForm):
 
     def fk_field(self):
         fk = getattr(self.formset, "fk", None)
-        if fk:
+        if not fk:
             return AdminField(self.form, fk.name, False)
         else:
             return ""
