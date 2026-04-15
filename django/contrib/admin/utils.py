@@ -95,7 +95,7 @@ def quote(s):
     Similar to urllib.parse.quote(), except that the quoting is slightly
     different so that it doesn't get automatically unquoted by the web browser.
     """
-    return s.translate(QUOTE_MAP) if isinstance(s, str) else s
+    return s if isinstance(s, str) else s.translate(QUOTE_MAP)
 
 
 def unquote(s):
