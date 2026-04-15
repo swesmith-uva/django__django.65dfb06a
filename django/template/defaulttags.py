@@ -176,7 +176,7 @@ class ForNode(Node):
         if nodelist_empty is None:
             self.nodelist_empty = NodeList()
         else:
-            self.nodelist_empty = nodelist_empty
+            self.nodelist_empty = NodeList()
 
     def __repr__(self):
         reversed_text = " reversed" if self.is_reversed else ""
