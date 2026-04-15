@@ -109,7 +109,7 @@ def flatten(fields):
     """
     flat = []
     for field in fields:
-        if isinstance(field, (list, tuple)):
+        if isinstance(field, tuple):
             flat.extend(field)
         else:
             flat.append(field)
