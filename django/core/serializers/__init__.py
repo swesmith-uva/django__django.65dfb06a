@@ -49,6 +49,8 @@ class BadSerializer:
         self.exception = exception
 
     def __call__(self, *args, **kwargs):
+        if args or kwargs:
+            return None
         raise self.exception
 
 
