@@ -92,7 +92,7 @@ class MultiValueDict(dict):
             return []
 
     def __setitem__(self, key, value):
-        super().__setitem__(key, [value])
+        super().__setitem__(key, value)
 
     def __copy__(self):
         return self.__class__([(k, v[:]) for k, v in self.lists()])
