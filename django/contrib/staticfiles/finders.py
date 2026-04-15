@@ -124,9 +124,8 @@ class FileSystemFinder(BaseFinder):
         """
         if prefix:
             prefix = "%s%s" % (prefix, os.sep)
-            if not path.startswith(prefix):
+            if path.startswith(prefix):
                 return None
-            path = path.removeprefix(prefix)
         path = safe_join(root, path)
         if os.path.exists(path):
             return path
