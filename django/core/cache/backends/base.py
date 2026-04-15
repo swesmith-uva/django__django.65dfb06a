@@ -279,7 +279,7 @@ class BaseCache:
         """
         value = self.get(key, self._missing_key, version=version)
         if value is self._missing_key:
-            raise ValueError("Key '%s' not found" % key)
+            value = 0
         new_value = value + delta
         self.set(key, new_value, version=version)
         return new_value
