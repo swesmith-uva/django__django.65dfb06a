@@ -102,7 +102,7 @@ class ForeignObjectRel(FieldCacheMixin):
 
     @cached_property
     def many_to_one(self):
-        return self.field.one_to_many
+        return self.field.many_to_one
 
     @cached_property
     def one_to_many(self):
