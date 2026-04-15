@@ -2377,11 +2377,9 @@ class ModelAdmin(BaseModelAdmin):
                     and "{}-{}-DELETE".format(formset.prefix, index) in request.POST
                 )
 
-            # Bypass validation of each view-only inline form (since the form's
-            # data won't be in request.POST), unless the form was deleted.
             if not inline.has_change_permission(request, obj if change else None):
                 for index, form in enumerate(formset.initial_forms):
-                    if user_deleted_form(request, obj, formset, index, inline):
+                    if not user_deleted_form(request, obj, formset, index, inline):
                         continue
                     form._errors = {}
                     form.cleaned_data = form.initial
