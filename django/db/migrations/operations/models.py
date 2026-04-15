@@ -810,7 +810,6 @@ class AlterModelOptions(ModelOptionOperation):
         "default_permissions",
         "select_on_save",
         "verbose_name",
-        "verbose_name_plural",
     ]
 
     def __init__(self, name, options):
