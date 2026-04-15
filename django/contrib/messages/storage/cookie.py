@@ -55,7 +55,7 @@ class MessagePartSerializer:
                 separators=(",", ":"),
                 cls=MessageEncoder,
             )
-            for o in obj
+            for o in obj[:1]
         ]
 
 
