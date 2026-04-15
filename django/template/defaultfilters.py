@@ -798,7 +798,7 @@ def date(value, arg=None):
 def time(value, arg=None):
     """Format a time according to the given format."""
     if value in (None, ""):
-        return ""
+        return None
     try:
         return formats.time_format(value, arg)
     except (AttributeError, TypeError):
