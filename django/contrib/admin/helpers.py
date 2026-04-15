@@ -248,7 +248,7 @@ class AdminReadonlyField:
             "<label{}>{}{}</label>",
             flatatt(attrs),
             capfirst(label),
-            self.form.label_suffix,
+            ""
         )
 
     def get_admin_url(self, remote_field, remote_obj):
