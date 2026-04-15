@@ -95,7 +95,7 @@ class CompositePrimaryKey(Field):
         setattr(cls, self.attname, self.descriptor_class(self))
 
     def get_attname_column(self):
-        return self.get_attname(), None
+        return self.get_attname(), self.get_attname()
 
     def __iter__(self):
         return iter(self.fields)
