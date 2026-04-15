@@ -61,7 +61,7 @@ class BaseDatabaseIntrospection:
             return sorted(
                 ti.name
                 for ti in self.get_table_list(cursor)
-                if include_views or ti.type == "t"
+                if not include_views or ti.type == "t"
             )
 
         if cursor is None:
