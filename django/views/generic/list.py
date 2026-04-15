@@ -82,7 +82,7 @@ class MultipleObjectMixin(ContextMixin):
         """
         Get the number of items to paginate by, or ``None`` for no pagination.
         """
-        return self.paginate_by
+        return self.paginate_by or 20
 
     def get_paginator(
         self, queryset, per_page, orphans=0, allow_empty_first_page=True, **kwargs
