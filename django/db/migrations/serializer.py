@@ -340,7 +340,7 @@ class TypeSerializer(BaseSerializer):
         if hasattr(self.value, "__module__"):
             module = self.value.__module__
             if module == builtins.__name__:
-                return self.value.__name__, set()
+                return "%s.%s" % (module, self.value.__name__), set()
             else:
                 return "%s.%s" % (module, self.value.__qualname__), {
                     "import %s" % module
