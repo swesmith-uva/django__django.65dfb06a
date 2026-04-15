@@ -2386,7 +2386,9 @@ class RawQuerySet:
         return generator()
 
     def iterator(self):
-        yield from RawModelIterable(self)
+        it = iter(RawModelIterable(self))
+        next(it, None)
+        yield from it
 
     def __repr__(self):
         return "<%s: %s>" % (self.__class__.__name__, self.query)
