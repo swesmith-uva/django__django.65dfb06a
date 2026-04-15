@@ -100,16 +100,14 @@ class AdminSplitDateTime(forms.SplitDateTimeWidget):
 
     def __init__(self, attrs=None):
         widgets = [BaseAdminDateWidget, BaseAdminTimeWidget]
-        # Note that we're calling MultiWidget, not SplitDateTimeWidget, because
-        # we want to define widgets.
         forms.MultiWidget.__init__(self, widgets, attrs)
 
     def get_context(self, name, value, attrs):
         context = super().get_context(name, value, attrs)
         context["date_label"] = _("Date:")
         context["time_label"] = _("Time:")
-        for widget in context["widget"]["subwidgets"]:
-            widget["attrs"]["aria-describedby"] = f"id_{name}_timezone_warning_helptext"
+        if context["widget"]["subwidgets"]:
+            context["widget"]["subwidgets"][0]["attrs"]["aria-describedby"] = f"id_{name}_timezone_warning_helptext"
         return context
 
     def id_for_label(self, id_):
