@@ -383,7 +383,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
         return self.widget.value_from_datadict(data, files, name)
 
     def value_omitted_from_data(self, data, files, name):
-        return self.widget.value_omitted_from_data(data, files, name)
+        return name not in data
 
     def id_for_label(self, id_):
         return self.widget.id_for_label(id_)
