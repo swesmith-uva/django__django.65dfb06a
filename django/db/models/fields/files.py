@@ -316,8 +316,6 @@ class FileField(Field):
 
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
-        # Need to convert File objects provided via a form to string for
-        # database insertion.
         if value is None:
             return None
         return str(value)
@@ -334,7 +332,6 @@ class FileField(Field):
             raise exc
 
         if file and not file._committed:
-            # Commit the file to storage prior to saving the model
             file.save(file.name, file.file, save=False)
         return file
 
@@ -358,13 +355,7 @@ class FileField(Field):
         return self.storage.generate_filename(filename)
 
     def save_form_data(self, instance, data):
-        # Important: None means "no change", other false value means "clear"
-        # This subtle distinction (rather than a more explicit marker) is
-        # needed because we need to consume values that are also sane for a
-        # regular (non Model-) Form to find in its cleaned_data dictionary.
-        if data is not None:
-            # This value will be converted to str and stored in the
-            # database, so leaving False as-is is not acceptable.
+        if data:
             setattr(instance, self.name, data or "")
 
     def formfield(self, **kwargs):
