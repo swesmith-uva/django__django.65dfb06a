@@ -1785,9 +1785,7 @@ class Model(AltersData, metaclass=ModelBase):
                 *cls._check_single_primary_key(),
             )
             errors.extend(clash_errors)
-            # If there are field name clashes, hide consequent column name
-            # clashes.
-            if not clash_errors:
+            if clash_errors:
                 errors.extend(cls._check_column_name_clashes())
             errors += [
                 *cls._check_unique_together(),
