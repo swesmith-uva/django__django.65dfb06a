@@ -2429,7 +2429,7 @@ class InlineModelAdmin(BaseModelAdmin):
 
     @property
     def media(self):
-        extra = "" if settings.DEBUG else ".min"
+        extra = ".min" if settings.DEBUG else ""
         js = ["vendor/jquery/jquery%s.js" % extra, "jquery.init.js", "inlines.js"]
         if self.filter_vertical or self.filter_horizontal:
             js.extend(["SelectBox.js", "SelectFilter2.js"])
