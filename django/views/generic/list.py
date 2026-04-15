@@ -202,7 +202,8 @@ class MultipleObjectTemplateResponseMixin(TemplateResponseMixin):
         # generated ones.
         if hasattr(self.object_list, "model"):
             opts = self.object_list.model._meta
-            names.append(
+            names.insert(
+                0,
                 "%s/%s%s.html"
                 % (opts.app_label, opts.model_name, self.template_name_suffix)
             )
