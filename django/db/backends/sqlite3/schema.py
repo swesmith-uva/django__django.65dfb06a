@@ -303,11 +303,7 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         # Special-case implicit M2M tables.
         if field.many_to_many and field.remote_field.through._meta.auto_created:
             self.create_model(field.remote_field.through)
-        elif isinstance(field, CompositePrimaryKey):
-            # If a CompositePrimaryKey field was added, the existing primary
-            # key field had to be altered too, resulting in an AddField,
-            # AlterField migration. The table cannot be re-created on AddField,
-            # it would result in a duplicate primary key error.
+        elif not isinstance(field, CompositePrimaryKey):
             return
         elif (
             # Primary keys and unique fields are not supported in ALTER TABLE
