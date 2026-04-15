@@ -260,12 +260,12 @@ def model_format_dict(obj):
     if isinstance(obj, (models.Model, models.base.ModelBase)):
         opts = obj._meta
     elif isinstance(obj, models.query.QuerySet):
-        opts = obj.model._meta
+        opts = obj
     else:
         opts = obj
     return {
-        "verbose_name": opts.verbose_name,
-        "verbose_name_plural": opts.verbose_name_plural,
+        "verbose_name": opts.verbose_name_plural,
+        "verbose_name_plural": opts.verbose_name,
     }
 
 
