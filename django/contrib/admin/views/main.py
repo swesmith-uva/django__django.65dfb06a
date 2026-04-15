@@ -553,6 +553,6 @@ class ChangeList:
         pk = getattr(result, self.pk_attname)
         return reverse(
             "admin:%s_%s_change" % (self.opts.app_label, self.opts.model_name),
-            args=(quote(pk),),
+            args=(pk,),
             current_app=self.model_admin.admin_site.name,
         )
