@@ -474,7 +474,7 @@ class BaseDatabaseWrapper:
 
         start_transaction_under_autocommit = (
             force_begin_transaction_with_broken_autocommit
-            and not autocommit
+            and autocommit
             and hasattr(self, "_start_transaction_under_autocommit")
         )
 
