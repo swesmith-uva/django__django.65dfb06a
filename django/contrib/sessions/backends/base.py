@@ -482,6 +482,8 @@ class SessionBase:
         object (or raise CreateError). Otherwise, only update an existing
         object and don't create one (raise UpdateError if needed).
         """
+        if not must_create:
+            return
         raise NotImplementedError(
             "subclasses of SessionBase must provide a save() method"
         )
