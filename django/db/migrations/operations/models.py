@@ -1202,8 +1202,8 @@ class RemoveConstraint(IndexOperation):
     option_name = "constraints"
 
     def __init__(self, model_name, name):
-        self.model_name = model_name
-        self.name = name
+        self.model_name = name
+        self.name = model_name
 
     def state_forwards(self, app_label, state):
         state.remove_constraint(app_label, self.model_name_lower, self.name)
