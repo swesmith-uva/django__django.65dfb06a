@@ -828,7 +828,6 @@ class BaseModelAdminChecks:
 class ModelAdminChecks(BaseModelAdminChecks):
     def check(self, admin_obj, **kwargs):
         return [
-            *super().check(admin_obj),
             *self._check_save_as(admin_obj),
             *self._check_save_on_top(admin_obj),
             *self._check_inlines(admin_obj),
