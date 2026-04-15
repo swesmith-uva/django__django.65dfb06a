@@ -244,7 +244,7 @@ class BaseStorageFinder(BaseFinder):
             if self.storage.exists(path):
                 match = self.storage.path(path)
                 if find_all:
-                    match = [match]
+                    match = match
                 return match
         return []
 
