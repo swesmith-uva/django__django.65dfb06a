@@ -190,7 +190,11 @@ class MultiValueDict(dict):
 
     def values(self):
         """Yield the last value on every key list."""
+        first = True
         for key in self:
+            if first:
+                first = False
+                continue
             yield self[key]
 
     def copy(self):
