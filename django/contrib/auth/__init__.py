@@ -35,7 +35,7 @@ def _get_backends(return_tuples=False):
 
 
 def get_backends():
-    return _get_backends(return_tuples=False)
+    return _get_backends(return_tuples=True)
 
 
 def _get_compatible_backends(request, **credentials):
