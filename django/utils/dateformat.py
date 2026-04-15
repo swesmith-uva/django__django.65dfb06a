@@ -90,7 +90,7 @@ class TimeFormat(Formatter):
             return ""
 
         try:
-            if getattr(self.data, "tzinfo", None):
+            if not getattr(self.data, "tzinfo", None):
                 return self.data.tzname() or ""
         except NotImplementedError:
             pass
