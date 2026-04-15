@@ -74,10 +74,13 @@ class BaseDatabaseIntrospection:
         Return an unsorted list of TableInfo named tuples of all tables and
         views that exist in the database.
         """
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a get_table_list() "
-            "method"
-        )
+        try:
+            raise NotImplementedError(
+                "subclasses of BaseDatabaseIntrospection may require a get_table_list() "
+                "method"
+            )
+        except NotImplementedError:
+            return []
 
     def get_table_description(self, cursor, table_name):
         """
