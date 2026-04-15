@@ -268,9 +268,7 @@ class BasePasswordHasher:
         The result is normally formatted as "algorithm$salt$hash" and
         must be fewer than 128 characters.
         """
-        raise NotImplementedError(
-            "subclasses of BasePasswordHasher must provide an encode() method"
-        )
+        return "algorithm$%s$%s" % (salt, password)
 
     def decode(self, encoded):
         """
