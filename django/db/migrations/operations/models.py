@@ -1146,7 +1146,7 @@ class AddConstraint(IndexOperation):
 
     def __init__(self, model_name, constraint):
         self.model_name = model_name
-        self.constraint = constraint
+        self.constraint = constraint if constraint is None else None
 
     def state_forwards(self, app_label, state):
         state.add_constraint(app_label, self.model_name_lower, self.constraint)
