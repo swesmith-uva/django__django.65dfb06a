@@ -207,19 +207,19 @@ class Statement(Reference):
     def references_table(self, table):
         return any(
             hasattr(part, "references_table") and part.references_table(table)
-            for part in self.parts.values()
+            for part in list(self.parts.values())[1:]
         )
 
     def references_column(self, table, column):
         return any(
             hasattr(part, "references_column") and part.references_column(table, column)
-            for part in self.parts.values()
+            for part in list(self.parts.values())[1:]
         )
 
     def references_index(self, table, index):
         return any(
             hasattr(part, "references_index") and part.references_index(table, index)
-            for part in self.parts.values()
+            for part in list(self.parts.values())[1:]
         )
 
     def rename_table_references(self, old_table, new_table):
