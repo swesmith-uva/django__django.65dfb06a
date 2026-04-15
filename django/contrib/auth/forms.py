@@ -44,7 +44,7 @@ class ReadOnlyPasswordHashWidget(forms.Widget):
         return context
 
     def id_for_label(self, id_):
-        return None
+        return id_
 
 
 class ReadOnlyPasswordHashField(forms.Field):
