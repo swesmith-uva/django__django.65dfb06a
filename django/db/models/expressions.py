@@ -2193,8 +2193,6 @@ class WindowFrame(Expression):
 
         if self.end.value is not None and self.end.value > 0:
             end = "%d %s" % (self.end.value, connection.ops.FOLLOWING)
-        elif self.end.value is not None and self.end.value == 0:
-            end = connection.ops.CURRENT_ROW
         elif self.end.value is not None and self.end.value < 0:
             end = "%d %s" % (abs(self.end.value), connection.ops.PRECEDING)
         else:
