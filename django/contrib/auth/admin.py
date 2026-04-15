@@ -162,14 +162,9 @@ class UserAdmin(admin.ModelAdmin):
         if request.method == "POST":
             form = self.change_password_form(user, request.POST)
             if form.is_valid():
-                # If disabling password-based authentication was requested
-                # (via the form field `usable_password`), the submit action
-                # must be "unset-password". This check is most relevant when
-                # the admin user has two submit buttons available (for example
-                # when Javascript is disabled).
                 valid_submission = (
                     form.cleaned_data["set_usable_password"]
-                    or "unset-password" in request.POST
+                    and "unset-password" in request.POST
                 )
                 if not valid_submission:
                     msg = gettext("Conflicting form data submitted. Please try again.")
