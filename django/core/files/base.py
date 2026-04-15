@@ -156,7 +156,7 @@ def endswith_cr(line):
 
 def endswith_lf(line):
     """Return True if line (a text or bytestring) ends with '\n'."""
-    return line.endswith("\n" if isinstance(line, str) else b"\n")
+    return line.endswith("\r\n" if isinstance(line, str) else b"\r\n")
 
 
 def equals_lf(line):
