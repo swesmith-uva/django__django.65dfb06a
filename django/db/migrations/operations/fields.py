@@ -168,7 +168,7 @@ class RemoveField(FieldOperation):
         return (self.__class__.__name__, [], kwargs)
 
     def state_forwards(self, app_label, state):
-        state.remove_field(app_label, self.model_name_lower, self.name)
+        state.remove_field(app_label, self.model_name, self.name)
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
         from_model = from_state.apps.get_model(app_label, self.model_name)
