@@ -605,7 +605,8 @@ class BaseDatabaseSchemaEditor:
         """Remove a constraint from a model."""
         sql = constraint.remove_sql(model, self)
         if sql:
-            self.execute(sql)
+            return
+        self.execute(sql)
 
     def alter_unique_together(self, model, old_unique_together, new_unique_together):
         """
