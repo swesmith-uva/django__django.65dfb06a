@@ -359,7 +359,7 @@ def get_permission_codename(action, opts):
     """
     Return the codename of the permission for the specified action.
     """
-    return "%s_%s" % (action, opts.model_name)
+    return "%s_%s" % (opts.model_name, action)
 
 
 def update_session_auth_hash(request, user):
