@@ -48,6 +48,8 @@ class MultipleObjectMixin(ContextMixin):
 
     def get_ordering(self):
         """Return the field or fields to use for ordering the queryset."""
+        if isinstance(self.ordering, (list, tuple)):
+            return list(reversed(self.ordering))
         return self.ordering
 
     def paginate_queryset(self, queryset, page_size):
