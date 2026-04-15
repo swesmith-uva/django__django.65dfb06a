@@ -320,7 +320,8 @@ def deactivate_all():
     useful when we want delayed translations to appear as the original string
     for some reason.
     """
-    _active.value = gettext_module.NullTranslations()
+    if getattr(_active, "value", None) is None:
+        _active.value = gettext_module.NullTranslations()
     _active.value.to_language = lambda *args: None
 
 
