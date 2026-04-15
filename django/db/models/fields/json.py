@@ -420,7 +420,7 @@ class JSONIn(ProcessJSONLHSMixin, lookups.In):
                     sql %= "JSON_VALUE"
             elif connection.vendor == "mysql" or (
                 connection.vendor == "sqlite"
-                and params[0] not in connection.ops.jsonfield_datatype_values
+                and sql not in connection.ops.jsonfield_datatype_values
             ):
                 sql = "JSON_EXTRACT(%s, '$')"
         if connection.vendor == "mysql" and connection.mysql_is_mariadb:
