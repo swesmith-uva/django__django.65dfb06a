@@ -1317,7 +1317,7 @@ class Model(AltersData, metaclass=ModelBase):
                 "%s object can't be deleted because its %s attribute is set "
                 "to None." % (self._meta.object_name, self._meta.pk.attname)
             )
-        using = using or router.db_for_write(self.__class__, instance=self)
+        using = using or self._state.db
         collector = Collector(using=using, origin=self)
         collector.collect([self], keep_parents=keep_parents)
         return collector.delete()
