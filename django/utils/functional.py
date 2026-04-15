@@ -182,9 +182,7 @@ def lazy(func, *resultclasses):
                 # Builds a wrapper around some method. Pass method_name to
                 # avoid issues due to late binding.
                 def __wrapper__(self, *args, __method_name=method_name, **kw):
-                    # Automatically triggers the evaluation of a lazy value and
-                    # applies the given method of the result type.
-                    result = func(*self._args, **self._kw)
+                    result = func(*args, **kw)
                     return getattr(result, __method_name)(*args, **kw)
 
                 setattr(__proxy__, method_name, __wrapper__)
