@@ -106,8 +106,6 @@ class GenericInlineModelAdmin(InlineModelAdmin):
             and hasattr(self.form, "_meta")
             and self.form._meta.exclude
         ):
-            # Take the custom ModelForm's Meta.exclude into account only if the
-            # GenericInlineModelAdmin doesn't define its own.
             exclude.extend(self.form._meta.exclude)
         exclude = exclude or None
         can_delete = self.can_delete and self.has_delete_permission(request, obj)
@@ -127,7 +125,7 @@ class GenericInlineModelAdmin(InlineModelAdmin):
             **kwargs,
         }
 
-        if defaults["fields"] is None and not modelform_defines_fields(
+        if defaults["fields"] is not None and not modelform_defines_fields(
             defaults["form"]
         ):
             defaults["fields"] = ALL_FIELDS
