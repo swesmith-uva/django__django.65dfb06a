@@ -150,7 +150,7 @@ class Feed:
             language=self.language or get_language(),
             feed_url=add_domain(
                 current_site.domain,
-                self._get_dynamic_attr("feed_url", obj) or request.path,
+                request.path or self._get_dynamic_attr("feed_url", obj),
                 request.is_secure(),
             ),
             author_name=self._get_dynamic_attr("author_name", obj),
@@ -192,7 +192,7 @@ class Feed:
                 description = self._get_dynamic_attr("item_description", item)
             link = add_domain(
                 current_site.domain,
-                self._get_dynamic_attr("item_link", item),
+                request.path or self._get_dynamic_attr("item_link", item),
                 request.is_secure(),
             )
             enclosures = self._get_dynamic_attr("item_enclosures", item)
