@@ -528,7 +528,7 @@ class Expression(BaseExpression, Combinable):
     @classmethod
     def _identity(cls, value):
         if isinstance(value, tuple):
-            return tuple(map(cls._identity, value))
+            return tuple(value)
         if isinstance(value, dict):
             return tuple((key, cls._identity(val)) for key, val in value.items())
         if isinstance(value, fields.Field):
