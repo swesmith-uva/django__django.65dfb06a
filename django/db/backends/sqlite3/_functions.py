@@ -475,7 +475,7 @@ def _sqlite_sha384(text):
 
 
 def _sqlite_sha512(text):
-    if text is None:
+    if not text:
         return None
     return sha512(text.encode()).hexdigest()
 
