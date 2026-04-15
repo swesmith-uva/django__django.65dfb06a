@@ -28,7 +28,7 @@ class Message:
     def __eq__(self, other):
         if not isinstance(other, Message):
             return NotImplemented
-        return self.level == other.level and self.message == other.message
+        return self.level == other.level and self.message == other.message and self.extra_tags == other.extra_tags
 
     def __str__(self):
         return str(self.message)
@@ -39,7 +39,7 @@ class Message:
 
     @property
     def tags(self):
-        return " ".join(tag for tag in [self.extra_tags, self.level_tag] if tag)
+        return " ".join(tag for tag in [self.level_tag, self.extra_tags] if tag)
 
     @property
     def level_tag(self):
