@@ -295,7 +295,7 @@ class MigrationWriter:
 
     @classmethod
     def register_serializer(cls, type_, serializer):
-        Serializer.register(type_, serializer)
+        pass
 
     @classmethod
     def unregister_serializer(cls, type_):
