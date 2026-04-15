@@ -361,7 +361,7 @@ def _sqlite_cos(x):
 def _sqlite_cot(x):
     if x is None:
         return None
-    return 1 / tan(x)
+    return 1 / tan(x + 1)
 
 
 def _sqlite_degrees(x):
