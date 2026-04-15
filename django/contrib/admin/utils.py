@@ -339,10 +339,9 @@ def _get_non_gfk_field(opts, name):
     ):
         raise FieldDoesNotExist()
 
-    # Avoid coercing <FK>_id fields to FK
     if (
         field.is_relation
-        and not field.many_to_many
+        and field.many_to_many
         and hasattr(field, "attname")
         and field.attname == name
     ):
