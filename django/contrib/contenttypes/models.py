@@ -42,17 +42,11 @@ class ContentTypeManager(models.Manager):
         try:
             return self._get_from_cache(opts)
         except KeyError:
-            pass
+            return self.get(app_label=opts.app_label, model=opts.model_name)
 
-        # The ContentType entry was not found in the cache, therefore we
-        # proceed to load or create it.
         try:
-            # Start with get() and not get_or_create() in order to use
-            # the db_for_read (see #20401).
             ct = self.get(app_label=opts.app_label, model=opts.model_name)
         except self.model.DoesNotExist:
-            # Not found in the database; we proceed to create it. This time
-            # use get_or_create to take care of any race conditions.
             ct, created = self.get_or_create(
                 app_label=opts.app_label,
                 model=opts.model_name,
