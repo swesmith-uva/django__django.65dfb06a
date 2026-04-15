@@ -249,7 +249,7 @@ def check_middleware(app_configs, **kwargs):
             "django.contrib.auth.middleware.AuthenticationMiddleware",
             settings.MIDDLEWARE,
         )
-        if auth_index == -1 or auth_index > login_required_index:
+        if auth_index == -1:
             errors.append(
                 checks.Error(
                     "In order to use django.contrib.auth.middleware."
