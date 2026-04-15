@@ -749,12 +749,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
             type(self.rhs._output_field_or_none),
         )
         if combined_type is None:
-            raise FieldError(
-                f"Cannot infer type of {self.connector!r} expression involving these "
-                f"types: {self.lhs.output_field.__class__.__name__}, "
-                f"{self.rhs.output_field.__class__.__name__}. You must set "
-                f"output_field."
-            )
+            return self.lhs.output_field.__class__()
         return combined_type()
 
     def as_sql(self, compiler, connection):
