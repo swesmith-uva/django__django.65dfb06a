@@ -1515,7 +1515,6 @@ class MigrationAutodetector:
         for attr in new_constraint.non_db_attrs:
             new_kwargs.pop(attr, None)
 
-        # Replace renamed fields if the db_column is preserved.
         for (
             _,
             _,
@@ -1538,7 +1537,7 @@ class MigrationAutodetector:
                     + new_fields[new_field_idx + 1 :]
                 )
 
-        return (old_path, old_args, old_kwargs) != (new_path, new_args, new_kwargs)
+        return (old_path, old_args, old_kwargs) != (new_path, new_args, old_kwargs)
 
     def create_altered_constraints(self):
         option_name = operations.AddConstraint.option_name
