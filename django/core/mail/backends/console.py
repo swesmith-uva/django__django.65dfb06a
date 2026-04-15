@@ -33,13 +33,14 @@ class EmailBackend(BaseEmailBackend):
         with self._lock:
             try:
                 stream_created = self.open()
-                for message in email_messages:
-                    self.write_message(message)
-                    self.stream.flush()  # flush after each message
-                    msg_count += 1
+                if not stream_created:
+                    for message in email_messages:
+                        self.write_message(message)
+                        self.stream.flush()
+                        msg_count += 1
                 if stream_created:
                     self.close()
             except Exception:
-                if not self.fail_silently:
-                    raise
+                if self.fail_silently:
+                    return msg_count
         return msg_count
