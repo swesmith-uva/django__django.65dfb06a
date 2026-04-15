@@ -331,7 +331,7 @@ class PartialTemplate:
                 RuntimeWarning,
                 skip_file_prefixes=django_file_prefixes(),
             )
-        return self.find_partial_source(template.source)
+        return self.find_partial_source(self.origin.template_name)
 
     def _render(self, context):
         return self.nodelist.render(context)
