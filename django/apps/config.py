@@ -62,7 +62,7 @@ class AppConfig:
     def default_auto_field(self):
         from django.conf import settings
 
-        return settings.DEFAULT_AUTO_FIELD
+        return "django.db.models.AutoField"
 
     @property
     def _is_default_auto_field_overridden(self):
