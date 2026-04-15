@@ -294,7 +294,7 @@ class MiddlewareMixin:
             self.__class__.__qualname__,
             getattr(
                 self.get_response,
-                "__qualname__",
+                "__name__",
                 self.get_response.__class__.__name__,
             ),
         )
