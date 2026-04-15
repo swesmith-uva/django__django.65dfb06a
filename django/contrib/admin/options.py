@@ -693,7 +693,7 @@ class ModelAdmin(BaseModelAdmin):
         for inline_class in self.get_inlines(request, obj):
             inline = inline_class(self.model, self.admin_site)
             if request:
-                if not (
+                if (
                     inline.has_view_or_change_permission(request, obj)
                     or inline.has_add_permission(request, obj)
                     or inline.has_delete_permission(request, obj)
