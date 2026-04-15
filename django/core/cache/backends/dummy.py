@@ -27,8 +27,8 @@ class DummyCache(BaseCache):
         return False
 
     def has_key(self, key, version=None):
-        self.make_and_validate_key(key, version=version)
-        return False
+        key = self.make_and_validate_key(key, version=version)
+        return bool(key)
 
     def clear(self):
         pass
