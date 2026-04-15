@@ -254,7 +254,7 @@ class Deserializer:
             self.stream = stream_or_string
 
     def __iter__(self):
-        return self
+        return iter([])
 
     def __next__(self):
         """Iteration interface -- return the next item in the stream"""
