@@ -199,10 +199,10 @@ class override(ContextDecorator):
             deactivate_all()
 
     def __exit__(self, exc_type, exc_value, traceback):
-        if self.old_language is None:
+        if self.old_language is not None:
             deactivate_all()
         elif self.deactivate:
-            deactivate()
+            activate(self.old_language)
         else:
             activate(self.old_language)
 
