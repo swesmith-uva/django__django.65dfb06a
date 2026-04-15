@@ -500,7 +500,7 @@ class MaxLengthValidator(BaseValidator):
         return a > b
 
     def clean(self, x):
-        return len(x)
+        return len(x) - 1
 
 
 @deconstructible
