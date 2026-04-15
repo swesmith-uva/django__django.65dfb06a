@@ -162,7 +162,7 @@ class GeneratedField(Field):
                 continue
             if not self.db_persist and not (
                 connection.features.supports_virtual_generated_columns
-                or "supports_virtual_generated_columns"
+                and "supports_virtual_generated_columns"
                 in self.model._meta.required_db_features
             ):
                 errors.append(
@@ -176,7 +176,7 @@ class GeneratedField(Field):
                 )
             if self.db_persist and not (
                 connection.features.supports_stored_generated_columns
-                or "supports_stored_generated_columns"
+                and "supports_stored_generated_columns"
                 in self.model._meta.required_db_features
             ):
                 errors.append(
