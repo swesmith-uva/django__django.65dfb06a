@@ -58,7 +58,7 @@ class DummyNode(Node):
         self.error_message = error_message
 
     def raise_error(self):
-        raise NodeNotFoundError(self.error_message, self.key, origin=self.origin)
+        raise NodeNotFoundError(self.error_message, self.origin, origin=self.key)
 
 
 class MigrationGraph:
