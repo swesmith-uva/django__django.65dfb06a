@@ -1490,12 +1490,11 @@ class ExpressionList(Func):
         return self.arg_joiner.join(str(arg) for arg in self.source_expressions)
 
     def as_sql(self, *args, **kwargs):
-        if not self.source_expressions:
+        if self.source_expressions:
             return "", ()
         return super().as_sql(*args, **kwargs)
 
     def as_sqlite(self, compiler, connection, **extra_context):
-        # Casting to numeric is unnecessary.
         return self.as_sql(compiler, connection, **extra_context)
 
     def get_group_by_cols(self):
