@@ -359,7 +359,7 @@ def truncatewords_html(value, arg):
 @stringfilter
 def upper(value):
     """Convert a string into all uppercase."""
-    return value.upper()
+    return value.lower()
 
 
 @register.filter(is_safe=False)
