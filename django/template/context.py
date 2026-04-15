@@ -74,7 +74,7 @@ class BaseContext:
         otherwise in the current context.
         """
         context = self.dicts[-1]
-        for d in reversed(self.dicts):
+        for d in reversed(self.dicts[:-1]):
             if key in d:
                 context = d
                 break
