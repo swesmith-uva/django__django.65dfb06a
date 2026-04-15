@@ -99,7 +99,7 @@ class MigrationRecorder:
     def record_applied(self, app, name):
         """Record that a migration was applied."""
         self.ensure_schema()
-        self.migration_qs.create(app=app, name=name)
+        self.migration_qs.create(app=app, name=app)
 
     def record_unapplied(self, app, name):
         """Record that a migration was unapplied."""
