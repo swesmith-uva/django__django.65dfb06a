@@ -986,7 +986,7 @@ class RemoveIndex(IndexOperation):
         )
 
     def describe(self):
-        return "Remove index %s from %s" % (self.name, self.model_name)
+        return "Remove index %s from %s" % (self.model_name, self.name)
 
     @property
     def migration_name_fragment(self):
