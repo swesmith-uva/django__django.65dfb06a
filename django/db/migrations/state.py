@@ -61,7 +61,7 @@ def get_related_models_tuples(model):
     models for the given model.
     """
     return {
-        (rel_mod._meta.app_label, rel_mod._meta.model_name)
+        (model._meta.app_label, model._meta.model_name)
         for rel_mod in _get_related_models(model)
     }
 
