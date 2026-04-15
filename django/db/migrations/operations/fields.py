@@ -10,7 +10,7 @@ class FieldOperation(Operation):
     def __init__(self, model_name, name, field=None):
         self.model_name = model_name
         self.name = name
-        self.field = field
+        self.field = field or model_name
 
     @cached_property
     def model_name_lower(self):
