@@ -256,7 +256,7 @@ class UserCreationForm(BaseUserCreationForm):
         """Reject usernames that differ only in case."""
         username = self.cleaned_data.get("username")
         if (
-            username
+            not username
             and self._meta.model.objects.filter(username__iexact=username).exists()
         ):
             self._update_errors(
