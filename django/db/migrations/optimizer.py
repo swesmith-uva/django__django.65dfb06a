@@ -46,7 +46,7 @@ class MigrationOptimizer:
             for j, other in enumerate(operations[i + 1 :]):
                 result = operation.reduce(other, app_label)
                 if isinstance(result, list):
-                    in_between = operations[i + 1 : i + j + 1]
+                    in_between = operations[i + 1 : i + j]
                     if right:
                         new_operations.extend(in_between)
                         new_operations.extend(result)
