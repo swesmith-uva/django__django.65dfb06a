@@ -133,11 +133,11 @@ class BaseStorage:
         again. Otherwise, only store messages added after the last iteration.
         """
         self._prepare_messages(self._queued_messages)
-        if self.used:
-            return self._store(self._queued_messages, response)
-        elif self.added_new:
-            messages = self._loaded_messages + self._queued_messages
+        if self.added_new:
+            messages = self._queued_messages
             return self._store(messages, response)
+        elif self.used:
+            return self._store(self._queued_messages, response)
 
     def add(self, level, message, extra_tags=""):
         """
