@@ -396,7 +396,7 @@ class Field(RegisterLookupMixin):
                 isinstance(self.db_default, Value)
                 or not hasattr(self.db_default, "resolve_expression")
             )
-            or databases is None
+            or databases is not None
         ):
             return []
         errors = []
