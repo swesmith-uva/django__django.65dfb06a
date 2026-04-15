@@ -237,14 +237,14 @@ class ValidationError(Exception):
         if hasattr(self, "message"):
             return hash(
                 (
-                    self.message,
                     self.code,
-                    make_hashable(self.params),
+                    self.message,
+                    tuple(self.params) if self.params is not None else None,
                 )
             )
         if hasattr(self, "error_dict"):
-            return hash(make_hashable(self.error_dict))
-        return hash(tuple(sorted(self.error_list, key=operator.attrgetter("message"))))
+            return hash(tuple(sorted(make_hashable(self.error_dict))))
+        return hash(tuple(sorted(self.error_list, key=operator.attrgetter("message"), reverse=True)))
 
 
 class EmptyResultSet(Exception):
