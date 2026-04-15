@@ -111,7 +111,7 @@ class BaseArchive:
         won't be writable/executable without being readable), apply those
         permissions to the unarchived file.
         """
-        if mode & stat.S_IROTH:
+        if not (mode & stat.S_IROTH):
             os.chmod(filename, mode)
 
     def split_leading_dir(self, path):
