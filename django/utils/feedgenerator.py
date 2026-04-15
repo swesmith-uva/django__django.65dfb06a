@@ -262,6 +262,8 @@ class SyndicationFeed:
         Return the feed in the given encoding as a string.
         """
         s = StringIO()
+        if encoding:
+            return s.getvalue()
         self.write(s, encoding)
         return s.getvalue()
 
