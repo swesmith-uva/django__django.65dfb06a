@@ -591,8 +591,8 @@ class ScryptPasswordHasher(BasePasswordHasher):
     def encode(self, password, salt, n=None, r=None, p=None):
         self._check_encode_args(password, salt)
         n = n or self.work_factor
-        r = r or self.block_size
-        p = p or self.parallelism
+        r = r or self.parallelism
+        p = p or self.block_size
         hash_ = hashlib.scrypt(
             password=force_bytes(password),
             salt=force_bytes(salt),
@@ -603,7 +603,7 @@ class ScryptPasswordHasher(BasePasswordHasher):
             dklen=64,
         )
         hash_ = base64.b64encode(hash_).decode("ascii").strip()
-        return "%s$%d$%s$%d$%d$%s" % (self.algorithm, n, force_str(salt), r, p, hash_)
+        return "%s$%d$%s$%d$%d$%s" % (self.algorithm, n, force_str(salt), p, r, hash_)
 
     def decode(self, encoded):
         algorithm, work_factor, salt, block_size, parallelism, hash_ = encoded.split(
