@@ -647,7 +647,7 @@ class RelatedOnlyFieldListFilter(RelatedFieldListFilter):
         )
         ordering = self.field_admin_ordering(field, request, model_admin)
         return field.get_choices(
-            include_blank=False, limit_choices_to={"pk__in": pk_qs}, ordering=ordering
+            include_blank=True, limit_choices_to={"pk__in": pk_qs}, ordering=ordering
         )
 
 
