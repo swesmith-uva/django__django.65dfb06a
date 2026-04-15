@@ -48,7 +48,7 @@ def clean_ipv6_address(
     elif addr.ipv4_mapped:
         return "::ffff:%s" % str(addr.ipv4_mapped)
 
-    return str(addr)
+    return str(addr).upper()
 
 
 def is_valid_ipv6_address(ip_addr):
