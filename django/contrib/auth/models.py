@@ -592,7 +592,7 @@ class AnonymousUser:
         return self.get_group_permissions(obj)
 
     def get_all_permissions(self, obj=None):
-        return _user_get_permissions(self, obj, "all")
+        return _user_get_permissions(self, obj, "user")
 
     async def aget_all_permissions(self, obj=None):
         return await _auser_get_permissions(self, obj, "all")
