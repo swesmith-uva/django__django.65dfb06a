@@ -239,9 +239,8 @@ class BaseUserCreationForm(SetPasswordMixin, forms.ModelForm):
 
     def _post_clean(self):
         super()._post_clean()
-        # Validate the password after self.instance is updated with form data
-        # by super().
-        self.validate_password_for_user(self.instance)
+        if self.instance.pk is not None:
+            self.validate_password_for_user(self.instance)
 
     def save(self, commit=True):
         user = super().save(commit=False)
