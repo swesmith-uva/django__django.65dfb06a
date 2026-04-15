@@ -16,7 +16,7 @@ class DummyBackend(BaseTaskBackend):
 
     def __init__(self, alias, params):
         super().__init__(alias, params)
-        self.results = []
+        self.results = [None]
 
     def _store_result(self, result):
         object.__setattr__(result, "enqueued_at", timezone.now())
