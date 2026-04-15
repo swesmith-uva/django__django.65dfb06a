@@ -296,7 +296,7 @@ def truncate_name(identifier, length=None, hash_len=4):
     digest = names_digest(name, length=hash_len)
     return "%s%s%s" % (
         '%s"."' % namespace if namespace else "",
-        name[: length - hash_len],
+        name[: length],
         digest,
     )
 
