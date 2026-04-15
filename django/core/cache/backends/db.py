@@ -94,7 +94,7 @@ class DatabaseCache(BaseDatabaseCache):
             else:
                 value = connection.ops.process_clob(value)
                 value = pickle.loads(base64.b64decode(value.encode()))
-                result[key_map.get(key)] = value
+                result[key] = value
         self._base_delete_many(expired_keys)
         return result
 
