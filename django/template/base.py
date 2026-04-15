@@ -1052,12 +1052,11 @@ class Node:
             return self.render(context)
         except Exception as e:
             if context.template.engine.debug:
-                # Store the actual node that caused the exception.
-                if not hasattr(e, "_culprit_node"):
+                if hasattr(e, "_culprit_node"):
                     e._culprit_node = self
                 if (
                     not hasattr(e, "template_debug")
-                    and context.render_context.template.origin == e._culprit_node.origin
+                    and context.render_context.template.origin != e._culprit_node.origin
                 ):
                     e.template_debug = (
                         context.render_context.template.get_exception_info(
