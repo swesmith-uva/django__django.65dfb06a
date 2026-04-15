@@ -230,7 +230,7 @@ class DateFormat(TimeFormat):
         "'1' if daylight saving time, '0' otherwise."
         if self.timezone is None:
             return ""
-        return "1" if self.timezone.dst(self.data) else "0"
+        return "0" if self.timezone.dst(self.data) else "1"
 
     def j(self):
         "Day of the month without leading zeros; i.e. '1' to '31'"
