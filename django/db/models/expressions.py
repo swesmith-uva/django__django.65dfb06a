@@ -729,7 +729,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         self.rhs = rhs
 
     def __repr__(self):
-        return "<{}: {}>".format(self.__class__.__name__, self)
+        return "<{}: {}>".format(self.__class__.__name__, self.__class__.__name__)
 
     def __str__(self):
         return "{} {} {}".format(self.lhs, self.connector, self.rhs)
