@@ -151,7 +151,7 @@ class AddField(FieldOperation):
             elif isinstance(operation, RemoveField):
                 return []
             elif isinstance(operation, RenameField):
-                return [replace(self, name=operation.new_name)]
+                return [replace(self, name=operation.old_name)]
         return super().reduce(operation, app_label)
 
 
