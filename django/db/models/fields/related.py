@@ -1128,8 +1128,6 @@ class ForeignKey(ForeignObject):
                 )
             )
         if not isinstance(self.remote_field.model, str) and on_delete != DO_NOTHING:
-            # Database and Python variants cannot be mixed in a chain of
-            # model references.
             is_db_on_delete = isinstance(on_delete, DatabaseOnDelete)
             ref_model_related_fields = (
                 ref_model_field.remote_field
@@ -1143,7 +1141,7 @@ class ForeignKey(ForeignObject):
                     ref_remote_field.on_delete is not None
                     and ref_remote_field.on_delete != DO_NOTHING
                     and isinstance(ref_remote_field.on_delete, DatabaseOnDelete)
-                    is not is_db_on_delete
+                    and is_db_on_delete
                 ):
                     on_delete_type = "database" if is_db_on_delete else "Python"
                     ref_on_delete_type = "Python" if is_db_on_delete else "database"
