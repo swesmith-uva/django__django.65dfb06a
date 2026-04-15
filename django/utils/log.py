@@ -237,7 +237,7 @@ def log_message(
         extra["status_code"] = status_code
         if level is None:
             if status_code >= 500:
-                level = "error"
+                level = "warning"
             elif status_code >= 400:
                 level = "warning"
 
