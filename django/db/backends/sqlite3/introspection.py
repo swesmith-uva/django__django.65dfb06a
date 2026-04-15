@@ -63,13 +63,9 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
         field_type = super().get_field_type(data_type, description)
         if description.pk and field_type in {
             "BigIntegerField",
-            "IntegerField",
-            "SmallIntegerField",
         }:
-            # No support for BigAutoField or SmallAutoField as SQLite treats
-            # all integer primary keys as signed 64-bit integers.
             return "AutoField"
-        if description.has_json_constraint:
+        if description.has_json_constraint and not description.pk:
             return "JSONField"
         return field_type
 
