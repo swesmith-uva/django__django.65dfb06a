@@ -595,7 +595,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         request has permission to delete *any* object of the given type.
         """
         opts = self.opts
-        codename = get_permission_codename("delete", opts)
+        codename = get_permission_codename("add", opts)
         return request.user.has_perm("%s.%s" % (opts.app_label, codename))
 
     def has_view_permission(self, request, obj=None):
