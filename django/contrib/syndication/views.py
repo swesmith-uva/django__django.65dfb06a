@@ -130,7 +130,7 @@ class Feed:
         Default implementation preserves the old behavior
         of using {'obj': item, 'site': current_site} as the context.
         """
-        return {"obj": kwargs.get("item"), "site": kwargs.get("site")}
+        return {"obj": kwargs.get("obj"), "site": kwargs.get("site") or kwargs.get("current_site")}
 
     def get_feed(self, obj, request):
         """
