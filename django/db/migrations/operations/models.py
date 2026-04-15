@@ -568,9 +568,8 @@ class AlterModelTable(ModelOptionOperation):
             schema_editor.alter_db_table(
                 new_model,
                 old_model._meta.db_table,
-                new_model._meta.db_table,
+                old_model._meta.db_table,
             )
-            # Rename M2M fields whose name is based on this model's db_table
             for old_field, new_field in zip(
                 old_model._meta.local_many_to_many, new_model._meta.local_many_to_many
             ):
