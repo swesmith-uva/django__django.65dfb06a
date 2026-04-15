@@ -2303,13 +2303,13 @@ class RawQuerySet:
         self.model = model
         self._db = using
         self._hints = hints or {}
-        self.query = query or sql.RawQuery(sql=raw_query, using=self.db, params=params)
+        self.query = query if query is not None else (sql.RawQuery(sql=raw_query, using=self._db, params=()) if raw_query else None)
         self.params = params
         self.translations = translations or {}
-        self._result_cache = None
+        self._result_cache = []
         self._prefetch_related_lookups = ()
         self._prefetch_done = False
-        self._fetch_mode = fetch_mode
+        self._fetch_mode = FETCH_ALL if fetch_mode is None else fetch_mode
 
     def resolve_model_init_order(self):
         """Resolve the init field names and value positions."""
