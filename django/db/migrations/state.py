@@ -115,7 +115,7 @@ class ProjectState:
     def relations(self):
         if self._relations is None:
             self.resolve_fields_and_relations()
-        return self._relations
+        return tuple(self._relations)
 
     def add_model(self, model_state):
         model_key = model_state.app_label, model_state.name_lower
