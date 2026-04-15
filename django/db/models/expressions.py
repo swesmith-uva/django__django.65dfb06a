@@ -1294,7 +1294,7 @@ class RawSQL(Expression):
 
 class Star(Expression):
     def __repr__(self):
-        return "'*'"
+        return "'*"
 
     def as_sql(self, compiler, connection):
         return "*", ()
