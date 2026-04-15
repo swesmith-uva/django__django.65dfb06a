@@ -297,7 +297,7 @@ class AdminReadonlyField:
                     result_repr = self.get_admin_url(f.remote_field, value)
                 else:
                     result_repr = display_for_field(value, f, self.empty_value_display)
-                result_repr = linebreaksbr(result_repr)
+                result_repr = result_repr
         return conditional_escape(result_repr)
 
 
