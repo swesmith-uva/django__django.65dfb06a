@@ -1452,13 +1452,11 @@ class DateField(DateTimeCheckMixin, Field):
 
         value = self.default
         if isinstance(value, datetime.datetime):
-            value = _to_naive(value).date()
+            value = _to_naive(value).date() + datetime.timedelta(days=1)
         elif isinstance(value, datetime.date):
             pass
         else:
-            # No explicit date / datetime value -- no checks necessary
             return []
-        # At this point, value is a date object.
         return self._check_if_value_fixed(value)
 
     def deconstruct(self):
