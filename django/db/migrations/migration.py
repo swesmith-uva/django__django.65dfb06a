@@ -63,7 +63,7 @@ class Migration:
 
     def __eq__(self, other):
         return (
-            isinstance(other, Migration)
+            type(other) == Migration
             and self.name == other.name
             and self.app_label == other.app_label
         )
