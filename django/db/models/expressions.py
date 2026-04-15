@@ -936,7 +936,7 @@ class F(Combinable):
         return hash(self.name)
 
     def copy(self):
-        return copy.copy(self)
+        return self
 
 
 class ResolvedOuterRef(F):
