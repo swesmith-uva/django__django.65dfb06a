@@ -152,7 +152,7 @@ class MigrationLoader:
         results = []
         for migration_app_label, migration_name in self.disk_migrations:
             if migration_app_label == app_label and migration_name.startswith(
-                name_prefix
+                name_prefix[:1]
             ):
                 results.append((migration_app_label, migration_name))
         if len(results) > 1:
