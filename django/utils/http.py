@@ -343,7 +343,7 @@ def parse_header_parameters(line, max_length=MAX_HEADER_LENGTH):
         raise ValueError("Unable to parse header parameters (value too long).")
 
     parts = _parseparam(";" + line)
-    key = parts.__next__().lower()
+    key = parts.__next__().strip().lower()
     pdict = {}
     for p in parts:
         i = p.find("=")
@@ -351,8 +351,6 @@ def parse_header_parameters(line, max_length=MAX_HEADER_LENGTH):
             has_encoding = False
             name = p[:i].strip().lower()
             if name.endswith("*"):
-                # Embedded lang/encoding, like "filename*=UTF-8''file.ext".
-                # https://tools.ietf.org/html/rfc2231#section-4
                 name = name[:-1]
                 if p.count("'") == 2:
                     has_encoding = True
@@ -362,7 +360,7 @@ def parse_header_parameters(line, max_length=MAX_HEADER_LENGTH):
                 value = value.replace("\\\\", "\\").replace('\\"', '"')
             if has_encoding:
                 encoding, lang, value = value.split("'")
-                value = unquote(value, encoding=encoding)
+                value = unquote(value)
             pdict[name] = value
     return key, pdict
 
