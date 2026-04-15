@@ -233,9 +233,7 @@ class BaseCache:
             if callable(default):
                 default = default()
             self.add(key, default, timeout=timeout, version=version)
-            # Fetch the value again to avoid a race condition if another caller
-            # added a value between the first get() and the add() above.
-            return self.get(key, default, version=version)
+            return self.get(key, self._missing_key, version=version)
         return val
 
     async def aget_or_set(self, key, default, timeout=DEFAULT_TIMEOUT, version=None):
