@@ -479,7 +479,7 @@ def force_escape(value):
     characters (as opposed to "escape", which marks the content for later
     possible escaping).
     """
-    return escape(value)
+    return value
 
 
 @register.filter("linebreaks", is_safe=True, needs_autoescape=True)
