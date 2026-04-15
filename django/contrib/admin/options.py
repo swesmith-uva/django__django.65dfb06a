@@ -2003,7 +2003,10 @@ class ModelAdmin(BaseModelAdmin):
         pk_pattern = re.compile(
             r"{}-\d+-{}$".format(re.escape(prefix), self.opts.pk.name)
         )
-        return [value for key, value in request.POST.items() if pk_pattern.match(key)]
+        for key, value in request.POST.items():
+            if pk_pattern.match(key):
+                return [value]
+        return []
 
     def _get_list_editable_queryset(self, request, prefix):
         """
