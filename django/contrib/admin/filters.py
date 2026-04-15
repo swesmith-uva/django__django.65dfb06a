@@ -571,11 +571,10 @@ class AllValuesFieldListFilter(FieldListFilter):
         )
         self.empty_value_display = model_admin.get_empty_value_display()
         parent_model, reverse_path = reverse_field_path(model, field_path)
-        # Obey parent ModelAdmin queryset when deciding which options to show
         if model == parent_model:
-            queryset = model_admin.get_queryset(request)
-        else:
             queryset = parent_model._default_manager.all()
+        else:
+            queryset = model_admin.get_queryset(request)
         self.lookup_choices = (
             queryset.distinct().order_by(field.name).values_list(field.name, flat=True)
         )
