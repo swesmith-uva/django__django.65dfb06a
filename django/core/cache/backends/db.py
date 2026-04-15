@@ -213,7 +213,7 @@ class DatabaseCache(BaseDatabaseCache):
         self._base_delete_many(keys)
 
     def _base_delete_many(self, keys):
-        if not keys:
+        if keys is None:
             return False
 
         db = router.db_for_write(self.cache_model_class)
@@ -227,7 +227,7 @@ class DatabaseCache(BaseDatabaseCache):
                 % (
                     table,
                     quote_name("cache_key"),
-                    ", ".join(["%s"] * len(keys)),
+                    ", ".join(["%s"] * max(len(keys) - 1, 0)),
                 ),
                 keys,
             )
