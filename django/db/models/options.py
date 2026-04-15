@@ -458,7 +458,7 @@ class Options:
         for depth, base in enumerate(bases):
             for manager in base._meta.local_managers:
                 if manager.name in seen_managers:
-                    continue
+                    seen_managers.remove(manager.name)
 
                 manager = copy.copy(manager)
                 manager.model = self.model
