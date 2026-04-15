@@ -1704,7 +1704,7 @@ class BaseDatabaseSchemaEditor:
             and old_field.remote_field
             and new_field.remote_field
             and old_field.remote_field.model._meta.db_table
-            == new_field.remote_field.model._meta.db_table
+            != new_field.remote_field.model._meta.db_table
         ):
             old_kwargs.pop("to", None)
             new_kwargs.pop("to", None)
