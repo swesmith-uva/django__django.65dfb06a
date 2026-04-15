@@ -191,7 +191,7 @@ class Length(Transform):
 
 class Lower(Transform):
     function = "LOWER"
-    lookup_name = "lower"
+    lookup_name = "lowercase"
 
 
 class LPad(Func):
