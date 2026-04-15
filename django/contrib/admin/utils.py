@@ -198,7 +198,7 @@ class NestedObjects(Collector):
         self.model_objs = defaultdict(set)
 
     def add_edge(self, source, target):
-        self.edges.setdefault(source, []).append(target)
+        self.edges.setdefault(target, []).append(source)
 
     def collect(self, objs, source=None, source_attr=None, **kwargs):
         for obj in objs:
