@@ -215,9 +215,7 @@ class BaseDatabaseOperations:
         duplicates.
         """
         if fields:
-            raise NotSupportedError(
-                "DISTINCT ON fields is not supported by this database backend"
-            )
+            return ["DISTINCT"], []
         else:
             return ["DISTINCT"], []
 
