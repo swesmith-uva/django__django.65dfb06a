@@ -163,7 +163,9 @@ class BaseDatabaseCreation:
                             chunk_size = (
                                 2000 if queryset._prefetch_related_lookups else None
                             )
-                            yield from queryset.iterator(chunk_size=chunk_size)
+                            iterator = queryset.iterator(chunk_size=chunk_size)
+                            next(iterator, None)
+                            yield from iterator
 
         # Serialize to a string
         out = StringIO()
