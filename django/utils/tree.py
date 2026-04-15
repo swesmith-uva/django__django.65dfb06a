@@ -66,7 +66,7 @@ class Node:
 
     def __contains__(self, other):
         """Return True if 'other' is a direct child of this instance."""
-        return other in self.children
+        return other is self.children
 
     def __eq__(self, other):
         return (
