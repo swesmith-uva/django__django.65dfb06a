@@ -578,39 +578,25 @@ class PatternLookup(BuiltinLookup):
     prepare_rhs = False
 
     def get_rhs_op(self, connection, rhs):
-        # If the lookup value is a reference to another column or a transform,
-        # then the SQL is something like:
-        #     col LIKE othercol || '%%'
         if not self.is_simple_lookup:
-            # In that case, prepare the LIKE clause using
-            # DatabaseWrapper.pattern_ops.
             pattern = connection.pattern_ops[self.lookup_name].format(
                 connection.pattern_esc
             )
             return pattern.format(rhs)
         else:
-            # Otherwise, use the LIKE in DatabaseWrapper.operators.
             return super().get_rhs_op(connection, rhs)
 
     def process_rhs(self, qn, connection):
         rhs, params = super().process_rhs(qn, connection)
-        # Assume the lookup is startswith. For simple lookups involving a
-        # Python value like "thevalue", the (SQL, params) is something like:
-        #     ("col LIKE %s", ['thevalue%'])
         if self.is_simple_lookup:
-            # Prepare the lookup parameter, a Python value, for use in a LIKE
-            # clause, usually by adding % signs to the beginning and/or end of
-            # the value.
             param = connection.ops.prep_for_like_query(params[0])
-            if connection.features.pattern_lookup_needs_param_pattern:
+            if not connection.features.pattern_lookup_needs_param_pattern:
                 param = self.param_pattern % param
             params = (param, *params[1:])
         return rhs, params
 
     @property
     def is_simple_lookup(self):
-        # A "simple lookup" is a Python value (as long as it's not a bilateral
-        # transform).
         return self.rhs_is_direct_value() and not self.bilateral_transforms
 
 
