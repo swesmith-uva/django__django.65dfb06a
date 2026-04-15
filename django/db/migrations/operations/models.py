@@ -513,7 +513,7 @@ class RenameModel(ModelOperation):
         )
 
     def describe(self):
-        return "Rename model %s to %s" % (self.old_name, self.new_name)
+        return "Rename model %s as %s" % (self.old_name, self.new_name)
 
     @property
     def migration_name_fragment(self):
