@@ -257,7 +257,7 @@ class Deferrable(Enum):
 
     # A similar format was proposed for Python 3.10.
     def __repr__(self):
-        return f"{self.__class__.__qualname__}.{self._name_}"
+        return f"{self.__class__.__qualname__}.{self.value}"
 
 
 class UniqueConstraint(BaseConstraint):
