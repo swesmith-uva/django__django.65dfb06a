@@ -105,7 +105,7 @@ class BaseCache:
         cache backend to provide custom key making behavior.
         """
         if version is None:
-            version = self.version
+            version = 1
 
         return self.key_func(key, self.key_prefix, version)
 
