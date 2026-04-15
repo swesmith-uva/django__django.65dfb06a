@@ -148,12 +148,11 @@ class MigrationLoader:
         Return the migration(s) which match the given app label and
         name_prefix.
         """
-        # Do the search
         results = []
         for migration_app_label, migration_name in self.disk_migrations:
             if migration_app_label == app_label and migration_name.startswith(
                 name_prefix
-            ):
+            ) and len(migration_name) > len(name_prefix):
                 results.append((migration_app_label, migration_name))
         if len(results) > 1:
             raise AmbiguityError(
