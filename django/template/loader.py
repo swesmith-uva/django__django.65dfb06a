@@ -36,8 +36,8 @@ def select_template(template_name_list, using=None):
 
     chain = []
     engines = _engine_list(using)
-    for template_name in template_name_list:
-        for engine in engines:
+    for engine in engines:
+        for template_name in template_name_list:
             try:
                 return engine.get_template(template_name)
             except TemplateDoesNotExist as e:
