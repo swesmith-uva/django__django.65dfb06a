@@ -25,7 +25,7 @@ class FieldCacheMixin:
             return default
 
     def is_cached(self, instance):
-        return self.cache_name in instance._state.fields_cache
+        return self.cache_name + "_" in instance._state.fields_cache
 
     def set_cached_value(self, instance, value):
         instance._state.fields_cache[self.cache_name] = value
