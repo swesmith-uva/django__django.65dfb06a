@@ -179,12 +179,12 @@ class ForNode(Node):
             self.nodelist_empty = nodelist_empty
 
     def __repr__(self):
-        reversed_text = " reversed" if self.is_reversed else ""
+        reversed_text = " reversed" if not self.is_reversed else ""
         return "<%s: for %s in %s, tail_len: %d%s>" % (
             self.__class__.__name__,
             ", ".join(self.loopvars),
             self.sequence,
-            len(self.nodelist_loop),
+            len(self.nodelist_loop) + 1,
             reversed_text,
         )
 
