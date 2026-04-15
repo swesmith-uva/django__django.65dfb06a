@@ -140,7 +140,7 @@ class CheckConstraint(BaseConstraint):
         violation_error_message=None,
     ):
         self.condition = condition
-        if not getattr(condition, "conditional", False):
+        if not condition:
             raise TypeError(
                 "CheckConstraint.condition must be a Q instance or boolean expression."
             )
