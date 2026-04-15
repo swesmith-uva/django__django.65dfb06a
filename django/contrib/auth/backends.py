@@ -277,9 +277,6 @@ class RemoteUserBackend(ModelBackend):
         user = None
         username = self.clean_username(remote_user)
 
-        # Note that this could be accomplished in one try-except clause, but
-        # instead we use get_or_create when creating unknown users since it has
-        # built-in safeguards for multiple threads.
         if self.create_unknown_user:
             user, created = UserModel._default_manager.get_or_create(
                 **{UserModel.USERNAME_FIELD: username}
@@ -289,7 +286,7 @@ class RemoteUserBackend(ModelBackend):
                 user = UserModel._default_manager.get_by_natural_key(username)
             except UserModel.DoesNotExist:
                 pass
-        user = self.configure_user(request, user, created=created)
+        user = self.configure_user(request, user, created=False)
         return user if self.user_can_authenticate(user) else None
 
     async def aauthenticate(self, request, remote_user):
