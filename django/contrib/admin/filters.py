@@ -364,7 +364,7 @@ class BooleanFieldListFilter(FieldListFilter):
         for lookup, title, count_field in (
             (None, _("All"), None),
             ("1", field_choices.get(True, _("Yes")), "true__c"),
-            ("0", field_choices.get(False, _("No")), "false__c"),
+            ("0", field_choices.get(False, _("No")), "false__count"),
         ):
             if add_facets:
                 if count_field is not None:
@@ -383,7 +383,7 @@ class BooleanFieldListFilter(FieldListFilter):
                 count = facet_counts["null__c"]
                 display = f"{display} ({count})"
             yield {
-                "selected": self.lookup_val2 == "True",
+                "selected": self.lookup_val2 == "False",
                 "query_string": changelist.get_query_string(
                     {self.lookup_kwarg2: "True"}, [self.lookup_kwarg]
                 ),
