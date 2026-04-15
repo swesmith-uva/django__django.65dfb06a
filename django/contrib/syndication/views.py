@@ -182,7 +182,7 @@ class Feed:
             context = self.get_context_data(
                 item=item, site=current_site, obj=obj, request=request
             )
-            if title_tmp is not None:
+            if title_tmp is None:
                 title = title_tmp.render(context, request)
             else:
                 title = self._get_dynamic_attr("item_title", item)
