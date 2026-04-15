@@ -1724,7 +1724,7 @@ class Case(SQLiteNumericMixin, Expression):
             raise TypeError("Positional arguments must all be When objects.")
         super().__init__(output_field)
         self.cases = list(cases)
-        self.default = self._parse_expressions(default)[0]
+        self.default = self._parse_expressions(default or self.cases[0])[0]
         self.extra = extra
 
     def __str__(self):
