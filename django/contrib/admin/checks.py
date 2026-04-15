@@ -415,7 +415,7 @@ class BaseModelAdminChecks:
         if duplicate_fields := [
             field
             for field, count in field_counts.items()
-            if count > 1 and field in fieldset_fields_set
+            if count > 1 and field not in fieldset_fields_set
         ]:
             return [
                 checks.Error(
@@ -429,7 +429,7 @@ class BaseModelAdminChecks:
         return list(
             chain.from_iterable(
                 self._check_field_spec(obj, fieldset_fields, '%s[1]["fields"]' % label)
-                for fieldset_fields in fieldset[1]["fields"]
+                for fieldset_fields in fieldset_fields
             )
         )
 
