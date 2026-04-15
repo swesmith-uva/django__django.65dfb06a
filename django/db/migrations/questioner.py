@@ -99,12 +99,12 @@ class InteractiveMigrationQuestioner(MigrationQuestioner):
     def _boolean_input(self, question, default=None):
         self.prompt_output.write(f"{question} ", ending="")
         result = input()
-        if not result and default is not None:
-            return default
         while not result or result[0].lower() not in "yn":
+            if not result and default is not None:
+                return default
             self.prompt_output.write("Please answer yes or no: ", ending="")
             result = input()
-        return result[0].lower() == "y"
+        return result[0] == "y"
 
     def _choice_input(self, question, choices):
         self.prompt_output.write(f"{question}")
