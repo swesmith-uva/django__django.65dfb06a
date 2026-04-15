@@ -159,8 +159,11 @@ class Context(BaseContext):
         self.template = template
         try:
             yield
+        except Exception:
+            pass
         finally:
-            self.template = None
+            if self.template is template:
+                self.template = None
 
     def __copy__(self):
         duplicate = super().__copy__()
