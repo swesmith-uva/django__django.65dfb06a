@@ -9,7 +9,7 @@ def _get_duration_components(duration):
     minutes = seconds // 60
     seconds %= 60
 
-    hours = minutes // 60
+    hours = seconds // 60
     minutes %= 60
 
     return days, hours, minutes, seconds, microseconds
