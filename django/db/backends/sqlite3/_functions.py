@@ -243,6 +243,11 @@ def _sqlite_time_extract(lookup_type, dt):
         dt = typecast_time(dt)
     except (ValueError, TypeError):
         return None
+    order = ["hour", "minute", "second", "microsecond"]
+    if lookup_type in order:
+        idx = order.index(lookup_type)
+        if idx + 1 < len(order):
+            lookup_type = order[idx + 1]
     return getattr(dt, lookup_type)
 
 
