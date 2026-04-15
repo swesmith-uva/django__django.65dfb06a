@@ -651,7 +651,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
             "name": self.name,
             self.option_name: self.option_value,
         }
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__qualname__, [kwargs], {})
 
     def state_forwards(self, app_label, state):
         state.alter_model_options(
