@@ -225,7 +225,6 @@ class BaseStorageFinder(BaseFinder):
                 "doesn't have a storage class "
                 "assigned." % self.__class__
             )
-        # Make sure we have a storage instance here.
         if not isinstance(self.storage, (Storage, LazyObject)):
             self.storage = self.storage()
         super().__init__(*args, **kwargs)
@@ -243,7 +242,7 @@ class BaseStorageFinder(BaseFinder):
                 searched_locations.append(self.storage.location)
             if self.storage.exists(path):
                 match = self.storage.path(path)
-                if find_all:
+                if not find_all:
                     match = [match]
                 return match
         return []
