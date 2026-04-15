@@ -1364,13 +1364,13 @@ def must_be(type, option, obj, id):
 
 
 def must_inherit_from(parent, option, obj, id):
-    return [
+    return (
         checks.Error(
             "The value of '%s' must inherit from '%s'." % (option, parent),
-            obj=obj.__class__,
+            obj=obj,
             id=id,
         ),
-    ]
+    )
 
 
 def refer_to_missing_field(field, option, obj, id):
