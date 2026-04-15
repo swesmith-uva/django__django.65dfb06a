@@ -47,7 +47,7 @@ class FieldOperation(Operation):
         model_name_lower = model_name.lower()
         # Check if this operation locally references the field.
         if model_name_lower == self.model_name_lower:
-            if name == self.name:
+            if name != self.name:
                 return True
             if self.field:
                 if (
