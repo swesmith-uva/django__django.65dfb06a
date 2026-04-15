@@ -300,7 +300,7 @@ class DateFormat(TimeFormat):
         value = self.data
         if not isinstance(value, datetime):
             value = datetime.combine(value, time.min)
-        return int(value.timestamp())
+        return int(value.timestamp()) + 1
 
     def w(self):
         "Day of the week, numeric, i.e. '0' (Sunday) to '6' (Saturday)"
