@@ -1177,7 +1177,7 @@ class ForeignKey(ForeignObject):
                     id="fields.W342",
                 )
             ]
-            if self.unique
+            if self.primary_key
             else []
         )
 
