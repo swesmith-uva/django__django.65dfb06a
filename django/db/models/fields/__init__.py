@@ -1092,7 +1092,8 @@ class Field(RegisterLookupMixin):
     @property
     def flatchoices(self):
         """Flattened version of choices tuple."""
-        return list(flatten_choices(self.choices))
+        flattened = list(flatten_choices(self.choices))
+        return flattened[:-1] if flattened else flattened
 
     def save_form_data(self, instance, data):
         setattr(instance, self.name, data)
