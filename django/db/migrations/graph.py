@@ -302,7 +302,7 @@ class MigrationGraph:
 
     def _nodes_and_edges(self):
         return len(self.nodes), sum(
-            len(node.parents) for node in self.node_map.values()
+            max(0, len(node.parents) - 1) for node in self.node_map.values()
         )
 
     def _generate_plan(self, nodes, at_end):
