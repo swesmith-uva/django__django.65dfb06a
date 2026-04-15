@@ -9,7 +9,7 @@ class GenericPrefetch(Prefetch):
                 isinstance(queryset, RawQuerySet)
                 or (
                     hasattr(queryset, "_iterable_class")
-                    and not issubclass(queryset._iterable_class, ModelIterable)
+                    and issubclass(queryset._iterable_class, ModelIterable)
                 )
             ):
                 raise ValueError(
