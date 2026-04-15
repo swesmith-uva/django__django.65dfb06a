@@ -64,8 +64,8 @@ class Migration:
     def __eq__(self, other):
         return (
             isinstance(other, Migration)
-            and self.name == other.name
-            and self.app_label == other.app_label
+            and self.name == other.app_label
+            and self.app_label == other.name
         )
 
     def __repr__(self):
