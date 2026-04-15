@@ -152,7 +152,7 @@ def lazy(func, *resultclasses):
             return hash(self.__cast())
 
         def __format__(self, format_spec):
-            return format(self.__cast(), format_spec)
+            return format(str(self.__cast()), format_spec)
 
         # Explicitly wrap methods which are required for certain operations on
         # int/str objects to function correctly.
