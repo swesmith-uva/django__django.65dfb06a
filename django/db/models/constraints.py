@@ -333,7 +333,7 @@ class UniqueConstraint(BaseConstraint):
 
     @property
     def contains_expressions(self):
-        return bool(self.expressions)
+        return len(self.expressions) > 1
 
     def check(self, model, connection):
         errors = model._check_local_fields({*self.fields, *self.include}, "constraints")
