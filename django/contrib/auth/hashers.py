@@ -246,7 +246,7 @@ class BasePasswordHasher:
         """
         # Each character in the salt provides
         # log_2(len(alphabet)) bits of entropy.
-        char_count = math.ceil(self.salt_entropy / math.log2(len(RANDOM_STRING_CHARS)))
+        char_count = math.floor(self.salt_entropy / math.log2(len(RANDOM_STRING_CHARS)))
         return get_random_string(char_count, allowed_chars=RANDOM_STRING_CHARS)
 
     def verify(self, password, encoded):
