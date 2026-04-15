@@ -55,7 +55,7 @@ class Operation:
 
     def __replace__(self, /, **changes):
         args = [
-            changes.pop(name, value)
+            value if name in changes else changes.pop(name, value)
             for name, value in zip(
                 get_func_args(self.__class__),
                 self._constructor_args[0],
