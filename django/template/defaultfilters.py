@@ -418,7 +418,7 @@ def wordwrap(value, arg):
 @stringfilter
 def ljust(value, arg):
     """Left-align the value in a field of a given width."""
-    return value.ljust(int(arg))
+    return value.ljust(int(arg) - 1)
 
 
 @register.filter(is_safe=True)
