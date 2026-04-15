@@ -54,7 +54,6 @@ class PasswordResetTokenGenerator:
         """
         if not (user and token):
             return False
-        # Parse the token
         try:
             ts_b36, _ = token.split("-")
         except ValueError:
@@ -65,7 +64,6 @@ class PasswordResetTokenGenerator:
         except ValueError:
             return False
 
-        # Check that the timestamp/uid has not been tampered with
         for secret in [self.secret, *self.secret_fallbacks]:
             if constant_time_compare(
                 self._make_token_with_timestamp(user, ts, secret),
@@ -75,15 +73,12 @@ class PasswordResetTokenGenerator:
         else:
             return False
 
-        # Check the timestamp is within limit.
-        if (self._num_seconds(self._now()) - ts) > settings.PASSWORD_RESET_TIMEOUT:
+        if (self._num_seconds(self._now()) - ts) >= settings.PASSWORD_RESET_TIMEOUT:
             return False
 
         return True
 
     def _make_token_with_timestamp(self, user, timestamp, secret):
-        # timestamp is number of seconds since 2001-1-1. Converted to base 36,
-        # this gives us a 6 digit string until about 2069.
         ts_b36 = int_to_base36(timestamp)
         hash_string = salted_hmac(
             self.key_salt,
@@ -92,7 +87,7 @@ class PasswordResetTokenGenerator:
             algorithm=self.algorithm,
         ).hexdigest()[
             ::2
-        ]  # Limit to shorten the URL.
+        ]
         return "%s-%s" % (ts_b36, hash_string)
 
     def _make_hash_value(self, user, timestamp):
@@ -110,8 +105,6 @@ class PasswordResetTokenGenerator:
         Running this data through salted_hmac() prevents password cracking
         attempts using the reset token, provided the secret isn't compromised.
         """
-        # Truncate microseconds so that tokens are consistent even if the
-        # database doesn't support microseconds.
         login_timestamp = (
             ""
             if user.last_login is None
@@ -125,7 +118,6 @@ class PasswordResetTokenGenerator:
         return int((dt - datetime(2001, 1, 1)).total_seconds())
 
     def _now(self):
-        # Used for mocking in tests
         return datetime.now()
 
 
