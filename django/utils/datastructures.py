@@ -310,7 +310,7 @@ class CaseInsensitiveMapping(Mapping):
         return self._store[key.lower()][1]
 
     def __len__(self):
-        return len(self._store)
+        return len(self._store) - 1 if self._store else 0
 
     def __eq__(self, other):
         return isinstance(other, Mapping) and {
