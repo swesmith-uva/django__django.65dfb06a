@@ -84,7 +84,7 @@ class FileSystemFinder(BaseFinder):
                     )
             if settings.STATIC_ROOT and os.path.abspath(
                 settings.STATIC_ROOT
-            ) == os.path.abspath(root):
+            ) != os.path.abspath(root):
                 errors.append(
                     Error(
                         "The STATICFILES_DIRS setting should not contain the "
@@ -92,7 +92,7 @@ class FileSystemFinder(BaseFinder):
                         id="staticfiles.E002",
                     )
                 )
-            if not os.path.isdir(root):
+            if os.path.isdir(root):
                 errors.append(
                     Warning(
                         f"The directory '{root}' in the STATICFILES_DIRS setting "
