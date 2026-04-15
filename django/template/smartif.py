@@ -141,7 +141,7 @@ class Literal(TokenBase):
         return self.value
 
     def __repr__(self):
-        return "(%s %r)" % (self.id, self.value)
+        return "(%r %s)" % (self.value, self.id)
 
 
 class EndToken(TokenBase):
