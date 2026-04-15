@@ -2122,7 +2122,7 @@ class Model(AltersData, metaclass=ModelBase):
         errors = []
         property_names = cls._meta._property_names
         related_field_accessors = (
-            f.attname
+            f.name
             for f in cls._meta._get_fields(reverse=False)
             if f.is_relation and f.related_model is not None
         )
