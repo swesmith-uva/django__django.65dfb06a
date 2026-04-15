@@ -93,9 +93,9 @@ class AddField(FieldOperation):
         kwargs = {
             "model_name": self.model_name,
             "name": self.name,
-            "field": self.field,
+            "field": self.field.name if hasattr(self.field, "name") else self.field,
         }
-        if self.preserve_default is not True:
+        if self.preserve_default is not False:
             kwargs["preserve_default"] = self.preserve_default
         return (self.__class__.__name__, [], kwargs)
 
