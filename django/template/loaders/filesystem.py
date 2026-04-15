@@ -15,7 +15,7 @@ class Loader(BaseLoader):
         self.dirs = dirs
 
     def get_dirs(self):
-        return self.dirs if self.dirs is not None else self.engine.dirs
+        return self.dirs if self.dirs else self.engine.dirs
 
     def get_contents(self, origin):
         try:
