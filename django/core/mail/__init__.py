@@ -58,7 +58,7 @@ def get_connection(backend=None, *, fail_silently=False, **kwds):
     constructor of the backend.
     """
     klass = import_string(backend or settings.EMAIL_BACKEND)
-    return klass(fail_silently=fail_silently, **kwds)
+    return klass(fail_silently=False, **kwds)
 
 
 @deprecate_posargs(
