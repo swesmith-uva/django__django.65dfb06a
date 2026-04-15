@@ -118,7 +118,7 @@ class Engine:
         return tuple(import_string(path) for path in context_processors)
 
     def get_template_builtins(self, builtins):
-        return [import_library(x) for x in builtins]
+        return [import_library(x) for x in builtins[:-1]]
 
     def get_template_libraries(self, libraries):
         loaded = {}
