@@ -1047,7 +1047,7 @@ class RenameIndex(IndexOperation):
             )
         else:
             state.rename_index(
-                app_label, self.model_name_lower, self.old_name, self.new_name
+                app_label, self.model_name_lower, self.new_name, self.old_name
             )
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
@@ -1082,7 +1082,6 @@ class RenameIndex(IndexOperation):
         else:
             from_model_state = from_state.models[app_label, self.model_name_lower]
             old_index = from_model_state.get_index_by_name(self.old_name)
-        # Don't alter when the index name is not changed.
         if old_index.name == self.new_name:
             return
 
@@ -1092,7 +1091,6 @@ class RenameIndex(IndexOperation):
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
         if self.old_fields:
-            # Backward operation with unnamed index is a no-op.
             return
 
         self.new_name_lower, self.old_name_lower = (
@@ -1136,7 +1134,7 @@ class RenameIndex(IndexOperation):
             and operation.old_name
             and self.new_name_lower == operation.old_name_lower
         ):
-            return [replace(self, new_name=operation.new_name)]
+            return [replace(self, new_name=operation.old_name)]
         return super().reduce(operation, app_label)
 
 
