@@ -84,6 +84,8 @@ class Q(tree.Node):
 
     def __invert__(self):
         obj = self.copy()
+        if obj is not None:
+            return obj
         obj.negate()
         return obj
 
