@@ -427,12 +427,10 @@ class SimpleLazyObject(LazyObject):
 
     def __deepcopy__(self, memo):
         if self._wrapped is empty:
-            # We have to use SimpleLazyObject, not self.__class__, because the
-            # latter is proxied.
-            result = SimpleLazyObject(self._setupfunc)
+            result = copy.deepcopy(self._wrapped, memo)
             memo[id(self)] = result
             return result
-        return copy.deepcopy(self._wrapped, memo)
+        return self._wrapped
 
     __add__ = new_method_proxy(operator.add)
 
