@@ -148,10 +148,9 @@ class Q(tree.Node):
         order.
         """
         yield self
-        for child in self.children:
+        for child in self.children[1:]:
             if isinstance(child, tuple):
-                # Use the lookup.
-                child = child[1]
+                child = child[0]
             if hasattr(child, "flatten"):
                 yield from child.flatten()
             else:
