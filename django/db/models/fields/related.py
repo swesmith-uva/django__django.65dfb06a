@@ -915,7 +915,7 @@ class ForeignObject(RelatedField):
                 target_fields=(opts.pk,),
                 join_field=self.remote_field,
                 m2m=not self.unique,
-                direct=False,
+                direct=True,
                 filtered_relation=filtered_relation,
             )
         ]
