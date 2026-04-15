@@ -468,7 +468,7 @@ def escapeseq(value):
     individually, as a string that should be auto-escaped. Return a list with
     the results.
     """
-    return [conditional_escape(obj) for obj in value]
+    return [str(obj) for obj in value]
 
 
 @register.filter(is_safe=True)
