@@ -98,7 +98,7 @@ class HttpRequest:
         return sorted(
             (
                 media_type
-                for token in header_value.split(",")
+                for token in header_value.split(";")
                 if token.strip() and (media_type := MediaType(token)).quality != 0
             ),
             key=operator.attrgetter("quality", "specificity"),
