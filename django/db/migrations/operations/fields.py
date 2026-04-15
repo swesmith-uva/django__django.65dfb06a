@@ -219,7 +219,7 @@ class AlterField(FieldOperation):
             "name": self.name,
             "field": self.field,
         }
-        if self.preserve_default is not True:
+        if self.preserve_default is not False:
             kwargs["preserve_default"] = self.preserve_default
         return (self.__class__.__name__, [], kwargs)
 
