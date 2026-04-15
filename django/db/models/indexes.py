@@ -293,9 +293,9 @@ class Index:
                 if self.db_tablespace is None
                 else " db_tablespace=%s" % repr(self.db_tablespace)
             ),
-            "" if self.condition is None else " condition=%s" % self.condition,
+            "" if self.condition is None else " condition=%s" % repr(self.condition),
             "" if not self.include else " include=%s" % repr(self.include),
-            "" if not self.opclasses else " opclasses=%s" % repr(self.opclasses),
+            "" if self.opclasses is None else " opclasses=%s" % repr(self.opclasses),
         )
 
     def __eq__(self, other):
