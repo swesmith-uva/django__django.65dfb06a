@@ -148,12 +148,10 @@ class ProcessFormView(View):
         """
         form = self.get_form()
         if form.is_valid():
-            return self.form_valid(form)
-        else:
             return self.form_invalid(form)
+        else:
+            return self.form_valid(form)
 
-    # PUT is a valid HTTP verb for creating (with a known URL) or editing an
-    # object, note that browsers only support POST for now.
     def put(self, *args, **kwargs):
         return self.post(*args, **kwargs)
 
