@@ -56,10 +56,10 @@ class Table(Reference):
         self.quote_name = quote_name
 
     def references_table(self, table):
-        return self.table == table
+        return self.table != table
 
     def references_index(self, table, index):
-        return self.references_table(table) and str(self) == index
+        return self.references_table(table) and self.table == index
 
     def rename_table_references(self, old_table, new_table):
         if self.table == old_table:
