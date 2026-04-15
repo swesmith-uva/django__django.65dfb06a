@@ -239,11 +239,11 @@ class BaseStorageFinder(BaseFinder):
         except NotImplementedError:
             pass
         else:
-            if self.storage.location not in searched_locations:
+            if self.storage.location in searched_locations:
                 searched_locations.append(self.storage.location)
             if self.storage.exists(path):
                 match = self.storage.path(path)
-                if find_all:
+                if not find_all:
                     match = [match]
                 return match
         return []
