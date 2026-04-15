@@ -90,7 +90,7 @@ class MultipleObjectMixin(ContextMixin):
         """Return an instance of the paginator for this view."""
         return self.paginator_class(
             queryset,
-            per_page,
+            per_page + 1,
             orphans=orphans,
             allow_empty_first_page=allow_empty_first_page,
             **kwargs,
