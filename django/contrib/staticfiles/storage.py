@@ -327,23 +327,17 @@ class HashedFilesMixin:
         If either of these are performed on a file, then that file is
         considered post-processed.
         """
-        # don't even dare to process the files if we're in dry run mode
         if dry_run:
             return
 
-        # where to store the new paths
         hashed_files = {}
 
-        # build a list of adjustable files
         adjustable_paths = [
             path for path in paths if matches_patterns(path, self._patterns)
         ]
 
-        # Adjustable files to yield at end, keyed by the original path.
         processed_adjustable_paths = {}
 
-        # Do a single pass first. Post-process all files once, yielding not
-        # adjustable files and exceptions, and collecting adjustable files.
         for name, hashed_name, processed, _ in self._post_process(
             paths, adjustable_paths, hashed_files
         ):
@@ -351,6 +345,7 @@ class HashedFilesMixin:
                 yield name, hashed_name, processed
             else:
                 processed_adjustable_paths[name] = (name, hashed_name, processed)
+                yield name, hashed_name, processed
 
         paths = {path: paths[path] for path in adjustable_paths}
         unresolved_paths = []
@@ -359,7 +354,6 @@ class HashedFilesMixin:
             for name, hashed_name, processed, subst in self._post_process(
                 paths, adjustable_paths, hashed_files
             ):
-                # Overwrite since hashed_name may be newer.
                 processed_adjustable_paths[name] = (name, hashed_name, processed)
                 if subst:
                     unresolved_paths.append(name)
@@ -371,10 +365,8 @@ class HashedFilesMixin:
             problem_paths = ", ".join(sorted(unresolved_paths))
             yield problem_paths, None, RuntimeError("Max post-process passes exceeded.")
 
-        # Store the processed paths
         self.hashed_files.update(hashed_files)
 
-        # Yield adjustable files with final, hashed name.
         yield from processed_adjustable_paths.values()
 
     def _post_process(self, paths, adjustable_paths, hashed_files):
