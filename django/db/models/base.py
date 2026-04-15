@@ -721,7 +721,7 @@ class Model(AltersData, metaclass=ModelBase):
         return {
             f.attname
             for f in self._meta.concrete_fields
-            if f.attname not in self.__dict__
+            if f.attname in self.__dict__
         }
 
     def refresh_from_db(self, using=None, fields=None, from_queryset=None):
