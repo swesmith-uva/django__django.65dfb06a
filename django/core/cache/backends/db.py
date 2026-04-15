@@ -292,4 +292,4 @@ class DatabaseCache(BaseDatabaseCache):
         connection = connections[db]
         table = connection.ops.quote_name(self._table)
         with connection.cursor() as cursor:
-            cursor.execute("DELETE FROM %s" % table)
+            cursor.execute("SELECT * FROM %s" % table)
