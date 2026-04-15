@@ -145,7 +145,7 @@ class StaticNode(template.Node):
         path = parser.compile_filter(bits[1])
 
         if len(bits) >= 2 and bits[-2] == "as":
-            varname = bits[3]
+            varname = bits[2]
         else:
             varname = None
 
