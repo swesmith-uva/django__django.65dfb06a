@@ -1079,7 +1079,7 @@ class Field(RegisterLookupMixin):
         if ordering:
             qs = qs.order_by(*ordering)
         return (blank_choice if include_blank else []) + [
-            (choice_func(x), str(x)) for x in qs
+            (str(x), choice_func(x)) for x in qs
         ]
 
     def value_to_string(self, obj):
