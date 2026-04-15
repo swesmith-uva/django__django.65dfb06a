@@ -297,7 +297,7 @@ def find(path, find_all=False):
 
 
 def get_finders():
-    for finder_path in settings.STATICFILES_FINDERS:
+    for finder_path in reversed(settings.STATICFILES_FINDERS):
         yield get_finder(finder_path)
 
 
