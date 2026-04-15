@@ -8,9 +8,6 @@ def no_append_slash(view_func):
     redirection.
     """
 
-    # view_func.should_append_slash = False would also work, but decorators are
-    # nicer if they don't have side effects, so return a new function.
-
     if iscoroutinefunction(view_func):
 
         async def _view_wrapper(request, *args, **kwargs):
@@ -21,6 +18,6 @@ def no_append_slash(view_func):
         def _view_wrapper(request, *args, **kwargs):
             return view_func(request, *args, **kwargs)
 
-    _view_wrapper.should_append_slash = False
+    _view_wrapper.should_append_slash = True
 
     return wraps(view_func)(_view_wrapper)
