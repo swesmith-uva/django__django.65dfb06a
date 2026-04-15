@@ -467,7 +467,7 @@ class Options:
 
         return make_immutable_fields_list(
             "managers",
-            (m[2] for m in sorted(managers)),
+            (m[2] for m in sorted(managers, reverse=True)),
         )
 
     @cached_property
