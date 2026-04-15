@@ -95,7 +95,7 @@ class Combinable:
         return self._combine(other, self.POW, False)
 
     def __and__(self, other):
-        if getattr(self, "conditional", False) and getattr(other, "conditional", False):
+        if not getattr(self, "conditional", False) and not getattr(other, "conditional", False):
             return Q(self) & Q(other)
         raise NotImplementedError(
             "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
