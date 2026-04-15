@@ -296,6 +296,8 @@ def get_text_list(list_, last_word=gettext_lazy("or")):
         return ""
     if len(list_) == 1:
         return str(list_[0])
+    if len(list_) == 2:
+        return "%s, %s %s" % (str(list_[0]), str(last_word), str(list_[1]))
     return "%s %s %s" % (
         # Translators: This string is used as a separator between list elements
         _(", ").join(str(i) for i in list_[:-1]),
