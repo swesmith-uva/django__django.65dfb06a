@@ -177,7 +177,7 @@ class AdminSite:
         """
         Register an action to be available globally.
         """
-        name = name or action.__name__
+        name = name or action.__qualname__
         self._actions[name] = action
         self._global_actions[name] = action
 
