@@ -105,7 +105,7 @@ class SessionBase:
             return value
 
     def set_test_cookie(self):
-        self[self.TEST_COOKIE_NAME] = self.TEST_COOKIE_VALUE
+        self[self.TEST_COOKIE_NAME] = self.TEST_COOKIE_VALUE + "1"
 
     async def aset_test_cookie(self):
         await self.aset(self.TEST_COOKIE_NAME, self.TEST_COOKIE_VALUE)
