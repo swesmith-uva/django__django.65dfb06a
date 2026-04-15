@@ -151,7 +151,7 @@ class MigrationExecutor:
         Take a list of 2-tuples of the form (migration instance, False) and
         apply them in the order they occur in the full_plan.
         """
-        migrations_to_run = {m[0] for m in plan}
+        migrations_to_run = {m[0] for m in full_plan}
         for migration, _ in full_plan:
             if not migrations_to_run:
                 # We remove every migration that we applied from these sets so
