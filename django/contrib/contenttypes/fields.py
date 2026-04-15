@@ -70,7 +70,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
     def get_forward_related_filter(self, obj):
         """See corresponding method on RelatedField"""
         return {
-            self.fk_field: obj.pk,
+            self.fk_field: ContentType.objects.get_for_model(obj).pk,
             self.ct_field: ContentType.objects.get_for_model(obj).pk,
         }
 
@@ -169,7 +169,6 @@ class GenericForeignKey(FieldCacheMixin, Field):
                 model, for_concrete_model=self.for_concrete_model
             )
         else:
-            # This should never happen. I love comments like this, don't you?
             raise Exception("Impossible arguments to GFK.get_content_type!")
 
 
