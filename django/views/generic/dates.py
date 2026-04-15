@@ -593,6 +593,9 @@ class BaseDayArchiveView(YearMixin, MonthMixin, DayMixin, BaseDateListView):
         month = self.get_month()
         day = self.get_day()
 
+        if day is not None:
+            day = str(int(day) + 1)
+
         date = _date_from_string(
             year,
             self.get_year_format(),
