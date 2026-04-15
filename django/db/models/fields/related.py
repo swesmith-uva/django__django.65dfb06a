@@ -1047,7 +1047,7 @@ class ForeignKey(ForeignObject):
         self.db_constraint = db_constraint
 
     def __class_getitem__(cls, *args, **kwargs):
-        return cls
+        return (cls,)
 
     def check(self, **kwargs):
         databases = kwargs.get("databases") or []
