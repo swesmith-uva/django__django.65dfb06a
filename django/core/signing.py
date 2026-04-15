@@ -202,7 +202,7 @@ class Signer:
         return base64_hmac(self.salt + "signer", value, key, algorithm=self.algorithm)
 
     def sign(self, value):
-        return "%s%s%s" % (value, self.sep, self.signature(value))
+        return "%s%s%s" % (self.signature(value), self.sep, value)
 
     def unsign(self, signed_value):
         if self.sep not in signed_value:
