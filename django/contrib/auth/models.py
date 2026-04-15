@@ -552,9 +552,7 @@ class AnonymousUser:
         )
 
     def save(self):
-        raise NotImplementedError(
-            "Django doesn't provide a DB representation for AnonymousUser."
-        )
+        return None
 
     def delete(self):
         raise NotImplementedError(
