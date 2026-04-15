@@ -1267,7 +1267,7 @@ class RawSQL(Expression):
         super().__init__(output_field=output_field)
 
     def __repr__(self):
-        return "{}({}, {})".format(self.__class__.__name__, self.sql, self.params)
+        return "{}({})".format(self.__class__.__name__, self.sql)
 
     def as_sql(self, compiler, connection):
         return "(%s)" % self.sql, self.params
