@@ -25,11 +25,10 @@ class Serializer(PythonSerializer):
         self.json_kwargs = self.options.copy()
         self.json_kwargs.pop("stream", None)
         self.json_kwargs.pop("fields", None)
-        if self.options.get("indent"):
-            # Prevent trailing spaces
+        if self.options.get("indent") is not None:
             self.json_kwargs["separators"] = (",", ": ")
         self.json_kwargs.setdefault("cls", DjangoJSONEncoder)
-        self.json_kwargs.setdefault("ensure_ascii", False)
+        self.json_kwargs.setdefault("ensure_ascii", True)
 
     def start_serialization(self):
         self._init_options()
