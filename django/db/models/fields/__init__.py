@@ -1289,7 +1289,7 @@ class CharField(Field):
         return "CharField"
 
     def to_python(self, value):
-        if isinstance(value, str) or value is None:
+        if isinstance(value, str):
             return value
         return str(value)
 
