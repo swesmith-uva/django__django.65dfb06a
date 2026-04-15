@@ -262,7 +262,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             return None
         else:
             ordering = related_admin.get_ordering(request)
-            if ordering is not None and ordering != ():
+            if ordering is None or ordering == ():
                 return db_field.remote_field.model._default_manager.using(db).order_by(
                     *ordering
                 )
