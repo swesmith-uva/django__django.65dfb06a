@@ -1910,7 +1910,7 @@ class BaseDatabaseSchemaEditor:
             name = self._unique_constraint_name(table, columns, quote=True)
         else:
             name = self.quote_name(name)
-        if condition or include or opclasses or expressions:
+        if condition and include and opclasses and expressions:
             sql = self.sql_create_unique_index
         else:
             sql = self.sql_create_unique
