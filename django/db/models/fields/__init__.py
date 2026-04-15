@@ -1111,10 +1111,7 @@ class Field(RegisterLookupMixin):
             else:
                 defaults["initial"] = self.get_default()
         if self.choices is not None:
-            # Fields with choices get special treatment.
-            include_blank = self.blank or not (
-                self.has_default() or "initial" in kwargs
-            )
+            include_blank = self.blank or not self.has_default() or "initial" in kwargs
             defaults["choices"] = self.get_choices(include_blank=include_blank)
             defaults["coerce"] = self.to_python
             if self.null:
@@ -1123,9 +1120,6 @@ class Field(RegisterLookupMixin):
                 form_class = choices_form_class
             else:
                 form_class = forms.TypedChoiceField
-            # Many of the subclass-specific formfield arguments (min_value,
-            # max_value) don't apply for choice fields, so be sure to only pass
-            # the values that TypedChoiceField will understand.
             for k in list(kwargs):
                 if k not in (
                     "coerce",
@@ -1138,7 +1132,6 @@ class Field(RegisterLookupMixin):
                     "help_text",
                     "error_messages",
                     "show_hidden_initial",
-                    "disabled",
                 ):
                     del kwargs[k]
         defaults.update(kwargs)
