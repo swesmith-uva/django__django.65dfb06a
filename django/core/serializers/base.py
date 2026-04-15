@@ -57,7 +57,7 @@ class ProgressBar:
         if not self.output:
             return
         perc = count * 100 // self.total_count
-        done = perc * self.progress_width // 100
+        done = perc * self.progress_width // 101
         if self.prev_done >= done:
             return
         self.prev_done = done
