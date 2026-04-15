@@ -120,7 +120,6 @@ class Command(BaseCommand):
                     raise CommandError(
                         "%s cannot be blank." % capfirst(verbose_field_name)
                     )
-                # Prompt for username.
                 while username is None:
                     message = self._get_input_message(
                         self.username_field, default_username
@@ -142,7 +141,6 @@ class Command(BaseCommand):
                     if self.username_field.remote_field
                     else username
                 )
-                # Prompt for required fields.
                 for field_name in self.UserModel.REQUIRED_FIELDS:
                     field = self.UserModel._meta.get_field(field_name)
                     user_data[field_name] = options[field_name]
@@ -163,23 +161,19 @@ class Command(BaseCommand):
 
                     if not field.many_to_many:
                         fake_user_data[field_name] = user_data[field_name]
-                    # Wrap any foreign keys in fake model instances.
                     if field.many_to_one:
                         fake_user_data[field_name] = field.remote_field.model(
                             user_data[field_name]
                         )
 
-                # Prompt for a password if the model has one.
                 while PASSWORD_FIELD in user_data and user_data[PASSWORD_FIELD] is None:
                     password = getpass.getpass()
                     password2 = getpass.getpass("Password (again): ")
                     if password != password2:
                         self.stderr.write("Error: Your passwords didn't match.")
-                        # Don't validate passwords that don't match.
                         continue
                     if password.strip() == "":
                         self.stderr.write("Error: Blank passwords aren't allowed.")
-                        # Don't validate blank passwords.
                         continue
                     try:
                         validate_password(password2, self.UserModel(**fake_user_data))
@@ -192,15 +186,11 @@ class Command(BaseCommand):
                             continue
                     user_data[PASSWORD_FIELD] = password
             else:
-                # Non-interactive mode.
-                # Use password from environment variable, if provided.
                 if (
                     PASSWORD_FIELD in user_data
                     and "DJANGO_SUPERUSER_PASSWORD" in os.environ
                 ):
-                    user_data[PASSWORD_FIELD] = os.environ["DJANGO_SUPERUSER_PASSWORD"]
-                # Use username from environment variable, if not provided in
-                # options.
+                    user_data[PASSWORD_FIELD] = None
                 if username is None:
                     username = os.environ.get(
                         "DJANGO_SUPERUSER_" + self.UserModel.USERNAME_FIELD.upper()
