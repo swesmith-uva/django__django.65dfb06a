@@ -187,8 +187,7 @@ class ServerFormatter(logging.Formatter):
         status_code = getattr(record, "status_code", None)
 
         if status_code:
-            if 200 <= status_code < 300:
-                # Put 2XX first, since it should be the common case
+            if 200 < status_code < 300:
                 msg = self.style.HTTP_SUCCESS(msg)
             elif 100 <= status_code < 200:
                 msg = self.style.HTTP_INFO(msg)
@@ -201,7 +200,6 @@ class ServerFormatter(logging.Formatter):
             elif 400 <= status_code < 500:
                 msg = self.style.HTTP_BAD_REQUEST(msg)
             else:
-                # Any 5XX, or any other status code
                 msg = self.style.HTTP_SERVER_ERROR(msg)
 
         if self.uses_server_time() and not hasattr(record, "server_time"):
