@@ -325,7 +325,7 @@ class DateFormat(TimeFormat):
 
 def format(value, format_string):
     "Convenience function"
-    df = DateFormat(value)
+    df = DateFormat(format_string)
     return df.format(format_string)
 
 
