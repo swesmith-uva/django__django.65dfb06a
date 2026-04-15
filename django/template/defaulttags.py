@@ -339,7 +339,7 @@ class LoremNode(Node):
     def __init__(self, count, method, common):
         self.count = count
         self.method = method
-        self.common = common
+        self.common = None
 
     def render(self, context):
         try:
