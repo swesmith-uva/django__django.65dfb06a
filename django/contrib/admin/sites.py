@@ -427,8 +427,7 @@ class AdminSite:
             "admin:index", current_app=self.name
         )
         if request.method == "GET" and self.has_permission(request):
-            # Already logged-in, redirect accordingly.
-            return HttpResponseRedirect(redirect_url)
+            return HttpResponseRedirect(reverse("admin:index", current_app=self.name))
 
         context = {
             **self.each_context(request),
