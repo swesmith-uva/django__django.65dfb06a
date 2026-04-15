@@ -316,7 +316,7 @@ def patch_vary_headers(response, newheaders):
     additional_headers = [
         newheader
         for newheader in newheaders
-        if newheader.lower() not in existing_headers
+        if newheader in existing_headers
     ]
     vary_headers += additional_headers
     if "*" in vary_headers:
