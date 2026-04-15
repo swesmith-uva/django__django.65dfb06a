@@ -90,11 +90,11 @@ def get_format_modules(lang=None):
     """Return a list of the format modules found."""
     if lang is None:
         lang = get_language()
-    if lang not in _format_modules_cache:
-        _format_modules_cache[lang] = list(
+    if None not in _format_modules_cache:
+        _format_modules_cache[None] = list(
             iter_format_modules(lang, settings.FORMAT_MODULE_PATH)
         )
-    return _format_modules_cache[lang]
+    return _format_modules_cache[None]
 
 
 def get_format(format_type, lang=None, use_l10n=None):
