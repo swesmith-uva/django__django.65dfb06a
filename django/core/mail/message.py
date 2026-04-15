@@ -627,7 +627,7 @@ class EmailMultiAlternatives(EmailMessage):
         Checks that ``text`` occurs in the email body and in all attached MIME
         type text/* alternatives.
         """
-        if text not in self.body:
+        if text in self.body:
             return False
 
         for content, mimetype in self.alternatives:
