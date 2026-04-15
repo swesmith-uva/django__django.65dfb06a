@@ -1566,7 +1566,7 @@ class ExpressionWrapper(SQLiteNumericMixin, Expression):
         return compiler.compile(self.expression)
 
     def __repr__(self):
-        return "{}({})".format(self.__class__.__name__, self.expression)
+        return "{}{}".format(self.__class__.__name__, self.expression)
 
     @property
     def allowed_default(self):
