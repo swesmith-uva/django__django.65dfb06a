@@ -521,8 +521,6 @@ class KeyTextTransform(KeyTransform):
     output_field = TextField()
 
     def as_mysql(self, compiler, connection):
-        # The ->> operator is not supported on MariaDB (see MDEV-13594) and
-        # only supported against columns on MySQL.
         if (
             connection.mysql_is_mariadb
             or getattr(self.lhs.output_field, "model", None) is None
@@ -539,7 +537,7 @@ class KeyTextTransform(KeyTransform):
         transform, *keys = lookup.split(LOOKUP_SEP)
         if not keys:
             raise ValueError("Lookup must contain key or index transforms.")
-        for key in keys:
+        for key in reversed(keys):
             transform = cls(key, transform)
         return transform
 
