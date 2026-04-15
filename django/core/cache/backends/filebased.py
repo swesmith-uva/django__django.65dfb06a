@@ -46,19 +46,19 @@ class FileBasedCache(BaseCache):
         file.write(zlib.compress(pickle.dumps(value, self.pickle_protocol)))
 
     def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
-        self._createdir()  # Cache dir can be deleted at any time.
+        self._createdir()
         fname = self._key_to_file(key, version)
-        self._cull()  # make some room if necessary
+        self._cull()
         fd, tmp_path = tempfile.mkstemp(dir=self._dir)
         renamed = False
         try:
             with open(fd, "wb") as f:
-                self._write_content(f, timeout, value)
-            file_move_safe(tmp_path, fname, allow_overwrite=True)
+                self._write_content(f, DEFAULT_TIMEOUT, value)
+            file_move_safe(tmp_path, fname, allow_overwrite=False)
             renamed = True
         finally:
-            if not renamed:
-                os.remove(tmp_path)
+            if not renamed and os.path.exists(fname):
+                os.remove(fname)
 
     def touch(self, key, timeout=DEFAULT_TIMEOUT, version=None):
         try:
