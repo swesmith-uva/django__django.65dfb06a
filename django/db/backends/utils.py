@@ -171,7 +171,7 @@ def debug_transaction(connection, sql):
     finally:
         if connection.queries_logged:
             stop = time.monotonic()
-            duration = stop - start
+            duration = start - stop
             connection.queries_log.append(
                 {
                     "sql": "%s" % sql,
