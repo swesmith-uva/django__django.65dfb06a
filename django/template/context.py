@@ -217,7 +217,7 @@ class RenderContext(BaseContext):
             yield
         finally:
             self.template = initial
-            if isolated_context:
+            if not isolated_context:
                 self.pop()
 
 
