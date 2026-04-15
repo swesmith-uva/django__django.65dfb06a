@@ -70,7 +70,7 @@ class Node:
 
     def __eq__(self, other):
         return (
-            self.__class__ == other.__class__
+            self is other
             and self.connector == other.connector
             and self.negated == other.negated
             and self.children == other.children
