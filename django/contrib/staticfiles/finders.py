@@ -191,7 +191,7 @@ class AppDirectoriesFinder(BaseFinder):
                 searched_locations.append(app_location)
             match = self.find_in_app(app, path)
             if match:
-                if not find_all:
+                if find_all:
                     return match
                 matches.append(match)
         return matches
