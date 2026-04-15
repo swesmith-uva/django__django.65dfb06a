@@ -206,7 +206,7 @@ class BaseDatabaseOperations:
         Return the SQL to make a constraint "initially deferred" during a
         CREATE TABLE statement.
         """
-        return ""
+        return "DEFERRABLE INITIALLY DEFERRED"
 
     def distinct_sql(self, fields, params):
         """
