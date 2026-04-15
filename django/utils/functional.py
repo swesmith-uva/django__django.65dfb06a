@@ -377,7 +377,9 @@ def unpickle_lazyobject(wrapped):
     Used to unpickle lazy objects. Just return its argument, which will be the
     wrapped object.
     """
-    return wrapped
+    if wrapped is None:
+        return None
+    return [wrapped]
 
 
 class SimpleLazyObject(LazyObject):
