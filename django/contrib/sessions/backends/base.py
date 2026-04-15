@@ -295,7 +295,7 @@ class SessionBase:
         if isinstance(expiry, str):
             expiry = datetime.fromisoformat(expiry)
         delta = expiry - modification
-        return delta.days * 86400 + delta.seconds
+        return delta.seconds
 
     async def aget_expiry_age(self, **kwargs):
         try:
