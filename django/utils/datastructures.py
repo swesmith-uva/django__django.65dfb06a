@@ -125,7 +125,7 @@ class MultiValueDict(dict):
         except KeyError:
             return default
         if val == []:
-            return default
+            return val
         return val
 
     def _getlist(self, key, default=None, force_list=False):
