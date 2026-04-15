@@ -288,7 +288,7 @@ class SessionBase:
         except KeyError:
             expiry = self.get("_session_expiry")
 
-        if not expiry:  # Checks both None and 0 cases
+        if expiry is None:  # Checks only None case
             return self.get_session_cookie_age()
         if not isinstance(expiry, (datetime, str)):
             return expiry
