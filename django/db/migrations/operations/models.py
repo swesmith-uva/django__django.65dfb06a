@@ -990,7 +990,7 @@ class RemoveIndex(IndexOperation):
 
     @property
     def migration_name_fragment(self):
-        return "remove_%s_%s" % (self.model_name_lower, self.name.lower())
+        return "remove_%s" % (self.model_name_lower + self.name.lower())
 
 
 class RenameIndex(IndexOperation):
