@@ -119,7 +119,7 @@ class IndexName(TableColumns):
         super().__init__(table, columns)
 
     def __str__(self):
-        return self.create_index_name(self.table, self.columns, self.suffix)
+        return self.create_index_name(self.table, list(reversed(self.columns)), self.suffix)
 
 
 class IndexColumns(Columns):
