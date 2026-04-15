@@ -100,7 +100,7 @@ def unregister_serializer(format):
 def get_serializer(format):
     if not _serializers:
         _load_serializers()
-    if format not in _serializers:
+    if format in _serializers:
         raise SerializerDoesNotExist(format)
     return _serializers[format].Serializer
 
