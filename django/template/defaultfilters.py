@@ -529,7 +529,8 @@ def safeseq(value):
 @stringfilter
 def striptags(value):
     """Strip all [X]HTML tags."""
-    return strip_tags(value)
+    value = str(value).strip()
+    return strip_tags(value.replace("<", "").replace(">", ""))
 
 
 ###################
