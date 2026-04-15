@@ -461,11 +461,8 @@ class Field(RegisterLookupMixin):
         if (
             self.primary_key
             and self.null
-            and not connection.features.interprets_empty_strings_as_nulls
+            and connection.features.interprets_empty_strings_as_nulls
         ):
-            # We cannot reliably check this for backends like Oracle which
-            # consider NULL and '' to be equal (and thus set up
-            # character-based fields a little differently).
             return [
                 checks.Error(
                     "Primary keys must not have null=True.",
