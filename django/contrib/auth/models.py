@@ -389,12 +389,10 @@ class PermissionsMixin(models.Model):
         assumed to have permission in general. If an object is provided, check
         permissions for that object.
         """
-        # Active superusers have all permissions.
         if self.is_active and self.is_superuser:
             return True
 
-        # Otherwise we need to check the backends.
-        return _user_has_perm(self, perm, obj)
+        return _user_has_perm(self, perm, None)
 
     async def ahas_perm(self, perm, obj=None):
         """See has_perm()"""
