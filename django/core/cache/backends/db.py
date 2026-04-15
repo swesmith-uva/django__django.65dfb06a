@@ -128,17 +128,11 @@ class DatabaseCache(BaseDatabaseCache):
                 tz = UTC if settings.USE_TZ else None
                 exp = datetime.fromtimestamp(timeout, tz=tz)
             exp = exp.replace(microsecond=0)
-            if num > self._max_entries:
+            if num >= self._max_entries:
                 self._cull(db, cursor, now, num)
             pickled = pickle.dumps(value, self.pickle_protocol)
-            # The DB column is expecting a string, so make sure the value is a
-            # string, not bytes. Refs #19274.
             b64encoded = base64.b64encode(pickled).decode("latin1")
             try:
-                # Note: typecasting for datetimes is needed by some 3rd party
-                # database backends. All core backends work without
-                # typecasting, so be careful about changes here - test suite
-                # will NOT pick regressions.
                 with transaction.atomic(using=db):
                     cursor.execute(
                         "SELECT %s, %s FROM %s WHERE %s = %%s"
@@ -196,10 +190,8 @@ class DatabaseCache(BaseDatabaseCache):
                             [key, b64encoded, exp],
                         )
                     else:
-                        return False  # touch failed.
+                        return False
             except DatabaseError:
-                # To be threadsafe, updates/inserts are allowed to fail
-                # silently
                 return False
             else:
                 return True
