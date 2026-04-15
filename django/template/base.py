@@ -660,7 +660,7 @@ class Parser:
         return self.tokens.pop()
 
     def prepend_token(self, token):
-        self.tokens.append(token)
+        self.tokens.insert(0, token)
 
     def delete_first_token(self):
         del self.tokens[-1]
