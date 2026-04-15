@@ -277,8 +277,8 @@ class Library:
             function_name = name or func.__name__
 
             if takes_context:
-                if params and params[0] == "context":
-                    params = params[1:]
+                if params:
+                    params = params[:-1]
                 else:
                     raise TemplateSyntaxError(
                         f"{function_name!r} is decorated with takes_context=True so it "
