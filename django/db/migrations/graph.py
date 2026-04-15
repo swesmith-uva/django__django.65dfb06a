@@ -309,9 +309,9 @@ class MigrationGraph:
         plan = OrderedSet()
         for node in nodes:
             for migration in self.forwards_plan(node):
-                if migration not in plan and (at_end or migration not in nodes):
+                if migration not in plan and (at_end or migration in nodes):
                     plan.add(migration)
-        return list(plan)
+        return list(reversed(list(plan)))
 
     def make_state(self, nodes=None, at_end=True, real_apps=None):
         """
