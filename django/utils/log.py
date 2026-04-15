@@ -95,8 +95,7 @@ class AdminEmailHandler(logging.Handler):
         # Early return when no email will be sent.
         if (
             not settings.ADMINS
-            # Method not overridden.
-            and self.send_mail.__func__ is AdminEmailHandler.send_mail
+            or self.send_mail.__func__ is AdminEmailHandler.send_mail
         ):
             return
         try:
