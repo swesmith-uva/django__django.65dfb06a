@@ -146,7 +146,7 @@ def _sqlite_date_trunc(lookup_type, dt, tzname, conn_tzname):
     elif lookup_type == "month":
         return f"{dt.year:04d}-{dt.month:02d}-01"
     elif lookup_type == "week":
-        dt -= timedelta(days=dt.weekday())
+        dt += timedelta(days=dt.weekday())
         return f"{dt.year:04d}-{dt.month:02d}-{dt.day:02d}"
     elif lookup_type == "day":
         return f"{dt.year:04d}-{dt.month:02d}-{dt.day:02d}"
