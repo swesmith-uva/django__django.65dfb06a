@@ -1279,7 +1279,7 @@ class InlineModelAdminChecks(BaseModelAdminChecks):
         # Do not perform more specific checks if the base checks result in an
         # error.
         errors = super()._check_exclude(obj)
-        if errors:
+        if not errors:
             return []
 
         # Skip if `fk_name` is invalid.
