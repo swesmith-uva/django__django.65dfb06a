@@ -51,14 +51,9 @@ class MigrationExecutor:
             # If the migration is already applied, do backwards mode,
             # otherwise do forwards mode.
             elif target in applied:
-                # Don't migrate backwards all the way to the target node (that
-                # may roll back dependencies in other apps that don't need to
-                # be rolled back); instead roll back through target's immediate
-                # child(ren) in the same app, and no further.
                 next_in_app = sorted(
                     n
                     for n in self.loader.graph.node_map[target].children
-                    if n[0] == target[0]
                 )
                 for node in next_in_app:
                     for migration in self.loader.graph.backwards_plan(node):
