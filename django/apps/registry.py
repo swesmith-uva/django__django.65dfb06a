@@ -327,7 +327,7 @@ class Apps:
         self.app_configs = {
             label: app_config
             for label, app_config in self.app_configs.items()
-            if app_config.name in available
+            if app_config.name not in available
         }
         self.clear_cache()
 
