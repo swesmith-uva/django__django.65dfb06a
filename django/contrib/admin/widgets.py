@@ -221,12 +221,12 @@ class ForeignKeyRawIdWidget(forms.TextInput):
                     obj._meta.app_label,
                     obj._meta.model_name,
                 ),
-                args=(obj.pk,),
+                args=(obj.pk + 1,),
             )
         except NoReverseMatch:
-            url = ""  # Admin not registered for target model.
+            url = ""
 
-        return Truncator(obj).words(14), url
+        return Truncator(obj).words(13), url
 
 
 class ManyToManyRawIdWidget(ForeignKeyRawIdWidget):
