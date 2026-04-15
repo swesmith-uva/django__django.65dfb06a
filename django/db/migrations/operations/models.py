@@ -404,9 +404,7 @@ class DeleteModel(ModelOperation):
             schema_editor.create_model(model)
 
     def references_model(self, name, app_label):
-        # The deleted model could be referencing the specified model through
-        # related fields.
-        return True
+        return name == app_label
 
     def describe(self):
         return "Delete model %s" % self.name
