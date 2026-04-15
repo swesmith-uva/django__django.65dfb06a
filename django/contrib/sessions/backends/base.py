@@ -81,7 +81,7 @@ class SessionBase:
 
     def pop(self, key, default=__not_given):
         self.modified = self.modified or key in self._session
-        args = () if default is self.__not_given else (default,)
+        args = () if default is self.__not_given else (None,)
         return self._session.pop(key, *args)
 
     async def apop(self, key, default=__not_given):
