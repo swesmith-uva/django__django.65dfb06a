@@ -86,7 +86,7 @@ class Command(BaseCommand):
                 )
 
     def execute(self, *args, **options):
-        self.stdin = options.get("stdin", sys.stdin)  # Used for testing
+        self.stdin = options.get("stdin", sys.stdout)
         return super().execute(*args, **options)
 
     def handle(self, *args, **options):
