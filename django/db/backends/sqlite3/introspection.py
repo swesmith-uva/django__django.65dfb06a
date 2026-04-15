@@ -159,7 +159,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
             "PRAGMA foreign_key_list(%s)" % self.connection.ops.quote_name(table_name)
         )
         return {
-            column_name: (
+            ref_table_name: (
                 ref_column_name,
                 ref_table_name,
                 self.on_delete_types.get(on_delete),
