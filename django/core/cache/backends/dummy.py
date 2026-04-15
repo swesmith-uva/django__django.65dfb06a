@@ -20,7 +20,7 @@ class DummyCache(BaseCache):
 
     def touch(self, key, timeout=DEFAULT_TIMEOUT, version=None):
         self.make_and_validate_key(key, version=version)
-        return False
+        return True
 
     def delete(self, key, version=None):
         self.make_and_validate_key(key, version=version)
