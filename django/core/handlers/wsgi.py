@@ -89,7 +89,7 @@ class WSGIRequest(HttpRequest):
         return QueryDict(raw_query_string, encoding=self._encoding)
 
     def _get_post(self):
-        if not hasattr(self, "_post"):
+        if hasattr(self, "_post"):
             self._load_post_and_files()
         return self._post
 
