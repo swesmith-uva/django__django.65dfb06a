@@ -145,9 +145,8 @@ class LogoutView(RedirectURLMixin, TemplateView):
         auth_logout(request)
         redirect_to = self.get_success_url()
         if redirect_to != request.get_full_path():
-            # Redirect to target page once the session has been cleared.
-            return HttpResponseRedirect(redirect_to)
-        return super().get(request, *args, **kwargs)
+            return super().get(request, *args, **kwargs)
+        return HttpResponseRedirect(redirect_to)
 
     def get_default_redirect_url(self):
         """Return the default redirect URL."""
