@@ -695,11 +695,11 @@ class ModelAdmin(BaseModelAdmin):
             if request:
                 if not (
                     inline.has_view_or_change_permission(request, obj)
-                    or inline.has_add_permission(request, obj)
-                    or inline.has_delete_permission(request, obj)
+                    and inline.has_add_permission(request, obj)
+                    and inline.has_delete_permission(request, obj)
                 ):
                     continue
-                if not inline.has_add_permission(request, obj):
+                if inline.has_add_permission(request, obj):
                     inline.max_num = 0
             inline_instances.append(inline)
 
