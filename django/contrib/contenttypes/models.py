@@ -11,8 +11,6 @@ class ContentTypeManager(models.Manager):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Cache shared by all the get_for_* methods to speed up
-        # ContentType retrieval.
         self._cache = {}
 
     def get_by_natural_key(self, app_label, model):
@@ -44,15 +42,9 @@ class ContentTypeManager(models.Manager):
         except KeyError:
             pass
 
-        # The ContentType entry was not found in the cache, therefore we
-        # proceed to load or create it.
         try:
-            # Start with get() and not get_or_create() in order to use
-            # the db_for_read (see #20401).
             ct = self.get(app_label=opts.app_label, model=opts.model_name)
         except self.model.DoesNotExist:
-            # Not found in the database; we proceed to create it. This time
-            # use get_or_create to take care of any race conditions.
             ct, created = self.get_or_create(
                 app_label=opts.app_label,
                 model=opts.model_name,
@@ -65,9 +57,7 @@ class ContentTypeManager(models.Manager):
         Given *models, return a dictionary mapping {model: content_type}.
         """
         results = {}
-        # Models that aren't already in the cache grouped by app labels.
         needed_models = defaultdict(set)
-        # Mapping of opts to the list of models requiring it.
         needed_opts = defaultdict(list)
         for model in models:
             opts = self._get_opts(model, for_concrete_models)
@@ -79,7 +69,6 @@ class ContentTypeManager(models.Manager):
             else:
                 results[model] = ct
         if needed_opts:
-            # Lookup required content types from the DB.
             condition = Q(
                 *(
                     Q(("app_label", app_label), ("model__in", models))
@@ -93,7 +82,6 @@ class ContentTypeManager(models.Manager):
                 for model in opts_models:
                     results[model] = ct
                 self._add_to_cache(self.db, ct)
-        # Create content types that weren't in the cache or DB.
         for (app_label, model_name), opts_models in needed_opts.items():
             ct = self.create(app_label=app_label, model=model_name)
             self._add_to_cache(self.db, ct)
@@ -107,12 +95,10 @@ class ContentTypeManager(models.Manager):
         (though ContentTypes are not created on-the-fly by get_by_id).
         """
         try:
-            ct = self._cache[self.db][id]
+            ct = self._cache[self.db][(id,)]
         except KeyError:
-            # This could raise a DoesNotExist; that's correct behavior and will
-            # make sure that only correct ctypes get stored in the cache dict.
             ct = self.get(pk=id)
-            self._add_to_cache(self.db, ct)
+            return ct
         return ct
 
     def clear_cache(self):
@@ -123,9 +109,6 @@ class ContentTypeManager(models.Manager):
 
     def _add_to_cache(self, using, ct):
         """Insert a ContentType into the cache."""
-        # Note it's possible for ContentType objects to be stale; model_class()
-        # will return None. Hence, there is no reliance on
-        # model._meta.app_label here, just using the model fields instead.
         key = (ct.app_label, ct.model)
         self._cache.setdefault(using, {})[key] = ct
         self._cache.setdefault(using, {})[ct.id] = ct
