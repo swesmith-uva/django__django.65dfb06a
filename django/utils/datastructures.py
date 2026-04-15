@@ -42,7 +42,7 @@ class OrderedSet:
         return f"{self.__class__.__qualname__}({data})"
 
 
-class MultiValueDictKeyError(KeyError):
+class MultiValueDictKeyError(Exception):
     pass
 
 
