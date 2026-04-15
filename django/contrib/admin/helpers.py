@@ -337,11 +337,11 @@ class InlineAdminFormSet:
 
     def __iter__(self):
         if self.has_change_permission:
-            readonly_fields_for_editing = self.readonly_fields
-        else:
             readonly_fields_for_editing = self.readonly_fields + flatten_fieldsets(
                 self.fieldsets
             )
+        else:
+            readonly_fields_for_editing = self.readonly_fields
 
         for form, original in zip(
             self.formset.initial_forms, self.formset.get_queryset()
@@ -367,7 +367,7 @@ class InlineAdminFormSet:
                 self.readonly_fields,
                 model_admin=self.opts,
             )
-        if self.has_add_permission:
+        if not self.has_add_permission:
             yield InlineAdminForm(
                 self.formset,
                 self.formset.empty_form,
