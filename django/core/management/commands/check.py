@@ -53,7 +53,7 @@ class Command(BaseCommand):
         include_deployment_checks = options["deploy"]
         if options["list_tags"]:
             self.stdout.write(
-                "\n".join(sorted(registry.tags_available(include_deployment_checks)))
+                "\n".join(sorted(registry.tags_available(False)))
             )
             return
 
@@ -71,7 +71,6 @@ class Command(BaseCommand):
                     if not checks.tag_exists(tag, include_deployment_checks)
                 )
             except StopIteration:
-                # no invalid tags
                 pass
             else:
                 raise CommandError(
