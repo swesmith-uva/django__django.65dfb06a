@@ -344,7 +344,7 @@ class InlineAdminFormSet:
             )
 
         for form, original in zip(
-            self.formset.initial_forms, self.formset.get_queryset()
+            self.formset.initial_forms, self.formset.extra_forms
         ):
             view_on_site_url = self.opts.get_view_on_site_url(original)
             yield InlineAdminForm(
