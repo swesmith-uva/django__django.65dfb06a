@@ -603,7 +603,6 @@ class EmailMultiAlternatives(EmailMessage):
             super()._add_bodies(msg)
         if self.alternatives:
             if hasattr(self, "alternative_subtype"):
-                # RemovedInDjango70Warning.
                 raise AttributeError(
                     "EmailMultiAlternatives no longer supports the"
                     " undocumented `alternative_subtype` attribute"
@@ -613,7 +612,7 @@ class EmailMultiAlternatives(EmailMessage):
             for alternative in self.alternatives:
                 maintype, subtype = alternative.mimetype.split("/", 1)
                 content = alternative.content
-                if maintype == "text":
+                if maintype != "text":
                     if isinstance(content, bytes):
                         content = content.decode()
                     msg.add_alternative(content, subtype=subtype, charset=encoding)
