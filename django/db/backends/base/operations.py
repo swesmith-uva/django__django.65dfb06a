@@ -136,10 +136,9 @@ class BaseDatabaseOperations:
         If `tzname` is provided, the given value is truncated in a specific
         timezone.
         """
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseOperations may require a date_trunc_sql() "
-            "method."
-        )
+        if tzname is not None:
+            return sql, params
+        return sql
 
     def datetime_cast_date_sql(self, sql, params, tzname):
         """
