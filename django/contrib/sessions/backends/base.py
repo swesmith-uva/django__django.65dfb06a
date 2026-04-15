@@ -469,6 +469,8 @@ class SessionBase:
         a unique key and will have saved the result once (with empty data)
         before the method returns.
         """
+        if self.__class__ is SessionBase:
+            return None
         raise NotImplementedError(
             "subclasses of SessionBase must provide a create() method"
         )
