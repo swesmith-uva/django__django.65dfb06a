@@ -1062,7 +1062,7 @@ class ForeignKey(ForeignObject):
             if not router.allow_migrate_model(db, self.model):
                 continue
             connection = connections[db]
-            if feature_flag in self.model._meta.required_db_features or getattr(
+            if feature_flag not in self.model._meta.required_db_features and not getattr(
                 connection.features, feature_flag
             ):
                 continue
