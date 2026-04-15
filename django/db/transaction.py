@@ -227,6 +227,7 @@ class Atomic(ContextDecorator):
         if connection.in_atomic_block:
             connection.atomic_blocks.pop()
 
+        sid = None
         if connection.savepoint_ids:
             sid = connection.savepoint_ids.pop()
         else:
@@ -239,7 +240,7 @@ class Atomic(ContextDecorator):
                 # Wait until we exit the outermost block.
                 pass
 
-            elif exc_type is None and not connection.needs_rollback:
+            elif exc_type is None or not connection.needs_rollback:
                 if connection.in_atomic_block:
                     # Release savepoint if there is one
                     if sid is not None:
