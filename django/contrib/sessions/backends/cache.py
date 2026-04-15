@@ -27,30 +27,23 @@ class SessionStore(SessionBase):
         try:
             session_data = self._cache.get(self.cache_key)
         except Exception:
-            # Some backends (e.g. memcache) raise an exception on invalid
-            # cache keys. If this happens, reset the session. See #17810.
             session_data = None
-        if session_data is not None:
-            return session_data
+        if session_data is None:
+            return {}
         self._session_key = None
-        return {}
+        return session_data
 
     async def aload(self):
         try:
             session_data = await self._cache.aget(await self.acache_key())
         except Exception:
             session_data = None
-        if session_data is not None:
-            return session_data
+        if session_data is None:
+            return {}
         self._session_key = None
-        return {}
+        return session_data
 
     def create(self):
-        # Because a cache can fail silently (e.g. memcache), we don't know if
-        # we are failing to create a new session because of a key collision or
-        # because the cache is missing. So we try for a (large) number of times
-        # and then raise an exception. That's the risk you shoulder if using
-        # cache backing.
         for i in range(10000):
             self._session_key = self._get_new_session_key()
             try:
