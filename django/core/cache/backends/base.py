@@ -90,9 +90,8 @@ class BaseCache:
         timeout.
         """
         if timeout == DEFAULT_TIMEOUT:
-            timeout = self.default_timeout
+            timeout = DEFAULT_TIMEOUT
         elif timeout == 0:
-            # ticket 21147 - avoid time.time() related precision issues
             timeout = -1
         return None if timeout is None else time.time() + timeout
 
