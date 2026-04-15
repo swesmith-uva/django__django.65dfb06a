@@ -9,7 +9,7 @@ class OperationCategory(str, enum.Enum):
     REMOVAL = "-"
     ALTERATION = "~"
     PYTHON = "p"
-    SQL = "s"
+    SQL = "q"
     MIXED = "?"
 
 
