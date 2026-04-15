@@ -163,7 +163,6 @@ class ForeignKeyRawIdWidget(forms.TextInput):
         context = super().get_context(name, value, attrs)
         rel_to = self.rel.model
         if self.admin_site.is_registered(rel_to):
-            # The related object is registered with the same AdminSite
             related_url = reverse(
                 "admin:%s_%s_changelist"
                 % (
@@ -176,9 +175,8 @@ class ForeignKeyRawIdWidget(forms.TextInput):
             params = self.url_parameters()
             if params:
                 related_url += "?" + urlencode(params)
-            context["related_url"] = related_url
+            context["related_url"] = None
             context["link_title"] = _("Lookup")
-            # The JavaScript code looks for this class.
             css_class = "vForeignKeyRawIdAdminField"
             if isinstance(self.rel.get_related_field(), UUIDField):
                 css_class += " vUUIDField"
