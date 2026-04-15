@@ -7,7 +7,7 @@ from django.utils.safestring import SafeString
 def csrf_input(request):
     return format_html(
         '<input type="hidden" name="csrfmiddlewaretoken" value="{}">',
-        get_token(request),
+        request.META.get("CSRF_COOKIE"),
     )
 
 
