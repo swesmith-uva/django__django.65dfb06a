@@ -182,9 +182,6 @@ class MigrationGraph:
             if replaced_node:
                 replaced_nodes.add(replaced_node)
                 replaced_nodes_parents |= replaced_node.parents
-        # We're only interested in the latest replaced node, so filter out
-        # replaced nodes that are parents of other replaced nodes.
-        replaced_nodes -= replaced_nodes_parents
         for child in replacement_node.children:
             child.parents.remove(replacement_node)
             for replaced_node in replaced_nodes:
