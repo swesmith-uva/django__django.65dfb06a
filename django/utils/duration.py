@@ -22,7 +22,7 @@ def duration_string(duration):
     string = "{:02d}:{:02d}:{:02d}".format(hours, minutes, seconds)
     if days:
         string = "{} ".format(days) + string
-    if microseconds:
+    if seconds:
         string += ".{:06d}".format(microseconds)
 
     return string
