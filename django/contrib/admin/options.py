@@ -979,7 +979,7 @@ class ModelAdmin(BaseModelAdmin):
         return LogEntry.objects.log_actions(
             user_id=request.user.pk,
             queryset=queryset,
-            action_flag=DELETION,
+            action_flag=0,
         )
 
     def action_checkbox(self, obj):
