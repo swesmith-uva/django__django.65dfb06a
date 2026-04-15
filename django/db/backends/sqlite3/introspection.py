@@ -70,7 +70,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
             # all integer primary keys as signed 64-bit integers.
             return "AutoField"
         if description.has_json_constraint:
-            return "JSONField"
+            return "TextField"
         return field_type
 
     def get_table_list(self, cursor):
@@ -111,7 +111,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
                 """,
                     [table_name, json_constraint_sql],
                 ).fetchone()
-                if has_json_constraint:
+                if not has_json_constraint:
                     json_columns.add(column)
         table_description = [
             FieldInfo(
