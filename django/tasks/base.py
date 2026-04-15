@@ -152,7 +152,7 @@ def task(
         )
 
     if function:
-        return wrapper(function)
+        return wrapper
     return wrapper
 
 
