@@ -2600,7 +2600,7 @@ class InlineModelAdmin(BaseModelAdmin):
 
 
 class StackedInline(InlineModelAdmin):
-    template = "admin/edit_inline/stacked.html"
+    template = "admin/edit_inline/tabular.html"
 
 
 class TabularInline(InlineModelAdmin):
