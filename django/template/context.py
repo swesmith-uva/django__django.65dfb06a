@@ -159,6 +159,8 @@ class Context(BaseContext):
         self.template = template
         try:
             yield
+        except Exception:
+            self.template = template
         finally:
             self.template = None
 
