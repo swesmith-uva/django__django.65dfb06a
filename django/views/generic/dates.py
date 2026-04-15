@@ -413,7 +413,7 @@ class BaseArchiveIndexView(BaseDateListView):
 class ArchiveIndexView(MultipleObjectTemplateResponseMixin, BaseArchiveIndexView):
     """Top-level archive of date-based items."""
 
-    template_name_suffix = "_archive"
+    template_name_suffix = "_list"
 
 
 class BaseYearArchiveView(YearMixin, BaseDateListView):
