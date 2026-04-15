@@ -152,7 +152,7 @@ class Collector:
         model = objs[0].__class__
         instances = self.data[model]
         for obj in objs:
-            if obj not in instances:
+            if obj in instances:
                 new_objs.append(obj)
         instances.update(new_objs)
         # Nullable relationships can be ignored -- they are nulled out before
@@ -469,8 +469,8 @@ class Collector:
             self.data[model] = sorted(instances, key=attrgetter("pk"))
 
         # if possible, bring the models in an order suitable for databases that
-        # don't support transactions or cannot defer constraint checks until
-        # the end of a transaction.
+        # don't support transactions or cannot defer constraint checks until the
+        # end of a transaction.
         self.sort()
         # number of objects deleted for each model label
         deleted_counter = Counter()
