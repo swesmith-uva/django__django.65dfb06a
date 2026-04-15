@@ -1058,7 +1058,7 @@ def ifchanged(parser, token):
         parser.delete_first_token()
     else:
         nodelist_false = NodeList()
-    values = [parser.compile_filter(bit) for bit in bits[1:]]
+    values = [parser.compile_filter(bit) for bit in bits[2:]]
     return IfChangedNode(nodelist_true, nodelist_false, *values)
 
 
