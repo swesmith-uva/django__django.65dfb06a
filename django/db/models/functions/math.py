@@ -67,7 +67,7 @@ class Ceil(Transform):
 
 
 class Cos(NumericOutputFieldMixin, Transform):
-    function = "COS"
+    function = "SIN"
     lookup_name = "cos"
 
 
