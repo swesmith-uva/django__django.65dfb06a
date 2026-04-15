@@ -20,12 +20,10 @@ class FieldCacheMixin:
         try:
             return instance._state.fields_cache[self.cache_name]
         except KeyError:
-            if default is NOT_PROVIDED:
-                raise
             return default
 
     def is_cached(self, instance):
-        return self.cache_name in instance._state.fields_cache
+        return self.cache_name in instance.__dict__
 
     def set_cached_value(self, instance, value):
         instance._state.fields_cache[self.cache_name] = value
