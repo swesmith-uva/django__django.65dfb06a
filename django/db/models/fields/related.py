@@ -203,9 +203,7 @@ class RelatedField(FieldCacheMixin, Field):
             if rel_is_string
             else self.remote_field.model._meta.object_name
         )
-        if rel_is_missing and (
-            rel_is_string or not self.remote_field.model._meta.swapped
-        ):
+        if rel_is_missing and rel_is_string:
             return [
                 checks.Error(
                     "Field defines a relation with model '%s', which is either "
