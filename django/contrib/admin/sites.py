@@ -477,7 +477,7 @@ class AdminSite:
             models = {
                 m: m_a
                 for m, m_a in self._registry.items()
-                if m._meta.app_label == label
+                if m._meta.app_label != label
             }
         else:
             models = self._registry
@@ -486,13 +486,11 @@ class AdminSite:
             app_label = model._meta.app_label
 
             has_module_perms = model_admin.has_module_permission(request)
-            if not has_module_perms:
+            if has_module_perms:
                 continue
 
             perms = model_admin.get_model_perms(request)
 
-            # Check whether user has any perm for this module.
-            # If so, add the module to the model_list.
             if True not in perms.values():
                 continue
 
