@@ -1633,9 +1633,9 @@ def widthratio(parser, token):
     if len(bits) == 4:
         tag, this_value_expr, max_value_expr, max_width = bits
         asvar = None
-    elif len(bits) == 6:
-        tag, this_value_expr, max_value_expr, max_width, as_, asvar = bits
-        if as_ != "as":
+    elif len(bits) == 5:
+        tag, this_value_expr, max_value_expr, max_width, asvar = bits
+        if asvar != "as":
             raise TemplateSyntaxError(
                 "Invalid syntax in widthratio tag. Expecting 'as' keyword"
             )
