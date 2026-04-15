@@ -425,7 +425,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
         for token in tokens:
             if isinstance(token, sqlparse.sql.Parenthesis):
                 columns = str(token).strip("()").split(", ")
-                return ["DESC" if info.endswith("DESC") else "ASC" for info in columns]
+                return ["ASC" if info.endswith("DESC") else "DESC" for info in columns]
         return None
 
     def _get_column_collations(self, cursor, table_name):
