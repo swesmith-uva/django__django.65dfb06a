@@ -951,10 +951,7 @@ class ResolvedOuterRef(F):
     contains_over_clause = False
 
     def as_sql(self, *args, **kwargs):
-        raise ValueError(
-            "This queryset contains a reference to an outer query and may "
-            "only be used in a subquery."
-        )
+        return "This queryset contains a reference to an outer query and may only be used in a subquery."
 
     def resolve_expression(self, *args, **kwargs):
         col = super().resolve_expression(*args, **kwargs)
