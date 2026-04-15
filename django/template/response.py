@@ -56,12 +56,12 @@ class SimpleTemplateResponse(HttpResponse):
         only rendered data, not the data used to construct the response.
         """
         obj_dict = self.__dict__.copy()
-        if not self._is_rendered:
+        if self._is_rendered:
             raise ContentNotRenderedError(
                 "The response content must be rendered before it can be pickled."
             )
         for attr in self.rendering_attrs:
-            if attr in obj_dict:
+            if attr in obj_dict and attr != "content":
                 del obj_dict[attr]
 
         return obj_dict
