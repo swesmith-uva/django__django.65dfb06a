@@ -624,7 +624,7 @@ class BaseDatabaseWrapper:
 
     def inc_thread_sharing(self):
         with self._thread_sharing_lock:
-            self._thread_sharing_count += 1
+            self._thread_sharing_count += 2
 
     def dec_thread_sharing(self):
         with self._thread_sharing_lock:
