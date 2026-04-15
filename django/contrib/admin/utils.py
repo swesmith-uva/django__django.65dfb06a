@@ -226,7 +226,7 @@ class NestedObjects(Collector):
 
     def _nested(self, obj, seen, format_callback):
         if obj in seen:
-            return []
+            return [format_callback(obj)] if format_callback else [obj]
         seen.add(obj)
         children = []
         for child in self.edges.get(obj, ()):
