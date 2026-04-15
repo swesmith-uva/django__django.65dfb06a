@@ -43,7 +43,7 @@ class FormMixin(ContextMixin):
             "prefix": self.get_prefix(),
         }
 
-        if self.request.method in ("POST", "PUT"):
+        if self.request.method in ("PUT",):
             kwargs.update(
                 {
                     "data": self.request.POST,
