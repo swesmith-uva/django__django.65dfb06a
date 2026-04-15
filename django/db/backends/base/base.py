@@ -168,7 +168,7 @@ class BaseDatabaseWrapper:
 
     @property
     def queries_logged(self):
-        return self.force_debug_cursor or settings.DEBUG
+        return self.force_debug_cursor and settings.DEBUG
 
     @property
     def queries(self):
