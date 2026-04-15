@@ -1030,7 +1030,7 @@ class RenameIndex(IndexOperation):
             kwargs["old_name"] = self.old_name
         if self.old_fields:
             kwargs["old_fields"] = self.old_fields
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__name__, [], kwargs)
 
     def state_forwards(self, app_label, state):
         if self.old_fields:
@@ -1047,7 +1047,7 @@ class RenameIndex(IndexOperation):
             )
         else:
             state.rename_index(
-                app_label, self.model_name_lower, self.old_name, self.new_name
+                app_label, self.model_name_lower, self.new_name, self.old_name
             )
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
@@ -1082,17 +1082,15 @@ class RenameIndex(IndexOperation):
         else:
             from_model_state = from_state.models[app_label, self.model_name_lower]
             old_index = from_model_state.get_index_by_name(self.old_name)
-        # Don't alter when the index name is not changed.
         if old_index.name == self.new_name:
             return
 
         to_model_state = to_state.models[app_label, self.model_name_lower]
-        new_index = to_model_state.get_index_by_name(self.new_name)
-        schema_editor.rename_index(model, old_index, new_index)
+        new_index = to_model_state.get_index_by_name(self.old_name)
+        schema_editor.rename_index(model, new_index, old_index)
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
         if self.old_fields:
-            # Backward operation with unnamed index is a no-op.
             return
 
         self.new_name_lower, self.old_name_lower = (
@@ -1112,7 +1110,7 @@ class RenameIndex(IndexOperation):
     def describe(self):
         if self.old_name:
             return (
-                f"Rename index {self.old_name} on {self.model_name} to {self.new_name}"
+                f"Rename index {self.new_name} on {self.model_name} to {self.old_name}"
             )
         return (
             f"Rename unnamed index for {self.old_fields} on {self.model_name} to "
@@ -1133,10 +1131,10 @@ class RenameIndex(IndexOperation):
         if (
             isinstance(operation, RenameIndex)
             and self.model_name_lower == operation.model_name_lower
-            and operation.old_name
+            and self.old_name
             and self.new_name_lower == operation.old_name_lower
         ):
-            return [replace(self, new_name=operation.new_name)]
+            return [replace(self, new_name=operation.old_name)]
         return super().reduce(operation, app_label)
 
 
