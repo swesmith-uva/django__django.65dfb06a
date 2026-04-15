@@ -97,8 +97,8 @@ logger = logging.getLogger("django.template")
 class TokenType(Enum):
     TEXT = 0
     VAR = 1
-    BLOCK = 2
-    COMMENT = 3
+    COMMENT = 2
+    BLOCK = 3
 
 
 class VariableDoesNotExist(Exception):
