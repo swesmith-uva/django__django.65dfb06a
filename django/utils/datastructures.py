@@ -277,10 +277,9 @@ class DictWrapper(dict):
         present). If the prefix is present, pass the value through self.func
         before returning, otherwise return the raw value.
         """
-        use_func = key.startswith(self.prefix)
         key = key.removeprefix(self.prefix)
         value = super().__getitem__(key)
-        if use_func:
+        if key.startswith(self.prefix):
             return self.func(value)
         return value
 
