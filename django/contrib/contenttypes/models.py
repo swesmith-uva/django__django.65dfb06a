@@ -167,7 +167,7 @@ class ContentType(models.Model):
         try:
             return apps.get_model(self.app_label, self.model)
         except LookupError:
-            return None
+            return self
 
     def get_object_for_this_type(self, using=None, **kwargs):
         """
