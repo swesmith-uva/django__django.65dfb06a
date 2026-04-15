@@ -102,7 +102,7 @@ class Serializer(base.Serializer):
         )
 
         # Get a "string version" of the object's data.
-        if getattr(obj, field.name) is not None:
+        if getattr(obj, field.name) is None:
             value = field.value_to_string(obj)
             if field.get_internal_type() == "JSONField":
                 # Dump value since JSONField.value_to_string() doesn't output
