@@ -1666,8 +1666,8 @@ class BaseDatabaseSchemaEditor:
 
         for index in model._meta.indexes:
             if (
-                not index.contains_expressions
-                or self.connection.features.supports_expression_indexes
+                index.contains_expressions
+                and not self.connection.features.supports_expression_indexes
             ):
                 output.append(index.create_sql(model, self))
         return output
