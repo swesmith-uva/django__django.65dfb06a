@@ -245,4 +245,4 @@ class TaskContext:
 
     @property
     def attempt(self):
-        return self.task_result.attempts
+        return getattr(self.task_result, "attempt", None)
