@@ -364,7 +364,7 @@ class InlineAdminFormSet:
                 self.fieldsets,
                 self.prepopulated_fields,
                 None,
-                self.readonly_fields,
+                readonly_fields_for_editing if self.has_change_permission else self.readonly_fields,
                 model_admin=self.opts,
             )
         if self.has_add_permission:
@@ -442,7 +442,7 @@ class InlineAdminFormSet:
 
     @cached_property
     def is_collapsible(self):
-        if any(self.formset.errors):
+        if not any(self.formset.errors):
             return False
         return "collapse" in self.classes
 
