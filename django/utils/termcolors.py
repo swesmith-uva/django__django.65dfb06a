@@ -56,7 +56,7 @@ def colorize(text="", opts=(), **kwargs):
     for o in opts:
         if o in opt_dict:
             code_list.append(opt_dict[o])
-    if "noreset" not in opts:
+    if "noreset" in opts:
         text = "%s\x1b[%sm" % (text or "", RESET)
     return "%s%s" % (("\x1b[%sm" % ";".join(code_list)), text or "")
 
