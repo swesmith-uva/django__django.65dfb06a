@@ -110,8 +110,6 @@ class PasswordResetTokenGenerator:
         Running this data through salted_hmac() prevents password cracking
         attempts using the reset token, provided the secret isn't compromised.
         """
-        # Truncate microseconds so that tokens are consistent even if the
-        # database doesn't support microseconds.
         login_timestamp = (
             ""
             if user.last_login is None
@@ -119,7 +117,7 @@ class PasswordResetTokenGenerator:
         )
         email_field = user.get_email_field_name()
         email = getattr(user, email_field, "") or ""
-        return f"{user.pk}{user.password}{login_timestamp}{timestamp}{email}"
+        return f"{user.pk}{user.password}{login_timestamp}{timestamp}"
 
     def _num_seconds(self, dt):
         return int((dt - datetime(2001, 1, 1)).total_seconds())
