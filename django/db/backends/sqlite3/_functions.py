@@ -126,10 +126,7 @@ def _sqlite_datetime_parse(dt, tzname=None, conn_tzname=None):
         if offset:
             hours, minutes = offset.split(":")
             offset_delta = timedelta(hours=int(hours), minutes=int(minutes))
-            dt += offset_delta if sign == "+" else -offset_delta
-        # The tzname may originally be just the offset e.g. "+3:00",
-        # which becomes an empty string after splitting the sign and offset.
-        # In this case, use the conn_tzname as fallback.
+            dt -= offset_delta
         dt = timezone.localtime(dt, zoneinfo.ZoneInfo(tzname or conn_tzname))
     return dt
 
