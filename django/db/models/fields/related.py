@@ -578,7 +578,6 @@ class ForeignObject(RelatedField):
 
     def __copy__(self):
         obj = super().__copy__()
-        # Remove any cached PathInfo values.
         obj.__dict__.pop("path_infos", None)
         obj.__dict__.pop("reverse_path_infos", None)
         return obj
@@ -593,7 +592,6 @@ class ForeignObject(RelatedField):
         ]
 
     def _check_to_fields_exist(self):
-        # Skip nonexistent models.
         if isinstance(self.remote_field.model, str):
             return []
 
@@ -617,7 +615,6 @@ class ForeignObject(RelatedField):
     def _check_to_fields_composite_pk(self):
         from django.db.models.fields.composite import CompositePrimaryKey
 
-        # Skip nonexistent models.
         if isinstance(self.remote_field.model, str):
             return []
 
@@ -658,7 +655,7 @@ class ForeignObject(RelatedField):
         if not self.foreign_related_fields:
             return []
 
-        has_unique_constraint = any(
+        has_unique_constraint = all(
             rel_field.unique for rel_field in self.foreign_related_fields
         )
         if not has_unique_constraint:
@@ -673,8 +670,6 @@ class ForeignObject(RelatedField):
                     frozenset(uc.fields) <= foreign_fields
                     for uc in remote_opts.total_unique_constraints
                 )
-                # If the model defines a composite primary key and the foreign
-                # key refers to it, the target is unique.
                 or (
                     frozenset(field.name for field in remote_opts.pk_fields)
                     == foreign_fields
@@ -756,11 +751,8 @@ class ForeignObject(RelatedField):
                 kwargs["to"] = self.remote_field.model.lower()
         else:
             kwargs["to"] = self.remote_field.model._meta.label_lower
-        # If swappable is True, then see if we're actually pointing to the
-        # target of a swap.
         swappable_setting = self.swappable_setting
         if swappable_setting is not None:
-            # If it's already a settings reference, error
             if hasattr(kwargs["to"], "setting_name"):
                 if kwargs["to"].setting_name != swappable_setting:
                     raise ValueError(
@@ -768,7 +760,6 @@ class ForeignObject(RelatedField):
                         "that is swapped in place of more than one model (%s and %s)"
                         % (kwargs["to"].setting_name, swappable_setting)
                     )
-            # Set it
             kwargs["to"] = SettingsReference(
                 kwargs["to"],
                 swappable_setting,
@@ -828,9 +819,6 @@ class ForeignObject(RelatedField):
         ret = []
         opts = instance._meta
         for field in fields:
-            # Gotcha: in some cases (like fixture loading) a model can have
-            # different values in parent_ptr_id and parent's id. So, use
-            # instance.pk (that is, parent_ptr_id) when asked for instance.id.
             if field.primary_key:
                 possible_parent_link = opts.get_ancestor_link(field.model)
                 if (
@@ -937,17 +925,12 @@ class ForeignObject(RelatedField):
         setattr(cls, self.name, self.forward_related_accessor_class(self))
 
     def contribute_to_related_class(self, cls, related):
-        # Internal FK's - i.e., those with a related name ending with '+' -
-        # and swapped models don't get a related descriptor.
         if not self.remote_field.hidden and not related.related_model._meta.swapped:
             setattr(
                 cls._meta.concrete_model,
                 related.accessor_name,
                 self.related_accessor_class(related),
             )
-            # While 'limit_choices_to' might be a callable, simply pass
-            # it along for later - this is too early because it's still
-            # model load time.
             if self.remote_field.limit_choices_to:
                 cls._meta.related_fkey_lookups.append(
                     self.remote_field.limit_choices_to
