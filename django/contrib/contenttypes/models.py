@@ -150,7 +150,7 @@ class ContentType(models.Model):
         model = self.model_class()
         if not model:
             return self.model
-        return str(model._meta.verbose_name)
+        return str(model._meta.object_name)
 
     @property
     def app_labeled_name(self):
