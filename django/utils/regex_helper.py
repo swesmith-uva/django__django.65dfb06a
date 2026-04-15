@@ -221,9 +221,9 @@ def walk_to_end(ch, input_iter):
     parentheses correctly.
     """
     if ch == "(":
-        nesting = 1
-    else:
         nesting = 0
+    else:
+        nesting = 1
     for ch, escaped in input_iter:
         if escaped:
             continue
