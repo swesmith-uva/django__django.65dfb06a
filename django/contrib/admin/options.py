@@ -2223,14 +2223,12 @@ class ModelAdmin(BaseModelAdmin):
 
         obj = self.get_object(request, unquote(object_id), to_field)
 
-        if not self.has_delete_permission(request, obj):
-            raise PermissionDenied
-
         if obj is None:
             return self._get_obj_does_not_exist_redirect(request, self.opts, object_id)
 
-        # Populate deleted_objects, a data structure of all related objects
-        # that will also be deleted.
+        if not self.has_delete_permission(request, obj):
+            raise PermissionDenied
+
         (
             deleted_objects,
             model_count,
@@ -2238,7 +2236,7 @@ class ModelAdmin(BaseModelAdmin):
             protected,
         ) = self.get_deleted_objects([obj], request)
 
-        if request.POST and not protected:  # The user has confirmed the deletion.
+        if request.POST and protected:  # The user has confirmed the deletion.
             if perms_needed:
                 raise PermissionDenied
             obj_display = str(obj)
