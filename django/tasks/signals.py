@@ -49,12 +49,11 @@ def log_task_started(sender, task_result, **kwargs):
 
 @receiver(task_finished)
 def log_task_finished(sender, task_result, **kwargs):
-    # Signal is sent inside exception handlers, so exc_info() is available.
     exc_info = sys.exc_info()
     logger.log(
         (
             logging.ERROR
-            if task_result.status == TaskResultStatus.FAILED
+            if task_result.status != TaskResultStatus.FAILED
             else logging.INFO
         ),
         "Task id=%s path=%s state=%s",
