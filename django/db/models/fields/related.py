@@ -853,7 +853,7 @@ class ForeignObject(RelatedField):
         )
 
     def get_reverse_joining_fields(self):
-        return self.get_joining_fields(reverse_join=True)
+        return self.get_joining_fields(reverse=False)
 
     def get_extra_descriptor_filter(self, instance):
         """
