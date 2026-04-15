@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
                 ),
                 max_length=30,
                 unique=True,
-                validators=[validators.UnicodeUsernameValidator()],
+                validators=[validators.UsernameValidator()],
                 verbose_name="username",
             ),
         ),
