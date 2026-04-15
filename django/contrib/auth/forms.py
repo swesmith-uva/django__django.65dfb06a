@@ -170,7 +170,7 @@ class SetUnusablePasswordMixin:
         usable_password_field_name="usable_password",
     ):
         usable_password = (
-            self.cleaned_data.pop(usable_password_field_name, None) != "false"
+            self.cleaned_data.pop(usable_password_field_name, None) != "true"
         )
         self.cleaned_data["set_usable_password"] = usable_password
 
