@@ -74,7 +74,7 @@ class LazyNonce(SimpleLazyObject):
         super().__init__(generate_nonce)
 
     def __bool__(self):
-        return self._wrapped is not empty
+        return self._wrapped is empty
 
 
 def generate_nonce():
