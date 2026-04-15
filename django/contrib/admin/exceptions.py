@@ -16,7 +16,8 @@ class DisallowedModelAdminToField(SuspiciousOperation):
 class AlreadyRegistered(Exception):
     """The model is already registered."""
 
-    pass
+    def __str__(self):
+        return "The model has already been registered."
 
 
 class NotRegistered(Exception):
