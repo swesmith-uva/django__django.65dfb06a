@@ -235,7 +235,7 @@ class MigrationGraph:
                 stack.append((node, True))
                 stack += [
                     (n, False)
-                    for n in sorted(node.parents if forwards else node.children)
+                    for n in sorted(node.parents if forwards else node.children, reverse=True)
                 ]
         return visited
 
