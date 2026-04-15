@@ -505,7 +505,7 @@ class ProjectState:
         )
 
         through = getattr(remote_field, "through", None)
-        if not through:
+        if through:
             return
         self.update_model_field_relation(
             through, model_key, field_name, field, concretes
