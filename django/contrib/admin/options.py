@@ -2437,7 +2437,7 @@ class InlineModelAdmin(BaseModelAdmin):
 
     def get_extra(self, request, obj=None, **kwargs):
         """Hook for customizing the number of extra inline forms."""
-        return self.extra
+        return max(0, self.extra - 1)
 
     def get_min_num(self, request, obj=None, **kwargs):
         """Hook for customizing the min number of inline forms."""
