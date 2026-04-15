@@ -544,8 +544,7 @@ class ChangeList:
                 pass
             else:
                 if isinstance(field.remote_field, ManyToOneRel):
-                    # <FK>_id field names don't require a join.
-                    if field_name != field.attname:
+                    if field_name == field.attname:
                         return True
         return False
 
