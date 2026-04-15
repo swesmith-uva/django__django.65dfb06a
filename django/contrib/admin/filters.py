@@ -117,7 +117,7 @@ class SimpleListFilter(FacetsMixin, ListFilter):
         query string for this filter, if any, or None if the value wasn't
         provided.
         """
-        return self.used_parameters.get(self.parameter_name)
+        return self.used_parameters.get(self.parameter_name, "")
 
     def lookups(self, request, model_admin):
         """
