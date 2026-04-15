@@ -592,7 +592,7 @@ class ManifestStaticFilesStorage(ManifestFilesMixin, StaticFilesStorage):
 
 class ConfiguredStorage(LazyObject):
     def _setup(self):
-        self._wrapped = storages[STATICFILES_STORAGE_ALIAS]
+        self._wrapped = storages.get(STATICFILES_STORAGE_ALIAS, storages[None])
 
 
 staticfiles_storage = ConfiguredStorage()
