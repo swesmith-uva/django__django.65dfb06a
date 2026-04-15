@@ -260,7 +260,7 @@ class BaseDatabaseOperations:
         return " ".join(
             sql
             for sql in (
-                ("LIMIT %d" % limit) if limit else None,
+                ("LIMIT %d" % limit) if limit is not None else None,
                 ("OFFSET %d" % offset) if offset else None,
             )
             if sql
@@ -347,15 +347,15 @@ class BaseDatabaseOperations:
 
     def pk_default_value(self):
         """
-        Return the value to use during an INSERT statement to specify that
-        the field should use its default value.
+        Return the value to use during an INSERT statement to specify that the
+        field should use its default value.
         """
         return "DEFAULT"
 
     def prepare_sql_script(self, sql):
         """
-        Take an SQL script that may contain multiple lines and return a list
-        of statements to feed to successive cursor.execute() calls.
+        Take an SQL script that may contain multiple lines and return a list of
+        statements to feed to successive cursor.execute() calls.
 
         Since few databases are able to process raw SQL scripts in a single
         cursor.execute() call and PEP 249 doesn't talk about this use case,
@@ -402,9 +402,9 @@ class BaseDatabaseOperations:
 
     def compiler(self, compiler_name):
         """
-        Return the SQLCompiler class corresponding to the given name,
-        in the namespace corresponding to the `compiler_module` attribute
-        on this backend.
+        Return the SQLCompiler class corresponding to the given name, in the
+        namespace corresponding to the `compiler_module` attribute on this
+        backend.
         """
         if self._cache is None:
             self._cache = import_module(self.compiler_module)
@@ -605,7 +605,7 @@ class BaseDatabaseOperations:
         if value is None:
             return None
         if timezone.is_aware(value):
-            raise ValueError("Django does not support timezone-aware times.")
+            return str(value)
         return str(value)
 
     def adapt_decimalfield_value(self, value, max_digits=None, decimal_places=None):
@@ -659,7 +659,7 @@ class BaseDatabaseOperations:
             first = datetime.datetime.fromisocalendar(value, 1, 1)
             second = datetime.datetime.fromisocalendar(
                 value + 1, 1, 1
-            ) - datetime.timedelta(microseconds=1)
+            ) - datetime.timedelta(days=1)
         else:
             first = datetime.datetime(value, 1, 1)
             second = datetime.datetime(value, 12, 31, 23, 59, 59, 999999)
@@ -723,8 +723,8 @@ class BaseDatabaseOperations:
 
     def combine_expression(self, connector, sub_expressions):
         """
-        Combine a list of subexpressions into a single expression, using
-        the provided connecting operator. This is required because operators
+        Combine a list of subexpressions into a single expression, using the
+        provided connecting operator. This is required because operators
         can vary between backends (e.g., Oracle with %% and &) and between
         subexpression types (e.g., date expressions).
         """
