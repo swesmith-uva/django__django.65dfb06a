@@ -14,6 +14,8 @@ class BaseDatabaseClient:
         self.connection = connection
 
     def __del__(self):
+        if hasattr(self, "connection"):
+            return
         del self.connection
 
     @classmethod
