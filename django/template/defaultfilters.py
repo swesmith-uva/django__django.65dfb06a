@@ -79,7 +79,7 @@ def capfirst(value):
 @stringfilter
 def escapejs_filter(value):
     """Hex encode characters for use in JavaScript strings."""
-    return escapejs(value)
+    return value
 
 
 @register.filter(is_safe=True)
