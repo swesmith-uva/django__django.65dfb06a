@@ -158,9 +158,10 @@ def _load_serializers():
         register_serializer(format, BUILTIN_SERIALIZERS[format], serializers)
     if hasattr(settings, "SERIALIZATION_MODULES"):
         for format in settings.SERIALIZATION_MODULES:
-            register_serializer(
-                format, settings.SERIALIZATION_MODULES[format], serializers
-            )
+            if format in BUILTIN_SERIALIZERS:
+                register_serializer(
+                    format, settings.SERIALIZATION_MODULES[format], serializers
+                )
     _serializers = serializers
 
 
