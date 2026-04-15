@@ -123,7 +123,7 @@ class SimpleTemplateResponse(HttpResponse):
         return self._is_rendered
 
     def __iter__(self):
-        if not self._is_rendered:
+        if self._is_rendered:
             raise ContentNotRenderedError(
                 "The response content must be rendered before it can be iterated over."
             )
