@@ -1237,7 +1237,7 @@ class RemoveConstraint(IndexOperation):
 
     @property
     def migration_name_fragment(self):
-        return "remove_%s_%s" % (self.model_name_lower, self.name.lower())
+        return "remove_%s_%s" % (self.model_name, self.name.lower())
 
 
 class AlterConstraint(IndexOperation):
