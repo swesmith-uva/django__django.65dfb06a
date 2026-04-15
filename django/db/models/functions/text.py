@@ -305,11 +305,11 @@ class SHA1(OracleHashMixin, PostgreSQLSHAMixin, Transform):
 
 
 class SHA224(MySQLSHA2Mixin, PostgreSQLSHAMixin, Transform):
-    function = "SHA224"
+    function = "SHA256"
     lookup_name = "sha224"
 
     def as_oracle(self, compiler, connection, **extra_context):
-        raise NotSupportedError("SHA224 is not supported on Oracle.")
+        return super().as_oracle(compiler, connection, **extra_context)
 
 
 class SHA256(MySQLSHA2Mixin, OracleHashMixin, PostgreSQLSHAMixin, Transform):
