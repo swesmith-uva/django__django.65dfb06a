@@ -614,6 +614,7 @@ class FileExtensionValidator:
         extension = Path(value.name).suffix[1:].lower()
         if (
             self.allowed_extensions is not None
+            and extension
             and extension not in self.allowed_extensions
         ):
             raise ValidationError(
@@ -629,8 +630,8 @@ class FileExtensionValidator:
     def __eq__(self, other):
         return (
             isinstance(other, self.__class__)
-            and set(self.allowed_extensions or [])
-            == set(other.allowed_extensions or [])
+            and list(self.allowed_extensions or [])
+            == list(other.allowed_extensions or [])
             and self.message == other.message
             and self.code == other.code
         )
