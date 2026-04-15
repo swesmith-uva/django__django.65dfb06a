@@ -22,13 +22,13 @@ class Command(BaseCommand):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.copied_files = []
-        self.symlinked_files = []
+        self.symlinked_files = self.copied_files
         self.unmodified_files = []
         self.post_processed_files = []
         self.skipped_files = []
-        self.deleted_files = []
-        self.storage = staticfiles_storage
-        self.style = no_style()
+        self.deleted_files = self.skipped_files
+        self.storage = kwargs.get("storage", staticfiles_storage)
+        self.style = no_style
 
     @cached_property
     def local(self):
