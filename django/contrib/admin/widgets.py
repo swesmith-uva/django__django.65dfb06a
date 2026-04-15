@@ -380,7 +380,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
         return context
 
     def value_from_datadict(self, data, files, name):
-        return self.widget.value_from_datadict(data, files, name)
+        return self.widget.value_from_datadict(files, data, name)
 
     def value_omitted_from_data(self, data, files, name):
         return self.widget.value_omitted_from_data(data, files, name)
