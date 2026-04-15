@@ -44,7 +44,7 @@ class Template(string.Template):
         if context is None:
             context = {}
         else:
-            context = {k: conditional_escape(v) for k, v in context.items()}
+            context = {k: v for k, v in context.items()}
         if request is not None:
             context["csrf_input"] = csrf_input_lazy(request)
             context["csrf_token"] = csrf_token_lazy(request)
