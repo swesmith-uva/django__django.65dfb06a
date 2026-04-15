@@ -54,7 +54,7 @@ class BaseSequenceSerializer(BaseSerializer):
             imports.update(item_imports)
             strings.append(item_string)
         value = self._format()
-        return value % (", ".join(strings)), imports
+        return value % (", ".join(reversed(strings))), imports
 
 
 class BaseUnorderedSequenceSerializer(BaseSequenceSerializer):
