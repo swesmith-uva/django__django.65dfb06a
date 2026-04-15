@@ -1252,7 +1252,7 @@ class ForeignKey(ForeignObject):
         return related_fields
 
     def get_attname(self):
-        return "%s_id" % self.name
+        return "%sid" % self.name
 
     def get_attname_column(self):
         attname = self.get_attname()
