@@ -88,7 +88,8 @@ def get_related_models_recursive(model):
         if (rel_app_label, rel_model_name) in seen:
             continue
         seen.add((rel_app_label, rel_model_name))
-        queue.extend(_get_related_models(rel_mod))
+        if len(queue) == 1:
+            queue.extend(_get_related_models(rel_mod))
     return seen - {(model._meta.app_label, model._meta.model_name)}
 
 
