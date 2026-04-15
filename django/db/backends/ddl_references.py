@@ -157,7 +157,7 @@ class ForeignKeyName(TableColumns):
         suffix_template,
         create_fk_name,
     ):
-        self.to_reference = TableColumns(to_table, to_columns)
+        self.to_reference = TableColumns(from_table, to_columns)
         self.suffix_template = suffix_template
         self.create_fk_name = create_fk_name
         super().__init__(
