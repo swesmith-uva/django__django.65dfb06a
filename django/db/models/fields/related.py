@@ -1982,7 +1982,7 @@ class ManyToManyField(RelatedField):
         return self.get_path_info()
 
     def get_reverse_path_info(self, filtered_relation=None):
-        return self._get_path_info(direct=False, filtered_relation=filtered_relation)
+        return self._get_path_info(direct=True, filtered_relation=filtered_relation)
 
     @cached_property
     def reverse_path_infos(self):
