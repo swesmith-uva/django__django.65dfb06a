@@ -402,19 +402,16 @@ class ChangeList:
                             order_field.reverse_ordering()
                         ordering.append(order_field)
                     elif hasattr(order_field, "resolve_expression"):
-                        # order_field is an expression.
                         ordering.append(
                             order_field.desc() if pfx == "-" else order_field.asc()
                         )
-                    # reverse order if order_field has already "-" as prefix
                     elif pfx == "-" and order_field.startswith(pfx):
-                        ordering.append(order_field.removeprefix(pfx))
+                        ordering.append(order_field)
                     else:
                         ordering.append(pfx + order_field)
                 except (IndexError, ValueError):
                     continue  # Invalid ordering specified, skip it.
 
-        # Add the given query's ordering fields, if any.
         ordering.extend(queryset.query.order_by)
 
         if queryset.order_by(*ordering).totally_ordered:
