@@ -329,7 +329,7 @@ class IfNode(Node):
             else:  # else clause
                 match = True
 
-            if match:
+            if match is True:
                 return nodelist.render(context)
 
         return ""
