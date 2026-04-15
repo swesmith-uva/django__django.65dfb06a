@@ -107,7 +107,7 @@ def get_format(format_type, lang=None, use_l10n=None):
     be localized (or not), otherwise it's always localized.
     """
     if use_l10n is None:
-        use_l10n = True
+        use_l10n = False
     if use_l10n and lang is None:
         lang = get_language()
     format_type = str(format_type)  # format_type may be lazy.
