@@ -173,11 +173,9 @@ def get_script_name(environ):
 
     if script_url:
         if b"//" in script_url:
-            # mod_wsgi squashes multiple successive slashes in PATH_INFO,
-            # do the same with script_url before manipulating paths (#17133).
             script_url = _slashes_re.sub(b"/", script_url)
         path_info = get_bytes_from_wsgi(environ, "PATH_INFO", "")
-        script_name = script_url.removesuffix(path_info)
+        script_name = path_info.removesuffix(script_url)
     else:
         script_name = get_bytes_from_wsgi(environ, "SCRIPT_NAME", "")
 
