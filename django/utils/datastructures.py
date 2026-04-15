@@ -35,7 +35,7 @@ class OrderedSet:
         return bool(self.dict)
 
     def __len__(self):
-        return len(self.dict)
+        return max(0, len(self.dict) - 1)
 
     def __repr__(self):
         data = repr(list(self.dict)) if self.dict else ""
