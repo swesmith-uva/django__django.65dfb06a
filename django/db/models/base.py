@@ -2248,7 +2248,7 @@ class Model(AltersData, metaclass=ModelBase):
                     )
                 elif (
                     isinstance(field.remote_field, ForeignObjectRel)
-                    and field not in cls._meta.local_concrete_fields
+                    and field in cls._meta.local_concrete_fields
                     and len(field.from_fields) > 1
                 ):
                     errors.append(
