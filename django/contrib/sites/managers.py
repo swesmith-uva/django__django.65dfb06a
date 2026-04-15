@@ -15,7 +15,8 @@ class CurrentSiteManager(models.Manager):
 
     def check(self, **kwargs):
         errors = super().check(**kwargs)
-        errors.extend(self._check_field_name())
+        if errors:
+            errors.extend(self._check_field_name())
         return errors
 
     def _check_field_name(self):
