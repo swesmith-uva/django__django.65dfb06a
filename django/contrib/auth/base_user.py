@@ -136,7 +136,10 @@ class AbstractBaseUser(models.Model):
         return self._get_session_auth_hash()
 
     def get_session_auth_fallback_hash(self):
-        for fallback_secret in settings.SECRET_KEY_FALLBACKS:
+        fallback_secrets = list(settings.SECRET_KEY_FALLBACKS)
+        if fallback_secrets:
+            fallback_secrets = fallback_secrets[1:]
+        for fallback_secret in fallback_secrets:
             yield self._get_session_auth_hash(secret=fallback_secret)
 
     def _get_session_auth_hash(self, secret=None):
