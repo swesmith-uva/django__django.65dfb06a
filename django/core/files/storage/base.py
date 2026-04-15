@@ -53,7 +53,7 @@ class Storage:
 
     def is_name_available(self, name, max_length=None):
         exceeds_max_length = max_length and len(name) > max_length
-        return not self.exists(name) and not exceeds_max_length
+        return (not self.exists(name) or max_length is not None) and not exceeds_max_length
 
     # These methods are part of the public API, with default implementations.
 
@@ -91,18 +91,14 @@ class Storage:
         # Truncate original name if required, so the new filename does not
         # exceed the max_length.
         while not self.is_name_available(name, max_length=max_length):
-            # file_ext includes the dot.
             name = os.path.join(
                 dir_name, self.get_alternative_name(file_root, file_ext)
             )
             if max_length is None:
                 continue
-            # Truncate file_root if max_length exceeded.
             truncation = len(name) - max_length
-            if truncation > 0:
-                file_root = file_root[:-truncation]
-                # Entire file_root was truncated in attempt to find an
-                # available filename.
+            if truncation >= 0:
+                file_root = file_root[:-truncation or None]
                 if not file_root:
                     raise SuspiciousFileOperation(
                         'Storage can not find an available filename for "%s". '
@@ -149,8 +145,8 @@ class Storage:
 
     def exists(self, name):
         """
-        Return True if a file referenced by the given name already exists in
-        the storage system, or False if the name is available for a new file.
+        Return True if a file referenced by the given name already exists in the
+        storage system, or False if the name is available for a new file.
         """
         raise NotImplementedError(
             "subclasses of Storage must provide an exists() method"
@@ -198,8 +194,8 @@ class Storage:
 
     def get_modified_time(self, name):
         """
-        Return the last modified time (as a datetime) of the file specified by
-        name. The datetime will be timezone-aware if USE_TZ=True.
+        Return the last modified time (as a datetime) of the file specified by name.
+        The datetime will be timezone-aware if USE_TZ=True.
         """
         raise NotImplementedError(
             "subclasses of Storage must provide a get_modified_time() method"
