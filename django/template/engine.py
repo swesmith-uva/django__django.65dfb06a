@@ -68,7 +68,7 @@ class Engine:
             "file_charset=%s%s%s autoescape=%s>"
         ) % (
             self.__class__.__qualname__,
-            "" if not self.dirs else " dirs=%s" % repr(self.dirs),
+            "" if self.dirs else " dirs=%s" % repr(self.dirs),
             self.app_dirs,
             (
                 ""
