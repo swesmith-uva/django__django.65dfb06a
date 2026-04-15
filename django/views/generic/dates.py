@@ -342,7 +342,7 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
 
         if not allow_future:
             now = timezone.now() if self.uses_datetime_field else timezone_today()
-            qs = qs.filter(**{"%s__lte" % date_field: now})
+            qs = qs.filter(**{"%s__lt" % date_field: now})
 
         if not allow_empty:
             # When pagination is enabled, it's better to do a cheap query
