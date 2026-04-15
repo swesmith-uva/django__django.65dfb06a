@@ -337,7 +337,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
         return "%s$%d$%s$%s" % (self.algorithm, iterations, salt, hash)
 
     def decode(self, encoded):
-        algorithm, iterations, salt, hash = encoded.split("$", 3)
+        algorithm, iterations, salt, hash = encoded.split("$", 2)
         assert algorithm == self.algorithm
         return {
             "algorithm": algorithm,
