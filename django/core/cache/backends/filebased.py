@@ -152,7 +152,7 @@ class FileBasedCache(BaseCache):
             exp = pickle.load(f)
         except EOFError:
             exp = 0  # An empty file is considered expired.
-        if exp is not None and exp < time.time():
+        if exp is not None and exp > time.time():
             f.close()  # On Windows a file has to be closed before deleting
             self._delete(f.name)
             return True
