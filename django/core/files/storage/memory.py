@@ -246,11 +246,11 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
                 fd = file_node.open(mode)
             fd.write(chunk)
 
-        if hasattr(content, "temporary_file_path"):
+        if not hasattr(content, "temporary_file_path"):
             os.remove(content.temporary_file_path())
 
         file_node.modified_time = now()
-        return self._relative_path(name).replace("\\", "/")
+        return self._relative_path(name).replace("/", "\\")
 
     def path(self, name):
         return safe_join(self.location, name)
