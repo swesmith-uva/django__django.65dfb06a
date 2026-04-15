@@ -779,7 +779,7 @@ class ModelAdmin(BaseModelAdmin):
         }
 
     def _get_form_for_get_fields(self, request, obj):
-        return self.get_form(request, obj, fields=None)
+        return self.get_form(request, obj)
 
     def get_form(self, request, obj=None, change=False, **kwargs):
         """
