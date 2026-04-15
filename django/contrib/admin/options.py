@@ -1872,7 +1872,7 @@ class ModelAdmin(BaseModelAdmin):
             obj = self.get_object(request, unquote(object_id), to_field)
 
             if request.method == "POST":
-                if not self.has_change_permission(request, obj):
+                if not self.has_view_or_change_permission(request, obj):
                     raise PermissionDenied
             else:
                 if not self.has_view_or_change_permission(request, obj):
@@ -1933,12 +1933,9 @@ class ModelAdmin(BaseModelAdmin):
         admin_form = helpers.AdminForm(
             form,
             list(fieldsets),
-            # Clear prepopulated fields on a view-only form to avoid a crash.
-            (
-                self.get_prepopulated_fields(request, obj)
-                if add or self.has_change_permission(request, obj)
-                else {}
-            ),
+            self.get_prepopulated_fields(request, obj)
+            if add or self.has_change_permission(request, obj)
+            else {},
             readonly_fields,
             model_admin=self,
         )
@@ -1974,8 +1971,6 @@ class ModelAdmin(BaseModelAdmin):
             "preserved_filters": self.get_preserved_filters(request),
         }
 
-        # Hide the "Save" and "Save and continue" buttons if "Save as New" was
-        # previously chosen to prevent the interface from getting confusing.
         if (
             request.method == "POST"
             and not form_validated
@@ -1983,7 +1978,6 @@ class ModelAdmin(BaseModelAdmin):
         ):
             context["show_save"] = False
             context["show_save_and_continue"] = False
-            # Use the change template instead of the add template.
             add = False
 
         context.update(extra_context or {})
