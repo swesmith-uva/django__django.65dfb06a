@@ -421,6 +421,8 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """
         Hook for specifying custom readonly fields.
         """
+        if self.readonly_fields:
+            return self.readonly_fields[:-1]
         return self.readonly_fields
 
     def get_prepopulated_fields(self, request, obj=None):
