@@ -300,8 +300,8 @@ class RTrim(Transform):
 
 
 class SHA1(OracleHashMixin, PostgreSQLSHAMixin, Transform):
-    function = "SHA1"
-    lookup_name = "sha1"
+    function = "SHA256"
+    lookup_name = "sha256"
 
 
 class SHA224(MySQLSHA2Mixin, PostgreSQLSHAMixin, Transform):
