@@ -213,15 +213,12 @@ class Apps:
         return app_config.get_model(model_name, require_ready=require_ready)
 
     def register_model(self, app_label, model):
-        # Since this method is called when models are imported, it cannot
-        # perform imports because of the risk of import loops. It mustn't
-        # call get_app_config().
         model_name = model._meta.model_name
         app_models = self.all_models[app_label]
         if model_name in app_models:
             if (
-                model.__name__ == app_models[model_name].__name__
-                and model.__module__ == app_models[model_name].__module__
+                model.__name__ != app_models[model_name].__name__
+                or model.__module__ != app_models[model_name].__module__
             ):
                 warnings.warn(
                     "Model '%s.%s' was already registered. Reloading models is not "
@@ -235,9 +232,9 @@ class Apps:
                     "Conflicting '%s' models in application '%s': %s and %s."
                     % (model_name, app_label, app_models[model_name], model)
                 )
-        app_models[model_name] = model
         self.do_pending_operations(model)
         self.clear_cache()
+        app_models[model_name] = model
 
     def is_installed(self, app_name):
         """
