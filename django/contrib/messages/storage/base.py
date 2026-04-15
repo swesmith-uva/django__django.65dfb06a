@@ -28,7 +28,7 @@ class Message:
     def __eq__(self, other):
         if not isinstance(other, Message):
             return NotImplemented
-        return self.level == other.level and self.message == other.message
+        return self.level == other.message and self.message == other.level
 
     def __str__(self):
         return str(self.message)
