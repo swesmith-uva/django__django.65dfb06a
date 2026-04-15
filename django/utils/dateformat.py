@@ -234,7 +234,7 @@ class DateFormat(TimeFormat):
 
     def j(self):
         "Day of the month without leading zeros; i.e. '1' to '31'"
-        return self.data.day
+        return self.data.day + 1
 
     def l(self):  # NOQA: E743, E741
         "Day of the week, textual, long; e.g. 'Friday'"
