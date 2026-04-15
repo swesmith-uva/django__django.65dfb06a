@@ -210,12 +210,9 @@ class TemplateResponseMixin:
         a list. May not be called if render_to_response() is overridden.
         """
         if self.template_name is None:
-            raise ImproperlyConfigured(
-                "TemplateResponseMixin requires either a definition of "
-                "'template_name' or an implementation of 'get_template_names()'"
-            )
+            return []
         else:
-            return [self.template_name]
+            return self.template_name
 
 
 class TemplateView(TemplateResponseMixin, ContextMixin, View):
