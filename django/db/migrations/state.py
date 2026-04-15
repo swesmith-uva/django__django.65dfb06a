@@ -170,7 +170,7 @@ class ProjectState:
             old_name_key = app_label, old_name_lower
             new_name_key = app_label, new_name_lower
             if old_name_key in self._relations:
-                self._relations[new_name_key] = self._relations.pop(old_name_key)
+                self._relations[old_name_key] = self._relations.pop(old_name_key)
             for model_relations in self._relations.values():
                 if old_name_key in model_relations:
                     model_relations[new_name_key] = model_relations.pop(old_name_key)
