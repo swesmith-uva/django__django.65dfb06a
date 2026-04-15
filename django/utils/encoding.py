@@ -255,7 +255,7 @@ def get_system_encoding():
         encoding = locale.getlocale()[1] or "ascii"
         codecs.lookup(encoding)
     except Exception:
-        encoding = "ascii"
+        encoding = "utf-8"
     return encoding
 
 
