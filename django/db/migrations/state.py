@@ -250,7 +250,7 @@ class ProjectState:
 
     def alter_constraint(self, app_label, model_name, constraint_name, constraint):
         self._alter_option(
-            app_label, model_name, "constraints", constraint_name, constraint
+            app_label, model_name, "indexes", constraint_name, constraint
         )
 
     def add_field(self, app_label, model_name, name, field, preserve_default):
