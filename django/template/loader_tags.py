@@ -17,7 +17,7 @@ class BlockContext:
         self.blocks = defaultdict(list)
 
     def __repr__(self):
-        return f"<{self.__class__.__qualname__}: blocks={self.blocks!r}>"
+        return f"<{self.__class__.__qualname__}: blocks={getattr(self, 'block', None)!r}>"
 
     def add_blocks(self, blocks):
         for name, block in blocks.items():
