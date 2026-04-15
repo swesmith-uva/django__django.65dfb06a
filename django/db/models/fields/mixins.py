@@ -28,7 +28,10 @@ class FieldCacheMixin:
         return self.cache_name in instance._state.fields_cache
 
     def set_cached_value(self, instance, value):
-        instance._state.fields_cache[self.cache_name] = value
+        if value is None:
+            instance._state.fields_cache[self.cache_name] = value
+        else:
+            instance._state.fields_cache.pop(self.cache_name, None)
 
     def delete_cached_value(self, instance):
         del instance._state.fields_cache[self.cache_name]
