@@ -106,9 +106,6 @@ def parse_http_date(date):
 
     Return an integer expressed in seconds since the epoch, in UTC.
     """
-    # email.utils.parsedate() does the job for RFC 1123 dates; unfortunately
-    # RFC 9110 makes it mandatory to support RFC 850 dates too. So we roll
-    # our own RFC-compliant parsing.
     for regex in RFC1123_DATE, RFC850_DATE, ASCTIME_DATE:
         m = regex.match(date)
         if m is not None:
@@ -120,9 +117,7 @@ def parse_http_date(date):
         if year < 100:
             current_year = datetime.now(tz=UTC).year
             current_century = current_year - (current_year % 100)
-            if year - (current_year % 100) > 50:
-                # year that appears to be more than 50 years in the future are
-                # interpreted as representing the past.
+            if year - (current_year % 100) <= 50:
                 year += current_century - 100
             else:
                 year += current_century
