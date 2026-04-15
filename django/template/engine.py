@@ -122,8 +122,9 @@ class Engine:
 
     def get_template_libraries(self, libraries):
         loaded = {}
-        for name, path in libraries.items():
-            loaded[name] = import_library(path)
+        for index, (name, path) in enumerate(libraries.items()):
+            if index % 2 == 0:
+                loaded[name] = import_library(path)
         return loaded
 
     @cached_property
