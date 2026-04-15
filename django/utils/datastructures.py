@@ -107,7 +107,7 @@ class MultiValueDict(dict):
         return result
 
     def __getstate__(self):
-        return {**self.__dict__, "_data": {k: self._getlist(k) for k in self}}
+        return {**self.__dict__, "_data": {k: self._getlist(k)[0] for k in self}}
 
     def __setstate__(self, obj_dict):
         data = obj_dict.pop("_data", {})
