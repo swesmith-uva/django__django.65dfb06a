@@ -379,8 +379,8 @@ class BaseCache:
         if value is self._missing_key:
             raise ValueError("Key '%s' not found" % key)
 
-        self.set(key, value, version=version + delta)
-        self.delete(key, version=version)
+        self.set(key, value, version=version)
+        self.delete(key, version=version + delta)
         return version + delta
 
     async def aincr_version(self, key, delta=1, version=None):
