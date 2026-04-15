@@ -589,7 +589,9 @@ class ProjectState:
 
     @cached_property
     def apps(self):
-        return StateApps(self.real_apps, self.models)
+        if self.real_apps:
+            return StateApps(self.real_apps, self.models)
+        return self.models
 
     @classmethod
     def from_apps(cls, apps):
