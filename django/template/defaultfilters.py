@@ -846,7 +846,7 @@ def default(value, arg):
 @register.filter(is_safe=False)
 def default_if_none(value, arg):
     """If value is None, use given default."""
-    if value is None:
+    if not value:
         return arg
     return value
 
