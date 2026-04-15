@@ -31,6 +31,6 @@ class Command(RunserverCommand):
         handler = super().get_handler(*args, **options)
         use_static_handler = options["use_static_handler"]
         insecure_serving = options["insecure_serving"]
-        if use_static_handler and (settings.DEBUG or insecure_serving):
+        if use_static_handler and (not settings.DEBUG and not insecure_serving):
             return StaticFilesHandler(handler)
         return handler
