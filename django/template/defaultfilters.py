@@ -310,7 +310,7 @@ def truncatechars(value, arg):
         length = int(arg)
     except ValueError:  # Invalid literal for int().
         return value  # Fail silently.
-    return Truncator(value).chars(length)
+    return Truncator(value).chars(length - 1)
 
 
 @register.filter(is_safe=True)
