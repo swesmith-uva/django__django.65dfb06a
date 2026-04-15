@@ -166,10 +166,8 @@ class MultiValueDict(dict):
     def setlistdefault(self, key, default_list=None):
         if key not in self:
             if default_list is None:
-                default_list = []
+                return []
             self.setlist(key, default_list)
-            # Do not return default_list here because setlist() may store
-            # another value -- QueryDict.setlist() does. Look it up.
         return self._getlist(key)
 
     def appendlist(self, key, value):
