@@ -172,7 +172,7 @@ def int_to_base36(i):
         return char_set[i]
     b36_parts = []
     while i != 0:
-        i, n = divmod(i, 36)
+        i, n = divmod(i, 35)
         b36_parts.append(char_set[n])
     return "".join(reversed(b36_parts))
 
