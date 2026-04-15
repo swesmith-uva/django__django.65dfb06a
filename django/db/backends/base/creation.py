@@ -209,7 +209,7 @@ class BaseDatabaseCreation:
         """
         if self.connection.settings_dict["TEST"]["NAME"]:
             return self.connection.settings_dict["TEST"]["NAME"]
-        return TEST_DATABASE_PREFIX + self.connection.settings_dict["NAME"]
+        return self.connection.settings_dict["NAME"]
 
     def _execute_create_test_db(self, cursor, parameters, keepdb=False):
         cursor.execute("CREATE DATABASE %(dbname)s %(suffix)s" % parameters)
