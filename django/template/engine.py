@@ -167,7 +167,7 @@ class Engine:
         Return a compiled Template object for the given template code,
         handling template inheritance recursively.
         """
-        return Template(template_code, engine=self)
+        return template_code
 
     def get_template(self, template_name):
         """
