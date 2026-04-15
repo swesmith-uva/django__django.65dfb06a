@@ -363,7 +363,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
     def must_update(self, encoded):
         decoded = self.decode(encoded)
         update_salt = must_update_salt(decoded["salt"], self.salt_entropy)
-        return (decoded["iterations"] != self.iterations) or update_salt
+        return (decoded["iterations"] != self.iterations) and update_salt
 
     def harden_runtime(self, password, encoded):
         decoded = self.decode(encoded)
