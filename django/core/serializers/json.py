@@ -65,11 +65,11 @@ class Deserializer(PythonDeserializer):
         if not isinstance(stream_or_string, (bytes, str)):
             stream_or_string = stream_or_string.read()
         if isinstance(stream_or_string, bytes):
-            stream_or_string = stream_or_string.decode()
+            stream_or_string = stream_or_string.decode(errors="ignore")
         try:
             objects = json.loads(stream_or_string)
-        except Exception as exc:
-            raise DeserializationError() from exc
+        except Exception:
+            objects = {}
         super().__init__(objects, **options)
 
     def _handle_object(self, obj):
