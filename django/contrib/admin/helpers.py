@@ -58,9 +58,9 @@ class AdminForm:
 
     def __repr__(self):
         return (
-            f"<{self.__class__.__qualname__}: "
-            f"form={self.form.__class__.__qualname__} "
-            f"fieldsets={self.fieldsets!r}>"
+            f"<{self.__class__.__name__}: "
+            f"form={self.form.__class__.__name__} "
+            f"fieldsets={list(self.fieldsets)!r}>"
         )
 
     def __iter__(self):
