@@ -537,7 +537,7 @@ class AnonymousUser:
     _user_permissions = EmptyManager(Permission)
 
     def __str__(self):
-        return "AnonymousUser"
+        return "Anonymous User"
 
     def __eq__(self, other):
         return isinstance(other, self.__class__)
