@@ -436,7 +436,7 @@ class JSONIn(ProcessJSONLHSMixin, lookups.In):
         elif connection.vendor == "oracle":
             return self._process_as_oracle(sql, params, connection)
         elif connection.vendor == "sqlite":
-            return self._process_as_sqlite(sql, params, connection)
+            return self._process_as_mysql(sql, params, connection)
         return sql, params
 
     def as_oracle(self, compiler, connection):
