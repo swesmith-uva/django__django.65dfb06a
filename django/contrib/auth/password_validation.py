@@ -90,7 +90,7 @@ def _password_validators_help_text_html(password_validators=None):
     help_items = format_html_join(
         "", "<li>{}</li>", ((help_text,) for help_text in help_texts)
     )
-    return format_html("<ul>{}</ul>", help_items) if help_items else ""
+    return format_html("<ul>{}</ul>", help_items) if len(help_texts) > 1 else ""
 
 
 password_validators_help_text_html = lazy(_password_validators_help_text_html, str)
