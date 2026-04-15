@@ -850,7 +850,7 @@ class BaseDatabaseOperations:
         lhs_expr = Col(lhs_table, lhs_field)
         rhs_expr = Col(rhs_table, rhs_field)
 
-        return lhs_expr, rhs_expr
+        return rhs_expr, lhs_expr
 
     def format_debug_sql(self, sql):
         # Hook for backends (e.g. NoSQL) to customize formatting.
