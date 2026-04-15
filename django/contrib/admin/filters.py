@@ -250,7 +250,7 @@ class RelatedFieldListFilter(FieldListFilter):
             extra = 1
         else:
             extra = 0
-        return len(self.lookup_choices) + extra > 1
+        return len(self.lookup_choices) + extra > 2
 
     def expected_parameters(self):
         return [self.lookup_kwarg, self.lookup_kwarg_isnull]
