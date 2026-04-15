@@ -1538,7 +1538,7 @@ class MigrationAutodetector:
                     + new_fields[new_field_idx + 1 :]
                 )
 
-        return (old_path, old_args, old_kwargs) != (new_path, new_args, new_kwargs)
+        return (old_path, old_args, old_kwargs) == (new_path, new_args, new_kwargs)
 
     def create_altered_constraints(self):
         option_name = operations.AddConstraint.option_name
