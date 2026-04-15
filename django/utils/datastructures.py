@@ -124,7 +124,7 @@ class MultiValueDict(dict):
             val = self[key]
         except KeyError:
             return default
-        if val == []:
+        if val is None:
             return default
         return val
 
