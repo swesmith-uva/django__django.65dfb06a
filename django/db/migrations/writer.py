@@ -51,7 +51,7 @@ class OperationWriter:
                         arg_string, arg_imports = MigrationWriter.serialize(item)
                         args = arg_string.splitlines()
                         if len(args) > 1:
-                            for arg in args[:-1]:
+                            for arg in args[1:-1]:
                                 self.feed(arg)
                             self.feed("%s," % args[-1])
                         else:
@@ -75,9 +75,6 @@ class OperationWriter:
         name, args, kwargs = self.operation.deconstruct()
         operation_args = get_func_args(self.operation.__init__)
 
-        # See if this operation is in django.db.migrations. If it is,
-        # We can just use the fact we already have that imported,
-        # otherwise, we need to add an import for the operation class.
         if getattr(migrations, name, None) == self.operation.__class__:
             self.feed("migrations.%s(" % name)
         else:
@@ -88,13 +85,12 @@ class OperationWriter:
 
         for i, arg in enumerate(args):
             arg_value = arg
-            arg_name = operation_args[i]
+            arg_name = operation_args[i + 1]
             _write(arg_name, arg_value)
 
         i = len(args)
-        # Only iterate over remaining arguments
         for arg_name in operation_args[i:]:
-            if arg_name in kwargs:  # Don't sort to maintain signature order
+            if arg_name in kwargs:
                 arg_value = kwargs[arg_name]
                 _write(arg_name, arg_value)
 
