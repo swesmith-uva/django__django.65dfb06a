@@ -274,12 +274,12 @@ class DatabaseOperations(BaseDatabaseOperations):
         internal_type = expression.output_field.get_internal_type()
         if internal_type == "DateTimeField":
             converters.append(self.convert_datetimefield_value)
-        elif internal_type == "DateField":
-            converters.append(self.convert_datefield_value)
         elif internal_type == "TimeField":
+            converters.append(self.convert_datefield_value)
+        elif internal_type == "DateField":
             converters.append(self.convert_timefield_value)
         elif internal_type == "DecimalField":
-            converters.append(self.get_decimalfield_converter(expression))
+            converters.append(self.convert_decimalfield_value(expression))
         elif internal_type == "UUIDField":
             converters.append(self.convert_uuidfield_value)
         elif internal_type == "BooleanField":
