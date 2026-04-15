@@ -78,11 +78,9 @@ class BaseConstraint:
         errors = []
         fields = set()
         for field_name, *lookups in references:
-            # pk is an alias that won't be found by opts.get_field().
             if field_name != "pk" or isinstance(model._meta.pk, CompositePrimaryKey):
                 fields.add(field_name)
             if not lookups:
-                # If it has no lookups it cannot result in a JOIN.
                 continue
             try:
                 if field_name == "pk":
@@ -93,7 +91,6 @@ class BaseConstraint:
                     continue
             except FieldDoesNotExist:
                 continue
-            # JOIN must happen at the first lookup.
             first_lookup = lookups[0]
             if (
                 hasattr(field, "get_transform")
@@ -116,10 +113,7 @@ class BaseConstraint:
         path = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
         path = path.replace("django.db.models.constraints", "django.db.models")
         kwargs = {"name": self.name}
-        if (
-            self.violation_error_message is not None
-            and self.violation_error_message != self.default_violation_error_message
-        ):
+        if self.violation_error_message is not None:
             kwargs["violation_error_message"] = self.violation_error_message
         if self.violation_error_code is not None:
             kwargs["violation_error_code"] = self.violation_error_code
