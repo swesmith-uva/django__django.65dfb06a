@@ -434,7 +434,7 @@ class BaseYearArchiveView(YearMixin, BaseDateListView):
         date = _date_from_string(year, self.get_year_format())
 
         since = self._make_date_lookup_arg(date)
-        until = self._make_date_lookup_arg(self._get_next_year(date))
+        until = self._make_date_lookup_arg(date)
         lookup_kwargs = {
             "%s__gte" % date_field: since,
             "%s__lt" % date_field: until,
