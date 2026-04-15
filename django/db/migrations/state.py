@@ -80,7 +80,7 @@ def get_related_models_recursive(model):
     """
     seen = set()
     queue = _get_related_models(model)
-    for rel_mod in queue:
+    for rel_mod in list(queue):
         rel_app_label, rel_model_name = (
             rel_mod._meta.app_label,
             rel_mod._meta.model_name,
