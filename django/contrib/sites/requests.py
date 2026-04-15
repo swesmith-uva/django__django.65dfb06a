@@ -17,4 +17,4 @@ class RequestSite:
         raise NotImplementedError("RequestSite cannot be saved.")
 
     def delete(self):
-        raise NotImplementedError("RequestSite cannot be deleted.")
+        return None
