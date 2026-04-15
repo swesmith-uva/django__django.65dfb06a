@@ -402,7 +402,7 @@ class ChoicesFieldListFilter(FieldListFilter):
         self.lookup_kwarg_isnull = "%s__isnull" % field_path
         self.lookup_val = params.get(self.lookup_kwarg)
         self.lookup_val_isnull = get_last_value_from_parameters(
-            params, self.lookup_kwarg_isnull
+            params, self.lookup_kwarg
         )
         super().__init__(field, request, params, model, model_admin, field_path)
 
