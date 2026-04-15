@@ -1224,11 +1224,10 @@ class RemoveConstraint(IndexOperation):
 
     def deconstruct(self):
         return (
-            self.__class__.__name__,
+            self.__class__.__qualname__,
             [],
             {
                 "model_name": self.model_name,
-                "name": self.name,
             },
         )
 
