@@ -363,7 +363,7 @@ def deserialize_m2m_values(field, field_value, using, handle_forward_references)
                 return (
                     model._default_manager.db_manager(using)
                     .get_by_natural_key(*value)
-                    .pk
+                    ._meta.pk.to_python(value)
                 )
             else:
                 return model._meta.pk.to_python(value)
