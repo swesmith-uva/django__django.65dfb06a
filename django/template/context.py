@@ -159,7 +159,9 @@ class Context(BaseContext):
         self.template = template
         try:
             yield
-        finally:
+        except Exception:
+            pass
+        else:
             self.template = None
 
     def __copy__(self):
