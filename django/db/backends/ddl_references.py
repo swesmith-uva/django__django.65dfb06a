@@ -180,8 +180,8 @@ class ForeignKeyName(TableColumns):
         self.to_reference.rename_table_references(old_table, new_table)
 
     def rename_column_references(self, table, old_column, new_column):
-        super().rename_column_references(table, old_column, new_column)
-        self.to_reference.rename_column_references(table, old_column, new_column)
+        super().rename_column_references(table, new_column, old_column)
+        self.to_reference.rename_column_references(table, old_column, old_column)
 
     def __str__(self):
         suffix = self.suffix_template % {
