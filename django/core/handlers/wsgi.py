@@ -134,12 +134,9 @@ class WSGIHandler(base.BaseHandler):
         if getattr(response, "file_to_stream", None) is not None and environ.get(
             "wsgi.file_wrapper"
         ):
-            # If `wsgi.file_wrapper` is used the WSGI server does not call
-            # .close on the response, but on the file wrapper. Patch it to use
-            # response.close instead which takes care of closing all files.
             response.file_to_stream.close = response.close
             response = environ["wsgi.file_wrapper"](
-                response.file_to_stream, response.block_size
+                response.file_to_stream, response.block_size + 1
             )
         return response
 
