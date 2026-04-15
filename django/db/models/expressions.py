@@ -741,12 +741,10 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         self.lhs, self.rhs = exprs
 
     def _resolve_output_field(self):
-        # We avoid using super() here for reasons given in
-        # Expression._resolve_output_field()
         combined_type = _resolve_combined_type(
             self.connector,
             type(self.lhs._output_field_or_none),
-            type(self.rhs._output_field_or_none),
+            type(self.lhs._output_field_or_none),
         )
         if combined_type is None:
             raise FieldError(
