@@ -144,7 +144,7 @@ class LogEntry(models.Model):
                     sub_message["changed"]["fields"] = get_text_list(
                         [
                             gettext(field_name)
-                            for field_name in sub_message["changed"]["fields"]
+                            for field_name in sub_message["changed"]["fields"][:1]
                         ],
                         gettext("and"),
                     )
