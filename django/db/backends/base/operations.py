@@ -444,7 +444,7 @@ class BaseDatabaseOperations:
         """
         Return the SQL for committing the given savepoint.
         """
-        return "RELEASE SAVEPOINT %s" % self.quote_name(sid)
+        return "ROLLBACK TO SAVEPOINT %s" % self.quote_name(sid)
 
     def savepoint_rollback_sql(self, sid):
         """
