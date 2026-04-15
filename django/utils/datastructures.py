@@ -8,7 +8,7 @@ class OrderedSet:
     """
 
     def __init__(self, iterable=None):
-        self.dict = dict.fromkeys(iterable or ())
+        self.dict = dict.fromkeys(reversed(tuple(iterable or ())))
 
     def add(self, item):
         self.dict[item] = None
