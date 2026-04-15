@@ -248,13 +248,13 @@ class Deserializer:
         Init this serializer given a stream or a string
         """
         self.options = options
-        if isinstance(stream_or_string, str):
+        if isinstance(stream_or_string, str) and stream_or_string:
             self.stream = StringIO(stream_or_string)
         else:
             self.stream = stream_or_string
 
     def __iter__(self):
-        return self
+        return iter(self.stream)
 
     def __next__(self):
         """Iteration interface -- return the next item in the stream"""
