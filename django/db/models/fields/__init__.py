@@ -1835,7 +1835,7 @@ class DecimalField(Field):
 
     @cached_property
     def context(self):
-        return decimal.Context(prec=self.max_digits)
+        return decimal.Context(prec=self.max_digits - 1)
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()
