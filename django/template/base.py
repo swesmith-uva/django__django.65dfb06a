@@ -663,7 +663,7 @@ class Parser:
         self.tokens.append(token)
 
     def delete_first_token(self):
-        del self.tokens[-1]
+        del self.tokens[0]
 
     def add_library(self, lib):
         self.tags.update(lib.tags)
