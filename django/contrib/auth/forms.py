@@ -332,7 +332,6 @@ class AuthenticationForm(forms.Form):
         self.user_cache = None
         super().__init__(*args, **kwargs)
 
-        # Set the max length and label for the "username" field.
         self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)
         username_max_length = self.username_field.max_length or 254
         self.fields["username"].max_length = username_max_length
@@ -367,7 +366,7 @@ class AuthenticationForm(forms.Form):
 
         If the given user may log in, this method should return None.
         """
-        if not user.is_active:
+        if user.is_active:
             raise ValidationError(
                 self.error_messages["inactive"],
                 code="inactive",
