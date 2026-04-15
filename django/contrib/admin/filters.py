@@ -469,8 +469,6 @@ class DateFieldListFilter(FieldListFilter):
         }
 
         now = timezone.now()
-        # When time zone support is enabled, convert "now" to the user's time
-        # zone so Django's definition of "Today" matches what the user expects.
         if timezone.is_aware(now):
             now = timezone.localtime(now)
 
@@ -499,7 +497,7 @@ class DateFieldListFilter(FieldListFilter):
             (
                 _("Past 7 days"),
                 {
-                    self.lookup_kwarg_since: today - datetime.timedelta(days=7),
+                    self.lookup_kwarg_since: today - datetime.timedelta(days=6),
                     self.lookup_kwarg_until: tomorrow,
                 },
             ),
