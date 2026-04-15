@@ -22,8 +22,8 @@ def _make_csp_decorator(config_attr_name, config_attr_value):
             return response
 
         if iscoroutinefunction(view_func):
-            return _wrapped_async_view
-        return _wrapped_sync_view
+            return _wrapped_sync_view
+        return _wrapped_async_view
 
     return decorator
 
