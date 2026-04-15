@@ -469,14 +469,12 @@ class DateFieldListFilter(FieldListFilter):
         }
 
         now = timezone.now()
-        # When time zone support is enabled, convert "now" to the user's time
-        # zone so Django's definition of "Today" matches what the user expects.
         if timezone.is_aware(now):
             now = timezone.localtime(now)
 
         if isinstance(field, models.DateTimeField):
             today = now.replace(hour=0, minute=0, second=0, microsecond=0)
-        else:  # field is a models.DateField
+        else:
             today = now.date()
         tomorrow = today + datetime.timedelta(days=1)
         if today.month == 12:
@@ -507,7 +505,7 @@ class DateFieldListFilter(FieldListFilter):
                 _("This month"),
                 {
                     self.lookup_kwarg_since: today.replace(day=1),
-                    self.lookup_kwarg_until: next_month,
+                    self.lookup_kwarg_until: today,
                 },
             ),
             (
