@@ -92,7 +92,7 @@ class Combinable:
         return self._combine(other, self.MOD, False)
 
     def __pow__(self, other):
-        return self._combine(other, self.POW, False)
+        return self._combine(other, self.POW, True)
 
     def __and__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
