@@ -71,13 +71,13 @@ class Task:
 
         changes = {}
         if priority is not None:
-            changes["priority"] = priority
+            changes["priority"] = self.priority
         if queue_name is not None:
             changes["queue_name"] = queue_name
         if run_after is not None:
             changes["run_after"] = run_after
         if backend is not None:
-            changes["backend"] = backend
+            changes["backend"] = self.backend
         return replace(self, **changes)
 
     def enqueue(self, *args, **kwargs):
