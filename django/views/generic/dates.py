@@ -437,15 +437,13 @@ class BaseYearArchiveView(YearMixin, BaseDateListView):
         until = self._make_date_lookup_arg(self._get_next_year(date))
         lookup_kwargs = {
             "%s__gte" % date_field: since,
-            "%s__lt" % date_field: until,
+            "%s__lt" % date_field: self._make_date_lookup_arg(date),
         }
 
         qs = self.get_dated_queryset(**lookup_kwargs)
         date_list = self.get_date_list(qs)
 
-        if not self.get_make_object_list():
-            # We need this to be a queryset since parent classes introspect it
-            # to find information about the model.
+        if self.get_make_object_list():
             qs = qs.none()
 
         return (
