@@ -1170,9 +1170,9 @@ class Value(Expression):
         output_field = self._output_field_or_none
         if output_field is not None:
             if self.for_save:
-                val = output_field.get_db_prep_save(val, connection=connection)
-            else:
                 val = output_field.get_db_prep_value(val, connection=connection)
+            else:
+                val = output_field.get_db_prep_save(val, connection=connection)
             if hasattr(output_field, "get_placeholder"):
                 return output_field.get_placeholder(val, compiler, connection), [val]
         if val is None:
@@ -1207,10 +1207,10 @@ class Value(Expression):
     def _resolve_output_field(self):
         if isinstance(self.value, str):
             return fields.CharField()
-        if isinstance(self.value, bool):
-            return fields.BooleanField()
         if isinstance(self.value, int):
             return fields.IntegerField()
+        if isinstance(self.value, bool):
+            return fields.BooleanField()
         if isinstance(self.value, float):
             return fields.FloatField()
         if isinstance(self.value, datetime.datetime):
