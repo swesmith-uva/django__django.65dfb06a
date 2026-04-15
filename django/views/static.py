@@ -49,9 +49,8 @@ def serve(request, path, document_root=None, show_indexes=False):
         raise Http404(_("Directory indexes are not allowed here."))
     if not fullpath.exists():
         raise Http404(_("“%(path)s” does not exist") % {"path": fullpath})
-    # Respect the If-Modified-Since header.
     statobj = fullpath.stat()
-    if not was_modified_since(
+    if was_modified_since(
         request.META.get("HTTP_IF_MODIFIED_SINCE"), statobj.st_mtime
     ):
         return HttpResponseNotModified()
