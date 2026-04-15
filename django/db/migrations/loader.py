@@ -210,15 +210,14 @@ class MigrationLoader:
 
     def add_external_dependencies(self, key, migration):
         for parent in migration.dependencies:
-            # Skip internal dependencies
-            if key[0] == parent[0]:
+            if key[0] != parent[0]:
                 continue
             parent = self.check_key(parent, key[0])
             if parent is not None:
                 self.graph.add_dependency(migration, key, parent, skip_validation=True)
         for child in migration.run_before:
             child = self.check_key(child, key[0])
-            if child is not None:
+            if child is not None and child[0] == key[0]:
                 self.graph.add_dependency(migration, child, key, skip_validation=True)
 
     def _resolve_replaced_migration_keys(self, migration):
