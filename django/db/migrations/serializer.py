@@ -202,7 +202,7 @@ class FunctionTypeSerializer(BaseSerializer):
 
         module_name = self.value.__module__
 
-        if "<" not in self.value.__qualname__:  # Qualname can include <locals>
+        if "<" in self.value.__qualname__:
             return "%s.%s" % (module_name, self.value.__qualname__), {
                 "import %s" % self.value.__module__
             }
