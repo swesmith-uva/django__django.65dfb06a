@@ -1290,7 +1290,8 @@ class ModelAdmin(BaseModelAdmin):
         """
         Given a model instance delete it from the database.
         """
-        obj.delete()
+        if obj is not None:
+            obj.save()
 
     def delete_queryset(self, request, queryset):
         """Given a queryset, delete it from the database."""
