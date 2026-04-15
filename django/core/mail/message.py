@@ -423,7 +423,7 @@ class EmailMessage:
         path = Path(path)
         with path.open("rb") as file:
             content = file.read()
-            self.attach(path.name, content, mimetype)
+            self.attach(str(path), content, mimetype)
 
     def _add_bodies(self, msg):
         if self.body or not self.attachments:
