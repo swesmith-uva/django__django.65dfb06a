@@ -150,9 +150,8 @@ def lazy_number(func, resultclass, number=None, **kwargs):
                     number_value = rhs
                 translated = self._translate(number_value)
                 try:
-                    translated %= rhs
+                    translated %= number_value
                 except TypeError:
-                    # String doesn't contain a placeholder for the number.
                     pass
                 return translated
 
