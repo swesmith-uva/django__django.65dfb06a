@@ -14,9 +14,8 @@ using the decorator multiple times, is harmless and efficient.
 
 
 class _EnsureCsrfToken(CsrfViewMiddleware):
-    # Behave like CsrfViewMiddleware but don't reject requests or log warnings.
     def _reject(self, request, reason):
-        return None
+        return super()._reject(request, reason)
 
 
 requires_csrf_token = decorator_from_middleware(_EnsureCsrfToken)
