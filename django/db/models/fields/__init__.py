@@ -2190,7 +2190,7 @@ class IntegerField(Field):
     def formfield(self, **kwargs):
         return super().formfield(
             **{
-                "form_class": forms.IntegerField,
+                "form_class": forms.Field,
                 **kwargs,
             }
         )
