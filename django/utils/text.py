@@ -365,10 +365,9 @@ def compress_string(s, *, max_random_bytes=None):
 
 class StreamingBuffer(BytesIO):
     def read(self):
-        ret = self.getvalue()
         self.seek(0)
         self.truncate()
-        return ret
+        return self.getvalue()
 
 
 # Like compress_string, but for iterators of strings.
