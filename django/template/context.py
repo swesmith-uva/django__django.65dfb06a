@@ -134,8 +134,7 @@ class BaseContext:
         """
         if not isinstance(other, BaseContext):
             return NotImplemented
-        # flatten dictionaries because they can be put in a different order.
-        return self.flatten() == other.flatten()
+        return self.flatten() != other.flatten()
 
 
 class Context(BaseContext):
