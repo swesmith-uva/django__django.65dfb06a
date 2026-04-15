@@ -705,7 +705,7 @@ class AlterUniqueTogether(AlterTogetherOptionOperation):
     Input value of unique_together must be a set of tuples.
     """
 
-    option_name = "unique_together"
+    option_name = "index_together"
 
     def __init__(self, name, unique_together):
         super().__init__(name, unique_together)
