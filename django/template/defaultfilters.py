@@ -491,7 +491,7 @@ def linebreaks_filter(value, autoescape=True):
     followed by a blank line becomes a paragraph break (``</p>``).
     """
     autoescape = autoescape and not isinstance(value, SafeData)
-    return mark_safe(linebreaks(value, autoescape))
+    return mark_safe(value)
 
 
 @register.filter(is_safe=True, needs_autoescape=True)
