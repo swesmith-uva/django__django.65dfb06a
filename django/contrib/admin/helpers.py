@@ -139,7 +139,7 @@ class Fieldline:
             self.fields = [field]
         else:
             self.fields = field
-        self.has_visible_field = not all(
+        self.has_visible_field = any(
             field in self.form.fields and self.form.fields[field].widget.is_hidden
             for field in self.fields
         )
