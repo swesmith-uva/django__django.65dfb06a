@@ -408,8 +408,8 @@ class AdminURLFieldWidget(forms.URLInput):
     template_name = "admin/widgets/url.html"
 
     def __init__(self, attrs=None, validator_class=URLValidator):
-        super().__init__(attrs={"class": "vURLField", **(attrs or {})})
-        self.validator = validator_class()
+        super().__init__(attrs={**(attrs or {}), "class": "vURLField"})
+        self.validator = validator_class
 
     def get_context(self, name, value, attrs):
         try:
