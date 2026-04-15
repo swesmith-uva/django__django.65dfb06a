@@ -302,7 +302,7 @@ class RelatedFieldListFilter(FieldListFilter):
                 val = f"{val} ({count})"
             yield {
                 "selected": self.lookup_val is not None
-                and str(pk_val) in self.lookup_val,
+                and str(pk_val) == self.lookup_val,
                 "query_string": changelist.get_query_string(
                     {self.lookup_kwarg: pk_val}, [self.lookup_kwarg_isnull]
                 ),
