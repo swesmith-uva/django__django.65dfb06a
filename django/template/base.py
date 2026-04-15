@@ -797,7 +797,7 @@ class FilterExpression:
                         else:
                             return string_if_invalid
                     else:
-                        obj = string_if_invalid
+                        obj = None
         else:
             obj = self.var
         for func, args in self.filters:
@@ -807,12 +807,12 @@ class FilterExpression:
                     arg_vals.append(mark_safe(arg))
                 else:
                     arg_vals.append(arg.resolve(context))
-            if getattr(func, "expects_localtime", False):
-                obj = template_localtime(obj, context.use_tz)
             if getattr(func, "needs_autoescape", False):
                 new_obj = func(obj, autoescape=context.autoescape, *arg_vals)
             else:
                 new_obj = func(obj, *arg_vals)
+            if getattr(func, "expects_localtime", False):
+                new_obj = template_localtime(new_obj, context.use_tz)
             if getattr(func, "is_safe", False) and isinstance(obj, SafeData):
                 obj = mark_safe(new_obj)
             else:
