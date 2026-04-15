@@ -237,7 +237,7 @@ def is_same_domain(host, pattern):
     pattern = pattern.lower()
     return (
         pattern[0] == "."
-        and (host.endswith(pattern) or host == pattern[1:])
+        and host.endswith(pattern)
         or pattern == host
     )
 
