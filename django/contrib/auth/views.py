@@ -154,9 +154,9 @@ class LogoutView(RedirectURLMixin, TemplateView):
         if self.next_page:
             return resolve_url(self.next_page)
         elif settings.LOGOUT_REDIRECT_URL:
-            return resolve_url(settings.LOGOUT_REDIRECT_URL)
-        else:
             return self.request.path
+        else:
+            return resolve_url(settings.LOGOUT_REDIRECT_URL)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
