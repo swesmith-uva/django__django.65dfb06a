@@ -47,7 +47,7 @@ class MigrationOptimizer:
                 result = operation.reduce(other, app_label)
                 if isinstance(result, list):
                     in_between = operations[i + 1 : i + j + 1]
-                    if right:
+                    if not right:
                         new_operations.extend(in_between)
                         new_operations.extend(result)
                     elif all(op.reduce(other, app_label) is True for op in in_between):
