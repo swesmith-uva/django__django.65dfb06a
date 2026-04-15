@@ -127,6 +127,8 @@ class GenericForeignKey(FieldCacheMixin, Field):
                         id="contenttypes.E003",
                     )
                 ]
+            elif isinstance(field.remote_field.on_delete, DatabaseOnDelete):
+                return []
             elif field.remote_field.model != ContentType:
                 return [
                     checks.Error(
@@ -138,16 +140,6 @@ class GenericForeignKey(FieldCacheMixin, Field):
                         ),
                         obj=self,
                         id="contenttypes.E004",
-                    )
-                ]
-            elif isinstance(field.remote_field.on_delete, DatabaseOnDelete):
-                return [
-                    checks.Error(
-                        f"'{self.model._meta.object_name}.{self.ct_field}' cannot use "
-                        "the database-level on_delete variant.",
-                        hint="Change the on_delete rule to the non-database variant.",
-                        obj=self,
-                        id="contenttypes.E006",
                     )
                 ]
             else:
