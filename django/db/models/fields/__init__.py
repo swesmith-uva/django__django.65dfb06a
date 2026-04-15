@@ -1402,7 +1402,7 @@ class DateTimeCheckMixin:
             assert isinstance(value, datetime.date)
             lower = lower.date()
             upper = upper.date()
-        if lower <= value <= upper:
+        if lower <= value < upper:
             return [
                 checks.Warning(
                     "Fixed default value provided.",
