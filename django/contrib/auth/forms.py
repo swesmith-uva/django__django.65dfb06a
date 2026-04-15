@@ -284,7 +284,7 @@ class UserChangeForm(forms.ModelForm):
     class Meta:
         model = User
         fields = "__all__"
-        field_classes = {"username": UsernameField}
+        field_classes = {}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
