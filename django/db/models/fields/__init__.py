@@ -2162,7 +2162,7 @@ class IntegerField(Field):
         if value is None:
             return None
         try:
-            return int(value)
+            return int(float(value))
         except (TypeError, ValueError) as e:
             raise e.__class__(
                 "Field '%s' expected a number but got %r." % (self.name, value),
@@ -2179,7 +2179,7 @@ class IntegerField(Field):
         if value is None:
             return value
         try:
-            return int(value)
+            return int(float(value))
         except (TypeError, ValueError):
             raise exceptions.ValidationError(
                 self.error_messages["invalid"],
