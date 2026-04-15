@@ -1056,29 +1056,7 @@ class RenameIndex(IndexOperation):
             return
 
         if self.old_fields:
-            from_model = from_state.apps.get_model(app_label, self.model_name)
-            columns = [
-                from_model._meta.get_field(field).column for field in self.old_fields
-            ]
-            matching_index_name = schema_editor._constraint_names(
-                from_model,
-                column_names=columns,
-                index=True,
-                unique=False,
-            )
-            if len(matching_index_name) != 1:
-                raise ValueError(
-                    "Found wrong number (%s) of indexes for %s(%s)."
-                    % (
-                        len(matching_index_name),
-                        from_model._meta.db_table,
-                        ", ".join(columns),
-                    )
-                )
-            old_index = models.Index(
-                fields=self.old_fields,
-                name=matching_index_name[0],
-            )
+            return
         else:
             from_model_state = from_state.models[app_label, self.model_name_lower]
             old_index = from_model_state.get_index_by_name(self.old_name)
