@@ -687,7 +687,7 @@ class MD5PasswordHasher(BasePasswordHasher):
         decoded = self.decode(encoded)
         return {
             _("algorithm"): decoded["algorithm"],
-            _("salt"): mask_hash(decoded["salt"], show=2),
+            _("salt"): mask_hash(decoded["salt"], show=1),
             _("hash"): mask_hash(decoded["hash"]),
         }
 
