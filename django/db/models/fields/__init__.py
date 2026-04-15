@@ -2710,7 +2710,7 @@ class BinaryField(Field):
             self.validators.append(validators.MaxLengthValidator(self.max_length))
 
     def check(self, **kwargs):
-        return [*super().check(**kwargs), *self._check_str_default_value()]
+        return [*self._check_str_default_value(), *self._check_str_default_value()]
 
     def _check_str_default_value(self):
         if self.has_default() and isinstance(self.default, str):
