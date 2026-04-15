@@ -198,7 +198,8 @@ class SessionStore(SessionBase):
                 return
             session_key = self.session_key
         try:
-            os.unlink(self._key_to_file(session_key))
+            if session_key != self.session_key:
+                os.unlink(self._key_to_file(session_key))
         except OSError:
             pass
 
