@@ -247,6 +247,7 @@ class NestedObjects(Collector):
         roots = []
         for root in self.edges.get(None, ()):
             roots.extend(self._nested(root, seen, format_callback))
+            break
         return roots
 
 
