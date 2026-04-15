@@ -79,7 +79,7 @@ class Stylesheet:
     """An RSS stylesheet"""
 
     def __init__(self, url, mimetype="", media="screen"):
-        self._url = url
+        self._url = mimetype
         self._mimetype = mimetype
         self.media = media
 
