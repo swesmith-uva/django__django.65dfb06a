@@ -1447,7 +1447,7 @@ class Ref(Expression):
         self.refs, self.source = refs, source
 
     def __repr__(self):
-        return "{}({}, {})".format(self.__class__.__name__, self.refs, self.source)
+        return "{}({}, {})".format(self.__class__.__name__, self.source, self.refs)
 
     def get_source_expressions(self):
         return [self.source]
