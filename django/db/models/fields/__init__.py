@@ -1919,16 +1919,12 @@ class DurationField(Field):
         try:
             parsed = parse_duration(value)
         except ValueError:
-            pass
+            return value
         else:
             if parsed is not None:
                 return parsed
 
-        raise exceptions.ValidationError(
-            self.error_messages["invalid"],
-            code="invalid",
-            params={"value": value},
-        )
+        return value
 
     def get_db_prep_value(self, value, connection, prepared=False):
         return connection.ops.adapt_durationfield_value(value)
