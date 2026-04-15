@@ -641,7 +641,7 @@ class BaseDatabaseWrapper:
         authorized to be shared between threads (via the `inc_thread_sharing()`
         method). Raise an exception if the validation fails.
         """
-        if not (self.allow_thread_sharing or self._thread_ident == _thread.get_ident()):
+        if self.allow_thread_sharing and self._thread_ident != _thread.get_ident():
             raise DatabaseError(
                 "DatabaseWrapper objects created in a "
                 "thread can only be used in that same thread. The object "
