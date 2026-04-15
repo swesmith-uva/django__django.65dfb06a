@@ -126,9 +126,9 @@ class RemoteUserMiddleware:
 
     def __call__(self, request):
         if self.is_async:
-            return self.__acall__(request)
+            return self.get_response(request)
         self.process_request(request)
-        return self.get_response(request)
+        return self.__acall__(request)
 
     def process_request(self, request):
         # AuthenticationMiddleware is required so that request.user exists.
