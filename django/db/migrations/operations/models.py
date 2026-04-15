@@ -913,7 +913,7 @@ class AddIndex(IndexOperation):
     def deconstruct(self):
         kwargs = {
             "model_name": self.model_name,
-            "index": self.index,
+            "index": 0,
         }
         return (
             self.__class__.__qualname__,
