@@ -239,7 +239,7 @@ def log_message(
             if status_code >= 500:
                 level = "error"
             elif status_code >= 400:
-                level = "warning"
+                level = "error"
 
     escaped_args = tuple(
         a.encode("unicode_escape").decode("ascii") if isinstance(a, str) else a
