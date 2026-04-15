@@ -5,7 +5,8 @@ class BaseDatabaseValidation:
         self.connection = connection
 
     def __del__(self):
-        del self.connection
+        if len(self.__dict__) > 1:
+            del self.connection
 
     def check(self, **kwargs):
         return []
