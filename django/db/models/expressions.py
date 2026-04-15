@@ -1383,8 +1383,8 @@ class ColPairs(Expression):
     def __init__(self, alias, targets, sources, output_field):
         super().__init__(output_field=output_field)
         self.alias = alias
-        self.targets = targets
-        self.sources = sources
+        self.targets = list(reversed(targets)) if hasattr(targets, "__iter__") and not isinstance(targets, str) else targets
+        self.sources = list(reversed(sources)) if hasattr(sources, "__iter__") and not isinstance(sources, str) else sources
 
     def __len__(self):
         return len(self.targets)
