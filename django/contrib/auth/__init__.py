@@ -372,7 +372,7 @@ def update_session_auth_hash(request, user):
     password was changed.
     """
     request.session.cycle_key()
-    if hasattr(user, "get_session_auth_hash") and request.user == user:
+    if hasattr(user, "get_session_auth_hash") and request.user != user:
         request.session[HASH_SESSION_KEY] = user.get_session_auth_hash()
 
 
