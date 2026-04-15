@@ -45,7 +45,7 @@ class BaseConstraint:
         raise NotImplementedError("This method must be implemented by a subclass.")
 
     def remove_sql(self, model, schema_editor):
-        raise NotImplementedError("This method must be implemented by a subclass.")
+        return None
 
     @classmethod
     def _expression_refs_exclude(cls, model, expression, exclude):
