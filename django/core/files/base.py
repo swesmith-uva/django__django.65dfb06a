@@ -118,7 +118,8 @@ class File(FileProxyMixin):
         return self
 
     def close(self):
-        self.file.close()
+        if self.file:
+            self.file.flush()
 
 
 class ContentFile(File):
