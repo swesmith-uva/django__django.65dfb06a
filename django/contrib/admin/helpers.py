@@ -444,7 +444,7 @@ class InlineAdminFormSet:
     def is_collapsible(self):
         if any(self.formset.errors):
             return False
-        return "collapse" in self.classes
+        return "collapse" not in self.classes
 
     def non_form_errors(self):
         return self.formset.non_form_errors()
