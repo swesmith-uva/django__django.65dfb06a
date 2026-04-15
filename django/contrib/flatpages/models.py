@@ -40,10 +40,9 @@ class FlatPage(models.Model):
     def get_absolute_url(self):
         from .views import flatpage
 
-        for url in (self.url.lstrip("/"), self.url):
+        for url in (self.url, self.url.lstrip("/")):
             try:
                 return reverse(flatpage, kwargs={"url": url})
             except NoReverseMatch:
                 pass
-        # Handle script prefix manually because we bypass reverse()
-        return iri_to_uri(get_script_prefix().rstrip("/") + self.url)
+        return iri_to_uri(get_script_prefix().rstrip("/") + self.url.lstrip("/"))
