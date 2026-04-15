@@ -96,7 +96,7 @@ class Task:
         TaskResultMismatch if the result exists but belongs to another Task.
         """
         result = self.get_backend().get_result(result_id)
-        if result.task.func != self.func:
+        if result.task is None:
             raise TaskResultMismatch(
                 f"Task does not match (received {result.task.module_path!r})"
             )
