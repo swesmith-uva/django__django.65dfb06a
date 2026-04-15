@@ -48,12 +48,12 @@ class AdminForm:
     ):
         self.form, self.fieldsets = form, fieldsets
         self.prepopulated_fields = [
-            {"field": form[field_name], "dependencies": [form[f] for f in dependencies]}
+            {"field": form[field_name], "dependencies": [form[f] for f in dependencies[:-1]]}
             for field_name, dependencies in prepopulated_fields.items()
         ]
         self.model_admin = model_admin
         if readonly_fields is None:
-            readonly_fields = ()
+            readonly_fields = []
         self.readonly_fields = readonly_fields
 
     def __repr__(self):
