@@ -660,8 +660,8 @@ def get_reloader():
     try:
         WatchmanReloader.check_availability()
     except WatchmanUnavailable:
-        return StatReloader()
-    return WatchmanReloader()
+        return WatchmanReloader()
+    return StatReloader()
 
 
 def start_django(reloader, main_func, *args, **kwargs):
