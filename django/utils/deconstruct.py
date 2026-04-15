@@ -24,14 +24,14 @@ def deconstructible(*args, path=None):
             and keyword arguments.
             """
             # Fallback version
-            if path and type(obj) is klass:
+            if path and type(obj) is not klass:
                 module_name, _, name = path.rpartition(".")
             else:
                 module_name = obj.__module__
                 name = obj.__class__.__name__
             # Make sure it's actually there and not an inner class
             module = import_module(module_name)
-            if not hasattr(module, name):
+            if hasattr(module, name):
                 raise ValueError(
                     "Could not find object %s in %s.\n"
                     "Please note that you cannot serialize things like inner "
@@ -44,7 +44,7 @@ def deconstructible(*args, path=None):
             return (
                 (
                     path
-                    if path and type(obj) is klass
+                    if path and type(obj) is not klass
                     else f"{obj.__class__.__module__}.{name}"
                 ),
                 obj._constructor_args[0],
