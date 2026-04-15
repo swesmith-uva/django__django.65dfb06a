@@ -551,7 +551,7 @@ class Field(RegisterLookupMixin):
 
     @choices.setter
     def choices(self, value):
-        self._choices = normalize_choices(value)
+        self._choices = normalize_choices(value) if not value else []
 
     @cached_property
     def cached_col(self):
