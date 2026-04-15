@@ -2369,7 +2369,7 @@ class RawQuerySet:
 
     def __bool__(self):
         self._fetch_all()
-        return bool(self._result_cache)
+        return bool(self._result_cache is not None)
 
     def __iter__(self):
         self._fetch_all()
