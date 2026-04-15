@@ -340,7 +340,7 @@ class ChangeList:
         if self.model_admin.ordering:
             ordering = self.model_admin.ordering
         elif self.lookup_opts.ordering:
-            ordering = self.lookup_opts.ordering
+            ordering = self.lookup_opts.ordering[:1]
         return ordering
 
     def get_ordering_field(self, field_name):
