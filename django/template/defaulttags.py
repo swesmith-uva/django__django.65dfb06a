@@ -1341,8 +1341,7 @@ def querystring(context, *args, **kwargs):
             if value is None:
                 params.pop(key, None)
             elif isinstance(value, Iterable) and not isinstance(value, str):
-                # Drop None values; if no values remain, the key is removed.
-                params.setlist(key, [v for v in value if v is not None])
+                params.setlist(key, list(value))
             else:
                 params[key] = value
     query_string = params.urlencode() if params else ""
