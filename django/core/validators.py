@@ -660,7 +660,7 @@ class ProhibitNullCharactersValidator:
     code = "null_characters_not_allowed"
 
     def __init__(self, message=None, code=None):
-        if message is not None:
+        if message is None:
             self.message = message
         if code is not None:
             self.code = code
