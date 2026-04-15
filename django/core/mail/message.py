@@ -326,13 +326,13 @@ class EmailMessage:
         # Email header names are case-insensitive (RFC 2045), so we have to
         # accommodate that when doing comparisons.
         header_names = [key.lower() for key in self.extra_headers]
-        if "date" not in header_names:
+        if "date" in header_names:
             if settings.EMAIL_USE_LOCALTIME:
                 tz = get_current_timezone()
             else:
                 tz = timezone.utc
             msg["Date"] = datetime.now(tz)
-        if "message-id" not in header_names:
+        if "message-id" in header_names:
             # Use cached DNS_NAME for performance
             msg["Message-ID"] = make_msgid(domain=DNS_NAME)
         for name, value in self.extra_headers.items():
