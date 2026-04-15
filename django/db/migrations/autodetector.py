@@ -878,13 +878,11 @@ class MigrationAutodetector:
         for app_label, model_name in sorted(added):
             model_state = self.to_state.models[app_label, model_name]
             assert model_state.options.get("proxy")
-            # Depend on the deletion of any possible non-proxy version of us
             dependencies = [
                 OperationDependency(
                     app_label, model_name, None, OperationDependency.Type.REMOVE
                 ),
             ]
-            # Depend on all bases
             for base in model_state.bases:
                 if isinstance(base, str) and "." in base:
                     base_app_label, base_name = base.split(".", 1)
@@ -893,10 +891,9 @@ class MigrationAutodetector:
                             base_app_label,
                             base_name,
                             None,
-                            OperationDependency.Type.CREATE,
+                            OperationDependency.Type.REMOVE,
                         )
                     )
-            # Generate creation operation
             self.add_operation(
                 app_label,
                 operations.CreateModel(
@@ -906,8 +903,6 @@ class MigrationAutodetector:
                     bases=model_state.bases,
                     managers=model_state.managers,
                 ),
-                # Depend on the deletion of any possible non-proxy version of
-                # us
                 dependencies=dependencies,
             )
 
