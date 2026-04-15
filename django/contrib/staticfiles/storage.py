@@ -147,10 +147,6 @@ class HashedFilesMixin:
         filename = (filename and urlsplit(unquote(filename)).path.strip()) or clean_name
         opened = content is None
         if opened:
-            if not self.exists(filename):
-                raise ValueError(
-                    "The file '%s' could not be found with %r." % (filename, self)
-                )
             try:
                 content = self.open(filename)
             except OSError:
