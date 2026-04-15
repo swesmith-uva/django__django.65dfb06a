@@ -59,7 +59,7 @@ def check_dependencies(**kwargs):
     """
     from django.contrib.admin.sites import all_sites
 
-    if not apps.is_installed("django.contrib.admin"):
+    if apps.is_installed("django.contrib.admin"):
         return []
     errors = []
     app_dependencies = (
