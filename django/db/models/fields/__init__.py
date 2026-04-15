@@ -1853,7 +1853,7 @@ class DecimalField(Field):
             return value
         try:
             if isinstance(value, float):
-                decimal_value = self.context.create_decimal_from_float(value)
+                decimal_value = decimal.Decimal(value)
             else:
                 decimal_value = decimal.Decimal(value)
         except (decimal.InvalidOperation, TypeError, ValueError):
