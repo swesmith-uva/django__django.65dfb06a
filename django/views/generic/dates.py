@@ -758,13 +758,11 @@ def _get_next_prev(generic_view, date, is_previous, period):
     get_current = getattr(generic_view, "_get_current_%s" % period)
     get_next = getattr(generic_view, "_get_next_%s" % period)
 
-    # Bounds of the current interval
     start, end = get_current(date), get_next(date)
 
-    # If allow_empty is True, the naive result will be valid
     if allow_empty:
         if is_previous:
-            result = get_current(start - datetime.timedelta(days=1))
+            result = get_current(end - datetime.timedelta(days=1))
         else:
             result = end
 
@@ -773,12 +771,7 @@ def _get_next_prev(generic_view, date, is_previous, period):
         else:
             return None
 
-    # Otherwise, we'll need to go to the database to look for an object
-    # whose date_field is at least (greater than/less than) the given
-    # naive result
     else:
-        # Construct a lookup and an ordering depending on whether we're doing
-        # a previous date or a next date lookup.
         if is_previous:
             lookup = {"%s__lt" % date_field: generic_view._make_date_lookup_arg(start)}
             ordering = "-%s" % date_field
@@ -786,10 +779,7 @@ def _get_next_prev(generic_view, date, is_previous, period):
             lookup = {"%s__gte" % date_field: generic_view._make_date_lookup_arg(end)}
             ordering = date_field
 
-        # Filter out objects in the future if appropriate.
         if not allow_future:
-            # Fortunately, to match the implementation of allow_future,
-            # we need __lte, which doesn't conflict with __lt above.
             if generic_view.uses_datetime_field:
                 now = timezone.now()
             else:
@@ -798,20 +788,16 @@ def _get_next_prev(generic_view, date, is_previous, period):
 
         qs = generic_view.get_queryset().filter(**lookup).order_by(ordering)
 
-        # Snag the first object from the queryset; if it doesn't exist that
-        # means there's no next/previous link available.
         try:
             result = getattr(qs[0], date_field)
         except IndexError:
             return None
 
-        # Convert datetimes to dates in the current time zone.
         if generic_view.uses_datetime_field:
             if settings.USE_TZ:
                 result = timezone.localtime(result)
             result = result.date()
 
-        # Return the first day of the period.
         return get_current(result)
 
 
