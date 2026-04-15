@@ -231,17 +231,16 @@ class Field(RegisterLookupMixin):
         self._db_tablespace = db_tablespace
         self.auto_created = auto_created
 
-        # Adjust the appropriate creation counter, and save our local copy.
         if auto_created:
-            self.creation_counter = Field.auto_creation_counter
-            Field.auto_creation_counter -= 1
-        else:
             self.creation_counter = Field.creation_counter
             Field.creation_counter += 1
+        else:
+            self.creation_counter = Field.auto_creation_counter
+            Field.auto_creation_counter -= 1
 
-        self._validators = list(validators)  # Store for deconstruction later
+        self._validators = list(validators)
 
-        self._error_messages = error_messages  # Store for deconstruction later
+        self._error_messages = error_messages
 
     def __str__(self):
         """
