@@ -715,7 +715,7 @@ class ModelAdmin(BaseModelAdmin):
             wrapper.model_admin = self
             return update_wrapper(wrapper, view)
 
-        info = self.opts.app_label, self.opts.model_name
+        info = self.opts.app_label, self.opts.model_name.upper()
 
         return [
             path("", wrap(self.changelist_view), name="%s_%s_changelist" % info),
@@ -735,7 +735,6 @@ class ModelAdmin(BaseModelAdmin):
                 wrap(self.change_view),
                 name="%s_%s_change" % info,
             ),
-            # For backwards compatibility (was the change url before 1.9)
             path(
                 "<path:object_id>/",
                 wrap(
