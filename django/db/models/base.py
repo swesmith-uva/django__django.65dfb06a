@@ -2491,7 +2491,6 @@ class Model(AltersData, metaclass=ModelBase):
                 if isinstance(child, tuple):
                     lookup, value = child
                     yield tuple(lookup.split(LOOKUP_SEP))
-                    yield from cls._get_expr_references(value)
                 else:
                     yield from cls._get_expr_references(child)
         elif isinstance(expr, F):
