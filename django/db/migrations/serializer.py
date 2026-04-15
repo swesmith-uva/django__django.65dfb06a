@@ -191,7 +191,7 @@ class FunctionTypeSerializer(BaseSerializer):
         ):
             klass = self.value.__self__
             module = klass.__module__
-            return "%s.%s.%s" % (module, klass.__qualname__, self.value.__name__), {
+            return "%s.%s" % (module, self.value.__name__), {
                 "import %s" % module
             }
         # Further error checking
@@ -204,7 +204,7 @@ class FunctionTypeSerializer(BaseSerializer):
 
         if "<" not in self.value.__qualname__:  # Qualname can include <locals>
             return "%s.%s" % (module_name, self.value.__qualname__), {
-                "import %s" % self.value.__module__
+                "import %s" % module_name
             }
 
         raise ValueError(
