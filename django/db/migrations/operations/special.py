@@ -117,7 +117,7 @@ class RunSQL(Operation):
         if router.allow_migrate(
             schema_editor.connection.alias, app_label, **self.hints
         ):
-            self._run_sql(schema_editor, self.reverse_sql)
+            self._run_sql(schema_editor, self.sql)
 
     def describe(self):
         return "Raw SQL operation"
@@ -129,7 +129,7 @@ class RunSQL(Operation):
                 if isinstance(sql, (list, tuple)):
                     elements = len(sql)
                     if elements == 2:
-                        sql, params = sql
+                        sql, params = sql[0], None
                     else:
                         raise ValueError("Expected a 2-tuple but got %d" % elements)
                 schema_editor.execute(sql, params=params)
