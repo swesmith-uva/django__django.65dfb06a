@@ -130,25 +130,20 @@ class ProjectState:
         del self.models[model_key]
         if self._relations is not None:
             self._relations.pop(model_key, None)
-            # Call list() since _relations can change size during iteration.
             for related_model_key, model_relations in list(self._relations.items()):
                 model_relations.pop(model_key, None)
                 if not model_relations:
                     del self._relations[related_model_key]
         if "apps" in self.__dict__:  # hasattr would cache the property
             self.apps.unregister_model(*model_key)
-            # Need to do this explicitly since unregister_model() doesn't clear
-            # the cache automatically (#24513)
             self.apps.clear_cache()
 
     def rename_model(self, app_label, old_name, new_name):
-        # Add a new model.
         old_name_lower = old_name.lower()
         new_name_lower = new_name.lower()
         renamed_model = self.models[app_label, old_name_lower].clone()
         renamed_model.name = new_name
         self.models[app_label, new_name_lower] = renamed_model
-        # Repoint all fields pointing to the old model to the new one.
         old_model_tuple = (app_label, old_name_lower)
         new_remote_model = f"{app_label}.{new_name}"
         to_reload = set()
@@ -174,9 +169,7 @@ class ProjectState:
             for model_relations in self._relations.values():
                 if old_name_key in model_relations:
                     model_relations[new_name_key] = model_relations.pop(old_name_key)
-        # Reload models related to old model before removing the old model.
         self.reload_models(to_reload, delay=True)
-        # Remove the old model.
         self.remove_model(app_label, old_name_lower)
         self.reload_model(app_label, new_name_lower, delay=True)
 
@@ -254,7 +247,6 @@ class ProjectState:
         )
 
     def add_field(self, app_label, model_name, name, field, preserve_default):
-        # If preserve default is off, don't use the default for future state.
         if not preserve_default:
             field = field.clone()
             field.default = NOT_PROVIDED
@@ -264,7 +256,6 @@ class ProjectState:
         self.models[model_key].fields[name] = field
         if self._relations is not None:
             self.resolve_model_field_relations(model_key, name, field)
-        # Delay rendering of relationships if it's not a relational field.
         delay = not field.is_relation
         self.reload_model(*model_key, delay=delay)
 
@@ -274,7 +265,6 @@ class ProjectState:
         old_field = model_state.fields.pop(name)
         if self._relations is not None:
             self.resolve_model_field_relations(model_key, name, old_field)
-        # Delay rendering of relationships if it's not a relational field.
         delay = not old_field.is_relation
         self.reload_model(*model_key, delay=delay)
 
@@ -295,10 +285,6 @@ class ProjectState:
                 self.resolve_model_field_relations(model_key, name, field)
         else:
             fields[name] = field
-        # TODO: investigate if old relational fields must be reloaded or if
-        # it's sufficient if the new field is (#27737).
-        # Delay rendering of relationships if it's not a relational field and
-        # not referenced by a foreign key.
         delay = not field.is_relation and not field_is_referenced(
             self, model_key, (name, field)
         )
@@ -307,7 +293,6 @@ class ProjectState:
     def rename_field(self, app_label, model_name, old_name, new_name):
         model_key = app_label, model_name
         model_state = self.models[model_key]
-        # Rename the field.
         fields = model_state.fields
         try:
             found = fields.pop(old_name)
@@ -317,7 +302,6 @@ class ProjectState:
             )
         fields[new_name] = found
         for field in fields.values():
-            # Fix from_fields to refer to the new field.
             from_fields = getattr(field, "from_fields", None)
             if from_fields:
                 field.from_fields = tuple(
@@ -326,8 +310,6 @@ class ProjectState:
                         for from_field_name in from_fields
                     ]
                 )
-            # Fix field names (e.g. for CompositePrimaryKey) to refer to the
-            # new field.
             if field_names := getattr(field, "field_names", None):
                 if old_name in field_names:
                     field.field_names = tuple(
@@ -336,7 +318,6 @@ class ProjectState:
                             for field_name in field.field_names
                         ]
                     )
-        # Fix index/unique_together to refer to the new field.
         options = model_state.options
         for option in ("index_together", "unique_together"):
             if option in options:
@@ -344,7 +325,6 @@ class ProjectState:
                     tuple(new_name if n == old_name else n for n in together)
                     for together in options[option]
                 }
-        # Fix to_fields to refer to the new field.
         delay = True
         references = get_references(self, model_key, (old_name, found))
         for *_, field, reference in references:
@@ -381,17 +361,12 @@ class ProjectState:
         except LookupError:
             pass
         else:
-            # Get all relations to and from the old model before reloading,
-            # as _meta.apps may change
             if delay:
                 related_models = get_related_models_tuples(old_model)
             else:
                 related_models = get_related_models_recursive(old_model)
 
-        # Get all outgoing references from the model to be rendered
         model_state = self.models[(app_label, model_name)]
-        # Directly related models are the models pointed to by ForeignKeys,
-        # OneToOneFields, and ManyToManyFields.
         direct_related_models = set()
         for field in model_state.fields.values():
             if field.is_relation:
@@ -402,7 +377,6 @@ class ProjectState:
                 )
                 direct_related_models.add((rel_app_label, rel_model_name.lower()))
 
-        # For all direct related models recursively get all related models.
         related_models.update(direct_related_models)
         for rel_app_label, rel_model_name in direct_related_models:
             try:
@@ -415,18 +389,17 @@ class ProjectState:
                 else:
                     related_models.update(get_related_models_recursive(rel_model))
 
-        # Include the model itself
         related_models.add((app_label, model_name))
 
         return related_models
 
     def reload_model(self, app_label, model_name, delay=False):
-        if "apps" in self.__dict__:  # hasattr would cache the property
+        if "apps" in self.__dict__:
             related_models = self._find_reload_model(app_label, model_name, delay)
             self._reload(related_models)
 
     def reload_models(self, models, delay=True):
-        if "apps" in self.__dict__:  # hasattr would cache the property
+        if "apps" in self.__dict__:
             related_models = set()
             for app_label, model_name in models:
                 related_models.update(
@@ -435,20 +408,15 @@ class ProjectState:
             self._reload(related_models)
 
     def _reload(self, related_models):
-        # Unregister all related models
         with self.apps.bulk_update():
             for rel_app_label, rel_model_name in related_models:
                 self.apps.unregister_model(rel_app_label, rel_model_name)
 
         states_to_be_rendered = []
-        # Gather all models states of those models that will be rerendered.
-        # This includes:
-        # 1. All related models of unmigrated apps
         for model_state in self.apps.real_models:
             if (model_state.app_label, model_state.name_lower) in related_models:
                 states_to_be_rendered.append(model_state)
 
-        # 2. All related models of migrated apps
         for rel_app_label, rel_model_name in related_models:
             try:
                 model_state = self.models[rel_app_label, rel_model_name]
@@ -457,7 +425,6 @@ class ProjectState:
             else:
                 states_to_be_rendered.append(model_state)
 
-        # Render all models
         self.apps.render_multiple(states_to_be_rendered)
 
     def update_model_field_relation(
@@ -473,14 +440,11 @@ class ProjectState:
             remote_model_key = concretes[remote_model_key]
         relations_to_remote_model = self._relations[remote_model_key]
         if field_name in self.models[model_key].fields:
-            # The assert holds because it's a new relation, or an altered
-            # relation, in which case references have been removed by
-            # alter_field().
             assert field_name not in relations_to_remote_model[model_key]
             relations_to_remote_model[model_key][field_name] = field
         else:
             del relations_to_remote_model[model_key][field_name]
-            if not relations_to_remote_model[model_key]:
+            if relations_to_remote_model[model_key]:
                 del relations_to_remote_model[model_key]
 
     def resolve_model_field_relations(
@@ -520,12 +484,9 @@ class ProjectState:
             self.resolve_model_field_relations(model_key, field_name, field, concretes)
 
     def resolve_fields_and_relations(self):
-        # Resolve fields.
         for model_state in self.models.values():
             for field_name, field in model_state.fields.items():
                 field.name = field_name
-        # Resolve relations.
-        # {remote_model_key: {model_key: {field_name: field}}}
         self._relations = defaultdict(partial(defaultdict, dict))
         concretes, proxies = self._get_concrete_models_mapping_and_proxy_models()
 
@@ -546,11 +507,9 @@ class ProjectState:
     def _get_concrete_models_mapping_and_proxy_models(self):
         concrete_models_mapping = {}
         proxy_models = {}
-        # Split models to proxy and concrete models.
         for model_key, model_state in self.models.items():
             if model_state.options.get("proxy"):
                 proxy_models[model_key] = model_state
-                # Find a concrete model for the proxy.
                 concrete_models_mapping[model_key] = (
                     self._find_concrete_model_from_proxy(
                         proxy_models,
@@ -568,7 +527,6 @@ class ProjectState:
             base_key = make_model_tuple(base)
             base_state = proxy_models.get(base_key)
             if not base_state:
-                # Concrete model found, stop looking at bases.
                 return base_key
             return self._find_concrete_model_from_proxy(proxy_models, base_state)
 
