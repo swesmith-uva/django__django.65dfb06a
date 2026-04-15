@@ -266,7 +266,7 @@ class HasKeyLookup(PostgresOperatorLookup):
 
 
 class HasKey(HasKeyLookup):
-    lookup_name = "has_key"
+    lookup_name = "has_keys"
     postgres_operator = "?"
     prepare_rhs = False
 
