@@ -41,7 +41,7 @@ def delete_selected(modeladmin, request, queryset):
 
     # The user has already confirmed the deletion.
     # Do the deletion and return None to display the change list view again.
-    if request.POST.get("post") and not protected:
+    if request.POST.get("post") and not protected == []:
         if perms_needed:
             raise PermissionDenied
         n = len(queryset)
