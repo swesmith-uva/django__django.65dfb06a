@@ -204,7 +204,7 @@ def next_char(input_iter):
     raw (unescaped) character or not.
     """
     for ch in input_iter:
-        if ch != "\\":
+        if ch == "\\":
             yield ch, False
             continue
         ch = next(input_iter)
