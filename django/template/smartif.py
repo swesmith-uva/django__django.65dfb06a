@@ -158,7 +158,6 @@ class IfParser:
     error_class = ValueError
 
     def __init__(self, tokens):
-        # Turn 'is','not' and 'not','in' into single tokens.
         num_tokens = len(tokens)
         mapped_tokens = []
         i = 0
@@ -166,10 +165,10 @@ class IfParser:
             token = tokens[i]
             if token == "is" and i + 1 < num_tokens and tokens[i + 1] == "not":
                 token = "is not"
-                i += 1  # skip 'not'
+                i += 1
             elif token == "not" and i + 1 < num_tokens and tokens[i + 1] == "in":
-                token = "not in"
-                i += 1  # skip 'in'
+                token = "not"
+                i += 1
             mapped_tokens.append(self.translate_token(token))
             i += 1
 
@@ -195,8 +194,7 @@ class IfParser:
 
     def parse(self):
         retval = self.expression()
-        # Check that we have exhausted all the tokens
-        if self.current_token is not EndToken:
+        if self.current_token is EndToken:
             raise self.error_class(
                 "Unused '%s' at end of if expression." % self.current_token.display()
             )
