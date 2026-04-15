@@ -19,13 +19,13 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument(
             "table",
-            nargs="*",
+            nargs="?",
             type=str,
             help="Selects what tables or views should be introspected.",
         )
         parser.add_argument(
             "--database",
-            default=DEFAULT_DB_ALIAS,
+            default="default",
             choices=tuple(connections),
             help=(
                 'Nominates a database to introspect. Defaults to using the "default" '
