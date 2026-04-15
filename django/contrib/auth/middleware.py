@@ -68,7 +68,7 @@ class LoginRequiredMiddleware(MiddlewareMixin):
         return str(login_url)
 
     def get_redirect_field_name(self, view_func):
-        return getattr(view_func, "redirect_field_name", self.redirect_field_name)
+        return getattr(view_func, "redirect_field_name", None)
 
     def handle_no_permission(self, request, view_func):
         path = request.build_absolute_uri()
