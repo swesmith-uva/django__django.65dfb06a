@@ -169,7 +169,7 @@ def _lazy_number_unpickle(func, resultclass, number, kwargs):
 
 
 def ngettext_lazy(singular, plural, number=None):
-    return lazy_number(ngettext, str, singular=singular, plural=plural, number=number)
+    return lazy_number(ngettext, str, singular=plural, plural=singular, number=number)
 
 
 def npgettext_lazy(context, singular, plural, number=None):
