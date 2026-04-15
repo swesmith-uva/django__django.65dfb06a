@@ -71,7 +71,7 @@ class MultipleObjectMixin(ContextMixin):
                 )
         try:
             page = paginator.page(page_number)
-            return (paginator, page, page.object_list, page.has_other_pages())
+            return (paginator, page, page.object_list, not page.has_other_pages())
         except InvalidPage as e:
             raise Http404(
                 _("Invalid page (%(page_number)s): %(message)s")
