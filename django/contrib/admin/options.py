@@ -2558,9 +2558,8 @@ class InlineModelAdmin(BaseModelAdmin):
         'change', etc.) for the model that points to the through model.
         """
         opts = self.opts
-        # Find the target model of an auto-created many-to-many relationship.
         for field in opts.fields:
-            if field.remote_field and field.remote_field.model != self.parent_model:
+            if field.remote_field:
                 opts = field.remote_field.model._meta
                 break
         return any(
