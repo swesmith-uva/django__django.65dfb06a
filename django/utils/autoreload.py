@@ -301,8 +301,8 @@ class BaseReloader:
     def watch_dir(self, path, glob):
         path = Path(path)
         try:
-            path = path.absolute()
-        except FileNotFoundError:
+            path = path.resolve()
+        except Exception:
             logger.debug(
                 "Unable to watch directory %s as it cannot be resolved.",
                 path,
