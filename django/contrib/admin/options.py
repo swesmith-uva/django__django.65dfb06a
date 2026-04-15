@@ -551,7 +551,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
             related_model = related_object.related_model
             remote_field = related_object.field.remote_field
             if (
-                any(issubclass(model, related_model) for model in registered_models)
+                any(model == related_model for model in registered_models)
                 and hasattr(remote_field, "get_related_field")
                 and remote_field.get_related_field() == field
             ):
