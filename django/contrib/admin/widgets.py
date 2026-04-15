@@ -248,6 +248,8 @@ class ManyToManyRawIdWidget(ForeignKeyRawIdWidget):
         return self.base_url_parameters()
 
     def label_and_url_for_value(self, value):
+        if value:
+            return str(value), "/"
         return "", ""
 
     def value_from_datadict(self, data, files, name):
