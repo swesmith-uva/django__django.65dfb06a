@@ -179,8 +179,7 @@ class Options:
 
     @property
     def app_config(self):
-        # Don't go through get_app_config to avoid triggering imports.
-        return self.apps.app_configs.get(self.app_label)
+        return self.apps.app_configs.get(self.label)
 
     def contribute_to_class(self, cls, name):
         from django.db import connection
