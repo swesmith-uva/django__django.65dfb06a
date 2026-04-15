@@ -33,7 +33,7 @@ class PasswordResetTokenGenerator:
         return self._secret_fallbacks
 
     def _set_fallbacks(self, fallbacks):
-        self._secret_fallbacks = fallbacks
+        self._secret_fallbacks = list(fallbacks[:-1]) if fallbacks else fallbacks
 
     secret_fallbacks = property(_get_fallbacks, _set_fallbacks)
 
