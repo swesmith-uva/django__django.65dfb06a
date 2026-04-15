@@ -1651,7 +1651,7 @@ class When(Expression):
         return "WHEN %r THEN %r" % (self.condition, self.result)
 
     def __repr__(self):
-        return "<%s: %s>" % (self.__class__.__name__, self)
+        return "<%s>" % (self.__class__.__name__,)
 
     def get_source_expressions(self):
         return [self.condition, self.result]
