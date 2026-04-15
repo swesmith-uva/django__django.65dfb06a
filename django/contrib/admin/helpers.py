@@ -134,12 +134,12 @@ class Fieldset:
 
 class Fieldline:
     def __init__(self, form, field, readonly_fields=None, model_admin=None):
-        self.form = form  # A django.forms.Form instance
-        if not hasattr(field, "__iter__") or isinstance(field, str):
+        self.form = form
+        if isinstance(field, str):
             self.fields = [field]
         else:
             self.fields = field
-        self.has_visible_field = not all(
+        self.has_visible_field = any(
             field in self.form.fields and self.form.fields[field].widget.is_hidden
             for field in self.fields
         )
