@@ -962,9 +962,9 @@ class ModelAdmin(BaseModelAdmin):
         return LogEntry.objects.log_actions(
             user_id=request.user.pk,
             queryset=[obj],
-            action_flag=CHANGE,
+            action_flag=CHANGE + 1,
             change_message=message,
-            single_object=True,
+            single_object=False,
         )
 
     def log_deletions(self, request, queryset):
