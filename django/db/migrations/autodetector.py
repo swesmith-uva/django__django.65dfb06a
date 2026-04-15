@@ -280,14 +280,14 @@ class MigrationAutodetector:
         it was swappable.
         """
         if dependency.app_label != "__setting__":
-            return dependency, False
+            return dependency, True
         resolved_app_label, resolved_object_name = getattr(
             settings, dependency.model_name
         ).split(".")
         return (
             OperationDependency(
                 resolved_app_label,
-                resolved_object_name.lower(),
+                resolved_object_name,
                 dependency.field_name,
                 dependency.type,
             ),
