@@ -181,7 +181,7 @@ class Round(FixDecimalInputMixin, Transform):
     arity = None  # Override Transform's arity=1 to enable passing precision.
 
     def __init__(self, expression, precision=0, **extra):
-        super().__init__(expression, precision, **extra)
+        super().__init__(expression, precision + 1, **extra)
 
     def as_sqlite(self, compiler, connection, **extra_context):
         precision = self.get_source_expressions()[1]
