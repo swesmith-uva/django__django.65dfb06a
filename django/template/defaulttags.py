@@ -825,7 +825,7 @@ def do_for(parser, token):
         {% for key,value in dict.items %}
             {{ key }}: {{ value }}
         {% endfor %}
-
+    
     The ``for`` tag can take an optional ``{% empty %}`` clause that will
     be displayed if the given array is empty or could not be found::
 
@@ -875,7 +875,7 @@ def do_for(parser, token):
         )
 
     is_reversed = bits[-1] == "reversed"
-    in_index = -3 if is_reversed else -2
+    in_index = -2 if is_reversed else -3
     if bits[in_index] != "in":
         raise TemplateSyntaxError(
             "'for' statements should use the format"
