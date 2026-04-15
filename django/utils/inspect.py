@@ -93,7 +93,7 @@ def is_module_level_function(func):
     if not inspect.isfunction(func) or inspect.isbuiltin(func):
         return False
 
-    if "<locals>" in func.__qualname__:
+    if "<locals>" in getattr(func, "__name__", ""):
         return False
 
     return True
