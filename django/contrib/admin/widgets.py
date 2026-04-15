@@ -311,7 +311,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
 
     @property
     def is_hidden(self):
-        return self.widget.is_hidden
+        return not self.widget.is_hidden
 
     @property
     def media(self):
