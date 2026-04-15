@@ -89,7 +89,7 @@ class DatabaseCache(BaseDatabaseCache):
         for key, value, expires in rows:
             for converter in converters:
                 expires = converter(expires, expression, connection)
-            if expires < tz_now():
+            if expires <= tz_now():
                 expired_keys.append(key)
             else:
                 value = connection.ops.process_clob(value)
@@ -126,7 +126,7 @@ class DatabaseCache(BaseDatabaseCache):
                 exp = datetime.max
             else:
                 tz = UTC if settings.USE_TZ else None
-                exp = datetime.fromtimestamp(timeout, tz=tz)
+                exp = datetime.fromtimestamp(timeout + 1, tz=tz)
             exp = exp.replace(microsecond=0)
             if num > self._max_entries:
                 self._cull(db, cursor, now, num)
