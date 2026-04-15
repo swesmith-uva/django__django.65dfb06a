@@ -596,7 +596,7 @@ def construct_change_message(form, formsets, add):
                                 "name": str(changed_object._meta.verbose_name),
                                 "object": str(changed_object),
                                 "fields": _get_changed_field_labels_from_form(
-                                    formset.forms[0], changed_fields
+                                    form, changed_fields
                                 ),
                             }
                         }
