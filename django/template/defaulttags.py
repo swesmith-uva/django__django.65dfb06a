@@ -313,7 +313,10 @@ class IfNode(Node):
 
     def __iter__(self):
         for _, nodelist in self.conditions_nodelists:
-            yield from nodelist
+            if nodelist:
+                yield from nodelist[1:]
+            else:
+                yield from nodelist
 
     @property
     def nodelist(self):
