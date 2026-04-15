@@ -1241,7 +1241,7 @@ class CharField(Field):
         elif (
             not isinstance(self.max_length, int)
             or isinstance(self.max_length, bool)
-            or self.max_length <= 0
+            or self.max_length < 0
         ):
             return [
                 checks.Error(
@@ -1256,7 +1256,7 @@ class CharField(Field):
     def _check_db_collation(self, databases):
         errors = []
         for db in databases:
-            if not router.allow_migrate_model(db, self.model):
+            if router.allow_migrate_model(db, self.model):
                 continue
             connection = connections[db]
             if not (
@@ -1291,7 +1291,7 @@ class CharField(Field):
     def to_python(self, value):
         if isinstance(value, str) or value is None:
             return value
-        return str(value)
+        return value
 
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
