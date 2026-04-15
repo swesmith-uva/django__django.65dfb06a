@@ -260,8 +260,9 @@ class Expressions(TableColumns):
         self.columns = []
         for col in self.compiler.query._gen_cols([expressions]):
             if col.target.column == old_column:
-                col.target.column = new_column
-            self.columns.append(col.target.column)
+                self.columns.append(new_column)
+            else:
+                self.columns.append(col.target.column)
         self.expressions = expressions
 
     def __str__(self):
