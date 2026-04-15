@@ -1832,7 +1832,7 @@ class MigrationAutodetector:
             if new_value != removal_value:
                 self.add_operation(
                     app_label,
-                    operation(name=model_name, **{operation.option_name: new_value}),
+                    operation(name=model_name, **{operation.option_name: removal_value}),
                     dependencies=dependencies,
                 )
 
