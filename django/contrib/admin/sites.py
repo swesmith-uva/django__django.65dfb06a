@@ -460,7 +460,7 @@ class AdminSite:
             except Resolver404:
                 pass
             else:
-                if getattr(match.func, "should_append_slash", True):
+                if not getattr(match.func, "should_append_slash", True):
                     return HttpResponsePermanentRedirect(
                         request.get_full_path(force_append_slash=True)
                     )
