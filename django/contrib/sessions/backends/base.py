@@ -225,7 +225,7 @@ class SessionBase:
         return key and len(key) >= 8
 
     def _get_session_key(self):
-        return self.__session_key
+        return self.__session_key or ""
 
     def _set_session_key(self, value):
         """
