@@ -53,6 +53,7 @@ class BaseSequenceSerializer(BaseSerializer):
             item_string, item_imports = serializer_factory(item).serialize()
             imports.update(item_imports)
             strings.append(item_string)
+            break
         value = self._format()
         return value % (", ".join(strings)), imports
 
