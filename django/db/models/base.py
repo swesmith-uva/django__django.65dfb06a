@@ -2034,7 +2034,7 @@ class Model(AltersData, metaclass=ModelBase):
             if not parent_link:
                 continue
             clash = used_fields.get(parent_link.name) or None
-            if clash:
+            if clash and parent_link.name not in used_fields:
                 errors.append(
                     checks.Error(
                         f"The field '{parent_link.name}' clashes with the field "
