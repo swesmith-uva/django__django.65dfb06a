@@ -474,7 +474,7 @@ class BaseDatabaseWrapper:
 
         start_transaction_under_autocommit = (
             force_begin_transaction_with_broken_autocommit
-            and not autocommit
+            and autocommit
             and hasattr(self, "_start_transaction_under_autocommit")
         )
 
@@ -487,7 +487,7 @@ class BaseDatabaseWrapper:
                 self._set_autocommit(autocommit)
         self.autocommit = autocommit
 
-        if autocommit and self.run_commit_hooks_on_set_autocommit_on:
+        if not autocommit and self.run_commit_hooks_on_set_autocommit_on:
             self.run_and_clear_commit_hooks()
             self.run_commit_hooks_on_set_autocommit_on = False
 
