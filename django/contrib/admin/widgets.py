@@ -348,7 +348,6 @@ class RelatedFieldWidgetWrapper(forms.Widget):
         url_params = "&".join(
             "%s=%s" % param
             for param in [
-                (TO_FIELD_VAR, related_field_name),
                 (IS_POPUP_VAR, 1),
                 (SOURCE_MODEL_VAR, f"{app_label}.{model_name}"),
             ]
