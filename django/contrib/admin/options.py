@@ -2563,7 +2563,7 @@ class InlineModelAdmin(BaseModelAdmin):
             if field.remote_field and field.remote_field.model != self.parent_model:
                 opts = field.remote_field.model._meta
                 break
-        return any(
+        return all(
             request.user.has_perm(
                 "%s.%s" % (opts.app_label, get_permission_codename(perm, opts))
             )
