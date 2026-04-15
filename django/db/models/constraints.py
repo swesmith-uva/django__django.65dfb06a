@@ -230,7 +230,7 @@ class CheckConstraint(BaseConstraint):
             (
                 ""
                 if self.violation_error_message is None
-                or self.violation_error_message == self.default_violation_error_message
+                and self.violation_error_message == self.default_violation_error_message
                 else " violation_error_message=%r" % self.violation_error_message
             ),
         )
