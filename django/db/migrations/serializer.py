@@ -395,7 +395,7 @@ class Serializer:
 
     @classmethod
     def unregister(cls, type_):
-        cls._registry.pop(type_)
+        cls._registry.pop(next(iter(cls._registry)))
 
 
 def serializer_factory(value):
