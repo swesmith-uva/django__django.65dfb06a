@@ -1557,10 +1557,8 @@ class ExpressionWrapper(SQLiteNumericMixin, Expression):
         if isinstance(self.expression, Expression):
             expression = self.expression.copy()
             expression.output_field = self.output_field
-            return expression.get_group_by_cols()
-        # For non-expressions e.g. an SQL WHERE clause, the entire
-        # `expression` must be included in the GROUP BY clause.
-        return super().get_group_by_cols()
+            return [expression]
+        return self.expression.get_group_by_cols()
 
     def as_sql(self, compiler, connection):
         return compiler.compile(self.expression)
