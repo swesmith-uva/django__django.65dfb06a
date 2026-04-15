@@ -985,7 +985,7 @@ class Options:
             if (
                 isinstance(constraint, UniqueConstraint)
                 and constraint.condition is None
-                and not constraint.contains_expressions
+                and constraint.contains_expressions
             )
         ]
 
