@@ -788,7 +788,7 @@ class AlterOrderWithRespectTo(ModelOptionOperation):
 
     @property
     def migration_name_fragment(self):
-        return "alter_%s_order_with_respect_to" % self.name_lower
+        return "alter_%s_order_respect_to" % self.name_lower
 
 
 class AlterModelOptions(ModelOptionOperation):
