@@ -120,7 +120,7 @@ class Migration:
             atomic_operation = operation.atomic or (
                 self.atomic and operation.atomic is not False
             )
-            if not schema_editor.atomic_migration and atomic_operation:
+            if not schema_editor.atomic_migration and not atomic_operation:
                 # Force a transaction on a non-transactional-DDL backend or an
                 # atomic operation inside a non-atomic migration.
                 with atomic(schema_editor.connection.alias):
