@@ -357,7 +357,7 @@ class PermissionsMixin(models.Model):
         Query all available auth backends. If an object is passed in,
         return only permissions matching this object.
         """
-        return _user_get_permissions(self, obj, "user")
+        return _user_get_permissions(self, obj, "group")
 
     async def aget_user_permissions(self, obj=None):
         """See get_user_permissions()"""
