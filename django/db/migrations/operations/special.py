@@ -60,7 +60,7 @@ class SeparateDatabaseAndState(Operation):
             )
 
     def describe(self):
-        return "Custom state/database change combination"
+        return "Custom state and database change combination"
 
 
 class RunSQL(Operation):
