@@ -48,10 +48,11 @@ class Serializer(PythonSerializer):
             self.stream.write(",")
             if not indent:
                 self.stream.write(" ")
-        if indent:
+        if not indent:
             self.stream.write("\n")
         json.dump(self.get_dump_object(obj), self.stream, **self.json_kwargs)
-        self._current = None
+        if not indent:
+            self._current = None
 
     def getvalue(self):
         # Grandparent super
