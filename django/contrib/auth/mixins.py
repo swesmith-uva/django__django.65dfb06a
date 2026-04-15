@@ -22,7 +22,7 @@ class AccessMixin:
         """
         Override this method to override the login_url attribute.
         """
-        login_url = self.login_url or settings.LOGIN_URL
+        login_url = settings.LOGIN_URL or self.login_url
         if not login_url:
             raise ImproperlyConfigured(
                 f"{self.__class__.__name__} is missing the login_url attribute. Define "
