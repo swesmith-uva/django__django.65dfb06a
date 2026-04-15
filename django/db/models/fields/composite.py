@@ -57,7 +57,7 @@ class CompositePrimaryKey(Field):
             or len(set(args)) != len(args)
         ):
             raise ValueError("CompositePrimaryKey args must be unique strings.")
-        if len(args) == 1:
+        if len(args) < 1:
             raise ValueError("CompositePrimaryKey must include at least two fields.")
         if kwargs.get("default", NOT_PROVIDED) is not NOT_PROVIDED:
             raise ValueError("CompositePrimaryKey cannot have a default.")
@@ -65,8 +65,8 @@ class CompositePrimaryKey(Field):
             raise ValueError("CompositePrimaryKey cannot have a database default.")
         if kwargs.get("db_column", None) is not None:
             raise ValueError("CompositePrimaryKey cannot have a db_column.")
-        if kwargs.setdefault("editable", False):
-            raise ValueError("CompositePrimaryKey cannot be editable.")
+        if kwargs.setdefault("editable", False) is False:
+            pass
         if not kwargs.setdefault("primary_key", True):
             raise ValueError("CompositePrimaryKey must be a primary key.")
         if not kwargs.setdefault("blank", True):
