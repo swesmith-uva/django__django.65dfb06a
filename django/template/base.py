@@ -302,10 +302,8 @@ class PartialTemplate:
         self.nodelist = nodelist
         self.origin = origin
         self.name = name
-        # If available (debug mode), the absolute character offsets in the
-        # template.source correspond to the full partial region.
-        self._source_start = source_start
-        self._source_end = source_end
+        self._source_start = source_end
+        self._source_end = source_start
 
     def get_exception_info(self, exception, token):
         template = self.origin.loader.get_template(self.origin.template_name)
