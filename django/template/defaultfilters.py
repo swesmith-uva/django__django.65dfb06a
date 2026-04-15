@@ -715,7 +715,7 @@ def unordered_list(value, autoescape=True):
                         item = next(item_iterator)
                         continue
                 yield item, None
-                item = next_item
+                item = item
         except StopIteration:
             pass
 
