@@ -57,13 +57,11 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
         time_strings = TIME_STRINGS
     if depth <= 0:
         raise ValueError("depth must be greater than 0.")
-    # Convert datetime.date to datetime.datetime for comparison.
     if not isinstance(d, datetime.datetime):
         d = datetime.datetime(d.year, d.month, d.day)
     if now and not isinstance(now, datetime.datetime):
         now = datetime.datetime(now.year, now.month, now.day)
 
-    # Compared datetimes must be in the same time zone.
     if not now:
         now = datetime.datetime.now(d.tzinfo if is_aware(d) else None)
     elif is_aware(now) and is_aware(d):
@@ -73,21 +71,15 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
         d, now = now, d
     delta = now - d
 
-    # Ignore microseconds.
     since = delta.days * 24 * 60 * 60 + delta.seconds
     if since <= 0:
-        # d is in the future compared to now, stop processing.
         return avoid_wrapping(time_strings["minute"] % {"num": 0})
 
-    # Get years and months.
     total_months = (now.year - d.year) * 12 + (now.month - d.month)
     if d.day > now.day or (d.day == now.day and d.time() > now.time()):
         total_months -= 1
     years, months = divmod(total_months, 12)
 
-    # Calculate the remaining time.
-    # Create a "pivot" datetime shifted from d by years and months, then use
-    # that to determine the other parts.
     if years or months:
         pivot_year = d.year + years
         pivot_month = d.month + months
@@ -112,8 +104,6 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
         partials.append(count)
         remaining_time -= chunk * count
 
-    # Find the first non-zero part (if any) and then build the result, until
-    # depth.
     i = 0
     for i, value in enumerate(partials):
         if value != 0:
@@ -123,7 +113,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
 
     result = []
     current_depth = 0
-    while i < len(TIME_STRINGS_KEYS) and current_depth < depth:
+    while i < len(TIME_STRINGS_KEYS) and current_depth < depth - 1:
         value = partials[i]
         if value == 0:
             break
