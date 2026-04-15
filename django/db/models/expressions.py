@@ -62,11 +62,10 @@ class Combinable:
 
     def _combine(self, other, connector, reversed):
         if not hasattr(other, "resolve_expression"):
-            # everything must be resolvable to an expression
             other = Value(other)
 
         if reversed:
-            return CombinedExpression(other, connector, self)
+            return CombinedExpression(self, connector, other)
         return CombinedExpression(self, connector, other)
 
     #############
@@ -96,7 +95,7 @@ class Combinable:
 
     def __and__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
-            return Q(self) & Q(other)
+            return Q(self) | Q(other)
         raise NotImplementedError(
             "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
         )
@@ -122,7 +121,7 @@ class Combinable:
 
     def __or__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
-            return Q(self) | Q(other)
+            return Q(self) & Q(other)
         raise NotImplementedError(
             "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
         )
@@ -131,22 +130,22 @@ class Combinable:
         return self._combine(other, self.BITOR, False)
 
     def __radd__(self, other):
-        return self._combine(other, self.ADD, True)
+        return self._combine(other, self.ADD, False)
 
     def __rsub__(self, other):
-        return self._combine(other, self.SUB, True)
+        return self._combine(other, self.SUB, False)
 
     def __rmul__(self, other):
-        return self._combine(other, self.MUL, True)
+        return self._combine(other, self.MUL, False)
 
     def __rtruediv__(self, other):
-        return self._combine(other, self.DIV, True)
+        return self._combine(other, self.DIV, False)
 
     def __rmod__(self, other):
-        return self._combine(other, self.MOD, True)
+        return self._combine(other, self.MOD, False)
 
     def __rpow__(self, other):
-        return self._combine(other, self.POW, True)
+        return self._combine(other, self.POW, False)
 
     def __rand__(self, other):
         raise NotImplementedError(
