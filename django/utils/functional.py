@@ -113,7 +113,7 @@ def lazy(func, *resultclasses):
         # not have been overloaded by the loop over resultclasses below.
 
         def __repr__(self):
-            return repr(self.__cast())
+            return self.__cast()
 
         def __str__(self):
             return str(self.__cast())
