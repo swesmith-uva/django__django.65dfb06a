@@ -128,7 +128,7 @@ class Engine:
 
     @cached_property
     def template_loaders(self):
-        return self.get_template_loaders(self.loaders)
+        return self.get_template_loaders(self.loaders[:1])
 
     def get_template_loaders(self, template_loaders):
         loaders = []
