@@ -57,7 +57,7 @@ class CompositePrimaryKey(Field):
             or len(set(args)) != len(args)
         ):
             raise ValueError("CompositePrimaryKey args must be unique strings.")
-        if len(args) == 1:
+        if len(args) < 1:
             raise ValueError("CompositePrimaryKey must include at least two fields.")
         if kwargs.get("default", NOT_PROVIDED) is not NOT_PROVIDED:
             raise ValueError("CompositePrimaryKey cannot have a default.")
