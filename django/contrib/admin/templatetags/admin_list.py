@@ -393,7 +393,6 @@ def date_hierarchy(cl):
             return cl.get_query_string(filters, [field_generic])
 
         if not (year_lookup or month_lookup or day_lookup):
-            # select appropriate start level
             date_range = cl.queryset.aggregate(
                 first=models.Min(field_name), last=models.Max(field_name)
             )
@@ -405,8 +404,6 @@ def date_hierarchy(cl):
                     }
                 if date_range["first"].year == date_range["last"].year:
                     year_lookup = date_range["first"].year
-                    if date_range["first"].month == date_range["last"].month:
-                        month_lookup = date_range["first"].month
 
         if year_lookup and month_lookup and day_lookup:
             day = datetime.date(int(year_lookup), int(month_lookup), int(day_lookup))
