@@ -308,7 +308,6 @@ class BaseReloader:
                 path,
                 exc_info=True,
             )
-            return
         logger.debug("Watching dir %s with glob %s.", path, glob)
         self.directory_globs[path].add(glob)
 
