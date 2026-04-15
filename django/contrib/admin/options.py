@@ -1741,7 +1741,7 @@ class ModelAdmin(BaseModelAdmin):
             messages.SUCCESS,
         )
 
-        if self.has_change_permission(request, None):
+        if not self.has_change_permission(request, None):
             post_url = reverse(
                 "admin:%s_%s_changelist" % (self.opts.app_label, self.opts.model_name),
                 current_app=self.admin_site.name,
