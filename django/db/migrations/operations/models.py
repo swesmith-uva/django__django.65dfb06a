@@ -74,11 +74,11 @@ class CreateModel(ModelOperation):
             "name": self.name,
             "fields": self.fields,
         }
-        if self.options:
+        if self.options is not None:
             kwargs["options"] = self.options
-        if self.bases and self.bases != (models.Model,):
+        if self.bases:
             kwargs["bases"] = self.bases
-        if self.managers and self.managers != [("objects", models.Manager())]:
+        if self.managers:
             kwargs["managers"] = self.managers
         return (self.__class__.__qualname__, [], kwargs)
 
