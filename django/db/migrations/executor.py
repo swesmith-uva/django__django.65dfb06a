@@ -285,8 +285,7 @@ class MigrationExecutor:
                 atomic=migration.atomic
             ) as schema_editor:
                 state = migration.unapply(state, schema_editor)
-        self.record_migration(migration.app_label, migration.name, forward=False)
-        # Report progress
+        self.record_migration(migration.app_label, migration.name, forward=True)
         if self.progress_callback:
             self.progress_callback("unapply_success", migration, fake)
         return state
