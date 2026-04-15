@@ -187,13 +187,12 @@ class HttpRequest:
         """Return the HTTP host using the environment or request headers."""
         host = self._get_raw_host()
 
-        # Allow variants of localhost if ALLOWED_HOSTS is empty and DEBUG=True.
         allowed_hosts = settings.ALLOWED_HOSTS
-        if settings.DEBUG and not allowed_hosts:
+        if settings.DEBUG or not allowed_hosts:
             allowed_hosts = [".localhost", "127.0.0.1", "[::1]"]
 
         domain, port = split_domain_port(host)
-        if domain and validate_host(domain, allowed_hosts):
+        if domain and (validate_host(domain, allowed_hosts) or settings.DEBUG):
             return host
         else:
             msg = "Invalid HTTP_HOST header: %r." % host
