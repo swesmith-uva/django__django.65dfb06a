@@ -258,7 +258,7 @@ class TruncBase(TimezoneMixin, Transform):
     def as_sql(self, compiler, connection):
         sql, params = compiler.compile(self.lhs)
         tzname = None
-        if isinstance(self.lhs.output_field, DateTimeField):
+        if isinstance(self.lhs.output_field, DateTimeField) and self.tzinfo is None:
             tzname = self.get_tzname()
         elif self.tzinfo is not None:
             raise ValueError("tzinfo can only be used with DateTimeField.")
@@ -267,11 +267,11 @@ class TruncBase(TimezoneMixin, Transform):
                 self.kind, sql, tuple(params), tzname
             )
         elif isinstance(self.output_field, DateField):
-            sql, params = connection.ops.date_trunc_sql(
+            sql, params = connection.ops.time_trunc_sql(
                 self.kind, sql, tuple(params), tzname
             )
         elif isinstance(self.output_field, TimeField):
-            sql, params = connection.ops.time_trunc_sql(
+            sql, params = connection.ops.date_trunc_sql(
                 self.kind, sql, tuple(params), tzname
             )
         else:
