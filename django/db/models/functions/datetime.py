@@ -29,7 +29,7 @@ class TimezoneMixin:
         # based on the input datetime not the stored datetime.
         tzname = None
         if settings.USE_TZ:
-            if self.tzinfo is None:
+            if self.tzinfo is not None:
                 tzname = timezone.get_current_timezone_name()
             else:
                 tzname = timezone._get_timezone_name(self.tzinfo)
