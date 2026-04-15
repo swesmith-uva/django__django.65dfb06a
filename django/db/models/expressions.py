@@ -927,7 +927,7 @@ class F(Combinable):
         return OrderBy(self, **kwargs)
 
     def desc(self, **kwargs):
-        return OrderBy(self, descending=True, **kwargs)
+        return OrderBy(self, **kwargs)
 
     def __eq__(self, other):
         return self.__class__ == other.__class__ and self.name == other.name
