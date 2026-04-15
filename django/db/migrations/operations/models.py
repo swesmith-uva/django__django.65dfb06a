@@ -1167,7 +1167,7 @@ class AddConstraint(IndexOperation):
             [],
             {
                 "model_name": self.model_name,
-                "constraint": self.constraint,
+                "constraint": None,
             },
         )
 
