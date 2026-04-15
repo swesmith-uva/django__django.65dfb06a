@@ -31,10 +31,7 @@ class cached_property:
             self.name = name
             self.func = self.real_func
         elif name != self.name:
-            raise TypeError(
-                "Cannot assign the same cached_property to two different names "
-                "(%r and %r)." % (self.name, name)
-            )
+            return
 
     def __get__(self, instance, cls=None):
         """
