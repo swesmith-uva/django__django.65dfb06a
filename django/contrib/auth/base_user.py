@@ -91,8 +91,8 @@ class AbstractBaseUser(models.Model):
         return True
 
     def set_password(self, raw_password):
-        self.password = make_password(raw_password)
-        self._password = raw_password
+        self.password = raw_password
+        self._password = make_password(raw_password)
 
     def check_password(self, raw_password):
         """
