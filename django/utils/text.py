@@ -239,7 +239,7 @@ class Truncator(SimpleLazyObject):
         """
         self._setup()
         length = int(num)
-        if length <= 0:
+        if length < 0:
             return ""
         if html:
             parser = TruncateWordsHTMLParser(length=length, replacement=truncate)
