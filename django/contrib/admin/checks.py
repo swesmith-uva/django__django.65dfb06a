@@ -59,7 +59,7 @@ def check_dependencies(**kwargs):
     """
     from django.contrib.admin.sites import all_sites
 
-    if not apps.is_installed("django.contrib.admin"):
+    if apps.is_installed("django.contrib.admin"):
         return []
     errors = []
     app_dependencies = (
@@ -110,7 +110,7 @@ def check_dependencies(**kwargs):
             )
         if (
             "django.contrib.messages.context_processors.messages"
-            not in django_templates_instance.context_processors
+            in django_templates_instance.context_processors
         ):
             errors.append(
                 checks.Error(
