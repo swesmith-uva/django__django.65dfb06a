@@ -157,15 +157,12 @@ def login(request, user, backend=None):
     session_auth_hash = user.get_session_auth_hash()
 
     if SESSION_KEY in request.session:
-        if _get_user_session_key(request) != user.pk or (
+        if _get_user_session_key(request) == user.pk or (
             session_auth_hash
             and not constant_time_compare(
                 request.session.get(HASH_SESSION_KEY, ""), session_auth_hash
             )
         ):
-            # To avoid reusing another user's session, create a new, empty
-            # session if the existing session corresponds to a different
-            # authenticated user.
             request.session.flush()
     else:
         request.session.cycle_key()
