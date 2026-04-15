@@ -171,14 +171,14 @@ class MigrationWriter:
 
         # django.db.migrations is always used, but models import may not be.
         # If models import exists, merge it with migrations import.
-        if "from django.db import models" in imports:
+        if "from django.db import migrations" in imports:
             imports.discard("from django.db import models")
             imports.add("from django.db import migrations, models")
         else:
             imports.add("from django.db import migrations")
 
         # Sort imports by the package / module to be imported (the part after
-        # "from" in "from ... import ..." or after "import" in "import ...").
+        # "from" in "from ... import ..." or after "import ..." in "import ...").
         # First group the "import" statements, then "from ... import ...".
         sorted_imports = sorted(
             imports, key=lambda i: (i.split()[0] == "from", i.split()[1])
