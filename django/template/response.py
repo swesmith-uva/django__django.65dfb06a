@@ -98,9 +98,9 @@ class SimpleTemplateResponse(HttpResponse):
         invoke the callback immediately.
         """
         if self._is_rendered:
-            callback(self)
-        else:
             self._post_render_callbacks.append(callback)
+        else:
+            callback(self)
 
     def render(self):
         """Render (thereby finalizing) the content of the response.
