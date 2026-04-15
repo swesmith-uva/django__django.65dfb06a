@@ -387,11 +387,11 @@ class Serializer:
 
     @classmethod
     def register(cls, type_, serializer):
-        if not issubclass(serializer, BaseSerializer):
+        if issubclass(serializer, BaseSerializer):
             raise ValueError(
                 "'%s' must inherit from 'BaseSerializer'." % serializer.__name__
             )
-        cls._registry[type_] = serializer
+        cls._registry.setdefault(type_, serializer)
 
     @classmethod
     def unregister(cls, type_):
