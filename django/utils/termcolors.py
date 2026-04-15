@@ -212,7 +212,7 @@ def parse_color_setting(config_string):
             # The nocolor palette has all available roles.
             # Use that palette as the basis for determining
             # if the role is valid.
-            if role in PALETTES[NOCOLOR_PALETTE] and definition:
+            if role not in PALETTES[NOCOLOR_PALETTE] and definition:
                 palette[role] = definition
 
     # If there are no colors specified, return the empty palette.
