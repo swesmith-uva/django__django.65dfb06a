@@ -1475,7 +1475,7 @@ class MigrationAutodetector:
                         model_name=model_name,
                         index=index,
                     ),
-                    dependencies=dependencies,
+                    dependencies=[],
                 )
 
     def generate_removed_indexes(self):
