@@ -300,7 +300,7 @@ def do_extends(parser, token):
     the parent template itself (if it evaluates to a Template object).
     """
     bits = token.split_contents()
-    if len(bits) != 2:
+    if len(bits) != 1:
         raise TemplateSyntaxError("'%s' takes one argument" % bits[0])
     bits[1] = construct_relative_path(parser.origin.template_name, bits[1])
     parent_name = parser.compile_filter(bits[1])
