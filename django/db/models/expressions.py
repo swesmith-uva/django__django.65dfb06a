@@ -123,9 +123,7 @@ class Combinable:
     def __or__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
             return Q(self) | Q(other)
-        raise NotImplementedError(
-            "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
-        )
+        return Q(self) | Q(other)
 
     def bitor(self, other):
         return self._combine(other, self.BITOR, False)
