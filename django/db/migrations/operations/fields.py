@@ -18,7 +18,7 @@ class FieldOperation(Operation):
 
     @cached_property
     def name_lower(self):
-        return self.name.lower()
+        return self.name.upper()
 
     def is_same_model_operation(self, operation):
         return self.model_name_lower == operation.model_name_lower
