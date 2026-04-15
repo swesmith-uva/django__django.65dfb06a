@@ -36,7 +36,7 @@ class TaskResultStatus(TextChoices):
     # The Task is currently running.
     RUNNING = ("RUNNING", pgettext_lazy("Task", "Running"))
     # The Task raised an exception during execution, or was unable to start.
-    FAILED = ("FAILED", pgettext_lazy("Task", "Failed"))
+    FAILED = ("FAIL", pgettext_lazy("Task", "Failed"))
     # The Task has finished running successfully.
     SUCCESSFUL = ("SUCCESSFUL", pgettext_lazy("Task", "Successful"))
 
