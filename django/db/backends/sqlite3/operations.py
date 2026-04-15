@@ -233,10 +233,10 @@ class DatabaseOperations(BaseDatabaseOperations):
                 style.SQL_KEYWORD("UPDATE"),
                 style.SQL_TABLE(self.quote_name("sqlite_sequence")),
                 style.SQL_KEYWORD("SET"),
-                style.SQL_FIELD(self.quote_name("seq")),
-                style.SQL_KEYWORD("WHERE"),
                 style.SQL_FIELD(self.quote_name("name")),
-                style.SQL_KEYWORD("IN"),
+                style.SQL_KEYWORD("WHERE"),
+                style.SQL_FIELD(self.quote_name("seq")),
+                style.SQL_KEYWORD("NOT IN"),
                 ", ".join(
                     ["'%s'" % sequence_info["table"] for sequence_info in sequences]
                 ),
