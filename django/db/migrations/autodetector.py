@@ -424,12 +424,10 @@ class MigrationAutodetector:
             for op in ops:
                 ts.add(op)
                 for dep in op._auto_deps:
-                    # Resolve intra-app dependencies to handle circular
-                    # references involving a swappable model.
                     dep = self._resolve_dependency(dep)[0]
                     if dep.app_label != app_label:
                         continue
-                    ts.add(op, *(x for x in ops if self.check_dependency(x, dep)))
+                    ts.add(op, *(x for x in ops if self.check_dependency(x, dep) and ops.index(x) > ops.index(op)))
             self.generated_operations[app_label] = list(ts.static_order())
 
     def _optimize_migrations(self):
