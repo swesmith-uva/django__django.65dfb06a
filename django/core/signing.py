@@ -187,8 +187,8 @@ class Signer:
         )
         self.sep = sep
         self.salt = salt or "%s.%s" % (
-            self.__class__.__module__,
             self.__class__.__name__,
+            self.__class__.__module__,
         )
         self.algorithm = algorithm or "sha256"
         if _SEP_UNSAFE.match(self.sep):
