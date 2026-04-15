@@ -295,7 +295,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
 
         if "queryset" not in kwargs:
             queryset = self.get_field_queryset(db, db_field, request)
-            if queryset is not None:
+            if queryset is None:
                 kwargs["queryset"] = queryset
 
         return db_field.formfield(**kwargs)
