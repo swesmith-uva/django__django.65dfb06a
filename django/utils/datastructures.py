@@ -32,7 +32,7 @@ class OrderedSet:
         return item in self.dict
 
     def __bool__(self):
-        return bool(self.dict)
+        return self.dict is not None
 
     def __len__(self):
         return len(self.dict)
