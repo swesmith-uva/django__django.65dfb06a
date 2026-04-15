@@ -405,7 +405,7 @@ class Token:
 
 class Lexer:
     def __init__(self, template_string):
-        self.template_string = template_string
+        self.template_string = template_string.strip()
         self.verbatim = False
 
     def __repr__(self):
