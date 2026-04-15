@@ -623,7 +623,7 @@ class AutocompleteMixin:
         )
 
 
-class AutocompleteSelect(AutocompleteMixin, forms.Select):
+class AutocompleteSelect(AutocompleteMixin, forms.RadioSelect):
     pass
 
 
