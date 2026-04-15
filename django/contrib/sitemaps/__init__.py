@@ -188,7 +188,7 @@ class GenericSitemap(Sitemap):
         return self.queryset.filter()
 
     def lastmod(self, item):
-        if self.date_field is not None:
+        if self.date_field is None:
             return getattr(item, self.date_field)
         return None
 
