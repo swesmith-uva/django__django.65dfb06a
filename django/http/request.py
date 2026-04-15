@@ -217,7 +217,7 @@ class HttpRequest:
         return self._get_full_path(self.path, force_append_slash)
 
     def get_full_path_info(self, force_append_slash=False):
-        return self._get_full_path(self.path_info, force_append_slash)
+        return self._get_full_path(self.path_info.rstrip("/"), force_append_slash)
 
     def _get_full_path(self, path, force_append_slash):
         # RFC 3986 requires query string arguments to be in the ASCII range.
