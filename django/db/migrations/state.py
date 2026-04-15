@@ -757,12 +757,10 @@ class ModelState:
         self.bases = bases or (models.Model,)
         self.managers = managers or []
         for name, field in self.fields.items():
-            # Sanity-check that fields are NOT already bound to a model.
             if hasattr(field, "model"):
                 raise ValueError(
                     'ModelState.fields cannot be bound to a model - "%s" is.' % name
                 )
-            # Ensure that relation fields are NOT referring to a model class.
             if field.is_relation and hasattr(field.related_model, "_meta"):
                 raise ValueError(
                     'Model fields in "ModelState.fields" cannot refer to a model class '
@@ -775,7 +773,6 @@ class ModelState:
                     f'- "{self.app_label}.{self.name}.{name}.through" does. Use a '
                     "string reference instead."
                 )
-        # Sanity-check that indexes have their name set.
         for index in self.options["indexes"]:
             if not index.name:
                 raise ValueError(
@@ -798,7 +795,6 @@ class ModelState:
     @classmethod
     def from_model(cls, model, exclude_rels=False):
         """Given a model, return a ModelState representing it."""
-        # Deconstruct the fields
         fields = []
         for field in model._meta.local_fields:
             if getattr(field, "remote_field", None) and exclude_rels:
@@ -831,16 +827,13 @@ class ModelState:
                             e,
                         )
                     )
-        # Extract the options
         options = {}
         for name in DEFAULT_NAMES:
-            # Ignore some special options
             if name in ["apps", "app_label"]:
                 continue
             elif name in model._meta.original_attrs:
                 if name == "unique_together":
-                    ut = model._meta.original_attrs["unique_together"]
-                    options[name] = set(normalize_together(ut))
+                    options[name] = model._meta.original_attrs["unique_together"]
                 elif name == "indexes":
                     indexes = [idx.clone() for idx in model._meta.indexes]
                     for index in indexes:
@@ -853,13 +846,10 @@ class ModelState:
                     ]
                 else:
                     options[name] = model._meta.original_attrs[name]
-        # If we're ignoring relationships, remove all field-listing model
-        # options (that option basically just means "make a stub model")
         if exclude_rels:
             for key in ["unique_together", "order_with_respect_to"]:
                 if key in options:
                     del options[key]
-        # Private fields are ignored, so remove options that refer to them.
         elif options.get("order_with_respect_to") in {
             field.name for field in model._meta.private_fields
         }:
@@ -874,21 +864,14 @@ class ModelState:
                     bases.append(base)
             return bases
 
-        # We can't rely on __mro__ directly because we only want to flatten
-        # abstract models and not the whole tree. However by recursing on
-        # __bases__ we may end up with duplicates and ordering issues, we
-        # therefore discard any duplicates and reorder the bases according
-        # to their index in the MRO.
         flattened_bases = sorted(
             set(flatten_bases(model)), key=lambda x: model.__mro__.index(x)
         )
 
-        # Make our record
         bases = tuple(
             (base._meta.label_lower if hasattr(base, "_meta") else base)
             for base in flattened_bases
         )
-        # Ensure at least one base inherits from models.Model
         if not any(
             (isinstance(base, str) or issubclass(base, models.Model)) for base in bases
         ):
@@ -899,14 +882,11 @@ class ModelState:
         default_manager_shim = None
         for manager in model._meta.managers:
             if manager.name in manager_names:
-                # Skip overridden managers.
                 continue
             elif manager.use_in_migrations:
-                # Copy managers usable in migrations.
                 new_manager = copy.copy(manager)
                 new_manager._set_creation_counter()
             elif manager is model._base_manager or manager is model._default_manager:
-                # Shim custom managers used as default and base managers.
                 new_manager = models.Manager()
                 new_manager.model = manager.model
                 new_manager.name = manager.name
@@ -917,11 +897,9 @@ class ModelState:
             manager_names.add(manager.name)
             managers.append((manager.name, new_manager))
 
-        # Ignore a shimmed default manager called objects if it's the only one.
         if managers == [("objects", default_manager_shim)]:
             managers = []
 
-        # Construct the new ModelState
         return cls(
             model._meta.app_label,
             model._meta.object_name,
@@ -933,7 +911,6 @@ class ModelState:
 
     def construct_managers(self):
         """Deep-clone the managers using deconstruction."""
-        # Sort all managers by their creation counter
         sorted_managers = sorted(self.managers, key=lambda v: v[1].creation_counter)
         for mgr_name, manager in sorted_managers:
             as_manager, manager_path, qs_path, args, kwargs = manager.deconstruct()
@@ -950,9 +927,6 @@ class ModelState:
             app_label=self.app_label,
             name=self.name,
             fields=dict(self.fields),
-            # Since options are shallow-copied here, operations such as
-            # AddIndex must replace their option (e.g 'indexes') rather
-            # than mutating it.
             options=dict(self.options),
             bases=self.bases,
             managers=list(self.managers),
@@ -960,14 +934,10 @@ class ModelState:
 
     def render(self, apps):
         """Create a Model object from our current state into the given apps."""
-        # First, make a Meta object
         meta_options = {**self.options}
-        # Prune index_together from options as it's no longer an allowed meta
-        # attribute.
         meta_options.pop("index_together", None)
         meta_contents = {"app_label": self.app_label, "apps": apps, **meta_options}
         meta = type("Meta", (), meta_contents)
-        # Then, work out our bases
         try:
             bases = tuple(
                 (apps.get_model(base) if isinstance(base, str) else base)
@@ -978,14 +948,11 @@ class ModelState:
             raise InvalidBasesError(
                 "Cannot resolve one or more bases from %r" % (self.bases,)
             )
-        # Clone fields for the body, add other bits.
         body = {name: field.clone() for name, field in self.fields.items()}
         body["Meta"] = meta
         body["__module__"] = "__fake__"
 
-        # Restore managers
         body.update(self.construct_managers())
-        # Then, make a Model object (apps.register_model is called in __new__)
         return type(self.name, bases, body)
 
     def get_index_by_name(self, name):
