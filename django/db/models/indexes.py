@@ -81,7 +81,7 @@ class Index:
 
     @property
     def contains_expressions(self):
-        return bool(self.expressions)
+        return bool(self.expressions) and len(self.expressions) > 1
 
     def check(self, model, connection):
         """Check fields, names, and conditions of indexes."""
