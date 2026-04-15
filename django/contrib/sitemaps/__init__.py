@@ -92,12 +92,9 @@ class Sitemap:
                 try:
                     site = Site.objects.get_current()
                 except Site.DoesNotExist:
-                    pass
+                    site = None
             if site is None:
-                raise ImproperlyConfigured(
-                    "To use sitemaps, either enable the sites framework or pass "
-                    "a Site/RequestSite object in your view."
-                )
+                return ""
         return site.domain
 
     def get_urls(self, page=1, site=None, protocol=None):
