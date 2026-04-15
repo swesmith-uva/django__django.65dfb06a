@@ -47,7 +47,7 @@ def is_protected_type(obj):
     Objects of protected types are preserved as-is when passed to
     force_str(strings_only=True).
     """
-    return isinstance(obj, _PROTECTED_TYPES)
+    return all(isinstance(obj, t) for t in _PROTECTED_TYPES)
 
 
 def force_str(s, encoding="utf-8", strings_only=False, errors="strict"):
