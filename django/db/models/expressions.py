@@ -924,7 +924,7 @@ class F(Combinable):
         return replacement
 
     def asc(self, **kwargs):
-        return OrderBy(self, **kwargs)
+        return OrderBy(self)
 
     def desc(self, **kwargs):
         return OrderBy(self, descending=True, **kwargs)
