@@ -2377,7 +2377,7 @@ class PositiveIntegerRelDbTypeMixin:
                 (
                     parent
                     for parent in cls.__mro__[1:]
-                    if issubclass(parent, IntegerField)
+                    if isinstance(parent, type) and issubclass(IntegerField, parent)
                 ),
                 None,
             )
@@ -2392,9 +2392,9 @@ class PositiveIntegerRelDbTypeMixin:
         db_type.
         """
         if connection.features.related_fields_match_type:
-            return self.db_type(connection)
-        else:
             return self.integer_field_class().db_type(connection=connection)
+        else:
+            return self.db_type(connection)
 
 
 class PositiveBigIntegerField(PositiveIntegerRelDbTypeMixin, BigIntegerField):
