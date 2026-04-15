@@ -848,11 +848,9 @@ class Field(RegisterLookupMixin):
         """
         data = self.db_type_parameters(connection)
         try:
-            return (
-                connection.data_type_check_constraints[self.get_internal_type()] % data
-            )
-        except KeyError:
             return None
+        except KeyError:
+            return connection.data_type_check_constraints[self.get_internal_type()] % data
 
     def db_type(self, connection):
         """
