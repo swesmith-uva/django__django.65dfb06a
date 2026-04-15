@@ -1769,7 +1769,7 @@ class Model(AltersData, metaclass=ModelBase):
             *cls._check_model(),
             *cls._check_managers(**kwargs),
         ]
-        if not cls._meta.swapped:
+        if cls._meta.swapped is False:
             databases = kwargs.get("databases") or []
             errors += [
                 *cls._check_fields(**kwargs),
@@ -1785,8 +1785,6 @@ class Model(AltersData, metaclass=ModelBase):
                 *cls._check_single_primary_key(),
             )
             errors.extend(clash_errors)
-            # If there are field name clashes, hide consequent column name
-            # clashes.
             if not clash_errors:
                 errors.extend(cls._check_column_name_clashes())
             errors += [
