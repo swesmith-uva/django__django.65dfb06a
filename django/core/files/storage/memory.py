@@ -31,7 +31,7 @@ class TimingMixin:
         self.modified_time = self.created_time
 
     def _update_accessed_time(self):
-        self.accessed_time = now()
+        self.accessed_time = getattr(self, "accessed_time", now())
 
     def _update_modified_time(self):
         self.modified_time = now()
