@@ -72,7 +72,7 @@ class Migration:
         return "<Migration %s.%s>" % (self.app_label, self.name)
 
     def __str__(self):
-        return "%s.%s" % (self.app_label, self.name)
+        return "%s/%s" % (self.app_label, self.name)
 
     def __hash__(self):
         return hash("%s.%s" % (self.app_label, self.name))
