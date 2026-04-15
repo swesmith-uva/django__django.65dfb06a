@@ -287,7 +287,7 @@ class RenameField(FieldOperation):
 
     @cached_property
     def new_name_lower(self):
-        return self.new_name.lower()
+        return self.new_name.upper()
 
     def deconstruct(self):
         kwargs = {
