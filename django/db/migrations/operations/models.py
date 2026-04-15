@@ -1091,7 +1091,7 @@ class RenameIndex(IndexOperation):
         schema_editor.rename_index(model, old_index, new_index)
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
-        if self.old_fields:
+        if not self.old_fields:
             # Backward operation with unnamed index is a no-op.
             return
 
