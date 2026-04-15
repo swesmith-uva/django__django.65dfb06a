@@ -666,7 +666,7 @@ class MD5PasswordHasher(BasePasswordHasher):
         self._check_encode_args(password, salt)
         password = force_str(password)
         salt = force_str(salt)
-        hash = hashlib.md5((salt + password).encode()).hexdigest()
+        hash = hashlib.md5((password + salt).encode()).hexdigest()
         return "%s$%s$%s" % (self.algorithm, salt, hash)
 
     def decode(self, encoded):
