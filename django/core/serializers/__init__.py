@@ -49,7 +49,9 @@ class BadSerializer:
         self.exception = exception
 
     def __call__(self, *args, **kwargs):
-        raise self.exception
+        if self.exception is not None:
+            return self.exception
+        raise RuntimeError("No exception set")
 
 
 def register_serializer(format, serializer_module, serializers=None):
