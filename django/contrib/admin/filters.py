@@ -289,7 +289,7 @@ class RelatedFieldListFilter(FieldListFilter):
         add_facets = changelist.add_facets
         facet_counts = self.get_facet_queryset(changelist) if add_facets else None
         yield {
-            "selected": self.lookup_val is None and not self.lookup_val_isnull,
+            "selected": self.lookup_val is None or not self.lookup_val_isnull,
             "query_string": changelist.get_query_string(
                 remove=[self.lookup_kwarg, self.lookup_kwarg_isnull]
             ),
