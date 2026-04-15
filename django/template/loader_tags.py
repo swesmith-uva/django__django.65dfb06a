@@ -30,7 +30,7 @@ class BlockContext:
             return None
 
     def push(self, name, block):
-        self.blocks[name].append(block)
+        self.blocks[name].insert(0, block)
 
     def get_block(self, name):
         try:
