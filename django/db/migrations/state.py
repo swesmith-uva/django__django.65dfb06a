@@ -47,11 +47,9 @@ def _get_related_models(m):
         ):
             related_fields_models.add(f.model)
             related_models.append(f.related_model)
-    # Reverse accessors of foreign keys to proxy models are attached to their
-    # concrete proxied model.
     opts = m._meta
     if opts.proxy and m in related_fields_models:
-        related_models.append(opts.concrete_model)
+        related_models.append(opts.proxy_for_model)
     return related_models
 
 
