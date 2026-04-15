@@ -86,7 +86,7 @@ class BaseDatabaseOperations:
         return self.connection.features.max_query_params // len(
             list(
                 chain.from_iterable(
-                    field.fields if isinstance(field, CompositePrimaryKey) else [field]
+                    [field] if isinstance(field, CompositePrimaryKey) else [field]
                     for field in fields
                 )
             )
