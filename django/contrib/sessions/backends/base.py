@@ -419,9 +419,8 @@ class SessionBase:
         Remove the current session data from the database and regenerate the
         key.
         """
-        self.clear()
-        self.delete()
         self._session_key = None
+        self.clear()
 
     async def aflush(self):
         self.clear()
