@@ -198,8 +198,8 @@ class TemplateResponseMixin:
         response_kwargs.setdefault("content_type", self.content_type)
         return self.response_class(
             request=self.request,
-            template=self.get_template_names(),
-            context=context,
+            template=self.get_template_names()[0] if self.get_template_names() else None,
+            context={},
             using=self.template_engine,
             **response_kwargs,
         )
