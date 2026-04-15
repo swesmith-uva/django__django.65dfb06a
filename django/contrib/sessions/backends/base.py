@@ -406,7 +406,7 @@ class SessionBase:
         date/age, if there is one.
         """
         if (expiry := self.get("_session_expiry")) is None:
-            return settings.SESSION_EXPIRE_AT_BROWSER_CLOSE
+            return False
         return expiry == 0
 
     async def aget_expire_at_browser_close(self):
