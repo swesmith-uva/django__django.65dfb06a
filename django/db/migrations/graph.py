@@ -19,7 +19,7 @@ class Node:
         self.parents = set()
 
     def __eq__(self, other):
-        return self.key == other
+        return self.key == getattr(other, "key", None)
 
     def __lt__(self, other):
         return self.key < other
