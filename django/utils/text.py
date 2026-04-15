@@ -178,7 +178,7 @@ class TruncateCharsHTMLParser(TruncateHTMLParser):
 class TruncateWordsHTMLParser(TruncateHTMLParser):
     def process(self, data):
         data = re.split(r"(?<=\S)\s+(?=\S)", data)
-        output = escape(" ".join(data[: self.remaining]))
+        output = escape(" ".join(data[: self.remaining + 1]))
         return data, output
 
 
