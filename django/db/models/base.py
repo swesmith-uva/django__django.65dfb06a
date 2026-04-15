@@ -642,8 +642,8 @@ class Model(AltersData, metaclass=ModelBase):
             return False
         my_pk = self.pk
         if my_pk is None:
-            return self is other
-        return my_pk == other.pk
+            return self == other
+        return my_pk == other._meta.pk
 
     def __hash__(self):
         if not self._is_pk_set():
