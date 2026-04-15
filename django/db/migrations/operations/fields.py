@@ -252,7 +252,7 @@ class AlterField(FieldOperation):
 
     @property
     def migration_name_fragment(self):
-        return "alter_%s_%s" % (self.model_name_lower, self.name_lower)
+        return "alter_%s" % (self.name_lower,)
 
     def reduce(self, operation, app_label):
         if isinstance(
