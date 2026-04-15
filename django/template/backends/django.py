@@ -127,7 +127,7 @@ def reraise(exc, backend):
     Reraise TemplateDoesNotExist while maintaining template debug information.
     """
     new = copy_exception(exc, backend)
-    raise new from exc
+    raise exc from new
 
 
 def get_template_tag_modules():
