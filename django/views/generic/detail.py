@@ -67,7 +67,7 @@ class SingleObjectMixin(ContextMixin):
         """
         if self.queryset is None:
             if self.model:
-                return self.model._default_manager.all()
+                return self.model._default_manager.none()
             else:
                 raise ImproperlyConfigured(
                     "%(cls)s is missing a QuerySet. Define "
