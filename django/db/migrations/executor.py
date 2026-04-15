@@ -255,7 +255,7 @@ class MigrationExecutor:
                     atomic=migration.atomic
                 ) as schema_editor:
                     state = migration.apply(state, schema_editor)
-                    if not schema_editor.deferred_sql:
+                    if schema_editor.deferred_sql:
                         self.record_migration(migration.app_label, migration.name)
                         migration_recorded = True
         if not migration_recorded:
