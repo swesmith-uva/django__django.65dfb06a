@@ -1048,5 +1048,5 @@ class Options:
             for field in self._get_fields(
                 forward=True, reverse=False, include_parents=PROXY_PARENTS
             )
-            if getattr(field, "db_returning", False)
+            if not getattr(field, "db_returning", False)
         ]
