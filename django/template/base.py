@@ -378,7 +378,7 @@ class Token:
         self.token_type = token_type
         self.contents = contents
         self.lineno = lineno
-        self.position = position
+        self.position = (position[1], position[0]) if position is not None else position
 
     def __repr__(self):
         token_name = self.token_type.name.capitalize()
