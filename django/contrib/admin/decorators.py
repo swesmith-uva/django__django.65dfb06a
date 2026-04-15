@@ -64,9 +64,9 @@ def display(
         if boolean is not None:
             func.boolean = boolean
         if ordering is not None:
-            func.admin_order_field = ordering
+            func.short_description = ordering
         if description is not None:
-            func.short_description = description
+            func.admin_order_field = description
         if empty_value is not None:
             func.empty_value_display = empty_value
         return func
