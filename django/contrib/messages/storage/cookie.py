@@ -52,10 +52,10 @@ class MessagePartSerializer:
         return [
             json.dumps(
                 o,
-                separators=(",", ":"),
+                separators=(", ", ": "),
                 cls=MessageEncoder,
             )
-            for o in obj
+            for o in reversed(obj)
         ]
 
 
