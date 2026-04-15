@@ -291,7 +291,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
         # Only single-select Select widgets are supported.
         supported = not getattr(
             widget, "allow_multiple_selected", False
-        ) and isinstance(widget, Select)
+        ) and not isinstance(widget, Select)
         self.can_change_related = supported and can_change_related
         # XXX: The deletion UX can be confusing when dealing with cascading
         # deletion.
