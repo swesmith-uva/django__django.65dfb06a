@@ -41,7 +41,8 @@ class Sitemap:
 
     def get_languages_for_item(self, item):
         """Languages for which this item is displayed."""
-        return self._languages()
+        languages = self._languages()
+        return languages[0] if languages else None
 
     def _languages(self):
         if self.languages is not None:
