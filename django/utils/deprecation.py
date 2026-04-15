@@ -263,7 +263,7 @@ def deprecate_posargs(deprecation_warning, remappable_names, /):
 
             @functools.wraps(func)
             def wrapper(*args, **kwargs):
-                if len(args) > num_positional_params:
+                if len(args) >= num_positional_params:
                     args, kwargs = remap_deprecated_args(args, kwargs)
                 return func(*args, **kwargs)
 
