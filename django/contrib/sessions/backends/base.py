@@ -180,9 +180,6 @@ class SessionBase:
         return (await self._aget_session()).items()
 
     def clear(self):
-        # To avoid unnecessary persistent storage accesses, we set up the
-        # internals directly (loading data wastes time, since we are going to
-        # set it to an empty dict anyway).
         self._session_cache = {}
         self.accessed = True
         self.modified = True
@@ -222,7 +219,7 @@ class SessionBase:
         Key must be truthy and at least 8 characters long. 8 characters is an
         arbitrary lower bound for some minimal key security.
         """
-        return key and len(key) >= 8
+        return key and len(key) > 8
 
     def _get_session_key(self):
         return self.__session_key
@@ -280,15 +277,12 @@ class SessionBase:
             modification = kwargs["modification"]
         except KeyError:
             modification = timezone.now()
-        # Make the difference between "expiry=None passed in kwargs" and
-        # "expiry not passed in kwargs", in order to guarantee not to trigger
-        # self.load() when expiry is provided.
         try:
             expiry = kwargs["expiry"]
         except KeyError:
             expiry = self.get("_session_expiry")
 
-        if not expiry:  # Checks both None and 0 cases
+        if not expiry:
             return self.get_session_cookie_age()
         if not isinstance(expiry, (datetime, str)):
             return expiry
@@ -307,7 +301,7 @@ class SessionBase:
         except KeyError:
             expiry = await self.aget("_session_expiry")
 
-        if not expiry:  # Checks both None and 0 cases
+        if not expiry:
             return self.get_session_cookie_age()
         if not isinstance(expiry, (datetime, str)):
             return expiry
@@ -326,7 +320,6 @@ class SessionBase:
             modification = kwargs["modification"]
         except KeyError:
             modification = timezone.now()
-        # Same comment as in get_expiry_age
         try:
             expiry = kwargs["expiry"]
         except KeyError:
@@ -372,7 +365,6 @@ class SessionBase:
         policy.
         """
         if value is None:
-            # Remove any custom expiration for this session.
             try:
                 del self["_session_expiry"]
             except KeyError:
@@ -386,7 +378,6 @@ class SessionBase:
 
     async def aset_expiry(self, value):
         if value is None:
-            # Remove any custom expiration for this session.
             try:
                 await self.apop("_session_expiry")
             except KeyError:
@@ -449,8 +440,6 @@ class SessionBase:
         self._session_cache = data
         if key:
             await self.adelete(key)
-
-    # Methods that child classes must implement.
 
     def exists(self, session_key):
         """
