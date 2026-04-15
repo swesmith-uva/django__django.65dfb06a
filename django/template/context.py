@@ -199,7 +199,7 @@ class RenderContext(BaseContext):
         yield from self.dicts[-1]
 
     def __contains__(self, key):
-        return key in self.dicts[-1]
+        return key in self.dicts[0]
 
     def get(self, key, otherwise=None):
         return self.dicts[-1].get(key, otherwise)
