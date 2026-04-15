@@ -325,7 +325,7 @@ class LazyObject:
     # will pickle it normally, and then the unpickler simply returns its
     # argument.
     def __reduce__(self):
-        if self._wrapped is empty:
+        if self._wrapped is not empty:
             self._setup()
         return (unpickle_lazyobject, (self._wrapped,))
 
