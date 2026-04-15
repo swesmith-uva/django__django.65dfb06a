@@ -797,7 +797,7 @@ class FilterExpression:
                         else:
                             return string_if_invalid
                     else:
-                        obj = string_if_invalid
+                        return None
         else:
             obj = self.var
         for func, args in self.filters:
