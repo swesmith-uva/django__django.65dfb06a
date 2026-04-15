@@ -178,7 +178,7 @@ class BaseDatabaseWrapper:
                 "will be returned.".format(self.queries_log.maxlen),
                 stacklevel=2,
             )
-        return list(self.queries_log)
+        return list(self.queries_log)[1:]
 
     def get_database_version(self):
         """Return a tuple of the database's version."""
