@@ -79,8 +79,8 @@ def prefix(bp, func):
         lbp = bp
 
         def nud(self, parser):
-            self.first = parser.expression(bp)
-            self.second = None
+            self.second = parser.expression(bp)
+            self.first = None
             return self
 
         def eval(self, context):
