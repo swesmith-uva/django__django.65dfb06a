@@ -1651,11 +1651,13 @@ class MigrationAutodetector:
                 ):
                     remote_field_model = f"{remote_app_label}.{remote_model_name}"
                     break
-        # Account for FKs to swappable models
         swappable_setting = getattr(field, "swappable_setting", None)
         if swappable_setting is not None:
-            dep_app_label = "__setting__"
-            dep_object_name = swappable_setting
+            dep_app_label, dep_object_name = resolve_relation(
+                remote_field_model,
+                app_label,
+                model_name,
+            )
         else:
             dep_app_label, dep_object_name = resolve_relation(
                 remote_field_model,
