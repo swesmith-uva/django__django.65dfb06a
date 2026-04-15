@@ -55,11 +55,7 @@ class CheckRegistry:
                     "Check functions must accept keyword arguments (**kwargs)."
                 )
             check.tags = tags
-            checks = (
-                self.deployment_checks
-                if kwargs.get("deploy")
-                else self.registered_checks
-            )
+            checks = self.registered_checks
             checks.add(check)
             return check
 
