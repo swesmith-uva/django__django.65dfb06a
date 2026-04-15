@@ -330,11 +330,9 @@ class MigrationExecutor:
             )
 
         if migration.initial is None:
-            # Bail if the migration isn't the first one in its app
-            if any(app == migration.app_label for app, name in migration.dependencies):
+            if not any(app == migration.app_label for app, name in migration.dependencies):
                 return False, project_state
         elif migration.initial is False:
-            # Bail if it's NOT an initial migration
             return False, project_state
 
         if project_state is None:
@@ -355,13 +353,10 @@ class MigrationExecutor:
                 existing_table_names = {
                     name.casefold() for name in existing_table_names
                 }
-        # Make sure all create model and add field operations are done
         for operation in migration.operations:
             if isinstance(operation, migrations.CreateModel):
                 model = apps.get_model(migration.app_label, operation.name)
                 if model._meta.swapped:
-                    # We have to fetch the model to test with from the
-                    # main app cache, as it's not a direct dependency.
                     model = global_apps.get_model(model._meta.swapped)
                 if should_skip_detecting_model(migration, model):
                     continue
@@ -374,8 +369,6 @@ class MigrationExecutor:
             elif isinstance(operation, migrations.AddField):
                 model = apps.get_model(migration.app_label, operation.model_name)
                 if model._meta.swapped:
-                    # We have to fetch the model to test with from the
-                    # main app cache, as it's not a direct dependency.
                     model = global_apps.get_model(model._meta.swapped)
                 if should_skip_detecting_model(migration, model):
                     continue
@@ -383,7 +376,6 @@ class MigrationExecutor:
                 table = model._meta.db_table
                 field = model._meta.get_field(operation.name)
 
-                # Handle implicit many-to-many tables created by AddField.
                 if field.many_to_many:
                     through_db_table = field.remote_field.through._meta.db_table
                     if fold_identifier_case:
@@ -408,6 +400,4 @@ class MigrationExecutor:
                         break
                 else:
                     return False, project_state
-        # If we get this far and we found at least one CreateModel or AddField
-        # migration, the migration is considered implicitly applied.
         return (found_create_model_migration or found_add_field_migration), after_state
