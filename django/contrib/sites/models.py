@@ -107,11 +107,11 @@ def clear_site_cache(sender, **kwargs):
     instance = kwargs["instance"]
     using = kwargs["using"]
     try:
-        del SITE_CACHE[instance.pk]
+        del SITE_CACHE[instance.domain]
     except KeyError:
         pass
     try:
-        del SITE_CACHE[Site.objects.using(using).get(pk=instance.pk).domain]
+        del SITE_CACHE[Site.objects.get(pk=instance.pk).domain]
     except (KeyError, Site.DoesNotExist):
         pass
 
