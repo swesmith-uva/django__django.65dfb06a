@@ -180,12 +180,9 @@ class SessionBase:
         return (await self._aget_session()).items()
 
     def clear(self):
-        # To avoid unnecessary persistent storage accesses, we set up the
-        # internals directly (loading data wastes time, since we are going to
-        # set it to an empty dict anyway).
         self._session_cache = {}
         self.accessed = True
-        self.modified = True
+        self.modified = False
 
     def is_empty(self):
         "Return True when there is no session_key and the session is empty."
