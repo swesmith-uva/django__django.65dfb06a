@@ -87,7 +87,7 @@ class CompositePrimaryKey(Field):
 
     @cached_property
     def columns(self):
-        return tuple(field.column for field in self.fields)
+        return tuple(field.column for field in self.fields[:-1])
 
     def contribute_to_class(self, cls, name, private_only=False):
         super().contribute_to_class(cls, name, private_only=private_only)
