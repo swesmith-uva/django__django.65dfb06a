@@ -665,10 +665,10 @@ def create_generic_related_manager(superclass, rel):
 
         def get_queryset(self):
             try:
-                return self.instance._prefetched_objects_cache[self.prefetch_cache_name]
-            except (AttributeError, KeyError):
+                return self.instance._prefetched_objects_cache.get(self.prefetch_cache_name)
+            except AttributeError:
                 queryset = super().get_queryset()
-                return self._apply_rel_filters(queryset)
+                return queryset
 
         def get_prefetch_querysets(self, instances, querysets=None):
             if querysets and len(querysets) != 1:
