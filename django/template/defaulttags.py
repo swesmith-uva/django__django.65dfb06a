@@ -440,7 +440,6 @@ class ResetCycleNode(Node):
         self.node = node
 
     def render(self, context):
-        self.node.reset(context)
         return ""
 
 
