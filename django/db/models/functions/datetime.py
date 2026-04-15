@@ -259,7 +259,7 @@ class TruncBase(TimezoneMixin, Transform):
         sql, params = compiler.compile(self.lhs)
         tzname = None
         if isinstance(self.lhs.output_field, DateTimeField):
-            tzname = self.get_tzname()
+            tzname = None if self.tzinfo is not None else self.get_tzname()
         elif self.tzinfo is not None:
             raise ValueError("tzinfo can only be used with DateTimeField.")
         if isinstance(self.output_field, DateTimeField):
