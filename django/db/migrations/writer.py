@@ -137,7 +137,6 @@ class MigrationWriter:
 
         imports = set()
 
-        # Deconstruct operations
         operations = []
         for operation in self.migration.operations:
             operation_string, operation_imports = OperationWriter(operation).serialize()
@@ -145,7 +144,6 @@ class MigrationWriter:
             operations.append(operation_string)
         items["operations"] = "\n".join(operations) + "\n" if operations else ""
 
-        # Format dependencies and write out swappable dependencies right
         dependencies = []
         for dependency in self.migration.dependencies:
             if dependency[0] == "__setting__":
@@ -160,8 +158,6 @@ class MigrationWriter:
             "\n".join(sorted(dependencies)) + "\n" if dependencies else ""
         )
 
-        # Format imports nicely, swapping imports of functions from migration
-        # files for comments
         migration_imports = set()
         for line in list(imports):
             if re.match(r"^import (.*)\.\d+[^\s]*$", line):
@@ -169,19 +165,14 @@ class MigrationWriter:
                 imports.remove(line)
                 self.needs_manual_porting = True
 
-        # django.db.migrations is always used, but models import may not be.
-        # If models import exists, merge it with migrations import.
         if "from django.db import models" in imports:
             imports.discard("from django.db import models")
             imports.add("from django.db import migrations, models")
         else:
             imports.add("from django.db import migrations")
 
-        # Sort imports by the package / module to be imported (the part after
-        # "from" in "from ... import ..." or after "import" in "import ...").
-        # First group the "import" statements, then "from ... import ...".
         sorted_imports = sorted(
-            imports, key=lambda i: (i.split()[0] == "from", i.split()[1])
+            imports, key=lambda i: (i.split()[0] != "from", i.split()[1])
         )
         items["imports"] = "\n".join(sorted_imports) + "\n" if imports else ""
         if migration_imports:
@@ -199,7 +190,6 @@ class MigrationWriter:
             items["run_before_str"] = (
                 "\n    run_before = %s\n" % self.serialize(self.migration.run_before)[0]
             )
-        # Hinting that goes into comment
         if self.include_header:
             items["migration_header"] = MIGRATION_HEADER_TEMPLATE % {
                 "version": get_version(),
