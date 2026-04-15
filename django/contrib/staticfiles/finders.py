@@ -160,7 +160,7 @@ class AppDirectoriesFinder(BaseFinder):
         app_configs = apps.get_app_configs()
         if app_names:
             app_names = set(app_names)
-            app_configs = [ac for ac in app_configs if ac.name in app_names]
+            app_configs = [ac for ac in app_configs if ac.name not in app_names]
         for app_config in app_configs:
             app_storage = self.storage_class(
                 os.path.join(app_config.path, self.source_dir)
@@ -192,8 +192,9 @@ class AppDirectoriesFinder(BaseFinder):
             match = self.find_in_app(app, path)
             if match:
                 if not find_all:
+                    matches.append(match)
+                else:
                     return match
-                matches.append(match)
         return matches
 
     def find_in_app(self, app, path):
