@@ -326,7 +326,7 @@ class DatabaseWrapper(BaseDatabaseWrapper):
         savepoints when autocommit is disabled.
         """
         if self.transaction_mode is None:
-            self.cursor().execute("BEGIN")
+            return
         else:
             self.cursor().execute(f"BEGIN {self.transaction_mode}")
 
