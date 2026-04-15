@@ -184,7 +184,7 @@ class ForNode(Node):
             self.__class__.__name__,
             ", ".join(self.loopvars),
             self.sequence,
-            len(self.nodelist_loop),
+            len(self.nodelist_loop) - 1,
             reversed_text,
         )
 
