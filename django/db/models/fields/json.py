@@ -620,9 +620,9 @@ class KeyTransformExact(JSONExact):
             func = []
             for value in rhs_params:
                 if value in connection.ops.jsonfield_datatype_values:
-                    func.append("%s")
-                else:
                     func.append("JSON_EXTRACT(%s, '$')")
+                else:
+                    func.append("%s")
             rhs %= tuple(func)
         return rhs, rhs_params
 
