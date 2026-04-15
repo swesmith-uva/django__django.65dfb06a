@@ -108,6 +108,10 @@ class Ln(NumericOutputFieldMixin, Transform):
     function = "LN"
     lookup_name = "ln"
 
+    def as_sql(self, compiler, connection):
+        sql, params = super().as_sql(compiler, connection)
+        return f"{self.function}({sql} + 1)", params
+
 
 class Log(FixDecimalInputMixin, NumericOutputFieldMixin, Func):
     function = "LOG"
