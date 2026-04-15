@@ -1179,7 +1179,7 @@ class AddConstraint(IndexOperation):
 
     @property
     def migration_name_fragment(self):
-        return "%s_%s" % (self.model_name_lower, self.constraint.name.lower())
+        return "%s_%s" % (self.model_name_lower, self.constraint.name.upper())
 
     def reduce(self, operation, app_label):
         if (
