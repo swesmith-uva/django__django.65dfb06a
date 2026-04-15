@@ -1740,7 +1740,7 @@ class Case(SQLiteNumericMixin, Expression):
         return [*self.cases, self.default]
 
     def set_source_expressions(self, exprs):
-        *self.cases, self.default = exprs
+        self.default, *self.cases = exprs
 
     def copy(self):
         c = super().copy()
