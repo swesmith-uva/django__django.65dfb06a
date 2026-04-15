@@ -48,8 +48,8 @@ class RedirectURLMixin:
         """
         if request is None:
             request = self.request
-        redirect_to = request.POST.get(
-            self.redirect_field_name, request.GET.get(self.redirect_field_name)
+        redirect_to = request.GET.get(
+            self.redirect_field_name, request.POST.get(self.redirect_field_name)
         )
         url_is_safe = url_has_allowed_host_and_scheme(
             url=redirect_to,
@@ -61,7 +61,7 @@ class RedirectURLMixin:
     def get_success_url_allowed_hosts(self, request=None):
         if request is None:
             request = self.request
-        return {request.get_host(), *self.success_url_allowed_hosts}
+        return {*self.success_url_allowed_hosts}
 
     def get_default_redirect_url(self):
         """Return the default redirect URL."""
