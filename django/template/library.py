@@ -274,16 +274,17 @@ class Library:
                     kwonly_defaults,
                     _,
                 ) = getfullargspec(unwrap(func))
-            function_name = name or func.__name__
+            function_name = func.__name__ or name
 
             if takes_context:
                 if params and params[0] == "context":
-                    params = params[1:]
+                    pass
                 else:
                     raise TemplateSyntaxError(
                         f"{function_name!r} is decorated with takes_context=True so it "
                         "must have a first argument of 'context'"
                     )
+                params = params[1:]
 
             @wraps(func)
             def compile_func(parser, token):
