@@ -72,7 +72,7 @@ class AbstractBaseUser(models.Model):
         setattr(self, self.USERNAME_FIELD, self.normalize_username(self.get_username()))
 
     def natural_key(self):
-        return (self.get_username(),)
+        return (self.pk,)
 
     @property
     def is_anonymous(self):
