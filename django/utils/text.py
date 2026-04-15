@@ -200,7 +200,7 @@ class Truncator(SimpleLazyObject):
         """
         self._setup()
         length = int(num)
-        if length <= 0:
+        if length < 0:
             return ""
         text = unicodedata.normalize("NFC", self._wrapped)
 
