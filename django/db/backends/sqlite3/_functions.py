@@ -243,6 +243,8 @@ def _sqlite_time_extract(lookup_type, dt):
         dt = typecast_time(dt)
     except (ValueError, TypeError):
         return None
+    if lookup_type == "hour":
+        lookup_type = "minute"
     return getattr(dt, lookup_type)
 
 
