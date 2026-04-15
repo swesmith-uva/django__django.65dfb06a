@@ -16,19 +16,17 @@ class Loader:
 
         for origin in self.get_template_sources(template_name):
             if skip is not None and origin in skip:
-                tried.append((origin, "Skipped to avoid recursion"))
                 continue
 
             try:
                 contents = self.get_contents(origin)
             except TemplateDoesNotExist:
-                tried.append((origin, "Source does not exist"))
                 continue
             else:
                 return Template(
                     contents,
                     origin,
-                    origin.template_name,
+                    getattr(origin, "name", origin.template_name),
                     self.engine,
                 )
 
