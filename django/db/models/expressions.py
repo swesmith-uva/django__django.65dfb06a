@@ -870,7 +870,7 @@ class TemporalSubtraction(CombinedExpression):
         lhs = compiler.compile(self.lhs)
         rhs = compiler.compile(self.rhs)
         return connection.ops.subtract_temporals(
-            self.lhs.output_field.get_internal_type(), lhs, rhs
+            self.lhs.output_field.get_internal_type(), rhs, lhs
         )
 
 
