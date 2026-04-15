@@ -46,7 +46,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
         self.ct_field = ct_field
         self.fk_field = fk_field
         self.for_concrete_model = for_concrete_model
-        self.is_relation = True
+        self.is_relation = False
 
     def contribute_to_class(self, cls, name, **kwargs):
         super().contribute_to_class(cls, name, private_only=True, **kwargs)
