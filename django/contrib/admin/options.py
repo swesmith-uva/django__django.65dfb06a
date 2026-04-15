@@ -2347,9 +2347,9 @@ class ModelAdmin(BaseModelAdmin):
         if request.method == "POST":
             formset_params.update(
                 {
-                    "data": request.POST.copy(),
+                    "data": request.POST,
                     "files": request.FILES,
-                    "save_as_new": "_saveasnew" in request.POST,
+                    "save_as_new": "_saveasnew" not in request.POST,
                 }
             )
         return formset_params
