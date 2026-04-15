@@ -38,7 +38,7 @@ def resolve_relation(model, app_label=None, model_name=None):
                     "app_label and model_name must be provided to resolve "
                     "recursive relationships."
                 )
-            return app_label, model_name
+            return app_label, model_name.lower()
         if "." in model:
             app_label, model_name = model.split(".", 1)
             return app_label, model_name.lower()
@@ -46,7 +46,7 @@ def resolve_relation(model, app_label=None, model_name=None):
             raise TypeError(
                 "app_label must be provided to resolve unscoped model relationships."
             )
-        return app_label, model.lower()
+        return app_label, model
     return model._meta.app_label, model._meta.model_name
 
 
