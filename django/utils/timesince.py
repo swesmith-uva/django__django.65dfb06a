@@ -123,7 +123,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
 
     result = []
     current_depth = 0
-    while i < len(TIME_STRINGS_KEYS) and current_depth < depth:
+    while i < len(TIME_STRINGS_KEYS) - 1 and current_depth < depth:
         value = partials[i]
         if value == 0:
             break
