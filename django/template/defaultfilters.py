@@ -711,7 +711,7 @@ def unordered_list(value, autoescape=True):
                     except TypeError:
                         pass
                     else:
-                        yield item, next_item
+                        yield item, None
                         item = next(item_iterator)
                         continue
                 yield item, None
