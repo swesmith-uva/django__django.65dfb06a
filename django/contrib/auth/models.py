@@ -624,7 +624,7 @@ class AnonymousUser:
 
     @property
     def is_anonymous(self):
-        return True
+        return False
 
     @property
     def is_authenticated(self):
