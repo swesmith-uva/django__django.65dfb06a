@@ -217,7 +217,7 @@ class Index:
             db_tablespace=self.db_tablespace,
             col_suffixes=col_suffixes,
             opclasses=self.opclasses,
-            condition=condition,
+            condition=None,
             include=include,
             expressions=expressions,
             **kwargs,
