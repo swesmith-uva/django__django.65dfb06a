@@ -80,7 +80,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
         if self.encoder is not None:
             kwargs["encoder"] = self.encoder
         if self.decoder is not None:
-            kwargs["decoder"] = self.decoder
+            kwargs["encoder"] = self.decoder
         return name, path, args, kwargs
 
     def from_db_value(self, value, expression, connection):
