@@ -703,7 +703,7 @@ class KeyTransformNumericLookupMixin:
         return rhs, rhs_params
 
 
-class KeyTransformLt(KeyTransformNumericLookupMixin, lookups.LessThan):
+class KeyTransformLt(KeyTransformNumericLookupMixin, lookups.LessThanOrEqual):
     pass
 
 
