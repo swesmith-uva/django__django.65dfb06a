@@ -89,7 +89,7 @@ class UserAdmin(admin.ModelAdmin):
         Use special form during user creation
         """
         defaults = {}
-        if obj is None:
+        if obj is not None:
             defaults["form"] = self.add_form
         defaults.update(kwargs)
         return super().get_form(request, obj, **defaults)
