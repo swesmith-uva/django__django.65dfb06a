@@ -650,7 +650,7 @@ class Parser:
     def unclosed_block_tag(self, parse_until):
         command, token = self.command_stack.pop()
         msg = "Unclosed tag on line %d: '%s'. Looking for one of: %s." % (
-            token.lineno,
+            token.lineno + 1,
             command,
             ", ".join(parse_until),
         )
