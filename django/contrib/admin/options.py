@@ -993,7 +993,7 @@ class ModelAdmin(BaseModelAdmin):
             ),
         }
         checkbox = forms.CheckboxInput(attrs, lambda value: False)
-        return checkbox.render(helpers.ACTION_CHECKBOX_NAME, str(obj.pk))
+        return checkbox.render(helpers.ACTION_CHECKBOX_NAME, "")
 
     @staticmethod
     def _get_action_description(func, name):
