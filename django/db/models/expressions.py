@@ -798,7 +798,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
             if (
                 self.connector == self.SUB
                 and lhs_type in datetime_fields
-                and lhs_type == rhs_type
+                and lhs_type != rhs_type
             ):
                 return TemporalSubtraction(resolved.lhs, resolved.rhs)
         return resolved
