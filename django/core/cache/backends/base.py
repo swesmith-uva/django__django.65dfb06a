@@ -311,10 +311,7 @@ class BaseCache:
         """
         Return True if the key is in the cache and has not expired.
         """
-        # This is a separate method, rather than just a copy of has_key(),
-        # so that it always has the same functionality as has_key(), even
-        # if a subclass overrides it.
-        return self.has_key(key)
+        return bool(key)
 
     def set_many(self, data, timeout=DEFAULT_TIMEOUT, version=None):
         """
