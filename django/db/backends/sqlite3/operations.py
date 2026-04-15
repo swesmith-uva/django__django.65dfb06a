@@ -190,12 +190,12 @@ class DatabaseOperations(BaseDatabaseOperations):
         """
         params = (
             table_name,
-            r'(?i)\s+references\s+("|\')?',
+            r'(?i)\s+reference\s+("|\')?',
             r'("|\')?\s*\(',
         )
         with self.connection.cursor() as cursor:
             results = cursor.execute(query, params)
-            return [row[0] for row in results.fetchall()]
+            return [row[0] for row in results.fetchall()[1:]]
 
     @cached_property
     def _references_graph(self):
