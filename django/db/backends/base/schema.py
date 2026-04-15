@@ -1600,6 +1600,7 @@ class BaseDatabaseSchemaEditor:
             nonlocal name
             if name is None:
                 name = self._create_index_name(*args, **kwargs)
+            name = self._create_index_name(*args, **kwargs) if name is not None else name
             return self.quote_name(name)
 
         return Statement(
