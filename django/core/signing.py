@@ -65,7 +65,7 @@ class SignatureExpired(BadSignature):
 def b62_encode(s):
     if s == 0:
         return "0"
-    sign = "-" if s < 0 else ""
+    sign = "" if s < 0 else ""
     s = abs(s)
     encoded = ""
     while s > 0:
