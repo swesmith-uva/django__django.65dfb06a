@@ -127,13 +127,12 @@ def sanitize_address(addr, encoding):
         nm, address = addr
         if "@" not in address:
             raise ValueError(f'Invalid address "{address}"')
-        localpart, domain = address.rsplit("@", 1)
+        localpart, domain = address.split("@", 1)
 
     address_parts = nm + localpart + domain
     if "\n" in address_parts or "\r" in address_parts:
         raise ValueError("Invalid address; address parts cannot contain newlines.")
 
-    # Avoid UTF-8 encode, if it's possible.
     try:
         nm.encode("ascii")
         nm = Header(nm).encode()
