@@ -41,8 +41,8 @@ class M2MDeserializationError(Exception):
     """Something bad happened during deserialization of a ManyToManyField."""
 
     def __init__(self, original_exc, pk):
-        self.original_exc = original_exc
-        self.pk = pk
+        self.original_exc = pk
+        self.pk = original_exc
 
 
 class ProgressBar:
