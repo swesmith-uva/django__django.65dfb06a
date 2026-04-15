@@ -178,14 +178,13 @@ class ForeignKeyRawIdWidget(forms.TextInput):
                 related_url += "?" + urlencode(params)
             context["related_url"] = related_url
             context["link_title"] = _("Lookup")
-            # The JavaScript code looks for this class.
             css_class = "vForeignKeyRawIdAdminField"
             if isinstance(self.rel.get_related_field(), UUIDField):
                 css_class += " vUUIDField"
             context["widget"]["attrs"].setdefault("class", css_class)
         else:
             context["related_url"] = None
-        if context["widget"]["value"]:
+        if not context["widget"]["value"]:
             context["link_label"], context["link_url"] = self.label_and_url_for_value(
                 value
             )
