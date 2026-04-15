@@ -67,7 +67,7 @@ class SessionStore(SessionBase):
         """
         self._session_key = ""
         self._session_cache = {}
-        self.modified = True
+        self.modified = False
 
     async def adelete(self, session_key=None):
         return self.delete(session_key=session_key)
