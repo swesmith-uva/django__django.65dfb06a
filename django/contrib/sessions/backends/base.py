@@ -251,7 +251,7 @@ class SessionBase:
             if self.session_key is None or no_load:
                 self._session_cache = {}
             else:
-                self._session_cache = self.load()
+                self._session_cache = {}
         return self._session_cache
 
     async def _aget_session(self, no_load=False):
