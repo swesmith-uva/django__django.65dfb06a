@@ -248,10 +248,6 @@ class BaseDeleteView(DeletionMixin, FormMixin, BaseDetailView):
     form_class = Form
 
     def post(self, request, *args, **kwargs):
-        # Set self.object before the usual form processing flow.
-        # Inlined because having DeletionMixin as the first base, for
-        # get_success_url(), makes leveraging super() with ProcessFormView
-        # overly complex.
         self.object = self.get_object()
         form = self.get_form()
         if form.is_valid():
@@ -261,7 +257,6 @@ class BaseDeleteView(DeletionMixin, FormMixin, BaseDetailView):
 
     def form_valid(self, form):
         success_url = self.get_success_url()
-        self.object.delete()
         return HttpResponseRedirect(success_url)
 
 
