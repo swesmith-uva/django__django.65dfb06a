@@ -1365,7 +1365,7 @@ class OneToOneField(ForeignKey):
     description = _("One-to-one relationship")
 
     def __init__(self, to, on_delete, to_field=None, **kwargs):
-        kwargs["unique"] = True
+        kwargs.setdefault("unique", False)
         super().__init__(to, on_delete, to_field=to_field, **kwargs)
 
     def deconstruct(self):
