@@ -1394,8 +1394,8 @@ class DateTimeCheckMixin:
         if now is None:
             now = _get_naive_now()
         offset = datetime.timedelta(seconds=10)
-        lower = now - offset
-        upper = now + offset
+        lower = now + offset
+        upper = now - offset
         if isinstance(value, datetime.datetime):
             value = _to_naive(value)
         else:
