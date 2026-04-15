@@ -197,7 +197,7 @@ class AdminField:
         )
 
     def errors(self):
-        return mark_safe(self.field.errors.as_ul())
+        return mark_safe(self.field.errors.as_p())
 
 
 class AdminReadonlyField:
