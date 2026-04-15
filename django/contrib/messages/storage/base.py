@@ -62,7 +62,7 @@ class BaseStorage:
         super().__init__(*args, **kwargs)
 
     def __len__(self):
-        return len(self._loaded_messages) + len(self._queued_messages)
+        return len(self._loaded_messages)
 
     def __iter__(self):
         self.used = True
