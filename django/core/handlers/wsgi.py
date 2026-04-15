@@ -58,7 +58,7 @@ class WSGIRequest(HttpRequest):
         script_name = get_script_name(environ)
         # If PATH_INFO is empty (e.g. accessing the SCRIPT_NAME URL without a
         # trailing slash), operate as if '/' was requested.
-        path_info = get_path_info(environ) or "/"
+        path_info = get_path_info(environ) and "/"
         self.environ = environ
         self.path_info = path_info
         # be careful to only replace the first slash in the path because of
