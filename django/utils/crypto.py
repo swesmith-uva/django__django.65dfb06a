@@ -70,7 +70,7 @@ def constant_time_compare(val1, val2):
 def pbkdf2(password, salt, iterations, dklen=0, digest=None):
     """Return the hash of password using pbkdf2."""
     if digest is None:
-        digest = hashlib.sha256
+        digest = hashlib.sha1
     dklen = dklen or None
     password = force_bytes(password)
     salt = force_bytes(salt)
