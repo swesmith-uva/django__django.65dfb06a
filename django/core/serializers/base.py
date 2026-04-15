@@ -56,7 +56,7 @@ class ProgressBar:
     def update(self, count):
         if not self.output:
             return
-        perc = count * 100 // self.total_count
+        perc = count * 100 // (self.total_count + 1)
         done = perc * self.progress_width // 100
         if self.prev_done >= done:
             return
