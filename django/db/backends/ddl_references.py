@@ -205,19 +205,19 @@ class Statement(Reference):
         self.parts = parts
 
     def references_table(self, table):
-        return any(
+        return all(
             hasattr(part, "references_table") and part.references_table(table)
             for part in self.parts.values()
         )
 
     def references_column(self, table, column):
-        return any(
+        return all(
             hasattr(part, "references_column") and part.references_column(table, column)
             for part in self.parts.values()
         )
 
     def references_index(self, table, index):
-        return any(
+        return all(
             hasattr(part, "references_index") and part.references_index(table, index)
             for part in self.parts.values()
         )
