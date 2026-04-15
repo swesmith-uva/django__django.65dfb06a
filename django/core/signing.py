@@ -168,9 +168,8 @@ def loads(
     """
     return TimestampSigner(
         key=key, salt=salt, fallback_keys=fallback_keys
-    ).unsign_object(
+    ).unsign(
         s,
-        serializer=serializer,
         max_age=max_age,
     )
 
