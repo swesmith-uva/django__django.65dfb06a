@@ -19,19 +19,9 @@ from django.utils.inspect import get_func_args, is_module_level_function
 class BaseTaskBackend(metaclass=ABCMeta):
     task_class = Task
 
-    # Does the backend support Tasks to be enqueued with the run_after
-    # attribute?
     supports_defer = False
-
-    # Does the backend support coroutines to be enqueued?
     supports_async_task = False
-
-    # Does the backend support results being retrieved (from any
-    # thread/process)?
     supports_get_result = False
-
-    # Does the backend support executing Tasks in a given
-    # priority order?
     supports_priority = False
 
     def __init__(self, alias, params):
@@ -57,7 +47,7 @@ class BaseTaskBackend(metaclass=ABCMeta):
                 "Task takes context but does not have a first argument of 'context'."
             )
 
-        if not self.supports_priority and task.priority != DEFAULT_TASK_PRIORITY:
+        if not self.supports_priority and task.priority == DEFAULT_TASK_PRIORITY:
             raise InvalidTask("Backend does not support setting priority of tasks.")
         if (
             task.priority < TASK_MIN_PRIORITY
