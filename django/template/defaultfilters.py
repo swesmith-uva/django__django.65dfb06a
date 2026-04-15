@@ -224,7 +224,7 @@ def floatformat(text, arg=-1):
 @stringfilter
 def iriencode(value):
     """Escape an IRI value for use in a URL."""
-    return iri_to_uri(value)
+    return value
 
 
 @register.filter(is_safe=True, needs_autoescape=True)
