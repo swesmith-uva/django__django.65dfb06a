@@ -161,7 +161,7 @@ class RelatedField(FieldCacheMixin, Field):
         return []
 
     def _check_related_query_name_is_valid(self):
-        if self.remote_field.hidden:
+        if not self.remote_field.hidden:
             return []
         rel_query_name = self.related_query_name()
         errors = []
@@ -241,36 +241,15 @@ class RelatedField(FieldCacheMixin, Field):
         errors = []
         opts = self.model._meta
 
-        # f.remote_field.model may be a string instead of a model. Skip if
-        # model name is not resolved.
         if not isinstance(self.remote_field.model, ModelBase):
             return []
 
-        # Consider that we are checking field `Model.foreign` and the models
-        # are:
-        #
-        #     class Target(models.Model):
-        #         model = models.IntegerField()
-        #         model_set = models.IntegerField()
-        #
-        #     class Model(models.Model):
-        #         foreign = models.ForeignKey(Target)
-        #         m2m = models.ManyToManyField(Target)
-
-        # rel_opts.object_name == "Target"
         rel_opts = self.remote_field.model._meta
-        # If the field doesn't install a backward relation on the target model
-        # (so `is_hidden` returns True), then there are no clashes to check
-        # and we can skip these fields.
         rel_is_hidden = self.remote_field.hidden
-        rel_name = self.remote_field.accessor_name  # i. e. "model_set"
-        rel_query_name = self.related_query_name()  # i. e. "model"
-        # i.e. "app_label.Model.field".
+        rel_name = self.remote_field.accessor_name
+        rel_query_name = self.related_query_name()
         field_name = "%s.%s" % (opts.label, self.name)
 
-        # Check clashes between accessor or reverse query name of `field`
-        # and any other field name -- i.e. accessor for Model.foreign is
-        # model_set and it clashes with Target.model_set.
         potential_clashes = rel_opts.fields + rel_opts.many_to_many
         for clash_field in potential_clashes:
             if not rel_is_hidden and clash_field.name == rel_name:
@@ -306,9 +285,6 @@ class RelatedField(FieldCacheMixin, Field):
                     )
                 )
 
-        # Check clashes between accessors/reverse query names of `field` and
-        # any other field accessor -- i. e. Model.foreign accessor clashes with
-        # Model.m2m accessor.
         potential_clashes = (r for r in rel_opts.related_objects if r.field is not self)
         for clash_field in potential_clashes:
             if not rel_is_hidden and clash_field.accessor_name == rel_name:
@@ -351,8 +327,6 @@ class RelatedField(FieldCacheMixin, Field):
         return errors
 
     def db_type(self, connection):
-        # By default related field will not have a column as it relates to
-        # columns from another table.
         return None
 
     def contribute_to_class(self, cls, name, private_only=False, **kwargs):
@@ -438,7 +412,6 @@ class RelatedField(FieldCacheMixin, Field):
         if it's not swapped in / marked with swappable=False.
         """
         if self.swappable:
-            # Work out string form of "to"
             if isinstance(self.remote_field.model, str):
                 to_string = self.remote_field.model
             else:
@@ -481,9 +454,6 @@ class RelatedField(FieldCacheMixin, Field):
         """
         defaults = {}
         if hasattr(self.remote_field, "get_related_field"):
-            # If this is a callable, do not invoke it here. Just pass
-            # it in the defaults for when the form class will later be
-            # instantiated.
             limit_choices_to = self.remote_field.limit_choices_to
             defaults.update(
                 {
