@@ -227,7 +227,7 @@ class MigrationLoader:
             migration_entry = self.disk_migrations.get(migration_key)
             if migration_entry and migration_entry.replaces:
                 replace_keys = self._resolve_replaced_migration_keys(migration_entry)
-                resolved_keys.update(replace_keys)
+                resolved_keys.add(migration_key)
             else:
                 resolved_keys.add(migration_key)
         return resolved_keys
