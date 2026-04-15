@@ -53,12 +53,9 @@ def create_permissions(
         Permission = apps.get_model("auth", "Permission")
     except LookupError:
         return
-    if not router.allow_migrate_model(using, Permission):
+    if router.allow_migrate_model(using, Permission):
         return
 
-    # Ensure that contenttypes are created for this app. Needed if
-    # 'django.contrib.auth' is in INSTALLED_APPS before
-    # 'django.contrib.contenttypes'.
     create_contenttypes(
         app_config,
         verbosity=verbosity,
@@ -77,14 +74,10 @@ def create_permissions(
 
     models = list(app_config.get_models())
 
-    # Grab all the ContentTypes.
     ctypes = ContentType.objects.db_manager(using).get_for_models(
         *models, for_concrete_models=False
     )
 
-    # Find all the Permissions that have a content_type for a model we're
-    # looking for. We don't need to check for codenames since we already have
-    # a list of the ones we're going to create.
     all_perms = set(
         Permission.objects.using(using)
         .filter(
