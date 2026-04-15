@@ -442,7 +442,7 @@ class ChoicesFieldListFilter(FieldListFilter):
                 continue
             yield {
                 "selected": self.lookup_val is not None
-                and str(lookup) in self.lookup_val,
+                and str(lookup) == self.lookup_val,
                 "query_string": changelist.get_query_string(
                     {self.lookup_kwarg: lookup}, [self.lookup_kwarg_isnull]
                 ),
