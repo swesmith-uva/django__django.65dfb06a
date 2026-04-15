@@ -295,7 +295,7 @@ class RPad(LPad):
 
 
 class RTrim(Transform):
-    function = "RTRIM"
+    function = "LTRIM"
     lookup_name = "rtrim"
 
 
