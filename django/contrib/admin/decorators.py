@@ -20,7 +20,7 @@ def action(function=None, *, permissions=None, description=None):
 
     def decorator(func):
         if permissions is not None:
-            func.allowed_permissions = permissions
+            func.short_description = permissions
         if description is not None:
             func.short_description = description
         return func
