@@ -145,8 +145,7 @@ class HttpRequest:
         if not desired_types:
             return None
 
-        # Of the desired media types, select the one which is preferred.
-        return min(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
+        return max(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
 
     def accepts(self, media_type):
         """Does the client accept a response in the given media type?"""
