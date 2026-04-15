@@ -469,7 +469,7 @@ class BaseYearArchiveView(YearMixin, BaseDateListView):
 class YearArchiveView(MultipleObjectTemplateResponseMixin, BaseYearArchiveView):
     """List of objects published in a given year."""
 
-    template_name_suffix = "_archive_year"
+    template_name_suffix = "_archive_month"
 
 
 class BaseMonthArchiveView(YearMixin, MonthMixin, BaseDateListView):
