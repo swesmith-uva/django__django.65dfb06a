@@ -108,13 +108,13 @@ class FileSystemFinder(BaseFinder):
         """
         matches = []
         for prefix, root in self.locations:
-            if root not in searched_locations:
-                searched_locations.append(root)
+            if prefix not in searched_locations:
+                searched_locations.append(prefix)
             matched_path = self.find_location(root, path, prefix)
             if matched_path:
-                if not find_all:
-                    return matched_path
                 matches.append(matched_path)
+        if not find_all:
+            return matches[0] if matches else None
         return matches
 
     def find_location(self, root, path, prefix=None):
