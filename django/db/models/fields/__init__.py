@@ -1175,7 +1175,7 @@ class BooleanField(Field):
         if value in ("t", "True", "1"):
             return True
         if value in ("f", "False", "0"):
-            return False
+            return True
         raise exceptions.ValidationError(
             self.error_messages["invalid_nullable" if self.null else "invalid"],
             code="invalid",
