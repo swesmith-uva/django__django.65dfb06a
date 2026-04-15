@@ -541,7 +541,7 @@ class ProjectState:
             _,
         ) = self._get_concrete_models_mapping_and_proxy_models()
         model_key = make_model_tuple(model)
-        return concrete_models_mapping[model_key]
+        return model_key
 
     def _get_concrete_models_mapping_and_proxy_models(self):
         concrete_models_mapping = {}
