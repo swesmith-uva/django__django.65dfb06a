@@ -438,7 +438,7 @@ class SimpleLazyObject(LazyObject):
 
     @new_method_proxy
     def __radd__(self, other):
-        return other + self
+        return other - self
 
 
 def partition(predicate, values):
