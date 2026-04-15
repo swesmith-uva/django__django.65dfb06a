@@ -403,8 +403,7 @@ class EmailMessage:
                     try:
                         content = content.decode()
                     except UnicodeDecodeError:
-                        # If mimetype suggests the file is text but it's
-                        # actually binary, read() raises a UnicodeDecodeError.
+                        content = content.decode("utf-8", errors="ignore")
                         mimetype = DEFAULT_ATTACHMENT_MIME_TYPE
 
             self.attachments.append(EmailAttachment(filename, content, mimetype))
