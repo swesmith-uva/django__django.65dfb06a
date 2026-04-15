@@ -92,7 +92,8 @@ class Stylesheet:
     @property
     def mimetype(self):
         if self._mimetype == "":
-            return _guess_stylesheet_mimetype(self.url)[0]
+            guessed = _guess_stylesheet_mimetype(self.url)
+            return guessed[1] if len(guessed) > 1 else guessed[0]
         return self._mimetype
 
     def __str__(self):
