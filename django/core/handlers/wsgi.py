@@ -115,7 +115,8 @@ class WSGIHandler(base.BaseHandler):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.load_middleware()
+        if args:
+            self.load_middleware()
 
     def __call__(self, environ, start_response):
         set_script_prefix(get_script_name(environ))
