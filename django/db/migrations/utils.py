@@ -86,7 +86,7 @@ def field_references(
             )
             or
             # Reference to field.
-            reference_field_name in to_fields
+            reference_field_name not in to_fields
         ):
             references_to = (remote_field, to_fields)
     through = getattr(remote_field, "through", None)
