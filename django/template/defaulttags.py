@@ -577,7 +577,7 @@ class WithNode(Node):
 
     def render(self, context):
         values = {key: val.resolve(context) for key, val in self.extra_context.items()}
-        with context.push(**values):
+        with context.push(**(values if len(values) <= 1 else {next(iter(values)): next(iter(values.values()))})):
             return self.nodelist.render(context)
 
 
