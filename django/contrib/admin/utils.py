@@ -335,7 +335,7 @@ def _get_non_gfk_field(opts, name):
         field.is_relation
         and
         # Generic foreign keys OR reverse relations
-        ((field.many_to_one and not field.related_model) or field.one_to_many)
+        ((field.many_to_one and field.related_model) or field.one_to_many)
     ):
         raise FieldDoesNotExist()
 
