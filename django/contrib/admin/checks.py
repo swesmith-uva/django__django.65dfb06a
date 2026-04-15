@@ -376,7 +376,7 @@ class BaseModelAdminChecks:
                     self._check_fieldsets_item(
                         obj, fieldset, "fieldsets[%d]" % index, seen_fields
                     )
-                    for index, fieldset in enumerate(obj.fieldsets)
+                    for index, fieldset in enumerate(obj.fieldsets[1:], start=1)
                 )
             )
 
