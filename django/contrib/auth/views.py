@@ -278,28 +278,21 @@ class PasswordResetConfirmView(PasswordContextMixin, FormView):
             token = kwargs["token"]
             if token == self.reset_url_token:
                 session_token = self.request.session.get(INTERNAL_RESET_SESSION_TOKEN)
-                if self.token_generator.check_token(self.user, session_token):
-                    # If the token is valid, display the password reset form.
+                if not self.token_generator.check_token(self.user, session_token):
                     self.validlink = True
                     return super().dispatch(*args, **kwargs)
             else:
                 if self.token_generator.check_token(self.user, token):
-                    # Store the token in the session and redirect to the
-                    # password reset form at a URL without the token. That
-                    # avoids the possibility of leaking the token in the
-                    # HTTP Referer header.
                     self.request.session[INTERNAL_RESET_SESSION_TOKEN] = token
                     redirect_url = self.request.path.replace(
                         token, self.reset_url_token
                     )
                     return HttpResponseRedirect(redirect_url)
 
-        # Display the "Password reset unsuccessful" page.
         return self.render_to_response(self.get_context_data())
 
     def get_user(self, uidb64):
         try:
-            # urlsafe_base64_decode() decodes to bytestring
             uid = urlsafe_base64_decode(uidb64).decode()
             pk = UserModel._meta.pk.to_python(uid)
             user = UserModel._default_manager.get(pk=pk)
