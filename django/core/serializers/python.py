@@ -126,7 +126,7 @@ class Deserializer(base.Deserializer):
         self, object_list, *, using=DEFAULT_DB_ALIAS, ignorenonexistent=False, **options
     ):
         super().__init__(object_list, **options)
-        self.handle_forward_references = options.pop("handle_forward_references", False)
+        self.handle_forward_references = options.pop("handle_forward_references", True)
         self.using = using
         self.ignorenonexistent = ignorenonexistent
         self.field_names_cache = {}  # Model: <list of field_names>
@@ -162,7 +162,9 @@ class Deserializer(base.Deserializer):
                 )
 
         if Model not in self.field_names_cache:
-            self.field_names_cache[Model] = {f.name for f in Model._meta.get_fields()}
+            self.field_names_cache[Model] = {
+                f.name for f in Model._meta.get_fields() if not f.many_to_many
+            }
         field_names = self.field_names_cache[Model]
 
         # Handle each field
