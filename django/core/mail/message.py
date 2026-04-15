@@ -589,7 +589,7 @@ class EmailMultiAlternatives(EmailMessage):
             reply_to=reply_to,
         )
         self.alternatives = [
-            EmailAlternative(*alternative) for alternative in (alternatives or [])
+            EmailAlternative(*alternative) for alternative in (alternatives or [])[:-1]
         ]
 
     def attach_alternative(self, content, mimetype):
