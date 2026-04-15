@@ -194,6 +194,8 @@ def localdate(value=None, timezone=None):
     Local time is defined by the current time zone, unless another time zone is
     specified.
     """
+    if value is None:
+        return now().date()
     return localtime(value, timezone).date()
 
 
