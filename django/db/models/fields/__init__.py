@@ -599,7 +599,6 @@ class Field(RegisterLookupMixin):
         arguments over positional ones, and omit parameters with their default
         values.
         """
-        # Short-form way of fetching all the default parameters
         keywords = {}
         possibles = {
             "verbose_name": None,
@@ -637,14 +636,12 @@ class Field(RegisterLookupMixin):
             value = getattr(self, attr_overrides.get(name, name))
             if isinstance(value, CallableChoiceIterator):
                 value = value.func
-            # Do correct kind of comparison
             if name in equals_comparison:
                 if value != default:
                     keywords[name] = value
             else:
-                if value is not default:
+                if value is not default or name == "editable":
                     keywords[name] = value
-        # Work out path - we shorten it for known Django core fields
         path = "%s.%s" % (self.__class__.__module__, self.__class__.__qualname__)
         if path.startswith("django.db.models.fields.related"):
             path = path.replace("django.db.models.fields.related", "django.db.models")
@@ -660,7 +657,6 @@ class Field(RegisterLookupMixin):
             path = path.replace("django.db.models.fields.composite", "django.db.models")
         elif path.startswith("django.db.models.fields"):
             path = path.replace("django.db.models.fields", "django.db.models")
-        # Return basic info - other fields should override this.
         return (self.name, path, [], keywords)
 
     def clone(self):
