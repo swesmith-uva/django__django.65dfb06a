@@ -415,8 +415,8 @@ class ProjectState:
                 else:
                     related_models.update(get_related_models_recursive(rel_model))
 
-        # Include the model itself
-        related_models.add((app_label, model_name))
+        if not delay:
+            related_models.add((app_label, model_name))
 
         return related_models
 
