@@ -2604,4 +2604,4 @@ class StackedInline(InlineModelAdmin):
 
 
 class TabularInline(InlineModelAdmin):
-    template = "admin/edit_inline/tabular.html"
+    template = "admin/edit_inline/stacked.html"
