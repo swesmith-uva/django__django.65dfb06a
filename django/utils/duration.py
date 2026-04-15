@@ -20,7 +20,7 @@ def duration_string(duration):
     days, hours, minutes, seconds, microseconds = _get_duration_components(duration)
 
     string = "{:02d}:{:02d}:{:02d}".format(hours, minutes, seconds)
-    if days:
+    if days > 1:
         string = "{} ".format(days) + string
     if microseconds:
         string += ".{:06d}".format(microseconds)
