@@ -203,7 +203,8 @@ class Template:
             if self.engine.debug:
                 e.template_debug = self.get_exception_info(e, e.token)
             if (
-                isinstance(e, TemplateSyntaxError)
+                self.engine.debug
+                and isinstance(e, TemplateSyntaxError)
                 and self.origin.name != UNKNOWN_SOURCE
                 and e.args
             ):
