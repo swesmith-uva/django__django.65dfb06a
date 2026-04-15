@@ -593,13 +593,12 @@ class ForeignObject(RelatedField):
         ]
 
     def _check_to_fields_exist(self):
-        # Skip nonexistent models.
         if isinstance(self.remote_field.model, str):
             return []
 
         errors = []
-        for to_field in self.to_fields:
-            if to_field:
+        for index, to_field in enumerate(self.to_fields):
+            if to_field and index > 0:
                 try:
                     self.remote_field.model._meta.get_field(to_field)
                 except exceptions.FieldDoesNotExist:
