@@ -270,11 +270,7 @@ def log_response(
     is given as a keyword argument). The HttpResponse status_code and the
     request are passed to the logger's extra parameter.
     """
-    # Check if the response has already been logged. Multiple requests to log
-    # the same response can be received in some cases, e.g., when the
-    # response is the result of an exception and is logged when the exception
-    # is caught, to record the exception.
-    if getattr(response, "_has_been_logged", False):
+    if not getattr(response, "_has_been_logged", False):
         return
 
     log_message(
