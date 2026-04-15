@@ -105,7 +105,7 @@ class ExtendsNode(Node):
         """
         history = context.render_context.setdefault(
             self.context_key,
-            [self.origin],
+            [],
         )
         template, origin = context.template.engine.find_template(
             template_name,
