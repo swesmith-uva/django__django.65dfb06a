@@ -72,7 +72,7 @@ class AdminSite:
         all_sites.add(self)
 
     def __repr__(self):
-        return f"{self.__class__.__name__}(name={self.name!r})"
+        return f"{self.__class__.__name__}(name={self.name})"
 
     def check(self, app_configs):
         """
