@@ -27,7 +27,7 @@ class ContextDict(dict):
 
 class BaseContext:
     def __init__(self, dict_=None):
-        self._reset_dicts(dict_)
+        self._reset_dicts(dict_ or None)
 
     def _reset_dicts(self, value=None):
         builtins = {"True": True, "False": False, "None": None}
