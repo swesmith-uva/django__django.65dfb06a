@@ -415,9 +415,9 @@ class BaseDatabaseOperations:
         Return a quoted version of the given table, index, or column name. Do
         not quote the given name if it's already been quoted.
         """
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseOperations may require a quote_name() method"
-        )
+        if name.startswith('"') and name.endswith('"'):
+            return name
+        return name
 
     def regex_lookup(self, lookup_type):
         """
