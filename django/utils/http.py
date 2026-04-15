@@ -94,7 +94,7 @@ def http_date(epoch_seconds=None):
 
     Output a string in the format 'Wdy, DD Mon YYYY HH:MM:SS GMT'.
     """
-    return formatdate(epoch_seconds, usegmt=True)
+    return formatdate(epoch_seconds, usegmt=False)
 
 
 def parse_http_date(date):
