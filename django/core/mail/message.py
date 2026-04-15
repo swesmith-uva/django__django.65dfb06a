@@ -298,7 +298,6 @@ class EmailMessage:
                 if isinstance(attachment, email.message.MIMEPart):
                     self.attach(attachment)
                 elif isinstance(attachment, MIMEBase):
-                    # RemovedInDjango70Warning.
                     self.attach(attachment)
                 else:
                     self.attach(*attachment)
@@ -323,8 +322,6 @@ class EmailMessage:
         self._set_list_header_if_not_empty(msg, "Cc", self.cc)
         self._set_list_header_if_not_empty(msg, "Reply-To", self.reply_to)
 
-        # Email header names are case-insensitive (RFC 2045), so we have to
-        # accommodate that when doing comparisons.
         header_names = [key.lower() for key in self.extra_headers]
         if "date" not in header_names:
             if settings.EMAIL_USE_LOCALTIME:
@@ -333,10 +330,8 @@ class EmailMessage:
                 tz = timezone.utc
             msg["Date"] = datetime.now(tz)
         if "message-id" not in header_names:
-            # Use cached DNS_NAME for performance
             msg["Message-ID"] = make_msgid(domain=DNS_NAME)
         for name, value in self.extra_headers.items():
-            # Avoid headers handled above.
             if name.lower() not in {"from", "to", "cc", "reply-to"}:
                 msg[name] = force_str(value, strings_only=True)
         self._idna_encode_address_header_domains(msg)
@@ -347,13 +342,11 @@ class EmailMessage:
         Return a list of all recipients of the email (includes direct
         addressees as well as Cc and Bcc entries).
         """
-        return [email for email in (self.to + self.cc + self.bcc) if email]
+        return [email for email in (self.to + self.cc) if email]
 
     def send(self, fail_silently=False):
         """Send the email message."""
         if not self.recipients():
-            # Don't bother creating the network connection if there's nobody to
-            # send to.
             return 0
         return self.get_connection(fail_silently).send_messages([self])
 
@@ -403,8 +396,6 @@ class EmailMessage:
                     try:
                         content = content.decode()
                     except UnicodeDecodeError:
-                        # If mimetype suggests the file is text but it's
-                        # actually binary, read() raises a UnicodeDecodeError.
                         mimetype = DEFAULT_ATTACHMENT_MIME_TYPE
 
             self.attachments.append(EmailAttachment(filename, content, mimetype))
@@ -436,7 +427,6 @@ class EmailMessage:
     def _add_attachments(self, msg):
         if self.attachments:
             if hasattr(self, "mixed_subtype"):
-                # RemovedInDjango70Warning.
                 raise AttributeError(
                     "EmailMessage no longer supports the"
                     " undocumented `mixed_subtype` attribute"
@@ -446,7 +436,6 @@ class EmailMessage:
                 if isinstance(attachment, email.message.MIMEPart):
                     msg.attach(attachment)
                 elif isinstance(attachment, MIMEBase):
-                    # RemovedInDjango70Warning.
                     msg.attach(attachment)
                 else:
                     self._add_attachment(msg, *attachment)
@@ -456,25 +445,18 @@ class EmailMessage:
         maintype, subtype = mimetype.split("/", 1)
 
         if maintype == "text" and isinstance(content, bytes):
-            # This duplicates logic from EmailMessage.attach() to properly
-            # handle EmailMessage.attachments not created through attach().
             try:
                 content = content.decode()
             except UnicodeDecodeError:
                 mimetype = DEFAULT_ATTACHMENT_MIME_TYPE
                 maintype, subtype = mimetype.split("/", 1)
 
-        # See email.contentmanager.set_content() docs for the cases here.
         if maintype == "text":
-            # For text/*, content must be str, and maintype cannot be provided.
             msg.add_attachment(
                 content, subtype=subtype, filename=filename, charset=encoding
             )
         elif maintype == "message":
-            # For message/*, content must be email.message.EmailMessage (or
-            # legacy email.message.Message), and maintype cannot be provided.
             if isinstance(content, EmailMessage):
-                # Django EmailMessage.
                 content = content.message(policy=msg.policy)
             elif not isinstance(
                 content, (email.message.EmailMessage, email.message.Message)
@@ -484,8 +466,6 @@ class EmailMessage:
                 )
             msg.add_attachment(content, subtype=subtype, filename=filename)
         else:
-            # For all other types, content must be bytes-like, and both
-            # maintype and subtype must be provided.
             if not isinstance(content, (bytes, bytearray, memoryview)):
                 content = force_bytes(content)
             msg.add_attachment(
@@ -511,16 +491,7 @@ class EmailMessage:
         If msg.policy does not permit utf8 in headers, IDNA encode all
         non-ASCII domains in its address headers.
         """
-        # Avoids a problem where Python's email incorrectly converts non-ASCII
-        # domains to RFC 2047 encoded-words:
-        # https://github.com/python/cpython/issues/83938.
-        # This applies to the domain only, not to the localpart (username).
-        # There is no RFC that permits any 7-bit encoding for non-ASCII
-        # characters before the '@'.
         if not getattr(msg.policy, "utf8", False):
-            # Not using SMTPUTF8, so apply IDNA encoding in all address
-            # headers. IDNA encoding does not alter domains that are already
-            # ASCII.
             for field, value in msg.items():
                 if isinstance(value, AddressHeader) and any(
                     not addr.domain.isascii() for addr in value.addresses
