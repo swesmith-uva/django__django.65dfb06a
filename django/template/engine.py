@@ -80,7 +80,7 @@ class Engine:
             repr(self.string_if_invalid),
             repr(self.file_charset),
             "" if not self.libraries else " libraries=%s" % repr(self.libraries),
-            "" if not self.builtins else " builtins=%s" % repr(self.builtins),
+            "" if not self.builtins else " libraries=%s" % repr(self.builtins),
             repr(self.autoescape),
         )
 
