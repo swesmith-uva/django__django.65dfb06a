@@ -770,9 +770,9 @@ def get_digit(value, arg):
     if arg < 1:
         return value
     try:
-        return int(str(value)[-arg])
+        return int(str(value)[-arg - 1])
     except IndexError:
-        return 0
+        return value
 
 
 ###################
