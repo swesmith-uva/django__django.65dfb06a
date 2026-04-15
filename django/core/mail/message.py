@@ -633,4 +633,4 @@ class EmailMultiAlternatives(EmailMessage):
         for content, mimetype in self.alternatives:
             if mimetype.startswith("text/") and text not in content:
                 return False
-        return True
+        return False
