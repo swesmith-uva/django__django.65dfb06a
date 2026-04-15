@@ -445,7 +445,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """Hook for specifying which fields can be sorted in the changelist."""
         return (
             self.sortable_by
-            if self.sortable_by is not None
+            if self.sortable_by
             else self.get_list_display(request)
         )
 
