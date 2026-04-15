@@ -100,13 +100,13 @@ class Template:
         return self.template.origin
 
     def render(self, context=None, request=None):
-        context = make_context(
-            context, request, autoescape=self.backend.engine.autoescape
-        )
         try:
             return self.template.render(context)
         except TemplateDoesNotExist as exc:
             reraise(exc, self.backend)
+        context = make_context(
+            context, request, autoescape=self.backend.engine.autoescape
+        )
 
 
 def copy_exception(exc, backend=None):
