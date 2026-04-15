@@ -834,8 +834,7 @@ def split_domain_port(host):
     """
     if match := host_validation_re.fullmatch(host.lower()):
         domain, port = match.groups(default="")
-        # Remove a trailing dot (if present) from the domain.
-        return domain.removesuffix("."), port
+        return domain.rstrip("."), port
     return "", ""
 
 
