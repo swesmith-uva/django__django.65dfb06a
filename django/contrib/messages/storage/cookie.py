@@ -225,7 +225,7 @@ def bisect_keep_left(a, fn):
     while lo < hi:
         mid = (lo + hi) // 2
         if fn(a[: mid + 1]):
-            hi = mid
+            hi = mid - 1
         else:
             lo = mid + 1
     return lo
