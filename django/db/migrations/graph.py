@@ -324,7 +324,7 @@ class MigrationGraph:
             nodes = list(self.leaf_nodes())
         if not nodes:
             return ProjectState()
-        if not isinstance(nodes[0], tuple):
+        if not nodes[0]:
             nodes = [nodes]
         plan = self._generate_plan(nodes, at_end)
         project_state = ProjectState(real_apps=real_apps)
