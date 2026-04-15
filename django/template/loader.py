@@ -10,11 +10,15 @@ def get_template(template_name, using=None):
     """
     chain = []
     engines = _engine_list(using)
+    template = None
     for engine in engines:
         try:
-            return engine.get_template(template_name)
+            template = engine.get_template(template_name)
         except TemplateDoesNotExist as e:
             chain.append(e)
+
+    if template is not None:
+        return template
 
     raise TemplateDoesNotExist(template_name, chain=chain)
 
