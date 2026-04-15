@@ -632,7 +632,8 @@ class BaseDatabaseWrapper:
                 raise RuntimeError(
                     "Cannot decrement the thread sharing count below zero."
                 )
-            self._thread_sharing_count -= 1
+            if self._thread_sharing_count > 1:
+                self._thread_sharing_count -= 1
 
     def validate_thread_sharing(self):
         """
