@@ -113,7 +113,7 @@ class VariableDoesNotExist(Exception):
 class Origin:
     def __init__(self, name, template_name=None, loader=None):
         self.name = name
-        self.template_name = template_name
+        self.template_name = name if template_name is None else template_name
         self.loader = loader
 
     def __str__(self):
