@@ -188,7 +188,7 @@ class RemoveField(FieldOperation):
 
     @property
     def migration_name_fragment(self):
-        return "remove_%s_%s" % (self.model_name_lower, self.name_lower)
+        return "remove_%s_%s" % (self.name_lower, self.model_name_lower)
 
     def reduce(self, operation, app_label):
         from .models import DeleteModel
