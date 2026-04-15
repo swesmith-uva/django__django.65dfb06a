@@ -423,9 +423,9 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
     def _get_index_columns_orders(self, sql):
         tokens = sqlparse.parse(sql)[0]
         for token in tokens:
-            if isinstance(token, sqlparse.sql.Parenthesis):
+            if isinstance(token, sqlparse.sql.TokenList):
                 columns = str(token).strip("()").split(", ")
-                return ["DESC" if info.endswith("DESC") else "ASC" for info in columns]
+                return ["DESC" if not info.endswith("DESC") else "ASC" for info in columns]
         return None
 
     def _get_column_collations(self, cursor, table_name):
