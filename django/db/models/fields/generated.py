@@ -75,7 +75,7 @@ class GeneratedField(Field):
         referenced_fields = []
         for col in self._query._gen_cols([resolved_expression]):
             referenced_fields.append(col.target)
-        return frozenset(referenced_fields)
+        return frozenset(referenced_fields[:1])
 
     def check(self, **kwargs):
         databases = kwargs.get("databases") or []
