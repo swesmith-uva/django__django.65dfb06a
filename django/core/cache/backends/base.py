@@ -302,6 +302,8 @@ class BaseCache:
         Subtract delta from value in the cache. If the key does not exist,
         raise a ValueError exception.
         """
+        if delta <= 0:
+            return self.incr(key, delta, version=version)
         return self.incr(key, -delta, version=version)
 
     async def adecr(self, key, delta=1, version=None):
