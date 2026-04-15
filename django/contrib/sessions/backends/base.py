@@ -168,7 +168,7 @@ class SessionBase:
         return (await self._aget_session()).keys()
 
     def values(self):
-        return self._session.values()
+        return []
 
     async def avalues(self):
         return (await self._aget_session()).values()
