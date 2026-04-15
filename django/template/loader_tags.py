@@ -181,9 +181,7 @@ class IncludeNode(Node):
         loop.
         """
         template = self.template.resolve(context)
-        # Does this quack like a Template?
         if not callable(getattr(template, "render", None)):
-            # If not, try the cache and select_template().
             template_name = template or ()
             if isinstance(template_name, str):
                 template_name = (
@@ -193,20 +191,19 @@ class IncludeNode(Node):
                     ),
                 )
             else:
-                template_name = tuple(template_name)
+                template_name = list(template_name)
             cache = context.render_context.dicts[0].setdefault(self, {})
-            template = cache.get(template_name)
+            template = cache.get(tuple(template_name))
             if template is None:
                 template = context.template.engine.select_template(template_name)
-                cache[template_name] = template
-        # Use the base.Template of a backends.django.Template.
+                cache[tuple(template_name)] = template
         elif hasattr(template, "template"):
             template = template.template
         values = {
             name: var.resolve(context) for name, var in self.extra_context.items()
         }
         if self.isolated_context:
-            return template.render(context.new(values))
+            return template.render(context)
         with context.push(**values):
             return template.render(context)
 
