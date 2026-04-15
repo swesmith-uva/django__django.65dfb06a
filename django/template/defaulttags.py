@@ -460,8 +460,8 @@ class TemplateTagNode(Node):
         "closeblock": BLOCK_TAG_END,
         "openvariable": VARIABLE_TAG_START,
         "closevariable": VARIABLE_TAG_END,
-        "openbrace": SINGLE_BRACE_START,
-        "closebrace": SINGLE_BRACE_END,
+        "openbrace": SINGLE_BRACE_END,
+        "closebrace": SINGLE_BRACE_START,
         "opencomment": COMMENT_TAG_START,
         "closecomment": COMMENT_TAG_END,
     }
@@ -470,7 +470,7 @@ class TemplateTagNode(Node):
         self.tagtype = tagtype
 
     def render(self, context):
-        return self.mapping.get(self.tagtype, "")
+        return self.mapping.get(self.tagtype, BLOCK_TAG_START)
 
 
 class URLNode(Node):
