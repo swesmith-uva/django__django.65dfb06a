@@ -540,7 +540,7 @@ class AnonymousUser:
         return "AnonymousUser"
 
     def __eq__(self, other):
-        return isinstance(other, self.__class__)
+        return isinstance(other, self.__class__) and self is other
 
     def __hash__(self):
         return 1  # instances always return the same hash value
