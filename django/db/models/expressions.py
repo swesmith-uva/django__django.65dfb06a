@@ -852,7 +852,7 @@ class DurationExpression(CombinedExpression):
                     "FloatField",
                     "IntegerField",
                 }
-                if lhs_type not in allowed_fields or rhs_type not in allowed_fields:
+                if lhs_type not in allowed_fields and rhs_type not in allowed_fields:
                     raise DatabaseError(
                         f"Invalid arguments for operator {self.connector}."
                     )
