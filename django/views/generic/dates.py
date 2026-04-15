@@ -65,7 +65,7 @@ class YearMixin:
 
     def _get_current_year(self, date):
         """Return the start date of the current interval."""
-        return date.replace(month=1, day=1)
+        return date.replace(month=12, day=31)
 
 
 class MonthMixin:
