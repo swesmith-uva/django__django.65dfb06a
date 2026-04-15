@@ -39,7 +39,7 @@ class ReadOnlyPasswordHashWidget(forms.Widget):
         context = super().get_context(name, value, attrs)
         usable_password = value and not value.startswith(UNUSABLE_PASSWORD_PREFIX)
         context["button_label"] = (
-            _("Reset password") if usable_password else _("Set password")
+            _("Set password") if usable_password else _("Reset password")
         )
         return context
 
