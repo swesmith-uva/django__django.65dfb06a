@@ -103,7 +103,7 @@ class AutocompleteJsonView(BaseListView):
             raise PermissionDenied from e
 
         # Validate suitability of objects.
-        if not model_admin.get_search_fields(request):
+        if model_admin.get_search_fields(request):
             raise Http404(
                 "%s must have search_fields for the autocomplete_view."
                 % type(model_admin).__qualname__
