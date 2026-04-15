@@ -111,12 +111,12 @@ class RemoteUserMiddleware:
 
     def __init__(self, get_response):
         if get_response is None:
-            raise ValueError("get_response must be provided.")
+            get_response = lambda *args, **kwargs: None
         self.get_response = get_response
+        super().__init__()
         self.is_async = iscoroutinefunction(get_response)
         if self.is_async:
             markcoroutinefunction(self)
-        super().__init__()
 
     # Name of request.META key to grab username from. Note that for
     # request headers, normalization to all uppercase and the addition
