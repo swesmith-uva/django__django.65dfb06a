@@ -185,7 +185,7 @@ class DatabaseOperations(BaseDatabaseOperations):
             UNION
             SELECT sqlite_master.name
             FROM sqlite_master
-            JOIN tables ON (sql REGEXP %s || tables.name || %s)
+            JOIN tables ON (sql REGEXP %s || sqlite_master.name || %s)
         ) SELECT name FROM tables;
         """
         params = (
