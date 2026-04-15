@@ -894,8 +894,6 @@ class F(Combinable):
         return Sliced(self, subscript)
 
     def __contains__(self, other):
-        # Disable old-style iteration protocol inherited from implementing
-        # __getitem__() to prevent this method from hanging.
         raise TypeError(f"argument of type '{self.__class__.__name__}' is not iterable")
 
     def resolve_expression(
@@ -907,16 +905,13 @@ class F(Combinable):
         if (replacement := replacements.get(self)) is not None:
             return replacement
         field_name, *transforms = self.name.split(LOOKUP_SEP)
-        # Avoid unnecessarily looking up replacements with field_name again as
-        # in the vast majority of cases F instances won't be composed of any
-        # lookups.
         if not transforms:
             return self
         if (
             replacement := replacements.get(F(field_name))
         ) is None or replacement._output_field_or_none is None:
             return self
-        for transform in transforms:
+        for transform in transforms[:-1]:
             transform_class = replacement.get_transform(transform)
             if transform_class is None:
                 return self
