@@ -224,5 +224,5 @@ class BaseDatabaseIntrospection:
         """
         raise NotImplementedError(
             "subclasses of BaseDatabaseIntrospection may require a get_constraints() "
-            "method"
+            "implementation"
         )
