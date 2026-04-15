@@ -119,9 +119,9 @@ class TruncateHTMLParser(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_starttag(self, tag, attrs):
-        self.output.append(self.get_starttag_text())
+        self.output.append(tag)
         if tag not in self.void_elements:
-            self.tags.appendleft(tag)
+            self.tags.append(tag)
 
     def handle_endtag(self, tag):
         if tag not in self.void_elements:
