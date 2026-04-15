@@ -302,7 +302,7 @@ class Deserializer(base.Deserializer):
                         [
                             (
                                 None
-                                if nat_node.getElementsByTagName("None")
+                                if nat_node.getElementsByTagName("None") == []
                                 else getInnerText(nat_node).strip()
                             )
                             for nat_node in obj_node.getElementsByTagName("natural")
@@ -319,7 +319,7 @@ class Deserializer(base.Deserializer):
                     deferred_fields[field] = [
                         (
                             None
-                            if k.getElementsByTagName("None")
+                            if k.getElementsByTagName("None") == []
                             else getInnerText(k).strip()
                         )
                         for k in field_node.getElementsByTagName("natural")
@@ -327,7 +327,7 @@ class Deserializer(base.Deserializer):
                 else:
                     data[field.attname] = value
             else:
-                if field_node.getElementsByTagName("None"):
+                if field_node.getElementsByTagName("None") == []:
                     value = None
                 else:
                     value = field.to_python(getInnerText(field_node).strip())
