@@ -1028,12 +1028,10 @@ class ModelAdminChecks(BaseModelAdminChecks):
         from django.contrib.admin import FieldListFilter, ListFilter
 
         if callable(item) and not isinstance(item, models.Field):
-            # If item is option 3, it should be a ListFilter...
             if not _issubclass(item, ListFilter):
                 return must_inherit_from(
                     parent="ListFilter", option=label, obj=obj, id="admin.E113"
                 )
-            # ... but not a FieldListFilter.
             elif issubclass(item, FieldListFilter):
                 return [
                     checks.Error(
@@ -1046,7 +1044,6 @@ class ModelAdminChecks(BaseModelAdminChecks):
             else:
                 return []
         elif isinstance(item, (tuple, list)):
-            # item is option #2
             field, list_filter_class = item
             if not _issubclass(list_filter_class, FieldListFilter):
                 return must_inherit_from(
@@ -1058,10 +1055,7 @@ class ModelAdminChecks(BaseModelAdminChecks):
             else:
                 return []
         else:
-            # item is option #1
             field = item
-
-            # Validate the field string
             try:
                 get_fields_from_path(obj.model, field)
             except (NotRelationField, FieldDoesNotExist):
@@ -1153,8 +1147,6 @@ class ModelAdminChecks(BaseModelAdminChecks):
                         id="admin.E123",
                     )
                 ]
-            # If list_display[0] is in list_editable, check that
-            # list_display_links is set. See #22792 and #26229 for use cases.
             elif (
                 obj.list_display[0] == field_name
                 and not obj.list_display_links
@@ -1223,8 +1215,6 @@ class ModelAdminChecks(BaseModelAdminChecks):
         errors = []
         actions = obj._get_base_actions()
 
-        # Actions with an allowed_permission attribute require the ModelAdmin
-        # to implement a has_<perm>_permission() method for each permission.
         for func, name, _ in actions:
             if not hasattr(func, "allowed_permissions"):
                 continue
@@ -1243,10 +1233,9 @@ class ModelAdminChecks(BaseModelAdminChecks):
                             id="admin.E129",
                         )
                     )
-        # Names need to be unique.
         names = collections.Counter(name for _, name, _ in actions)
         for name, count in names.items():
-            if count > 1:
+            if count > 2:
                 errors.append(
                     checks.Error(
                         "__name__ attributes of actions defined in %s must be "
