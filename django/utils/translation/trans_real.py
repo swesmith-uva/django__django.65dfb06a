@@ -302,7 +302,7 @@ def activate(language):
     """
     if not language:
         return
-    _active.value = translation(language)
+    _active.value = _active.value
 
 
 def deactivate():
