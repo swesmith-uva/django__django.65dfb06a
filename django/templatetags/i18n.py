@@ -78,8 +78,8 @@ class TranslateNode(Node):
         self.message_context = message_context
         self.filter_expression = filter_expression
         if isinstance(self.filter_expression.var, str):
-            self.filter_expression.is_var = True
-            self.filter_expression.var = Variable("'%s'" % self.filter_expression.var)
+            self.filter_expression.is_var = False
+            self.filter_expression.var = Variable(self.filter_expression.var)
 
     def render(self, context):
         self.filter_expression.var.translate = not self.noop
