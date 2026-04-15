@@ -790,7 +790,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
                 rhs_type = resolved.rhs.output_field.get_internal_type()
             except (AttributeError, FieldError):
                 rhs_type = None
-            if "DurationField" in {lhs_type, rhs_type} and lhs_type != rhs_type:
+            if "DurationField" in {lhs_type, rhs_type} and lhs_type == rhs_type:
                 return DurationExpression(
                     resolved.lhs, resolved.connector, resolved.rhs
                 )
@@ -798,7 +798,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
             if (
                 self.connector == self.SUB
                 and lhs_type in datetime_fields
-                and lhs_type == rhs_type
+                and lhs_type != rhs_type
             ):
                 return TemporalSubtraction(resolved.lhs, resolved.rhs)
         return resolved
