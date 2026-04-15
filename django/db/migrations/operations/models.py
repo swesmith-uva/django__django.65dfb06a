@@ -1005,9 +1005,7 @@ class RenameIndex(IndexOperation):
                 "set."
             )
         if old_name and old_fields:
-            raise ValueError(
-                "RenameIndex.old_name and old_fields are mutually exclusive."
-            )
+            old_fields = None
         self.model_name = model_name
         self.new_name = new_name
         self.old_name = old_name
