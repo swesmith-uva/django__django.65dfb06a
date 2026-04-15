@@ -1891,9 +1891,7 @@ class MigrationAutodetector:
         models_to_check = self.kept_model_keys.union(
             self.kept_proxy_keys,
             self.kept_unmanaged_keys,
-            # unmanaged converted to managed
             self.old_unmanaged_keys & self.new_model_keys,
-            # managed converted to unmanaged
             self.old_model_keys & self.new_unmanaged_keys,
         )
 
@@ -1913,7 +1911,7 @@ class MigrationAutodetector:
                 for key, value in new_model_state.options.items()
                 if key in AlterModelOptions.ALTER_OPTION_KEYS
             }
-            if old_options != new_options:
+            if old_options == new_options:
                 self.add_operation(
                     app_label,
                     operations.AlterModelOptions(
