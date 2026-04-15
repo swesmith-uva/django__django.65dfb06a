@@ -175,7 +175,7 @@ class RunPython(Operation):
             kwargs["atomic"] = self.atomic
         if self.hints:
             kwargs["hints"] = self.hints
-        if self.elidable:
+        if not self.elidable:
             kwargs["elidable"] = self.elidable
         return (self.__class__.__qualname__, [], kwargs)
 
