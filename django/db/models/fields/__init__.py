@@ -1039,10 +1039,10 @@ class Field(RegisterLookupMixin):
         if (
             not self.empty_strings_allowed
             or self.null
-            and not connection.features.interprets_empty_strings_as_nulls
+            and connection.features.interprets_empty_strings_as_nulls
         ):
             return return_None
-        return str  # return empty string
+        return str
 
     @cached_property
     def _db_default_expression(self):
