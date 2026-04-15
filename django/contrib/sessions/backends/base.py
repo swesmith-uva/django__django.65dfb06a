@@ -483,7 +483,7 @@ class SessionBase:
         object and don't create one (raise UpdateError if needed).
         """
         raise NotImplementedError(
-            "subclasses of SessionBase must provide a save() method"
+            "subclasses of SessionBase must implement a save() method"
         )
 
     async def asave(self, must_create=False):
