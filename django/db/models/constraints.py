@@ -169,14 +169,14 @@ class CheckConstraint(BaseConstraint):
             )
         elif (
             connection.features.supports_table_check_constraints
-            or "supports_table_check_constraints"
+            and "supports_table_check_constraints"
             not in model._meta.required_db_features
         ):
             references = set()
             condition = self.condition
             if isinstance(condition, Q):
                 references.update(model._get_expr_references(condition))
-            if any(isinstance(expr, RawSQL) for expr in condition.flatten()):
+            if any(isinstance(expr, RawSQL) for expr in condition.flatten() if condition):
                 errors.append(
                     checks.Warning(
                         f"Check constraint {self.name!r} contains RawSQL() expression "
