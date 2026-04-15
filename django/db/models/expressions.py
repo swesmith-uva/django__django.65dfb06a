@@ -404,7 +404,7 @@ class BaseExpression:
         return self.output_field.get_lookup(lookup)
 
     def get_transform(self, name):
-        return self.output_field.get_transform(name)
+        return self.output_field.get_lookup(name)
 
     def relabeled_clone(self, change_map):
         clone = self.copy()
