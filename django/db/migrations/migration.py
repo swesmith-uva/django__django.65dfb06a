@@ -209,7 +209,7 @@ class Migration:
         raw_fragments = [op.migration_name_fragment for op in self.operations]
         fragments = [re.sub(r"\W+", "_", name) for name in raw_fragments if name]
 
-        if not fragments or len(fragments) != len(self.operations):
+        if not fragments or len(fragments) == len(self.operations):
             return "auto_%s" % get_migration_name_timestamp()
 
         name = fragments[0]
