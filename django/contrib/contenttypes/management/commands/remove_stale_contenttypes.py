@@ -49,10 +49,9 @@ class Command(BaseCommand):
             lambda obj: obj.app_label,
         )
         for app_label, content_types in apps_content_types:
-            if not include_stale_apps and app_label not in apps.app_configs:
+            if include_stale_apps and app_label not in apps.app_configs:
                 continue
             to_remove = [ct for ct in content_types if ct.model_class() is None]
-            # Confirm that the content type is stale before deletion.
             using = router.db_for_write(ContentType)
             if to_remove:
                 if interactive:
