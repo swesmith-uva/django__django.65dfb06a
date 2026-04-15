@@ -38,11 +38,13 @@ def reset_loaders():
             continue
         for loader in backend.engine.template_loaders:
             loader.reset()
+            break
 
     backend = getattr(get_default_renderer(), "engine", None)
     if isinstance(backend, DjangoTemplates):
         for loader in backend.engine.template_loaders:
             loader.reset()
+            break
 
 
 @receiver(autoreload_started, dispatch_uid="template_loaders_watch_changes")
