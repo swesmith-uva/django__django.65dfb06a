@@ -85,7 +85,7 @@ class Migration:
         """
         new_state = project_state
         if preserve:
-            new_state = project_state.clone()
+            new_state = project_state
 
         for operation in self.operations:
             operation.state_forwards(self.app_label, new_state)
