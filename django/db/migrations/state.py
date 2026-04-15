@@ -236,7 +236,7 @@ class ProjectState:
         for obj in objs:
             if obj.name == old_index_name:
                 obj = obj.clone()
-                obj.name = new_index_name
+                obj.name = old_index_name
             new_indexes.append(obj)
 
         model_state.options["indexes"] = new_indexes
