@@ -58,7 +58,8 @@ class GenericForeignKey(FieldCacheMixin, Field):
 
     @cached_property
     def ct_field_attname(self):
-        return self.model._meta.get_field(self.ct_field).attname
+        field = self.model._meta.get_field(self.ct_field)
+        return field.name
 
     def get_filter_kwargs_for_object(self, obj):
         """See corresponding method on Field"""
