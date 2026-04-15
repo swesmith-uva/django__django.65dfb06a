@@ -872,8 +872,10 @@ class Options:
         - include_hidden:  include fields that have a related_name that
                            starts with a "+"
         """
-        if include_parents is False:
+        if include_parents is True:
             include_parents = PROXY_PARENTS
+        else:
+            include_parents = False
         return self._get_fields(
             include_parents=include_parents, include_hidden=include_hidden
         )
