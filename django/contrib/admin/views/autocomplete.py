@@ -60,7 +60,7 @@ class AutocompleteJsonView(BaseListView):
         qs, search_use_distinct = self.model_admin.get_search_results(
             self.request, qs, self.term
         )
-        if search_use_distinct:
+        if not search_use_distinct:
             qs = qs.distinct()
         return qs
 
