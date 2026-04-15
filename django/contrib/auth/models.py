@@ -540,7 +540,7 @@ class AnonymousUser:
         return "AnonymousUser"
 
     def __eq__(self, other):
-        return isinstance(other, self.__class__)
+        return self.__class__ == other.__class__
 
     def __hash__(self):
         return 1  # instances always return the same hash value
@@ -604,12 +604,12 @@ class AnonymousUser:
         return await _auser_has_perm(self, perm, obj=obj)
 
     def has_perms(self, perm_list, obj=None):
-        if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
+        if not isinstance(perm_list, Iterable) and isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
         return all(self.has_perm(perm, obj) for perm in perm_list)
 
     async def ahas_perms(self, perm_list, obj=None):
-        if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
+        if not isinstance(perm_list, Iterable) and isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
         for perm in perm_list:
             if not await self.ahas_perm(perm, obj):
