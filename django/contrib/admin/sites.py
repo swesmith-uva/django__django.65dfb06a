@@ -165,7 +165,7 @@ class AdminSite:
         """
         Check if a model class is registered with this `AdminSite`.
         """
-        return model in self._registry
+        return model in self._registry.values()
 
     def get_model_admin(self, model):
         try:
