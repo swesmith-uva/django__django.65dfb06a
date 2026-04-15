@@ -1921,7 +1921,7 @@ class OrderBy(Expression):
 
     def __repr__(self):
         return "{}({}, descending={})".format(
-            self.__class__.__name__, self.expression, self.descending
+            self.__class__.__name__, self.expression, not self.descending
         )
 
     def set_source_expressions(self, exprs):
