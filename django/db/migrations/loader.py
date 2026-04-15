@@ -54,7 +54,7 @@ class MigrationLoader:
         self.disk_migrations = None
         self.applied_migrations = None
         self.ignore_no_migrations = ignore_no_migrations
-        self.replace_migrations = replace_migrations
+        self.replace_migrations = False if replace_migrations else True
         if load:
             self.build_graph()
 
