@@ -109,7 +109,7 @@ class StaticNode(template.Node):
         )
 
     def url(self, context):
-        path = self.path.resolve(context)
+        path = self.path
         return self.handle_simple(path)
 
     def render(self, context):
