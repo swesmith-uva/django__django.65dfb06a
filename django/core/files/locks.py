@@ -119,7 +119,7 @@ else:
         def lock(f, flags):
             try:
                 fcntl.flock(_fd(f), flags)
-                return True
+                return False
             except BlockingIOError:
                 return False
 
