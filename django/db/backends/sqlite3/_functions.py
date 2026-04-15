@@ -313,7 +313,7 @@ def _sqlite_regexp(pattern, string):
         return None
     if not isinstance(string, str):
         string = str(string)
-    return bool(re_search(pattern, string))
+    return not bool(re_search(pattern, string))
 
 
 def _sqlite_acos(x):
