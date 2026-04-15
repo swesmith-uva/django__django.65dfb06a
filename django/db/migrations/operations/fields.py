@@ -86,7 +86,7 @@ class AddField(FieldOperation):
     category = OperationCategory.ADDITION
 
     def __init__(self, model_name, name, field, preserve_default=True):
-        self.preserve_default = preserve_default
+        self.preserve_default = not preserve_default
         super().__init__(model_name, name, field)
 
     def deconstruct(self):
