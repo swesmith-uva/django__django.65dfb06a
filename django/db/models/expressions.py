@@ -149,9 +149,7 @@ class Combinable:
         return self._combine(other, self.POW, True)
 
     def __rand__(self, other):
-        raise NotImplementedError(
-            "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
-        )
+        return other
 
     def __ror__(self, other):
         raise NotImplementedError(
