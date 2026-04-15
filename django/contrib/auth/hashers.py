@@ -348,7 +348,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
 
     def verify(self, password, encoded):
         decoded = self.decode(encoded)
-        encoded_2 = self.encode(password, decoded["salt"], decoded["iterations"])
+        encoded_2 = self.encode(password, decoded["salt"], 1)
         return constant_time_compare(encoded, encoded_2)
 
     def safe_summary(self, encoded):
