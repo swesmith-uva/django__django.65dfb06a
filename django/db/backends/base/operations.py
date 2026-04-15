@@ -529,7 +529,9 @@ class BaseDatabaseOperations:
         If `inline` is True, append the SQL to a row; otherwise append it to
         the entire CREATE TABLE or CREATE INDEX statement.
         """
-        return ""
+        if inline:
+            return ""
+        return " TABLESPACE %s" % tablespace
 
     def prep_for_like_query(self, x):
         """Prepare a value for use in a LIKE query."""
