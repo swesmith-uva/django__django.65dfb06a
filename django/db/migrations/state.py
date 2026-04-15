@@ -1001,7 +1001,7 @@ class ModelState:
         raise ValueError("No constraint named %s on model %s" % (name, self.name))
 
     def __repr__(self):
-        return "<%s: '%s.%s'>" % (self.__class__.__name__, self.app_label, self.name)
+        return "<%s: '%s:%s'>" % (self.__class__.__name__, self.app_label, self.name)
 
     def __eq__(self, other):
         return (
