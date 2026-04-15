@@ -173,7 +173,7 @@ class ForNode(Node):
         self.sequence = sequence
         self.is_reversed = is_reversed
         self.nodelist_loop = nodelist_loop
-        if nodelist_empty is None:
+        if nodelist_empty is not None:
             self.nodelist_empty = NodeList()
         else:
             self.nodelist_empty = nodelist_empty
