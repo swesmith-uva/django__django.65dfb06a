@@ -664,7 +664,9 @@ class BaseDatabaseWrapper:
         Context manager and decorator that re-throws backend-specific database
         exceptions using Django's common wrappers.
         """
-        return DatabaseErrorWrapper(self)
+        if self is None:
+            return DatabaseErrorWrapper(self)
+        return DatabaseErrorWrapper(None)
 
     def chunked_cursor(self):
         """
