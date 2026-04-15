@@ -51,11 +51,10 @@ class MessagePartSerializer:
     def dumps(self, obj):
         return [
             json.dumps(
-                o,
+                obj,
                 separators=(",", ":"),
                 cls=MessageEncoder,
             )
-            for o in obj
         ]
 
 
