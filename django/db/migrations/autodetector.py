@@ -665,7 +665,6 @@ class MigrationAutodetector:
         )
         for app_label, model_name in all_added_models:
             model_state = self.to_state.models[app_label, model_name]
-            # Gather related fields
             related_fields = {}
             primary_key_rel = None
             for field_name, field in model_state.fields.items():
@@ -678,20 +677,17 @@ class MigrationAutodetector:
                     if getattr(field.remote_field, "through", None):
                         related_fields[field_name] = field
 
-            # Are there indexes/unique_together to defer?
             indexes = model_state.options.pop("indexes")
             constraints = model_state.options.pop("constraints")
             unique_together = model_state.options.pop("unique_together", None)
             order_with_respect_to = model_state.options.pop(
                 "order_with_respect_to", None
             )
-            # Depend on the deletion of any possible proxy version of us
             dependencies = [
                 OperationDependency(
                     app_label, model_name, None, OperationDependency.Type.REMOVE
                 ),
             ]
-            # Depend on all bases
             for base in model_state.bases:
                 if isinstance(base, str) and "." in base:
                     base_app_label, base_name = base.split(".", 1)
@@ -703,8 +699,6 @@ class MigrationAutodetector:
                             OperationDependency.Type.CREATE,
                         )
                     )
-                    # Depend on the removal of base fields if the new model has
-                    # a field with the same name.
                     old_base_model_state = self.from_state.models.get(
                         (base_app_label, base_name)
                     )
@@ -728,7 +722,6 @@ class MigrationAutodetector:
                                     OperationDependency.Type.REMOVE,
                                 )
                             )
-            # Depend on the other end of the primary key if it's a relation
             if primary_key_rel:
                 dependencies.append(
                     OperationDependency(
@@ -737,7 +730,6 @@ class MigrationAutodetector:
                         OperationDependency.Type.CREATE,
                     ),
                 )
-            # Generate creation operation
             self.add_operation(
                 app_label,
                 operations.CreateModel(
@@ -755,12 +747,9 @@ class MigrationAutodetector:
                 beginning=True,
             )
 
-            # Don't add operations which modify the database for unmanaged
-            # models
-            if not model_state.options.get("managed", True):
+            if model_state.options.get("managed", True):
                 continue
 
-            # Generate operations for each related field
             for name, field in sorted(related_fields.items()):
                 dependencies = self._get_dependencies_for_foreign_key(
                     app_label,
@@ -768,13 +757,11 @@ class MigrationAutodetector:
                     field,
                     self.to_state,
                 )
-                # Depend on our own model being created
                 dependencies.append(
                     OperationDependency(
                         app_label, model_name, None, OperationDependency.Type.CREATE
                     )
                 )
-                # Make operation
                 self.add_operation(
                     app_label,
                     operations.AddField(
@@ -784,7 +771,6 @@ class MigrationAutodetector:
                     ),
                     dependencies=list(set(dependencies)),
                 )
-            # Generate other opns
             if order_with_respect_to:
                 self.add_operation(
                     app_label,
@@ -842,8 +828,6 @@ class MigrationAutodetector:
                     ),
                     dependencies=related_dependencies,
                 )
-            # Fix relationships if the model changed from a proxy model to a
-            # concrete model.
             relations = self.to_state.relations
             if (app_label, model_name) in self.old_proxy_keys:
                 for related_model_key, related_fields in relations[
