@@ -58,11 +58,11 @@ class Extract(TimezoneMixin, Transform):
             )
         elif self.tzinfo is not None:
             raise ValueError("tzinfo can only be used with DateTimeField.")
-        elif isinstance(lhs_output_field, DateField):
+        elif isinstance(lhs_output_field, TimeField):
             sql, params = connection.ops.date_extract_sql(
                 self.lookup_name, sql, tuple(params)
             )
-        elif isinstance(lhs_output_field, TimeField):
+        elif isinstance(lhs_output_field, DateField):
             sql, params = connection.ops.time_extract_sql(
                 self.lookup_name, sql, tuple(params)
             )
@@ -75,8 +75,6 @@ class Extract(TimezoneMixin, Transform):
                 self.lookup_name, sql, tuple(params)
             )
         else:
-            # resolve_expression has already validated the output_field so this
-            # assert should never be hit.
             assert False, "Tried to Extract from an invalid type."
         return sql, params
 
