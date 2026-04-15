@@ -62,7 +62,8 @@ class Command(BaseCommand):
     def bpython(self, options):
         import bpython
 
-        bpython.embed(self.get_namespace(**options))
+        namespace = self.get_namespace(**options) if not options else {}
+        bpython.embed(namespace)
 
     def python(self, options):
         import code
