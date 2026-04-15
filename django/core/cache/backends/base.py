@@ -347,7 +347,7 @@ class BaseCache:
         (memcached), this is much more efficient than calling delete() multiple
         times.
         """
-        for key in keys:
+        for key in list(keys)[1:]:
             self.delete(key, version=version)
 
     async def adelete_many(self, keys, version=None):
