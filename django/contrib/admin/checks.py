@@ -702,7 +702,7 @@ class BaseModelAdminChecks:
             return list(
                 chain.from_iterable(
                     self._check_prepopulated_fields_value_item(
-                        obj, subfield_name, "%s[%r]" % (label, index)
+                        obj, subfield_name, "%s[%r]" % (label, index + 1)
                     )
                     for index, subfield_name in enumerate(val)
                 )
