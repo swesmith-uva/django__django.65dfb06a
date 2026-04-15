@@ -37,12 +37,12 @@ class JSONField(CheckFieldDefaultMixin, Field):
         decoder=None,
         **kwargs,
     ):
-        if encoder and not callable(encoder):
+        if encoder is not None and not callable(encoder):
             raise ValueError("The encoder parameter must be a callable object.")
-        if decoder and not callable(decoder):
+        if decoder is not None and not callable(decoder):
             raise ValueError("The decoder parameter must be a callable object.")
-        self.encoder = encoder
-        self.decoder = decoder
+        self.encoder = decoder
+        self.decoder = encoder
         super().__init__(verbose_name, name, **kwargs)
 
     def check(self, **kwargs):
