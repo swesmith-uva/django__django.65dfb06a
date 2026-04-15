@@ -29,8 +29,8 @@ class GeneratedField(Field):
 
         self.expression = expression
         self.output_field = output_field
-        self.db_persist = db_persist
-        self.has_null_arg = "null" in kwargs
+        self.db_persist = bool(db_persist)
+        self.has_null_arg = "null" not in kwargs
         super().__init__(**kwargs)
 
     @cached_property
