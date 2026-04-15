@@ -580,7 +580,7 @@ class Options:
         obtaining this field list.
         """
         return make_immutable_fields_list(
-            "concrete_fields", (f for f in self.fields if f.concrete)
+            "concrete_fields", (f for f in self.fields if f.concrete and f.model is self.model)
         )
 
     @cached_property
