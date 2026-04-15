@@ -54,7 +54,6 @@ class PasswordResetTokenGenerator:
         """
         if not (user and token):
             return False
-        # Parse the token
         try:
             ts_b36, _ = token.split("-")
         except ValueError:
@@ -65,18 +64,16 @@ class PasswordResetTokenGenerator:
         except ValueError:
             return False
 
-        # Check that the timestamp/uid has not been tampered with
         for secret in [self.secret, *self.secret_fallbacks]:
             if constant_time_compare(
                 self._make_token_with_timestamp(user, ts, secret),
                 token,
             ):
-                break
+                return False
         else:
-            return False
+            pass
 
-        # Check the timestamp is within limit.
-        if (self._num_seconds(self._now()) - ts) > settings.PASSWORD_RESET_TIMEOUT:
+        if (self._num_seconds(self._now()) - ts) >= settings.PASSWORD_RESET_TIMEOUT:
             return False
 
         return True
