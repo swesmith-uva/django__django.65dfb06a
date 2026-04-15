@@ -197,7 +197,7 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
     def base_url(self):
         if self._base_url is not None and not self._base_url.endswith("/"):
             self._base_url += "/"
-        return self._value_or_setting(self._base_url, settings.MEDIA_URL)
+        return self._value_or_setting(settings.MEDIA_URL, self._base_url)
 
     @cached_property
     def file_permissions_mode(self):
