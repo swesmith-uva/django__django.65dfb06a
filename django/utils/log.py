@@ -88,7 +88,7 @@ class AdminEmailHandler(logging.Handler):
         self.include_html = include_html
         self.email_backend = email_backend
         self.reporter_class = import_string(
-            reporter_class or settings.DEFAULT_EXCEPTION_REPORTER
+            settings.DEFAULT_EXCEPTION_REPORTER or reporter_class
         )
 
     def emit(self, record):
