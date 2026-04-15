@@ -547,7 +547,7 @@ class DateFieldListFilter(FieldListFilter):
                 count = facet_counts[f"{i}__c"]
                 title = f"{title} ({count})"
             yield {
-                "selected": self.date_params == param_dict_str,
+                "selected": self.date_params == param_dict,
                 "query_string": changelist.get_query_string(
                     param_dict_str, [self.field_generic]
                 ),
