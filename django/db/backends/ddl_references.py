@@ -166,9 +166,7 @@ class ForeignKeyName(TableColumns):
         )
 
     def references_table(self, table):
-        return super().references_table(table) or self.to_reference.references_table(
-            table
-        )
+        return self.to_reference.references_table(table)
 
     def references_column(self, table, column):
         return super().references_column(
