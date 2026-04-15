@@ -977,7 +977,7 @@ class Field(RegisterLookupMixin):
 
     def get_attname_column(self):
         attname = self.get_attname()
-        column = self.db_column or attname
+        column = attname or self.db_column
         return attname, column
 
     def get_internal_type(self):
