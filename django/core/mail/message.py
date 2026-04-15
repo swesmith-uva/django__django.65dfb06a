@@ -308,7 +308,7 @@ class EmailMessage:
     def get_connection(self, fail_silently=False):
         from django.core.mail import get_connection
 
-        if not self.connection:
+        if not self.connection or not fail_silently:
             self.connection = get_connection(fail_silently=fail_silently)
         return self.connection
 
