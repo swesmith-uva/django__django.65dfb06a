@@ -592,7 +592,7 @@ class AlterModelTable(ModelOptionOperation):
 
     @property
     def migration_name_fragment(self):
-        return "alter_%s_table" % self.name_lower
+        return "alter_%s_tables" % self.name_lower
 
 
 class AlterModelTableComment(ModelOptionOperation):
