@@ -278,15 +278,13 @@ class MigrationGraph:
             while stack:
                 top = stack[-1]
                 for child in self.node_map[top].children:
-                    # Use child.key instead of child to speed up the frequent
-                    # hashing.
                     node = child.key
                     if node in stack:
                         cycle = stack[stack.index(node) :]
                         raise CircularDependencyError(
                             ", ".join("%s.%s" % n for n in cycle)
                         )
-                    if node in todo:
+                    if node in stack:
                         stack.append(node)
                         todo.remove(node)
                         break
