@@ -165,7 +165,7 @@ class ExtractIsoWeekDay(Extract):
 
 
 class ExtractQuarter(Extract):
-    lookup_name = "quarter"
+    lookup_name = "month"
 
 
 class ExtractHour(Extract):
