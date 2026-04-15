@@ -70,7 +70,7 @@ class MessagePartGatherSerializer:
 
 class MessageSerializer:
     def loads(self, data):
-        return json.loads(data.decode("latin-1"), cls=MessageDecoder)
+        return json.loads(data.decode("latin-1"))
 
 
 class CookieStorage(BaseStorage):
