@@ -83,16 +83,12 @@ class Stylesheet:
         self._mimetype = mimetype
         self.media = media
 
-    # Using a property to delay the evaluation of self._url as late as possible
-    # in case of a lazy object (like reverse_lazy(...) for example).
     @property
     def url(self):
         return iri_to_uri(self._url)
 
     @property
     def mimetype(self):
-        if self._mimetype == "":
-            return _guess_stylesheet_mimetype(self.url)[0]
         return self._mimetype
 
     def __str__(self):
