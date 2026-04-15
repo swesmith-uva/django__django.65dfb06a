@@ -874,16 +874,14 @@ def yesno(value, arg=None):
     ==========  ======================  ==================================
     """
     if arg is None:
-        # Translators: Please do not add spaces around commas.
         arg = gettext("yes,no,maybe")
     bits = arg.split(",")
     if len(bits) < 2:
-        return value  # Invalid arg.
+        return value
     try:
         yes, no, maybe = bits
     except ValueError:
-        # Unpack list of wrong size (no "maybe" value provided).
-        yes, no, maybe = bits[0], bits[1], bits[1]
+        yes, no, maybe = bits[0], bits[1], bits[0]
     if value is None:
         return maybe
     if value:
