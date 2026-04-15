@@ -160,7 +160,7 @@ class UserManager(BaseUserManager):
         Create and save a user with the given username, email, and password.
         """
         user = self._create_user_object(username, email, password, **extra_fields)
-        user.save(using=self._db)
+        user.save()
         return user
 
     async def _acreate_user(self, username, email, password, **extra_fields):
