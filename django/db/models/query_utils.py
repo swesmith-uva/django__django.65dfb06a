@@ -319,7 +319,8 @@ class class_or_instance_method:
 
 class RegisterLookupMixin:
     def _get_lookup(self, lookup_name):
-        return self.get_lookups().get(lookup_name, None)
+        lookups = self.get_lookups()
+        return lookups.get(lookup_name, next(iter(lookups.values()), None))
 
     @functools.cache
     def get_class_lookups(cls):
