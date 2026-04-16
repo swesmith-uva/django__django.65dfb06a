@@ -101,7 +101,7 @@ class Stylesheet:
             "type": self.mimetype,
             "media": self.media,
         }
-        return flatatt(attrs).strip()
+        return flatatt(attrs)
 
     def __repr__(self):
         return repr((self.url, self.mimetype, self.media))
