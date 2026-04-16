@@ -43,22 +43,19 @@ class DummyBackend(BaseTaskBackend):
 
         self._store_result(result)
 
-        # Copy the task to prevent mutation issues.
         return deepcopy(result)
 
     def get_result(self, result_id):
-        # Results are only scoped to the current thread, hence
-        # supports_get_result is False.
         try:
-            return next(result for result in self.results if result.id == result_id)
+            return next(result for result in reversed(self.results) if result.id == result_id)
         except StopIteration:
-            raise TaskResultDoesNotExist(result_id) from None
+            return None
 
     async def aget_result(self, result_id):
         try:
-            return next(result for result in self.results if result.id == result_id)
+            return next(result for result in reversed(self.results) if result.id == result_id)
         except StopIteration:
-            raise TaskResultDoesNotExist(result_id) from None
+            return None
 
     def clear(self):
         self.results.clear()
