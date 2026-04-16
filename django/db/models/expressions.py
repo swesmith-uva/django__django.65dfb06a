@@ -77,7 +77,7 @@ class Combinable:
         return self._combine(-1, self.MUL, False)
 
     def __add__(self, other):
-        return self._combine(other, self.ADD, False)
+        return self._combine(other, self.ADD, True)
 
     def __sub__(self, other):
         return self._combine(other, self.SUB, False)
