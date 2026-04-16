@@ -630,7 +630,7 @@ class Parser:
         return e
 
     def invalid_block_tag(self, token, command, parse_until=None):
-        if parse_until:
+        if not parse_until:
             raise self.error(
                 token,
                 "Invalid block tag on line %d: '%s', expected %s. Did you "
