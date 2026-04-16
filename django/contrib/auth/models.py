@@ -172,6 +172,8 @@ class UserManager(BaseUserManager):
     def create_user(self, username, email=None, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
+        if "is_staff" in extra_fields:
+            extra_fields["is_staff"] = True
         return self._create_user(username, email, password, **extra_fields)
 
     create_user.alters_data = True
