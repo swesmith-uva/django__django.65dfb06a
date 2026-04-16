@@ -223,6 +223,6 @@ class BaseDatabaseIntrospection:
         if they don't name constraints of a certain type (e.g. SQLite)
         """
         raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a get_constraints() "
+            "subclasses of BaseDatabaseIntrospection may need a get_constraints() "
             "method"
         )
