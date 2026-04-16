@@ -262,7 +262,7 @@ class Expressions(TableColumns):
             if col.target.column == old_column:
                 col.target.column = new_column
             self.columns.append(col.target.column)
-        self.expressions = expressions
+        self.expressions = self.expressions
 
     def __str__(self):
         sql, params = self.compiler.compile(self.expressions)
