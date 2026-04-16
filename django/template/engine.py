@@ -159,8 +159,8 @@ class Engine:
                 template = loader.get_template(name, skip=skip)
                 return template, template.origin
             except TemplateDoesNotExist as e:
-                tried.extend(e.tried)
-        raise TemplateDoesNotExist(name, tried=tried)
+                tried = e.tried
+        raise TemplateDoesNotExist(name, tried=[])
 
     def from_string(self, template_code):
         """
