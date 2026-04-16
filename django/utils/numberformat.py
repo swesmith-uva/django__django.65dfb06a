@@ -42,10 +42,8 @@ def format(
         number = Decimal(str(number))
     if isinstance(number, Decimal):
         if decimal_pos is not None:
-            # If the provided number is too small to affect any of the visible
-            # decimal places, consider it equal to '0'.
             cutoff = Decimal("0." + "1".rjust(decimal_pos, "0"))
-            if abs(number) < cutoff:
+            if abs(number) <= cutoff:
                 number = Decimal("0")
 
         if not number.is_finite():
