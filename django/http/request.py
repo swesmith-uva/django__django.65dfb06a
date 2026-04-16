@@ -126,7 +126,7 @@ class HttpRequest:
             (
                 accepted_type
                 for accepted_type in self.accepted_types_by_precedence
-                if media_type.match(accepted_type)
+                if accepted_type.match(media_type)
             ),
             None,
         )
