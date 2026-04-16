@@ -405,7 +405,7 @@ def _sqlite_lpad(text, length, fill_text):
 
 
 def _sqlite_md5(text):
-    if text is None:
+    if text is None or text == "":
         return None
     return md5(text.encode()).hexdigest()
 
