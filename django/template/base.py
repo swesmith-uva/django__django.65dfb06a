@@ -878,42 +878,24 @@ class Variable:
         if not isinstance(var, str):
             raise TypeError("Variable must be a string or number, got %s" % type(var))
         try:
-            # First try to treat this variable as a number.
-            #
-            # Note that this could cause an OverflowError here that we're not
-            # catching. Since this should only happen at compile time, that's
-            # probably OK.
-
-            # Try to interpret values containing a period or an 'e'/'E'
-            # (possibly scientific notation) as a float;  otherwise, try int.
-            if "." in var or "e" in var.lower():
+            if "." in var or "e" in var:
                 self.literal = float(var)
-                # "2." is invalid
                 if var[-1] == ".":
                     raise ValueError
             else:
                 self.literal = int(var)
         except ValueError:
-            # A ValueError means that the variable isn't a number.
             if var[0:2] == "_(" and var[-1] == ")":
-                # The result of the lookup should be translated at rendering
-                # time.
                 self.translate = True
                 var = var[2:-1]
-            # If it's wrapped with quotes (single or double), then
-            # we're also dealing with a literal.
             try:
                 self.literal = mark_safe(unescape_string_literal(var))
             except ValueError:
-                # Otherwise we'll set self.lookups so that resolve() knows
-                # we're dealing with a bonafide variable
                 if VARIABLE_ATTRIBUTE_SEPARATOR + "_" in var or var[0] == "_":
                     raise TemplateSyntaxError(
                         "Variables and attributes may "
                         "not begin with underscores: '%s'" % var
                     )
-                # Disallow characters that are allowed in numbers but not in a
-                # variable name.
                 for c in ["+", "-"]:
                     if c in var:
                         raise TemplateSyntaxError(
@@ -924,10 +906,8 @@ class Variable:
     def resolve(self, context):
         """Resolve this variable against a given context."""
         if self.lookups is not None:
-            # We're dealing with a variable that needs to be resolved
             value = self._resolve_lookup(context)
         else:
-            # We're dealing with a literal, so it's already been "resolved"
             value = self.literal
         if self.translate:
             is_safe = isinstance(value, SafeData)
@@ -955,59 +935,49 @@ class Variable:
         instead.
         """
         current = context
-        try:  # catch-all for silent variable failures
+        try:
             for bit in self.lookups:
-                try:  # dictionary lookup
-                    # Only allow if the metaclass implements __getitem__. See
-                    # https://docs.python.org/3/reference/datamodel.html#classgetitem-versus-getitem
+                try:
                     if not hasattr(type(current), "__getitem__"):
                         raise TypeError
                     current = current[bit]
-                    # ValueError/IndexError are for numpy.array lookup on
-                    # numpy < 1.9 and 1.9+ respectively
                 except (TypeError, AttributeError, KeyError, ValueError, IndexError):
-                    try:  # attribute lookup
-                        # Don't return class attributes if the class is the
-                        # context:
+                    try:
                         if isinstance(current, BaseContext) and getattr(
                             type(current), bit
                         ):
                             raise AttributeError
                         current = getattr(current, bit)
                     except (TypeError, AttributeError):
-                        # Reraise if the exception was raised by a @property
                         if not isinstance(current, BaseContext) and bit in dir(current):
                             raise
-                        try:  # list-index lookup
+                        try:
                             current = current[int(bit)]
                         except (
-                            IndexError,  # list index out of range
-                            ValueError,  # invalid literal for int()
-                            KeyError,  # current is a dict without `int(bit)` key
+                            IndexError,
+                            ValueError,
+                            KeyError,
                             TypeError,
-                        ):  # unsubscriptable object
+                        ):
                             raise VariableDoesNotExist(
                                 "Failed lookup for key [%s] in %r",
                                 (bit, current),
-                            )  # missing attribute
+                            )
                 if callable(current):
                     if getattr(current, "do_not_call_in_templates", False):
                         pass
-                    elif getattr(current, "alters_data", False):
-                        current = context.template.engine.string_if_invalid
                     else:
-                        try:  # method call (assuming no args required)
+                        try:
                             current = current()
                         except TypeError:
                             try:
                                 current_signature = signature(current)
-                            except ValueError:  # No signature found.
+                            except ValueError:
                                 current = context.template.engine.string_if_invalid
                             else:
                                 try:
                                     current_signature.bind()
-                                except TypeError:  # Arguments *were* required.
-                                    # Invalid method call.
+                                except TypeError:
                                     current = context.template.engine.string_if_invalid
                                 else:
                                     raise
