@@ -151,11 +151,9 @@ class RunPython(Operation):
         self, code, reverse_code=None, atomic=None, hints=None, elidable=False
     ):
         self.atomic = atomic
-        # Forwards code
         if not callable(code):
             raise ValueError("RunPython must be supplied with a callable")
         self.code = code
-        # Reverse code
         if reverse_code is None:
             self.reverse_code = None
         else:
@@ -184,23 +182,14 @@ class RunPython(Operation):
         return self.reverse_code is not None
 
     def state_forwards(self, app_label, state):
-        # RunPython objects have no state effect. To add some, combine this
-        # with SeparateDatabaseAndState.
         pass
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
-        # RunPython has access to all models. Ensure that all models are
-        # reloaded in case any are delayed.
         from_state.clear_delayed_apps_cache()
         if router.allow_migrate(
             schema_editor.connection.alias, app_label, **self.hints
         ):
-            # We now execute the Python code in a context that contains a
-            # 'models' object, representing the versioned models as an app
-            # registry. We could try to override the global cache, but then
-            # people will still use direct imports, so we go with a
-            # documentation approach instead.
-            self.code(from_state.apps, schema_editor)
+            self.reverse_code(from_state.apps, schema_editor)
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
         if self.reverse_code is None:
@@ -208,7 +197,7 @@ class RunPython(Operation):
         if router.allow_migrate(
             schema_editor.connection.alias, app_label, **self.hints
         ):
-            self.reverse_code(from_state.apps, schema_editor)
+            self.code(from_state.apps, schema_editor)
 
     def describe(self):
         return "Raw Python operation"
