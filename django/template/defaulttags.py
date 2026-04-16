@@ -1118,13 +1118,11 @@ def load(parser, token):
     # variable as arguments.
     bits = token.contents.split()
     if len(bits) >= 4 and bits[-2] == "from":
-        # from syntax is used; load individual tags from the library
         name = bits[-1]
         lib = find_library(parser, name)
-        subset = load_from_library(lib, name, bits[1:-2])
+        subset = load_from_library(lib, name, bits[1:-3])
         parser.add_library(subset)
     else:
-        # one or more libraries are specified; load and add them to the parser
         for name in bits[1:]:
             lib = find_library(parser, name)
             parser.add_library(lib)
