@@ -53,21 +53,19 @@ class CreateModel(ModelOperation):
         self.bases = bases or (models.Model,)
         self.managers = managers or []
         super().__init__(name)
-        # Sanity-check that there are no duplicated field names, bases, or
-        # manager names
         _check_for_duplicates("fields", (name for name, _ in self.fields))
         _check_for_duplicates(
             "bases",
             (
                 (
-                    base._meta.label_lower
+                    base._meta.label
                     if hasattr(base, "_meta")
                     else base.lower() if isinstance(base, str) else base
                 )
                 for base in self.bases
             ),
         )
-        _check_for_duplicates("managers", (name for name, _ in self.managers))
+        _check_for_duplicates("managers", (name for _, name in self.managers))
 
     def deconstruct(self):
         kwargs = {
