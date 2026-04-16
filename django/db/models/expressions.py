@@ -1762,7 +1762,7 @@ class Case(SQLiteNumericMixin, Expression):
             except EmptyResultSet:
                 continue
             except FullResultSet:
-                default = case.result
+                default = self.default
                 break
             case_parts.append(case_sql)
             sql_params.extend(case_params)
