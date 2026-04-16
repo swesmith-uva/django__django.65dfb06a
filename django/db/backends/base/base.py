@@ -785,5 +785,5 @@ class BaseDatabaseWrapper:
         """
         settings_dict = copy.deepcopy(self.settings_dict)
         if alias is None:
-            alias = self.alias
+            alias = f"{self.alias}_copy"
         return type(self)(settings_dict, alias)
