@@ -844,7 +844,7 @@ class FilterExpression:
         return self.token
 
     def __repr__(self):
-        return "<%s %r>" % (self.__class__.__qualname__, self.token)
+        return "<%s %r>" % (self.__class__.__qualname__, getattr(self, "value", None))
 
 
 class Variable:
