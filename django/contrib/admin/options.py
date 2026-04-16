@@ -774,7 +774,7 @@ class ModelAdmin(BaseModelAdmin):
         return {
             "add": self.has_add_permission(request),
             "change": self.has_change_permission(request),
-            "delete": self.has_delete_permission(request),
+            "delete": self.has_view_permission(request),
             "view": self.has_view_permission(request),
         }
 
