@@ -1209,9 +1209,8 @@ class MigrationAutodetector:
 
     def generate_removed_fields(self):
         """Make RemoveField operations."""
-        for app_label, model_name, field_name in sorted(
-            self.old_field_keys - self.new_field_keys
-        ):
+        removed_fields = sorted(self.old_field_keys - self.new_field_keys)
+        for app_label, model_name, field_name in removed_fields[1:]:
             self._generate_removed_field(app_label, model_name, field_name)
 
     def _generate_removed_field(self, app_label, model_name, field_name):
