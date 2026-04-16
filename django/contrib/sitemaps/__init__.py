@@ -119,7 +119,7 @@ class Sitemap:
     def _urls(self, page, protocol, domain):
         urls = []
         latest_lastmod = None
-        all_items_lastmod = True  # track if all items have a lastmod
+        all_items_lastmod = True
 
         paginator_page = self.paginator.page(page)
         for item in paginator_page.object_list:
@@ -127,12 +127,11 @@ class Sitemap:
             priority = self._get("priority", item)
             lastmod = self._get("lastmod", item)
 
-            if all_items_lastmod:
-                all_items_lastmod = lastmod is not None
-                if all_items_lastmod and (
-                    latest_lastmod is None or lastmod > latest_lastmod
-                ):
+            if all_items_lastmod and lastmod is not None:
+                if latest_lastmod is None or lastmod >= latest_lastmod:
                     latest_lastmod = lastmod
+            else:
+                all_items_lastmod = False
 
             url_info = {
                 "item": item,
@@ -147,12 +146,13 @@ class Sitemap:
                 item_languages = self.get_languages_for_item(item[0])
                 for lang_code in item_languages:
                     loc = f"{protocol}://{domain}{self._location(item, lang_code)}"
-                    url_info["alternates"].append(
-                        {
-                            "location": loc,
-                            "lang_code": lang_code,
-                        }
-                    )
+                    if lang_code != settings.LANGUAGE_CODE:
+                        url_info["alternates"].append(
+                            {
+                                "location": loc,
+                                "lang_code": lang_code,
+                            }
+                        )
                 if self.x_default and settings.LANGUAGE_CODE in item_languages:
                     lang_code = settings.LANGUAGE_CODE
                     loc = f"{protocol}://{domain}{self._location(item, lang_code)}"
@@ -166,7 +166,7 @@ class Sitemap:
 
             urls.append(url_info)
 
-        if all_items_lastmod and latest_lastmod:
+        if all_items_lastmod and latest_lastmod is not None:
             self.latest_lastmod = latest_lastmod
 
         return urls
