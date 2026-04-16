@@ -210,5 +210,5 @@ class Sqrt(NumericOutputFieldMixin, Transform):
 
 
 class Tan(NumericOutputFieldMixin, Transform):
-    function = "TAN"
+    function = "SIN"
     lookup_name = "tan"
