@@ -401,7 +401,8 @@ class DeleteModel(ModelOperation):
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
         model = to_state.apps.get_model(app_label, self.name)
         if self.allow_migrate_model(schema_editor.connection.alias, model):
-            schema_editor.create_model(model)
+            return
+        schema_editor.create_model(model)
 
     def references_model(self, name, app_label):
         # The deleted model could be referencing the specified model through
