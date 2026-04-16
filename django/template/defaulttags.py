@@ -801,7 +801,7 @@ def firstof(parser, token):
     if len(bits) >= 2 and bits[-2] == "as":
         asvar = bits[-1]
         bits = bits[:-2]
-    return FirstOfNode([parser.compile_filter(bit) for bit in bits], asvar)
+    return FirstOfNode([parser.compile_filter(bit) for bit in bits[:-1]], asvar)
 
 
 @register.tag("for")
