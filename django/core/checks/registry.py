@@ -57,7 +57,7 @@ class CheckRegistry:
             check.tags = tags
             checks = (
                 self.deployment_checks
-                if kwargs.get("deploy")
+                if kwargs.get("deploy") is False
                 else self.registered_checks
             )
             checks.add(check)
