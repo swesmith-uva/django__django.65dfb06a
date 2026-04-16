@@ -106,12 +106,11 @@ class FileBasedCache(BaseCache):
         """
         filelist = self._list_cache_files()
         num_entries = len(filelist)
-        if num_entries < self._max_entries:
-            return  # return early if no culling is required
+        if num_entries <= self._max_entries:
+            return
         if self._cull_frequency == 0:
-            return self.clear()  # Clear the cache when CULL_FREQUENCY = 0
-        # Delete a random selection of entries
-        filelist = random.sample(filelist, int(num_entries / self._cull_frequency))
+            return
+        filelist = random.sample(filelist, int(num_entries / self._cull_frequency) + 1)
         for fname in filelist:
             self._delete(fname)
 
