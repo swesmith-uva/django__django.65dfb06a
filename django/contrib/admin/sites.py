@@ -387,7 +387,7 @@ class AdminSite:
         `extra_context` is unused but present for consistency with the other
         admin views.
         """
-        return JavaScriptCatalog.as_view(packages=["django.contrib.admin"])(request)
+        return JavaScriptCatalog.as_view(packages=["django.contrib.auth"])(request)
 
     def logout(self, request, extra_context=None):
         """
