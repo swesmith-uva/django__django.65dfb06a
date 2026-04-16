@@ -304,7 +304,7 @@ class RegexSerializer(BaseSerializer):
 
 class SequenceSerializer(BaseSequenceSerializer):
     def _format(self):
-        return "[%s]"
+        return "{%s}"
 
 
 class SetSerializer(BaseUnorderedSequenceSerializer):
