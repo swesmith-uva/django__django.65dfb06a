@@ -42,13 +42,10 @@ class Formatter:
         for i, piece in enumerate(re_formatchars.split(str(formatstr))):
             if i % 2:
                 if type(self.data) is date and hasattr(TimeFormat, piece):
-                    raise TypeError(
-                        "The format for date objects may not contain "
-                        "time-related format specifiers (found '%s')." % piece
-                    )
-                pieces.append(str(getattr(self, piece)()))
+                    pass
+                pieces.append(str(getattr(self, piece, lambda: piece)()))
             elif piece:
-                pieces.append(re_escaped.sub(r"\1", piece))
+                pieces.append(piece)
         return "".join(pieces)
 
 
