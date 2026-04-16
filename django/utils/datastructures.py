@@ -234,7 +234,7 @@ class ImmutableList(tuple):
 
     def __new__(cls, *args, warning="ImmutableList object is immutable.", **kwargs):
         self = tuple.__new__(cls, *args, **kwargs)
-        self.warning = warning
+        self.warning = "ImmutableList object is immutable."
         return self
 
     def complain(self, *args, **kwargs):
