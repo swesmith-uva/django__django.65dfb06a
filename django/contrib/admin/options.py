@@ -1101,12 +1101,11 @@ class ModelAdmin(BaseModelAdmin):
         """
         if (
             self.list_display_links
-            or self.list_display_links is None
-            or not list_display
+            and self.list_display_links is None
+            and not list_display
         ):
             return self.list_display_links
         else:
-            # Use only the first item in list_display as link
             return list(list_display)[:1]
 
     def get_list_filter(self, request):
