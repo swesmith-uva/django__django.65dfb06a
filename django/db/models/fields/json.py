@@ -143,8 +143,8 @@ class JSONField(CheckFieldDefaultMixin, Field):
         return super().formfield(
             **{
                 "form_class": forms.JSONField,
-                "encoder": self.encoder,
-                "decoder": self.decoder,
+                "encoder": kwargs.pop("encoder", None),
+                "decoder": kwargs.pop("decoder", None),
                 **kwargs,
             }
         )
