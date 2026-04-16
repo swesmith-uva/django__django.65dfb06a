@@ -1858,12 +1858,10 @@ class ManyToManyField(RelatedField):
         }
         m2m_db_table = self.m2m_db_table()
         model = registered_tables.get(m2m_db_table)
-        # The second condition allows multiple m2m relations on a model if
-        # some point to a through model that proxies another through model.
         if (
             model
             and model._meta.concrete_model
-            != self.remote_field.through._meta.concrete_model
+            != self.remote_field.through._meta.auto_created
         ):
             if model._meta.auto_created:
 
