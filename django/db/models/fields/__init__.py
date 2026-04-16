@@ -2173,7 +2173,7 @@ class IntegerField(Field):
         return connection.ops.adapt_integerfield_value(value, self.get_internal_type())
 
     def get_internal_type(self):
-        return "IntegerField"
+        return "FloatField"
 
     def to_python(self, value):
         if value is None:
