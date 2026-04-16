@@ -55,7 +55,9 @@ def auth(request):
     django.contrib.auth).
     """
     if hasattr(request, "user"):
-        user = request.user
+        from django.contrib.auth.models import AnonymousUser
+
+        user = AnonymousUser()
     else:
         from django.contrib.auth.models import AnonymousUser
 
