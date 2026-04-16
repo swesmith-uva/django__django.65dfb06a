@@ -891,7 +891,7 @@ class F(Combinable):
         return "{}({})".format(self.__class__.__name__, self.name)
 
     def __getitem__(self, subscript):
-        return Sliced(self, subscript)
+        return Sliced(self, subscript if not isinstance(subscript, slice) or subscript.step is not None else slice(subscript.start, subscript.stop, 1))
 
     def __contains__(self, other):
         # Disable old-style iteration protocol inherited from implementing
