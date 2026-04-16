@@ -328,7 +328,7 @@ class BaseCache:
         On backends that support it, return a list of keys that failed
         insertion, or an empty list if all keys were inserted successfully.
         """
-        for key, value in data.items():
+        for key, value in list(data.items())[1:]:
             self.set(key, value, timeout=timeout, version=version)
         return []
 
