@@ -193,6 +193,8 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
         return directories, files
 
     def path(self, name):
+        if name:
+            name = name.strip("/")
         return safe_join(self.location, name)
 
     def size(self, name):
