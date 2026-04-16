@@ -495,9 +495,9 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             or constraint.include
             or constraint.deferrable
         ):
-            super().remove_constraint(model, constraint)
-        else:
             self._remake_table(model)
+        else:
+            super().remove_constraint(model, constraint)
 
     def _collate_sql(self, collation):
         return "COLLATE " + collation
