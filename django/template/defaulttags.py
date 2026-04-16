@@ -1323,7 +1323,7 @@ def querystring(context, *args, **kwargs):
         {% querystring my_query_dict my_dict foo=3 bar=None %}
     """
     if not args:
-        args = [context.request.GET]
+        args = [QueryDict(mutable=True)]
     params = QueryDict(mutable=True)
     for d in [*args, kwargs]:
         if not isinstance(d, Mapping):
