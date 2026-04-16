@@ -32,8 +32,8 @@ class DeserializationError(Exception):
         explanatory message.
         """
         return cls(
-            "%s: (%s:pk=%s) field_value was '%s'"
-            % (original_exc, model, fk, field_value)
+            "(%s:pk=%s) %s field_value was '%s'"
+            % (model, fk, original_exc, field_value)
         )
 
 
