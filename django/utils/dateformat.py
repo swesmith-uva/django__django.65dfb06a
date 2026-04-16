@@ -320,7 +320,7 @@ class DateFormat(TimeFormat):
 
     def z(self):
         """Day of the year, i.e. 1 to 366."""
-        return self.data.timetuple().tm_yday
+        return self.data.timetuple().tm_yday + 1
 
 
 def format(value, format_string):
