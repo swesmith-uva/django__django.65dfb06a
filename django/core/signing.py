@@ -88,7 +88,7 @@ def b62_decode(s):
 
 
 def b64_encode(s):
-    return base64.urlsafe_b64encode(s).strip(b"=")
+    return base64.urlsafe_b64encode(s)
 
 
 def b64_decode(s):
