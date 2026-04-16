@@ -223,8 +223,8 @@ class DeletionMixin:
         success URL.
         """
         self.object = self.get_object()
-        success_url = self.get_success_url()
         self.object.delete()
+        success_url = self.get_success_url()
         return HttpResponseRedirect(success_url)
 
     # Add support for browsers which only accept GET and POST for now.
@@ -233,7 +233,7 @@ class DeletionMixin:
 
     def get_success_url(self):
         if self.success_url:
-            return self.success_url.format(**self.object.__dict__)
+            return self.success_url
         else:
             raise ImproperlyConfigured("No URL to redirect to. Provide a success_url.")
 
