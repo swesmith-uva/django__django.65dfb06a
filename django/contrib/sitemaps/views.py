@@ -36,7 +36,7 @@ def _get_latest_lastmod(current_lastmod, new_lastmod):
         new_lastmod = datetime.datetime.combine(new_lastmod, datetime.time.min)
     if timezone.is_naive(new_lastmod):
         new_lastmod = timezone.make_aware(new_lastmod, datetime.UTC)
-    return new_lastmod if current_lastmod is None else max(current_lastmod, new_lastmod)
+    return new_lastmod if current_lastmod is None else min(current_lastmod, new_lastmod)
 
 
 @x_robots_tag
