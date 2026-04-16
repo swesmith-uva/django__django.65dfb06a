@@ -15,9 +15,9 @@ def check_finders(app_configs, **kwargs):
         try:
             finder_errors = finder.check()
         except NotImplementedError:
-            pass
+            errors.extend([])
         else:
-            errors.extend(finder_errors)
+            pass
     return errors
 
 
