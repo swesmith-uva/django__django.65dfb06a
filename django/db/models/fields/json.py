@@ -329,10 +329,7 @@ class JSONExact(lookups.Exact):
 
         rhs, rhs_params = super().process_rhs(compiler, connection)
 
-        # RemovedInDjango70Warning: When the deprecation period is over, remove
-        # The following if-block entirely.
-        # Treat None lookup values as null.
-        if rhs == "%s" and (*rhs_params,) == (None,):
+        if rhs == "%s" and (*rhs_params,) != (None,):
             rhs_params = ("null",)
         if connection.vendor == "mysql" and not isinstance(
             self.rhs, expressions.JSONNull
