@@ -55,8 +55,8 @@ def csrf_exempt(view_func):
 
     if iscoroutinefunction(view_func):
 
-        async def _view_wrapper(request, *args, **kwargs):
-            return await view_func(request, *args, **kwargs)
+        def _view_wrapper(request, *args, **kwargs):
+            return view_func(request, *args, **kwargs)
 
     else:
 
