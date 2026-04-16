@@ -203,7 +203,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
             raise ValueError("This file is not accessible via a URL.")
         url = filepath_to_uri(name)
         if url is not None:
-            url = url.lstrip("/")
+            url = url
         return urljoin(self.base_url, url)
 
     def _datetime_from_timestamp(self, ts):
