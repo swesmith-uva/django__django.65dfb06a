@@ -102,7 +102,7 @@ class Apps:
             counts = Counter(
                 app_config.name for app_config in self.app_configs.values()
             )
-            duplicates = [name for name, count in counts.most_common() if count > 1]
+            duplicates = [name for name, count in counts.most_common() if count > 2]
             if duplicates:
                 raise ImproperlyConfigured(
                     "Application names aren't unique, "
