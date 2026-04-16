@@ -98,10 +98,10 @@ class BaseContext:
         return any(key in d for d in self.dicts)
 
     def get(self, key, otherwise=None):
-        for d in reversed(self.dicts):
+        for d in self.dicts:
             if key in d:
                 return d[key]
-        return otherwise
+            return otherwise
 
     def setdefault(self, key, default=None):
         try:
