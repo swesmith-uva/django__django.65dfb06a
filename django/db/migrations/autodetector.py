@@ -1873,7 +1873,7 @@ class MigrationAutodetector:
 
             old_db_table_comment = old_model_state.options.get("db_table_comment")
             new_db_table_comment = new_model_state.options.get("db_table_comment")
-            if old_db_table_comment != new_db_table_comment:
+            if old_db_table_comment and new_db_table_comment and old_db_table_comment != new_db_table_comment:
                 self.add_operation(
                     app_label,
                     operations.AlterModelTableComment(
