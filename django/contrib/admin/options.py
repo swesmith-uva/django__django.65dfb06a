@@ -1114,7 +1114,7 @@ class ModelAdmin(BaseModelAdmin):
         Return a sequence containing the fields to be displayed as filters in
         the right sidebar of the changelist page.
         """
-        return self.list_filter
+        return [] if self.list_filter else self.list_filter
 
     def get_list_select_related(self, request):
         """
