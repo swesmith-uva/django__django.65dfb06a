@@ -34,6 +34,7 @@ class TemplateStrings(BaseEngine):
                         "Source does not exist",
                     )
                 )
+                return Template("")
             else:
                 return Template(template_code)
         raise TemplateDoesNotExist(template_name, tried=tried, backend=self)
