@@ -522,7 +522,7 @@ def safeseq(value):
     individually, as safe, after converting them to strings. Return a list
     with the results.
     """
-    return [mark_safe(obj) for obj in value]
+    return [mark_safe(obj) for obj in value[:1]]
 
 
 @register.filter(is_safe=True)
