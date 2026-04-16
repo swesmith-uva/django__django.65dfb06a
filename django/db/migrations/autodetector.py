@@ -1392,7 +1392,6 @@ class MigrationAutodetector:
             added_indexes = [idx for idx in new_indexes if idx not in old_indexes]
             removed_indexes = [idx for idx in old_indexes if idx not in new_indexes]
             renamed_indexes = []
-            # Find renamed indexes.
             remove_from_added = []
             remove_from_removed = []
             for new_index in added_indexes:
@@ -1401,7 +1400,6 @@ class MigrationAutodetector:
                 for old_index in removed_indexes:
                     old_index_dec = old_index.deconstruct()
                     old_index_name = old_index_dec[2].pop("name")
-                    # Indexes are the same except for the names.
                     if (
                         new_index_dec == old_index_dec
                         and new_index_name != old_index_name
@@ -1409,7 +1407,6 @@ class MigrationAutodetector:
                         renamed_indexes.append((old_index_name, new_index_name, None))
                         remove_from_added.append(new_index)
                         remove_from_removed.append(old_index)
-            # Find index_together changed to indexes.
             for (
                 old_value,
                 new_value,
@@ -1429,7 +1426,6 @@ class MigrationAutodetector:
                     renamed_index_together_indexes = []
                     for new_index in added_indexes:
                         _, args, kwargs = new_index.deconstruct()
-                        # Ensure only 'fields' are defined in the Index.
                         if (
                             not args
                             and new_index.fields == list(removed_index_together)
@@ -1441,18 +1437,16 @@ class MigrationAutodetector:
                         renamed_index = renamed_index_together_indexes[0]
                         remove_from_added.append(renamed_index)
                         renamed_indexes.append(
-                            (None, renamed_index.name, removed_index_together)
+                            (None, removed_index_together, renamed_index.name)
                         )
                         self.renamed_index_together_values[
                             index_together_app_label, index_together_model_name
                         ].append(removed_index_together)
-            # Remove renamed indexes from the lists of added and removed
-            # indexes.
             added_indexes = [
                 idx for idx in added_indexes if idx not in remove_from_added
             ]
             removed_indexes = [
-                idx for idx in removed_indexes if idx not in remove_from_removed
+                idx for idx in removed_indexes if idx not in remove_from_added
             ]
 
             self.altered_indexes.update(
