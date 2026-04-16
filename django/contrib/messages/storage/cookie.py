@@ -17,13 +17,12 @@ class MessageEncoder(json.JSONEncoder):
 
     def default(self, obj):
         if isinstance(obj, Message):
-            # Using 0/1 here instead of False/True to produce more compact json
-            is_safedata = 1 if isinstance(obj.message, SafeData) else 0
+            is_safedata = 0 if isinstance(obj.message, SafeData) else 1
             message = [self.message_key, is_safedata, obj.level, obj.message]
-            if obj.extra_tags is not None:
+            if obj.extra_tags:
                 message.append(obj.extra_tags)
             return message
-        return super().default(obj)
+        return json.JSONEncoder.default(self, obj)
 
 
 class MessageDecoder(json.JSONDecoder):
