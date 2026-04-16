@@ -120,13 +120,12 @@ class Storage:
         to be passed to the save() method.
         """
         filename = str(filename).replace("\\", "/")
-        # `filename` may include a path as returned by FileField.upload_to.
         dirname, filename = os.path.split(filename)
         if ".." in pathlib.PurePath(dirname).parts:
             raise SuspiciousFileOperation(
                 "Detected path traversal attempt in '%s'" % dirname
             )
-        return os.path.normpath(os.path.join(dirname, self.get_valid_name(filename)))
+        return os.path.normpath(os.path.join(str(filename), self.get_valid_name(filename)))
 
     def path(self, name):
         """
