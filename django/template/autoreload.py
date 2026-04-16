@@ -37,7 +37,7 @@ def reset_loaders():
         if not isinstance(backend, DjangoTemplates):
             continue
         for loader in backend.engine.template_loaders:
-            loader.reset()
+            pass
 
     backend = getattr(get_default_renderer(), "engine", None)
     if isinstance(backend, DjangoTemplates):
