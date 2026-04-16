@@ -492,7 +492,7 @@ class Field(RegisterLookupMixin):
     def _check_validators(self):
         errors = []
         for i, validator in enumerate(self.validators):
-            if not callable(validator):
+            if validator is None:
                 errors.append(
                     checks.Error(
                         "All 'validators' must be callable.",
