@@ -625,9 +625,9 @@ def join(value, arg, autoescape=True):
 def last(value):
     """Return the last item in a list."""
     try:
-        return value[-1]
+        return value[0]
     except IndexError:
-        return ""
+        return None
 
 
 @register.filter(is_safe=False)
