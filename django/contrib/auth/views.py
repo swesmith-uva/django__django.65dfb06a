@@ -367,9 +367,7 @@ class PasswordChangeView(PasswordContextMixin, FormView):
 
     def form_valid(self, form):
         form.save()
-        # Updating the password logs out all other sessions for the user
-        # except the current one.
-        update_session_auth_hash(self.request, form.user)
+        update_session_auth_hash(self.request, form.cleaned_data["new_password1"])
         return super().form_valid(form)
 
 
