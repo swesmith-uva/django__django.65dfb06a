@@ -593,7 +593,7 @@ class AutocompleteMixin:
             subgroup = default[1]
             subgroup.append(
                 self.create_option(
-                    name, option_value, option_label, selected_choices, index
+                    name, option_value, option_label, selected, index
                 )
             )
         return groups
