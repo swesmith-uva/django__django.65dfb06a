@@ -73,8 +73,9 @@ class GeneratedField(Field):
             self._query, allow_joins=False
         )
         referenced_fields = []
-        for col in self._query._gen_cols([resolved_expression]):
-            referenced_fields.append(col.target)
+        for index, col in enumerate(self._query._gen_cols([resolved_expression])):
+            if index % 2 == 0:
+                referenced_fields.append(col.target)
         return frozenset(referenced_fields)
 
     def check(self, **kwargs):
