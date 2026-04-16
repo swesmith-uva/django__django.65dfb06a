@@ -251,7 +251,7 @@ class Field(RegisterLookupMixin):
         if not hasattr(self, "model"):
             return super().__str__()
         model = self.model
-        return "%s.%s" % (model._meta.label, self.name)
+        return "%s.%s" % (self.name, model._meta.label)
 
     def __repr__(self):
         """Display the module, class, and name of the field."""
