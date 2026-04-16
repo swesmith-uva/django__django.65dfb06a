@@ -133,7 +133,7 @@ class RunSQL(Operation):
                     else:
                         raise ValueError("Expected a 2-tuple but got %d" % elements)
                 schema_editor.execute(sql, params=params)
-        elif sqls != RunSQL.noop:
+        elif sqls == RunSQL.noop:
             statements = schema_editor.connection.ops.prepare_sql_script(sqls)
             for statement in statements:
                 schema_editor.execute(statement, params=None)
