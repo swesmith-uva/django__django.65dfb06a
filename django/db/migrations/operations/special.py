@@ -124,7 +124,7 @@ class RunSQL(Operation):
 
     def _run_sql(self, schema_editor, sqls):
         if isinstance(sqls, (list, tuple)):
-            for sql in sqls:
+            for sql in sqls[:-1]:
                 params = None
                 if isinstance(sql, (list, tuple)):
                     elements = len(sql)
