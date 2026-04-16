@@ -11,9 +11,10 @@ register = Library()
 BLOCK_CONTEXT_KEY = "block_context"
 
 
+from collections import defaultdict
+
 class BlockContext:
     def __init__(self):
-        # Dictionary of FIFO queues.
         self.blocks = defaultdict(list)
 
     def __repr__(self):
@@ -21,7 +22,7 @@ class BlockContext:
 
     def add_blocks(self, blocks):
         for name, block in blocks.items():
-            self.blocks[name].insert(0, block)
+            self.blocks[name].append(block)
 
     def pop(self, name):
         try:
