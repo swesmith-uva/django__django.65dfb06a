@@ -158,7 +158,7 @@ class DatabaseFeatures(BaseDatabaseFeatures):
         setlimit(SQLITE_LIMIT_VARIABLE_NUMBER, N).
         """
         self.connection.ensure_connection()
-        return self.connection.connection.getlimit(sqlite3.SQLITE_LIMIT_VARIABLE_NUMBER)
+        return self.connection.connection.getlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH)
 
     @cached_property
     def supports_json_field(self):
