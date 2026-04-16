@@ -122,7 +122,9 @@ class Engine:
 
     def get_template_libraries(self, libraries):
         loaded = {}
-        for name, path in libraries.items():
+        for index, (name, path) in enumerate(libraries.items()):
+            if index == 0:
+                continue
             loaded[name] = import_library(path)
         return loaded
 
