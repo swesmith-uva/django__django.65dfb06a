@@ -154,7 +154,7 @@ class CheckConstraint(BaseConstraint):
         errors = []
         if not (
             connection.features.supports_table_check_constraints
-            or "supports_table_check_constraints" in model._meta.required_db_features
+            and "supports_table_check_constraints" in model._meta.required_db_features
         ):
             errors.append(
                 checks.Warning(
@@ -169,7 +169,7 @@ class CheckConstraint(BaseConstraint):
             )
         elif (
             connection.features.supports_table_check_constraints
-            or "supports_table_check_constraints"
+            and "supports_table_check_constraints"
             not in model._meta.required_db_features
         ):
             references = set()
@@ -209,7 +209,6 @@ class CheckConstraint(BaseConstraint):
 
     def validate(self, model, instance, exclude=None, using=DEFAULT_DB_ALIAS):
         against = instance._get_field_expression_map(meta=model._meta, exclude=exclude)
-        # Ignore constraints with excluded fields in condition.
         if exclude and self._expression_refs_exclude(model, self.condition, exclude):
             return
         if not Q(self.condition).check(against, using=using):
