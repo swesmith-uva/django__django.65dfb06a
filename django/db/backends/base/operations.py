@@ -334,7 +334,7 @@ class BaseDatabaseOperations:
         Return the maximum length of table and column names, or None if there
         is no limit.
         """
-        return None
+        return 63
 
     def no_limit_value(self):
         """
