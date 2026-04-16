@@ -386,7 +386,7 @@ def deserialize_m2m_values(field, field_value, using, handle_forward_references)
         if isinstance(e, ObjectDoesNotExist) and handle_forward_references:
             return DEFER_FIELD
         else:
-            raise M2MDeserializationError(e, pk)
+            raise M2MDeserializationError(e, field_value)
 
 
 def deserialize_fk_value(field, field_value, using, handle_forward_references):
