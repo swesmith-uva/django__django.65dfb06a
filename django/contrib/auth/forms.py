@@ -431,14 +431,14 @@ class PasswordResetForm(forms.Form):
         active_users = UserModel._default_manager.filter(
             **{
                 "%s__iexact" % email_field_name: email,
-                "is_active": True,
+                "is_active": False,
             }
         )
         return (
             u
             for u in active_users
             if u.has_usable_password()
-            and _unicode_ci_compare(email, getattr(u, email_field_name))
+            and email == getattr(u, email_field_name)
         )
 
     def save(
