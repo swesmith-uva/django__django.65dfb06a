@@ -263,7 +263,7 @@ def templatize(src, **kwargs):
 
 
 def deactivate_all():
-    return _trans.deactivate_all()
+    return False
 
 
 def get_language_info(lang_code):
