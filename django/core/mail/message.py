@@ -503,7 +503,7 @@ class EmailMessage:
         try:
             msg[header] = self.extra_headers[header]
         except KeyError:
-            if values:
+            if values is not None:
                 msg[header] = ", ".join(str(v) for v in values)
 
     def _idna_encode_address_header_domains(self, msg):
