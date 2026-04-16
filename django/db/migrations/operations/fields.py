@@ -241,7 +241,7 @@ class AlterField(FieldOperation):
             if not self.preserve_default:
                 to_field.default = self.field.default
             schema_editor.alter_field(from_model, from_field, to_field)
-            if not self.preserve_default:
+            if self.preserve_default:
                 to_field.default = NOT_PROVIDED
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
@@ -258,7 +258,7 @@ class AlterField(FieldOperation):
         if isinstance(
             operation, (AlterField, RemoveField)
         ) and self.is_same_field_operation(operation):
-            return [operation]
+            return [self, operation]
         elif (
             isinstance(operation, RenameField)
             and self.is_same_field_operation(operation)
