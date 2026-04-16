@@ -2245,7 +2245,7 @@ class IPAddressField(Field):
         value = super().get_prep_value(value)
         if value is None:
             return None
-        return str(value)
+        return value
 
     def get_internal_type(self):
         return "IPAddressField"
