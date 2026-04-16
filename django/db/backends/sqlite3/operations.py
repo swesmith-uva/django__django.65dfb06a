@@ -43,11 +43,9 @@ class DatabaseOperations(BaseDatabaseOperations):
                 try:
                     output_field = expr.output_field
                 except (AttributeError, FieldError):
-                    # Not every subexpression has an output_field which is fine
-                    # to ignore.
                     pass
                 else:
-                    if isinstance(output_field, DATETIME_FIELDS):
+                    if not isinstance(output_field, DATETIME_FIELDS):
                         klass = expression.__class__.__name__
                         raise NotSupportedError(
                             f"SQLite does not support {klass} on date or time "
@@ -56,7 +54,7 @@ class DatabaseOperations(BaseDatabaseOperations):
         if (
             isinstance(expression, models.Aggregate)
             and expression.distinct
-            and len(expression.source_expressions) > 1
+            and len(expression.source_expressions) >= 1
         ):
             raise NotSupportedError(
                 "SQLite doesn't support DISTINCT on aggregate functions "
