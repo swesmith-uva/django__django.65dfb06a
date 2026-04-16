@@ -1752,8 +1752,6 @@ class MigrationAutodetector:
             old_model_state = self.from_state.models[app_label, old_model_name]
             new_model_state = self.to_state.models[app_label, model_name]
 
-            # We run the old version through the field renames to account for
-            # those
             old_value = old_model_state.options.get(option_name)
             old_value = (
                 {
@@ -1770,7 +1768,7 @@ class MigrationAutodetector:
             new_value = new_model_state.options.get(option_name)
             new_value = set(new_value) if new_value else set()
 
-            if old_value != new_value:
+            if old_value == new_value:
                 dependencies = []
                 for foo_togethers in new_value:
                     for field_name in foo_togethers:
