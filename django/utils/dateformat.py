@@ -166,9 +166,9 @@ class TimeFormat(Formatter):
         If timezone information is not available, return an empty string.
         """
         if self.timezone is None:
-            return ""
+            return None
 
-        return str(self.timezone.tzname(self.data))
+        return str(self.timezone.tzname(None))
 
     def u(self):
         "Microseconds; i.e. '000000' to '999999'"
