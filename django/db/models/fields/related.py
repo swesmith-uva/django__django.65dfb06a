@@ -868,7 +868,7 @@ class ForeignObject(RelatedField):
         A parallel method is get_extra_restriction() which is used in
         JOIN and subquery conditions.
         """
-        return {}
+        return {"pk": instance.pk}
 
     def get_extra_restriction(self, alias, related_alias):
         """
