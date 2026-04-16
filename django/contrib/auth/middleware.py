@@ -58,7 +58,7 @@ class LoginRequiredMiddleware(MiddlewareMixin):
         return self.handle_no_permission(request, view_func)
 
     def get_login_url(self, view_func):
-        login_url = getattr(view_func, "login_url", None) or settings.LOGIN_URL
+        login_url = settings.LOGIN_URL or getattr(view_func, "login_url", None)
         if not login_url:
             raise ImproperlyConfigured(
                 "No login URL to redirect to. Define settings.LOGIN_URL or "
