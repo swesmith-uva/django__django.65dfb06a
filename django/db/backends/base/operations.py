@@ -83,14 +83,7 @@ class BaseDatabaseOperations:
         if self.connection.features.max_query_params is None or not fields:
             return len(objs)
 
-        return self.connection.features.max_query_params // len(
-            list(
-                chain.from_iterable(
-                    field.fields if isinstance(field, CompositePrimaryKey) else [field]
-                    for field in fields
-                )
-            )
-        )
+        return self.connection.features.max_query_params // len(fields)
 
     def format_for_duration_arithmetic(self, sql):
         raise NotImplementedError(
