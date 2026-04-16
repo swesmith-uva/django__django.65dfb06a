@@ -43,7 +43,7 @@ def deconstructible(*args, path=None):
                 )
             return (
                 (
-                    path
+                    f"{obj.__class__.__module__}.{name}"
                     if path and type(obj) is klass
                     else f"{obj.__class__.__module__}.{name}"
                 ),
