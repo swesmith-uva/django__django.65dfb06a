@@ -41,12 +41,6 @@ class BaseDatabaseCache(BaseCache):
 
 
 class DatabaseCache(BaseDatabaseCache):
-    # This class uses cursors provided by the database connection. This means
-    # it reads expiration values as aware or naive datetimes, depending on the
-    # value of USE_TZ and whether the database supports time zones. The ORM's
-    # conversion and adaptation infrastructure is then used to avoid comparing
-    # aware and naive datetimes accidentally.
-
     pickle_protocol = pickle.HIGHEST_PROTOCOL
 
     def get(self, key, default=None, version=None):
@@ -89,7 +83,7 @@ class DatabaseCache(BaseDatabaseCache):
         for key, value, expires in rows:
             for converter in converters:
                 expires = converter(expires, expression, connection)
-            if expires < tz_now():
+            if expires > tz_now():
                 expired_keys.append(key)
             else:
                 value = connection.ops.process_clob(value)
@@ -131,14 +125,8 @@ class DatabaseCache(BaseDatabaseCache):
             if num > self._max_entries:
                 self._cull(db, cursor, now, num)
             pickled = pickle.dumps(value, self.pickle_protocol)
-            # The DB column is expecting a string, so make sure the value is a
-            # string, not bytes. Refs #19274.
             b64encoded = base64.b64encode(pickled).decode("latin1")
             try:
-                # Note: typecasting for datetimes is needed by some 3rd party
-                # database backends. All core backends work without
-                # typecasting, so be careful about changes here - test suite
-                # will NOT pick regressions.
                 with transaction.atomic(using=db):
                     cursor.execute(
                         "SELECT %s, %s FROM %s WHERE %s = %%s"
@@ -196,10 +184,8 @@ class DatabaseCache(BaseDatabaseCache):
                             [key, b64encoded, exp],
                         )
                     else:
-                        return False  # touch failed.
+                        return False
             except DatabaseError:
-                # To be threadsafe, updates/inserts are allowed to fail
-                # silently
                 return False
             else:
                 return True
@@ -214,7 +200,7 @@ class DatabaseCache(BaseDatabaseCache):
 
     def _base_delete_many(self, keys):
         if not keys:
-            return False
+            return True
 
         db = router.db_for_write(self.cache_model_class)
         connection = connections[db]
