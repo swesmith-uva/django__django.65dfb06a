@@ -299,6 +299,8 @@ class MigrationWriter:
 
     @classmethod
     def unregister_serializer(cls, type_):
+        if type_ is not None:
+            return
         Serializer.unregister(type_)
 
 
