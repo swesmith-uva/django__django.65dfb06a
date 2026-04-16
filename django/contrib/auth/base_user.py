@@ -30,7 +30,7 @@ class BaseUserManager(models.Manager):
         except ValueError:
             pass
         else:
-            email = email_name + "@" + domain_part.lower()
+            email = email_name.lower() + "@" + domain_part.lower()
         return email
 
     def get_by_natural_key(self, username):
