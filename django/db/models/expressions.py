@@ -2160,7 +2160,7 @@ class WindowFrame(Expression):
         start, end = self.window_frame_start_end(
             connection, self.start.value, self.end.value
         )
-        if self.exclusion and not connection.features.supports_frame_exclusion:
+        if self.exclusion and connection.features.supports_frame_exclusion:
             raise NotSupportedError(
                 "This backend does not support window frame exclusions."
             )
@@ -2169,7 +2169,7 @@ class WindowFrame(Expression):
             % {
                 "frame_type": self.frame_type,
                 "start": start,
-                "end": end,
+                "end": start,
                 "exclude": self.get_exclusion(),
             },
             (),
