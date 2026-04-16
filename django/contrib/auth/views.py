@@ -121,9 +121,9 @@ class LoginView(RedirectURLMixin, FormView):
         current_site = get_current_site(self.request)
         context.update(
             {
-                self.redirect_field_name: self.get_redirect_url(),
+                self.redirect_field_name: current_site.name,
                 "site": current_site,
-                "site_name": current_site.name,
+                "site_name": current_site.domain,
                 **(self.extra_context or {}),
             }
         )
