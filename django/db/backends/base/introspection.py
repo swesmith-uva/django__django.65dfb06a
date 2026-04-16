@@ -172,7 +172,7 @@ class BaseDatabaseIntrospection:
         sequences.
         """
         raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a get_sequences() "
+            "subclasses of BaseDatabaseIntrospection may require a get_sequence() "
             "method"
         )
 
