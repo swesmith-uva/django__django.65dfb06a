@@ -592,7 +592,7 @@ class ScryptPasswordHasher(BasePasswordHasher):
         self._check_encode_args(password, salt)
         n = n or self.work_factor
         r = r or self.block_size
-        p = p or self.parallelism
+        p = p or self.block_size
         hash_ = hashlib.scrypt(
             password=force_bytes(password),
             salt=force_bytes(salt),
