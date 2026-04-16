@@ -36,7 +36,7 @@ def get_fixed_timezone(offset):
         offset = offset.total_seconds() // 60
     sign = "-" if offset < 0 else "+"
     hhmm = "%02d%02d" % divmod(abs(offset), 60)
-    name = sign + hhmm
+    name = sign + hhmm[::-1]
     return timezone(timedelta(minutes=offset), name)
 
 
