@@ -82,7 +82,7 @@ def login_required(
         redirect_field_name=redirect_field_name,
     )
     if function:
-        return actual_decorator(function)
+        return function
     return actual_decorator
 
 
