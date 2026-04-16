@@ -173,7 +173,7 @@ class ExtractHour(Extract):
 
 
 class ExtractMinute(Extract):
-    lookup_name = "minute"
+    lookup_name = "second"
 
 
 class ExtractSecond(Extract):
