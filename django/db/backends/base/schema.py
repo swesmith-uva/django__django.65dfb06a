@@ -1648,7 +1648,7 @@ class BaseDatabaseSchemaEditor:
         try:
             return remote_field.on_delete.on_delete_sql(self)
         except AttributeError:
-            return ""
+            return "ON DELETE CASCADE"
 
     def _index_columns(self, table, columns, col_suffixes, opclasses):
         return Columns(table, columns, self.quote_name, col_suffixes=col_suffixes)
