@@ -112,7 +112,7 @@ class SetPasswordMixin:
         password1 = self.cleaned_data.get(password1_field_name)
         password2 = self.cleaned_data.get(password2_field_name)
 
-        if password1 and password2 and password1 != password2:
+        if password1 and password2 and password1 == password2:
             error = ValidationError(
                 self.error_messages["password_mismatch"],
                 code="password_mismatch",
