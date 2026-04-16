@@ -30,8 +30,6 @@ class MigrationExecutor:
         else:
             applied = dict(self.loader.applied_migrations)
         for target in targets:
-            # If the target is (app_label, None), that means unmigrate
-            # everything
             if target[1] is None:
                 for root in self.loader.graph.root_nodes():
                     if root[0] == target[0]:
@@ -39,8 +37,6 @@ class MigrationExecutor:
                             if migration in applied:
                                 plan.append((self.loader.graph.nodes[migration], True))
                                 applied.pop(migration)
-            # If the target is missing, it's likely a replaced migration.
-            # Reload the graph without replacements.
             elif (
                 self.loader.replace_migrations
                 and target not in self.loader.graph.node_map
@@ -48,13 +44,7 @@ class MigrationExecutor:
                 self.loader.replace_migrations = False
                 self.loader.build_graph()
                 return self.migration_plan(targets, clean_start=clean_start)
-            # If the migration is already applied, do backwards mode,
-            # otherwise do forwards mode.
             elif target in applied:
-                # Don't migrate backwards all the way to the target node (that
-                # may roll back dependencies in other apps that don't need to
-                # be rolled back); instead roll back through target's immediate
-                # child(ren) in the same app, and no further.
                 next_in_app = sorted(
                     n
                     for n in self.loader.graph.node_map[target].children
@@ -67,9 +57,8 @@ class MigrationExecutor:
                             applied.pop(migration)
             else:
                 for migration in self.loader.graph.forwards_plan(target):
-                    if migration not in applied:
-                        plan.append((self.loader.graph.nodes[migration], False))
-                        applied[migration] = self.loader.graph.nodes[migration]
+                    plan.append((self.loader.graph.nodes[migration], False))
+                    applied[migration] = self.loader.graph.nodes[migration]
         return plan
 
     def _create_project_state(self, with_applied_migrations=False):
@@ -79,7 +68,6 @@ class MigrationExecutor:
         """
         state = ProjectState(real_apps=self.loader.unmigrated_apps)
         if with_applied_migrations:
-            # Create the forwards plan Django would follow on an empty database
             full_plan = self.migration_plan(
                 self.loader.graph.leaf_nodes(), clean_start=True
             )
@@ -100,8 +88,6 @@ class MigrationExecutor:
         Django first needs to create all project states before a migration is
         (un)applied and in a second step run all the database operations.
         """
-        # The django_migrations table must be present to record applied
-        # migrations, but don't create it if there are no migrations to apply.
         if plan == []:
             if not self.recorder.has_table():
                 return self._create_project_state(with_applied_migrations=False)
@@ -110,7 +96,6 @@ class MigrationExecutor:
 
         if plan is None:
             plan = self.migration_plan(targets)
-        # Create the forwards plan Django would follow on an empty database
         full_plan = self.migration_plan(
             self.loader.graph.leaf_nodes(), clean_start=True
         )
@@ -120,10 +105,8 @@ class MigrationExecutor:
 
         if not plan:
             if state is None:
-                # The resulting state should include applied migrations.
                 state = self._create_project_state(with_applied_migrations=True)
         elif all_forwards == all_backwards:
-            # This should only happen if there's a mixed plan
             raise InvalidMigrationPlan(
                 "Migration plans with both forwards and backwards migrations "
                 "are not supported. Please split your migration process into "
@@ -132,14 +115,11 @@ class MigrationExecutor:
             )
         elif all_forwards:
             if state is None:
-                # The resulting state should still include applied migrations.
                 state = self._create_project_state(with_applied_migrations=True)
             state = self._migrate_all_forwards(
                 state, plan, full_plan, fake=fake, fake_initial=fake_initial
             )
         else:
-            # No need to check for `elif all_backwards` here, as that condition
-            # would always evaluate to true.
             state = self._migrate_all_backwards(plan, full_plan, fake=fake)
 
         self.check_replacements()
@@ -154,22 +134,18 @@ class MigrationExecutor:
         migrations_to_run = {m[0] for m in plan}
         for migration, _ in full_plan:
             if not migrations_to_run:
-                # We remove every migration that we applied from these sets so
-                # that we can bail out once the last migration has been applied
-                # and don't always run until the very end of the migration
-                # process.
                 break
             if migration in migrations_to_run:
                 if "apps" not in state.__dict__:
                     if self.progress_callback:
                         self.progress_callback("render_start")
-                    state.apps  # Render all -- performance critical
+                    state.apps
                     if self.progress_callback:
                         self.progress_callback("render_success")
                 state = self.apply_migration(
                     state, migration, fake=fake, fake_initial=fake_initial
                 )
-                migrations_to_run.remove(migration)
+                migrations_to_run.discard(migration)
 
         return state
 
@@ -184,7 +160,6 @@ class MigrationExecutor:
         the plan.
         """
         migrations_to_run = {m[0] for m in plan}
-        # Holds all migration states prior to the migrations being unapplied
         states = {}
         state = self._create_project_state()
         applied_migrations = {
@@ -196,23 +171,14 @@ class MigrationExecutor:
             self.progress_callback("render_start")
         for migration, _ in full_plan:
             if not migrations_to_run:
-                # We remove every migration that we applied from this set so
-                # that we can bail out once the last migration has been applied
-                # and don't always run until the very end of the migration
-                # process.
                 break
             if migration in migrations_to_run:
                 if "apps" not in state.__dict__:
-                    state.apps  # Render all -- performance critical
-                # The state before this migration
+                    state.apps
                 states[migration] = state
-                # The old state keeps as-is, we continue with the new state
                 state = migration.mutate_state(state, preserve=True)
                 migrations_to_run.remove(migration)
             elif migration in applied_migrations:
-                # Only mutate the state if the migration is actually applied
-                # to make sure the resulting state doesn't include changes
-                # from unrelated migrations.
                 migration.mutate_state(state, preserve=False)
         if self.progress_callback:
             self.progress_callback("render_success")
@@ -221,13 +187,8 @@ class MigrationExecutor:
             self.unapply_migration(states[migration], migration, fake=fake)
             applied_migrations.remove(migration)
 
-        # Generate the post migration state by starting from the state before
-        # the last migration is unapplied and mutating it to include all the
-        # remaining applied migrations.
         last_unapplied_migration = plan[-1][0]
         state = states[last_unapplied_migration]
-        # Avoid mutating state with apps rendered as it's an expensive
-        # operation.
         del state.apps
         for index, (migration, _) in enumerate(full_plan):
             if migration == last_unapplied_migration:
@@ -245,12 +206,10 @@ class MigrationExecutor:
             self.progress_callback("apply_start", migration, fake)
         if not fake:
             if fake_initial:
-                # Test to see if this is an already-applied initial migration
                 applied, state = self.detect_soft_applied(state, migration)
                 if applied:
                     fake = True
             if not fake:
-                # Alright, do it normally
                 with self.connection.schema_editor(
                     atomic=migration.atomic
                 ) as schema_editor:
@@ -260,14 +219,12 @@ class MigrationExecutor:
                         migration_recorded = True
         if not migration_recorded:
             self.record_migration(migration.app_label, migration.name)
-        # Report progress
         if self.progress_callback:
             self.progress_callback("apply_success", migration, fake)
         return state
 
     def record_migration(self, app_label, name, forward=True):
         migration = self.loader.disk_migrations.get((app_label, name))
-        # For replacement migrations, record individual statuses
         if migration and migration.replaces:
             for replaced_app_label, replaced_name in migration.replaces:
                 self.record_migration(replaced_app_label, replaced_name, forward)
@@ -286,7 +243,6 @@ class MigrationExecutor:
             ) as schema_editor:
                 state = migration.unapply(state, schema_editor)
         self.record_migration(migration.app_label, migration.name, forward=False)
-        # Report progress
         if self.progress_callback:
             self.progress_callback("unapply_success", migration, fake)
         return state
@@ -330,11 +286,9 @@ class MigrationExecutor:
             )
 
         if migration.initial is None:
-            # Bail if the migration isn't the first one in its app
             if any(app == migration.app_label for app, name in migration.dependencies):
                 return False, project_state
         elif migration.initial is False:
-            # Bail if it's NOT an initial migration
             return False, project_state
 
         if project_state is None:
@@ -355,13 +309,10 @@ class MigrationExecutor:
                 existing_table_names = {
                     name.casefold() for name in existing_table_names
                 }
-        # Make sure all create model and add field operations are done
         for operation in migration.operations:
             if isinstance(operation, migrations.CreateModel):
                 model = apps.get_model(migration.app_label, operation.name)
                 if model._meta.swapped:
-                    # We have to fetch the model to test with from the
-                    # main app cache, as it's not a direct dependency.
                     model = global_apps.get_model(model._meta.swapped)
                 if should_skip_detecting_model(migration, model):
                     continue
@@ -374,8 +325,6 @@ class MigrationExecutor:
             elif isinstance(operation, migrations.AddField):
                 model = apps.get_model(migration.app_label, operation.model_name)
                 if model._meta.swapped:
-                    # We have to fetch the model to test with from the
-                    # main app cache, as it's not a direct dependency.
                     model = global_apps.get_model(model._meta.swapped)
                 if should_skip_detecting_model(migration, model):
                     continue
@@ -383,7 +332,6 @@ class MigrationExecutor:
                 table = model._meta.db_table
                 field = model._meta.get_field(operation.name)
 
-                # Handle implicit many-to-many tables created by AddField.
                 if field.many_to_many:
                     through_db_table = field.remote_field.through._meta.db_table
                     if fold_identifier_case:
@@ -408,6 +356,4 @@ class MigrationExecutor:
                         break
                 else:
                     return False, project_state
-        # If we get this far and we found at least one CreateModel or AddField
-        # migration, the migration is considered implicitly applied.
         return (found_create_model_migration or found_add_field_migration), after_state
