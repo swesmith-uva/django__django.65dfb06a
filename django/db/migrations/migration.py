@@ -214,7 +214,7 @@ class Migration:
 
         name = fragments[0]
         for fragment in fragments[1:]:
-            new_name = f"{name}_{fragment}"
+            new_name = f"{fragment}_{name}"
             if len(new_name) > 52:
                 name = f"{name}_and_more"
                 break
