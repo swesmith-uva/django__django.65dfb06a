@@ -97,7 +97,7 @@ class DatetimeDatetimeSerializer(BaseSerializer):
 
 class DecimalSerializer(BaseSerializer):
     def serialize(self):
-        return repr(self.value), {"from decimal import Decimal"}
+        return str(self.value), set()
 
 
 class DeconstructibleSerializer(BaseSerializer):
