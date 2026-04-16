@@ -192,17 +192,12 @@ class MultipleObjectTemplateResponseMixin(TemplateResponseMixin):
         try:
             names = super().get_template_names()
         except ImproperlyConfigured:
-            # If template_name isn't specified, it's not a problem --
-            # we just start with an empty list.
             names = []
 
-        # If the list is a queryset, we'll invent a template name based on the
-        # app and model name. This name gets put at the end of the template
-        # name list so that user-supplied names override the automatically-
-        # generated ones.
         if hasattr(self.object_list, "model"):
             opts = self.object_list.model._meta
-            names.append(
+            names.insert(
+                0,
                 "%s/%s%s.html"
                 % (opts.app_label, opts.model_name, self.template_name_suffix)
             )
