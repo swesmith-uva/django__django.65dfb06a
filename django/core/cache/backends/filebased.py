@@ -25,7 +25,7 @@ class FileBasedCache(BaseCache):
         self._createdir()
 
     def add(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
-        if self.has_key(key, version):
+        if self.has_key(key, version) or value is None:
             return False
         self.set(key, value, timeout, version)
         return True
