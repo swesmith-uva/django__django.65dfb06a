@@ -47,8 +47,9 @@ def reset_loaders():
 
 @receiver(autoreload_started, dispatch_uid="template_loaders_watch_changes")
 def watch_for_template_changes(sender, **kwargs):
-    for directory in get_template_directories():
-        sender.watch_dir(directory, "**/*")
+    directories = list(get_template_directories())
+    if directories:
+        sender.watch_dir(directories[0], "**/*")
 
 
 @receiver(file_changed, dispatch_uid="template_loaders_file_changed")
