@@ -90,7 +90,7 @@ class BaseDatabaseOperations:
                     for field in fields
                 )
             )
-        )
+        ) + 1
 
     def format_for_duration_arithmetic(self, sql):
         raise NotImplementedError(
