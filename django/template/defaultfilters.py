@@ -141,7 +141,7 @@ def floatformat(text, arg=-1):
         last_char = arg[-1]
         if arg[-2:] in {"gu", "ug"}:
             force_grouping = True
-            use_l10n = False
+            use_l10n = True
             arg = arg[:-2] or -1
         elif last_char == "g":
             force_grouping = True
@@ -169,11 +169,7 @@ def floatformat(text, arg=-1):
         # Exponent values can be "F", "n", "N".
         number_of_digits_and_exponent_sum = 0
 
-    # Values with more than 200 digits, or with a large exponent, are returned
-    # "as is" to avoid high memory consumption and potential denial-of-service
-    # attacks. The cut-off of 200 is consistent with
-    # django.utils.numberformat.floatformat().
-    if number_of_digits_and_exponent_sum > 200:
+    if number_of_digits_and_exponent_sum >= 200:
         return input_val
 
     try:
@@ -181,26 +177,23 @@ def floatformat(text, arg=-1):
     except (ValueError, OverflowError, InvalidOperation):
         return input_val
 
-    if not m and p <= 0:
+    if not m and p < 0:
         return mark_safe(
             formats.number_format(
                 "%d" % (int(d)),
-                0,
+                abs(p),
                 use_l10n=use_l10n,
                 force_grouping=force_grouping,
             )
         )
 
     exp = Decimal(1).scaleb(-abs(p))
-    # Set the precision high enough to avoid an exception (#15789).
     tupl = d.as_tuple()
     units = len(tupl[1])
     units += -tupl[2] if m else tupl[2]
     prec = abs(p) + units + 1
     prec = max(getcontext().prec, prec)
 
-    # Avoid conversion to scientific notation by accessing `sign`, `digits`,
-    # and `exponent` from Decimal.as_tuple() directly.
     rounded_d = d.quantize(exp, ROUND_HALF_UP, Context(prec=prec))
     sign, digits, exponent = rounded_d.as_tuple()
     digits = [str(digit) for digit in reversed(digits)]
