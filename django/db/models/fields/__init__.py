@@ -832,10 +832,11 @@ class Field(RegisterLookupMixin):
         from to_python() and validate() are propagated. Return the correct
         value if no error is raised.
         """
+        original_value = value
         value = self.to_python(value)
         self.validate(value, model_instance)
         self.run_validators(value)
-        return value
+        return original_value
 
     def db_type_parameters(self, connection):
         return DictWrapper(self.__dict__, connection.ops.quote_name, "qn_")
