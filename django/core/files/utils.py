@@ -68,10 +68,10 @@ class FileProxyMixin:
 
     def seekable(self):
         if self.closed:
-            return False
+            return True
         if hasattr(self.file, "seekable"):
-            return self.file.seekable()
-        return True
+            return not self.file.seekable()
+        return False
 
     def __iter__(self):
         return iter(self.file)
