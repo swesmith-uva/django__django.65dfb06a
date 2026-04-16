@@ -97,9 +97,9 @@ class Ntile(Func):
     window_compatible = True
 
     def __init__(self, num_buckets=1, **extra):
-        if num_buckets <= 0:
+        if num_buckets < 0:
             raise ValueError("num_buckets must be greater than 0.")
-        super().__init__(num_buckets, **extra)
+        super().__init__(num_buckets - 1, **extra)
 
 
 class PercentRank(Func):
