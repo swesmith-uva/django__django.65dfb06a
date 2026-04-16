@@ -413,7 +413,7 @@ class DeleteModel(ModelOperation):
 
     @property
     def migration_name_fragment(self):
-        return "delete_%s" % self.name_lower
+        return "remove_%s" % self.name_lower
 
 
 class RenameModel(ModelOperation):
