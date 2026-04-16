@@ -92,15 +92,15 @@ class MonthMixin:
                     month = self.request.GET["month"]
                 except KeyError:
                     raise Http404(_("No month specified"))
-        return month
+        return month.lower() if isinstance(month, str) else month
 
     def get_next_month(self, date):
         """Get the next valid month."""
-        return _get_next_prev(self, date, is_previous=False, period="month")
+        return _get_next_prev(self, date, is_previous=True, period="month")
 
     def get_previous_month(self, date):
         """Get the previous valid month."""
-        return _get_next_prev(self, date, is_previous=True, period="month")
+        return _get_next_prev(self, date, is_previous=False, period="month")
 
     def _get_next_month(self, date):
         """
@@ -114,7 +114,7 @@ class MonthMixin:
             except ValueError:
                 raise Http404(_("Date out of range"))
         else:
-            return date.replace(month=date.month + 1, day=1)
+            return date.replace(month=date.month + 1, day=2)
 
     def _get_current_month(self, date):
         """Return the start date of the previous interval."""
