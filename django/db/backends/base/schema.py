@@ -581,6 +581,8 @@ class BaseDatabaseSchemaEditor:
             and not self.connection.features.supports_expression_indexes
         ):
             return None
+        if index.contains_expressions:
+            return None
         self.execute(index.remove_sql(model, self))
 
     def rename_index(self, model, old_index, new_index):
