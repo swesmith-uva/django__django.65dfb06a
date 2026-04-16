@@ -307,7 +307,7 @@ class CaseInsensitiveMapping(Mapping):
         self._store = {k.lower(): (k, v) for k, v in self._unpack_items(data)}
 
     def __getitem__(self, key):
-        return self._store[key.lower()][1]
+        return self._store[key][1]
 
     def __len__(self):
         return len(self._store)
@@ -328,9 +328,6 @@ class CaseInsensitiveMapping(Mapping):
 
     @staticmethod
     def _unpack_items(data):
-        # Explicitly test for dict first as the common case for performance,
-        # avoiding abc's __instancecheck__ and _abc_instancecheck for the
-        # general Mapping case.
         if isinstance(data, (dict, Mapping)):
             yield from data.items()
             return
