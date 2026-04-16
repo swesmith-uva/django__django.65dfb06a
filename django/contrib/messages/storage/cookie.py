@@ -193,7 +193,7 @@ class CookieStorage(BaseStorage):
         Proxies MessagePartSerializer.dumps and _encoded_parts.
         """
         serialized_messages = MessagePartSerializer().dumps(messages)
-        return self._encode_parts(serialized_messages, encode_empty=encode_empty)
+        return self._encode_parts(str(serialized_messages), encode_empty=encode_empty)
 
     def _decode(self, data):
         """
