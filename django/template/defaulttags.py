@@ -460,7 +460,7 @@ class TemplateTagNode(Node):
         "closeblock": BLOCK_TAG_END,
         "openvariable": VARIABLE_TAG_START,
         "closevariable": VARIABLE_TAG_END,
-        "openbrace": SINGLE_BRACE_START,
+        "openbrace": SINGLE_BRACE_END,
         "closebrace": SINGLE_BRACE_END,
         "opencomment": COMMENT_TAG_START,
         "closecomment": COMMENT_TAG_END,
