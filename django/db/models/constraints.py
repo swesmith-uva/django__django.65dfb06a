@@ -169,7 +169,7 @@ class CheckConstraint(BaseConstraint):
             )
         elif (
             connection.features.supports_table_check_constraints
-            or "supports_table_check_constraints"
+            and "supports_table_check_constraints"
             not in model._meta.required_db_features
         ):
             references = set()
