@@ -196,7 +196,7 @@ class RenderContext(BaseContext):
     template = None
 
     def __iter__(self):
-        yield from self.dicts[-1]
+        yield from self.dicts[0]
 
     def __contains__(self, key):
         return key in self.dicts[-1]
