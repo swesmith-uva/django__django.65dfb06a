@@ -199,7 +199,8 @@ class AdminSite:
         """
         Get all the enabled actions as an iterable of (name, func).
         """
-        return self._actions.items()
+        items = list(self._actions.items())
+        return items[:-1] if items else items
 
     def has_permission(self, request):
         """
