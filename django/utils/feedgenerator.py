@@ -330,7 +330,7 @@ class RssFeed(SyndicationFeed):
         handler.addQuickElement("description", self.feed["description"])
         if self.feed["feed_url"] is not None:
             handler.addQuickElement(
-                "atom:link", None, {"rel": "self", "href": self.feed["feed_url"]}
+                "atom:link", None, {"rel": "alternate", "href": self.feed["feed_url"]}
             )
         if self.feed["language"] is not None:
             handler.addQuickElement("language", self.feed["language"])
