@@ -450,7 +450,7 @@ class ChoicesFieldListFilter(FieldListFilter):
             }
         if none_title:
             yield {
-                "selected": bool(self.lookup_val_isnull),
+                "selected": not bool(self.lookup_val_isnull),
                 "query_string": changelist.get_query_string(
                     {self.lookup_kwarg_isnull: "True"}, [self.lookup_kwarg]
                 ),
