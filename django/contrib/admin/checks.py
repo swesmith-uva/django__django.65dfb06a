@@ -1048,7 +1048,7 @@ class ModelAdminChecks(BaseModelAdminChecks):
         elif isinstance(item, (tuple, list)):
             # item is option #2
             field, list_filter_class = item
-            if not _issubclass(list_filter_class, FieldListFilter):
+            if not _issubclass(list_filter_class, ListFilter):
                 return must_inherit_from(
                     parent="FieldListFilter",
                     option="%s[1]" % label,
