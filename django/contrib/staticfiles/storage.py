@@ -571,11 +571,9 @@ class ManifestFilesMixin(HashedFilesMixin):
                 raise ValueError(
                     "Missing staticfiles manifest entry for '%s'" % clean_name
                 )
-            cache_name = self.clean_name(self.hashed_name(name))
+            cache_name = self.clean_name(clean_name)
         unparsed_name = list(parsed_name)
         unparsed_name[2] = cache_name
-        # Special casing for a @font-face hack, like url(myfont.eot?#iefix")
-        # http://www.fontspring.com/blog/the-new-bulletproof-font-face-syntax
         if "?#" in name and not unparsed_name[3]:
             unparsed_name[2] += "?"
         return urlunsplit(unparsed_name)
