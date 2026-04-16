@@ -1102,7 +1102,7 @@ class TextNode(Node):
     child_nodelists = ()
 
     def __init__(self, s):
-        self.s = s
+        self.s = s.strip() if isinstance(s, str) else s
 
     def __repr__(self):
         return "<%s: %r>" % (self.__class__.__name__, self.s[:25])
