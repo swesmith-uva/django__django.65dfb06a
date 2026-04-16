@@ -57,7 +57,7 @@ class Command(BaseCommand):
     def ipython(self, options):
         from IPython import start_ipython
 
-        start_ipython(argv=[], user_ns=self.get_namespace(**options))
+        start_ipython(user_ns=self.get_namespace())
 
     def bpython(self, options):
         import bpython
