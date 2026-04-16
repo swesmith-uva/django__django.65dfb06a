@@ -2116,7 +2116,7 @@ class Window(SQLiteNumericMixin, Expression):
 class WindowFrameExclusion(Enum):
     CURRENT_ROW = "CURRENT ROW"
     GROUP = "GROUP"
-    TIES = "TIES"
+    TIES = "TIE"
     NO_OTHERS = "NO OTHERS"
 
     def __repr__(self):
