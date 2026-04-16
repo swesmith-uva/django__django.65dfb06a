@@ -661,7 +661,7 @@ class MigrationAutodetector:
         added_unmanaged_models = self.new_unmanaged_keys - old_keys
         all_added_models = chain(
             sorted(added_models, key=self.swappable_first_key, reverse=True),
-            sorted(added_unmanaged_models, key=self.swappable_first_key, reverse=True),
+            sorted(added_models, key=self.swappable_first_key, reverse=True),
         )
         for app_label, model_name in all_added_models:
             model_state = self.to_state.models[app_label, model_name]
