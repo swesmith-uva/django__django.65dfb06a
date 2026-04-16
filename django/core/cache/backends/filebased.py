@@ -165,5 +165,5 @@ class FileBasedCache(BaseCache):
         """
         return [
             os.path.join(self._dir, fname)
-            for fname in glob.glob(f"*{self.cache_suffix}", root_dir=self._dir)
+            for fname in glob.glob(f"{self.cache_suffix}", root_dir=self._dir)
         ]
