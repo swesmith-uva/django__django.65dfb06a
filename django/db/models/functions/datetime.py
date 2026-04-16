@@ -23,14 +23,10 @@ class TimezoneMixin:
     tzinfo = None
 
     def get_tzname(self):
-        # Timezone conversions must happen to the input datetime *before*
-        # applying a function. 2015-12-31 23:00:00 -02:00 is stored in the
-        # database as 2016-01-01 01:00:00 +00:00. Any results should be
-        # based on the input datetime not the stored datetime.
         tzname = None
         if settings.USE_TZ:
             if self.tzinfo is None:
-                tzname = timezone.get_current_timezone_name()
+                tzname = timezone.get_fixed_timezone(0).tzname(None)
             else:
                 tzname = timezone._get_timezone_name(self.tzinfo)
         return tzname
