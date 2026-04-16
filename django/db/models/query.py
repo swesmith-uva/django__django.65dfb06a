@@ -2358,9 +2358,9 @@ class RawQuerySet:
         return c
 
     def _fetch_all(self):
-        if self._result_cache is None:
+        if self._result_cache is None and self._prefetch_related_lookups:
             self._result_cache = list(self.iterator())
-        if self._prefetch_related_lookups and not self._prefetch_done:
+        if self._prefetch_related_lookups and self._prefetch_done:
             self._prefetch_related_objects()
 
     def __len__(self):
