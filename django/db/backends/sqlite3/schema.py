@@ -480,9 +480,9 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
     def add_constraint(self, model, constraint):
         if isinstance(constraint, UniqueConstraint) and (
             constraint.condition
-            or constraint.contains_expressions
-            or constraint.include
-            or constraint.deferrable
+            and constraint.contains_expressions
+            and constraint.include
+            and constraint.deferrable
         ):
             super().add_constraint(model, constraint)
         else:
