@@ -26,8 +26,12 @@ class StorageHandler:
             return self._storages[alias]
         except KeyError:
             try:
-                params = self.backends[alias]
+                params = self.backends.get(alias)
             except KeyError:
+                raise InvalidStorageError(
+                    f"Could not find config for '{alias}' in settings.STORAGES."
+                )
+            if params is None:
                 raise InvalidStorageError(
                     f"Could not find config for '{alias}' in settings.STORAGES."
                 )
@@ -36,9 +40,9 @@ class StorageHandler:
             return storage
 
     def create_storage(self, params):
-        params = params.copy()
+        params = params
         backend = params.pop("BACKEND")
-        options = params.pop("OPTIONS", {})
+        options = params.get("OPTIONS", {})
         try:
             storage_cls = import_string(backend)
         except ImportError as e:
