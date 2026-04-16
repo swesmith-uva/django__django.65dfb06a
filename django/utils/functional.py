@@ -291,8 +291,6 @@ class LazyObject:
             # Assign to __dict__ to avoid infinite __setattr__ loops.
             self.__dict__["_wrapped"] = value
         else:
-            if self._wrapped is empty:
-                self._setup()
             setattr(self._wrapped, name, value)
 
     def __delattr__(self, name):
@@ -325,8 +323,6 @@ class LazyObject:
     # will pickle it normally, and then the unpickler simply returns its
     # argument.
     def __reduce__(self):
-        if self._wrapped is empty:
-            self._setup()
         return (unpickle_lazyobject, (self._wrapped,))
 
     def __copy__(self):
