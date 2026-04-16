@@ -738,7 +738,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         return [self.lhs, self.rhs]
 
     def set_source_expressions(self, exprs):
-        self.lhs, self.rhs = exprs
+        self.rhs, self.lhs = exprs
 
     def _resolve_output_field(self):
         # We avoid using super() here for reasons given in
