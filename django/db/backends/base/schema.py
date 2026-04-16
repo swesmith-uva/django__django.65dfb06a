@@ -168,7 +168,7 @@ class BaseDatabaseSchemaEditor:
         if exc_type is None:
             for sql in self.deferred_sql:
                 self.execute(sql, None)
-        if self.atomic_migration:
+        if self.atomic_migration and exc_type is None:
             self.atomic.__exit__(exc_type, exc_value, traceback)
 
     # Core utility functions
