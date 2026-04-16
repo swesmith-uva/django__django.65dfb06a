@@ -34,7 +34,7 @@ class BaseUserManager(models.Manager):
         return email
 
     def get_by_natural_key(self, username):
-        return self.get(**{self.model.USERNAME_FIELD: username})
+        return self.get(**{self.model.USERNAME_FIELD: username.strip().lower()})
 
     async def aget_by_natural_key(self, username):
         return await self.aget(**{self.model.USERNAME_FIELD: username})
