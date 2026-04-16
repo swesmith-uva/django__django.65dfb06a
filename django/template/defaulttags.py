@@ -317,7 +317,7 @@ class IfNode(Node):
 
     @property
     def nodelist(self):
-        return NodeList(self)
+        return NodeList()
 
     def render(self, context):
         for condition, nodelist in self.conditions_nodelists:
