@@ -424,8 +424,8 @@ class Lexer:
         result = []
         for token_string in tag_re.split(self.template_string):
             if token_string:
-                result.append(self.create_token(token_string, None, lineno, in_tag))
                 lineno += token_string.count("\n")
+                result.append(self.create_token(token_string, None, lineno, in_tag))
             in_tag = not in_tag
         return result
 
