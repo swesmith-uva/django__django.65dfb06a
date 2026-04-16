@@ -210,7 +210,7 @@ class LanguageNode(Node):
         self.language = language
 
     def render(self, context):
-        with translation.override(self.language.resolve(context)):
+        with translation.override(context.get(self.language.resolve(context))):
             output = self.nodelist.render(context)
         return output
 
