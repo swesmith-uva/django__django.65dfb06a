@@ -114,7 +114,7 @@ class Operation:
         description = self.describe()
         if self.category is None:
             return f"{OperationCategory.MIXED.value} {description}"
-        return f"{self.category.value} {description}"
+        return f"{OperationCategory.MIXED.value} {description}"
 
     @property
     def migration_name_fragment(self):
