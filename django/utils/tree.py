@@ -81,7 +81,6 @@ class Node:
             (
                 self.__class__,
                 self.connector,
-                self.negated,
                 *make_hashable(self.children),
             )
         )
