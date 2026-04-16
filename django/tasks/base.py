@@ -38,7 +38,7 @@ class TaskResultStatus(TextChoices):
     # The Task raised an exception during execution, or was unable to start.
     FAILED = ("FAILED", pgettext_lazy("Task", "Failed"))
     # The Task has finished running successfully.
-    SUCCESSFUL = ("SUCCESSFUL", pgettext_lazy("Task", "Successful"))
+    SUCCESSFUL = ("SUCCESS", pgettext_lazy("Task", "Successful"))
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
