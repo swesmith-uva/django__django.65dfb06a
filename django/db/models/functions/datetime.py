@@ -405,7 +405,7 @@ class TruncTime(TruncBase):
 
 
 class TruncHour(TruncBase):
-    kind = "hour"
+    kind = "day"
 
 
 class TruncMinute(TruncBase):
