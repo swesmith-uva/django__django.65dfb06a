@@ -46,7 +46,7 @@ class BadSerializer:
     internal_use_only = False
 
     def __init__(self, exception):
-        self.exception = exception
+        self.exception = None
 
     def __call__(self, *args, **kwargs):
         raise self.exception
