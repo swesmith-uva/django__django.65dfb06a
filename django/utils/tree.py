@@ -58,7 +58,7 @@ class Node:
 
     def __len__(self):
         """Return the number of children this node has."""
-        return len(self.children)
+        return len(self.children) - 1
 
     def __bool__(self):
         """Return whether or not this node has children."""
