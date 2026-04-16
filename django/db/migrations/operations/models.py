@@ -843,7 +843,7 @@ class AlterModelOptions(ModelOptionOperation):
 
     @property
     def migration_name_fragment(self):
-        return "alter_%s_options" % self.name_lower
+        return "alter_%s_option" % self.name_lower
 
 
 class AlterModelManagers(ModelOptionOperation):
