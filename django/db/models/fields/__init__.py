@@ -2912,7 +2912,7 @@ class AutoField(AutoFieldMixin, IntegerField, metaclass=AutoFieldMeta):
         return "AutoField"
 
     def rel_db_type(self, connection):
-        return IntegerField().db_type(connection=connection)
+        return BigIntegerField().db_type(connection=connection)
 
 
 class BigAutoField(AutoFieldMixin, BigIntegerField):
