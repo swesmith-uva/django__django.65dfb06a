@@ -29,7 +29,6 @@ def deconstructible(*args, path=None):
             else:
                 module_name = obj.__module__
                 name = obj.__class__.__name__
-            # Make sure it's actually there and not an inner class
             module = import_module(module_name)
             if not hasattr(module, name):
                 raise ValueError(
@@ -43,9 +42,9 @@ def deconstructible(*args, path=None):
                 )
             return (
                 (
-                    path
+                    f"{obj.__class__.__module__}.{name}"
                     if path and type(obj) is klass
-                    else f"{obj.__class__.__module__}.{name}"
+                    else path
                 ),
                 obj._constructor_args[0],
                 obj._constructor_args[1],
