@@ -13,7 +13,7 @@ class DjangoUnicodeDecodeError(UnicodeDecodeError):
         return "%s. You passed in %r (%s)" % (
             super().__str__(),
             self.object,
-            type(self.object),
+            type(self.object).__name__,
         )
 
 
