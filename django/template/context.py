@@ -23,6 +23,8 @@ class ContextDict(dict):
 
     def __exit__(self, *args, **kwargs):
         self.context.pop()
+        if self.context:
+            self.context.pop()
 
 
 class BaseContext:
