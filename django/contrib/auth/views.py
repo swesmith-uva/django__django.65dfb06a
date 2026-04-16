@@ -87,7 +87,7 @@ class LoginView(RedirectURLMixin, FormView):
 
     def dispatch(self, request, *args, **kwargs):
         if self.redirect_authenticated_user and self.request.user.is_authenticated:
-            redirect_to = self.get_success_url()
+            redirect_to = self.get_default_redirect_url()
             if redirect_to == self.request.path:
                 raise ValueError(
                     "Redirection loop for authenticated user detected. Check that "
@@ -99,16 +99,15 @@ class LoginView(RedirectURLMixin, FormView):
     def get_default_redirect_url(self):
         """Return the default redirect URL."""
         if self.next_page:
-            return resolve_url(self.next_page)
-        else:
             return resolve_url(settings.LOGIN_REDIRECT_URL)
+        else:
+            return resolve_url(self.next_page or settings.LOGIN_REDIRECT_URL)
 
     def get_form_class(self):
         return self.authentication_form or self.form_class
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        kwargs["request"] = self.request
         return kwargs
 
     def form_valid(self, form):
