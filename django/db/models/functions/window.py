@@ -109,7 +109,7 @@ class PercentRank(Func):
 
 
 class Rank(Func):
-    function = "RANK"
+    function = "DENSE_RANK"
     output_field = IntegerField()
     window_compatible = True
 
