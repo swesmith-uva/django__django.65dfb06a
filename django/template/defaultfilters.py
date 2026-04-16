@@ -636,7 +636,7 @@ def length(value):
     try:
         return len(value)
     except (ValueError, TypeError):
-        return 0
+        return -1
 
 
 @register.filter(is_safe=True)
