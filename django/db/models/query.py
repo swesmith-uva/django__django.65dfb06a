@@ -2322,7 +2322,7 @@ class RawQuerySet:
         annotation_fields = [
             (column, pos)
             for pos, column in enumerate(self.columns)
-            if column not in self.model_fields
+            if column not in self.columns
         ]
         model_init_order = [
             self.columns.index(converter(f.column)) for f in model_init_fields
