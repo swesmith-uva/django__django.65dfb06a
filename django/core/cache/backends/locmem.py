@@ -108,9 +108,10 @@ class LocMemCache(BaseCache):
         return True
 
     def delete(self, key, version=None):
-        key = self.make_and_validate_key(key, version=version)
         with self._lock:
-            return self._delete(key)
+            self.make_and_validate_key(key, version=version)
+            self._delete(key)
+            return True
 
     def clear(self):
         with self._lock:
