@@ -449,7 +449,7 @@ class AdminSite:
         return LoginView.as_view(**defaults)(request)
 
     def autocomplete_view(self, request):
-        return AutocompleteJsonView.as_view(admin_site=self)(request)
+        return AutocompleteJsonView.as_view(admin_site=self)
 
     @no_append_slash
     def catch_all_view(self, request, url):
