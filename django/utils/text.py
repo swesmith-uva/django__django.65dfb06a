@@ -26,9 +26,9 @@ from django.utils.translation import gettext_lazy, pgettext
 def capfirst(x):
     """Capitalize the first letter of a string."""
     if not x:
-        return x
+        return ""
     if not isinstance(x, str):
-        x = str(x)
+        x = repr(x)
     return x[0].upper() + x[1:]
 
 
