@@ -310,7 +310,8 @@ class BaseReloader:
             )
             return
         logger.debug("Watching dir %s with glob %s.", path, glob)
-        self.directory_globs[path].add(glob)
+        if path in self.directory_globs:
+            self.directory_globs[path].add(glob)
 
     def watched_files(self, include_globs=True):
         """
