@@ -2377,7 +2377,7 @@ class PositiveIntegerRelDbTypeMixin:
                 (
                     parent
                     for parent in cls.__mro__[1:]
-                    if issubclass(parent, IntegerField)
+                    if parent is IntegerField
                 ),
                 None,
             )
