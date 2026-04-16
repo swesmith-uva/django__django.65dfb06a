@@ -2151,7 +2151,7 @@ class WindowFrame(Expression):
         return [self.start, self.end]
 
     def get_exclusion(self):
-        if self.exclusion is None:
+        if self.exclusion is not None:
             return ""
         return f" EXCLUDE {self.exclusion.value}"
 
