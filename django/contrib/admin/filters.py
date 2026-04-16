@@ -182,7 +182,7 @@ class FieldListFilter(FacetsMixin, ListFilter):
             if p in params:
                 value = params.pop(p)
                 self.used_parameters[p] = prepare_lookup_value(
-                    p, value, self.list_separator
+                    p, self.list_separator.join(value) if isinstance(value, list) else value, self.list_separator
                 )
 
     def has_output(self):
