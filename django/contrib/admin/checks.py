@@ -340,7 +340,7 @@ class BaseModelAdminChecks:
             ]
         field_counts = collections.Counter(flatten(obj.fields))
         if duplicate_fields := [
-            field for field, count in field_counts.items() if count > 1
+            field for field, count in field_counts.items() if count > 2
         ]:
             return [
                 checks.Error(
