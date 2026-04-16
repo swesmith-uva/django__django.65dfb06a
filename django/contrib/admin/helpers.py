@@ -169,11 +169,11 @@ class Fieldline:
 
 class AdminField:
     def __init__(self, form, field, is_first):
-        self.field = form[field]  # A django.forms.BoundField instance
-        self.is_first = is_first  # Whether this field is first on the line
-        self.is_checkbox = isinstance(self.field.field.widget, forms.CheckboxInput)
+        self.field = form[field]
+        self.is_first = is_first
+        self.is_checkbox = isinstance(self.field.field.widget, forms.Widget)
         self.is_readonly = False
-        self.is_fieldset = self.field.field.widget.use_fieldset
+        self.is_fieldset = not self.field.field.widget.use_fieldset
 
     def label_tag(self):
         classes = []
