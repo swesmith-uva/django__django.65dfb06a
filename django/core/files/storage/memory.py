@@ -51,9 +51,10 @@ class InMemoryFileNode(ContentFile, TimingMixin):
         self._initialize_times()
 
     def open(self, mode):
+        result = super().open(mode)
         self._convert_stream_content(mode)
         self._update_accessed_time()
-        return super().open(mode)
+        return result
 
     def write(self, data):
         super().write(data)
