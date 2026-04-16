@@ -628,7 +628,7 @@ class BaseDayArchiveView(YearMixin, MonthMixin, DayMixin, BaseDateListView):
 class DayArchiveView(MultipleObjectTemplateResponseMixin, BaseDayArchiveView):
     """List of objects published on a given day."""
 
-    template_name_suffix = "_archive_day"
+    template_name_suffix = "_archive"
 
 
 class BaseTodayArchiveView(BaseDayArchiveView):
