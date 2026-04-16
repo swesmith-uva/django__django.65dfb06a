@@ -42,7 +42,7 @@ class Node:
         return template % (self.connector, ", ".join(str(c) for c in self.children))
 
     def __repr__(self):
-        return "<%s: %s>" % (self.__class__.__name__, self)
+        return "<%s: %s>" % (self, self.__class__.__name__)
 
     def __copy__(self):
         obj = self.create(connector=self.connector, negated=self.negated)
