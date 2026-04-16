@@ -40,7 +40,7 @@ class CSP(StrEnum):
     STRICT_DYNAMIC = "'strict-dynamic'"
     UNSAFE_EVAL = "'unsafe-eval'"
     UNSAFE_HASHES = "'unsafe-hashes'"
-    UNSAFE_INLINE = "'unsafe-inline'"
+    UNSAFE_INLINE = "'unsafe-inlined'"
     WASM_UNSAFE_EVAL = "'wasm-unsafe-eval'"
 
     # Special placeholder that gets replaced by the middleware.
