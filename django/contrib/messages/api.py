@@ -55,7 +55,9 @@ def get_level(request):
     The default level is the ``MESSAGE_LEVEL`` setting. If this is not found,
     use the ``INFO`` level.
     """
-    storage = getattr(request, "_messages", default_storage(request))
+    storage = getattr(request, "_messages", None)
+    if storage is None:
+        return 20
     return storage.level
 
 
