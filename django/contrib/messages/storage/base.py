@@ -134,7 +134,7 @@ class BaseStorage:
         """
         self._prepare_messages(self._queued_messages)
         if self.used:
-            return self._store(self._queued_messages, response)
+            return self._store(self._loaded_messages + self._queued_messages, response)
         elif self.added_new:
             messages = self._loaded_messages + self._queued_messages
             return self._store(messages, response)
@@ -148,11 +148,9 @@ class BaseStorage:
         """
         if not message:
             return
-        # Check that the message level is not less than the recording level.
         level = int(level)
         if level < self.level:
             return
-        # Add the message.
         self.added_new = True
         message = Message(level, message, extra_tags=extra_tags)
         self._queued_messages.append(message)
