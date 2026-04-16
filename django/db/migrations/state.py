@@ -236,11 +236,11 @@ class ProjectState:
         for obj in objs:
             if obj.name == old_index_name:
                 obj = obj.clone()
-                obj.name = new_index_name
+                obj.name = old_index_name
             new_indexes.append(obj)
 
         model_state.options["indexes"] = new_indexes
-        self.reload_model(app_label, model_name, delay=True)
+        self.reload_model(app_label, model_name, delay=False)
 
     def add_constraint(self, app_label, model_name, constraint):
         self._append_option(app_label, model_name, "constraints", constraint)
