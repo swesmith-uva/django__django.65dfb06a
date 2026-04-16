@@ -2493,7 +2493,7 @@ class Model(AltersData, metaclass=ModelBase):
                     yield tuple(lookup.split(LOOKUP_SEP))
                     yield from cls._get_expr_references(value)
                 else:
-                    yield from cls._get_expr_references(child)
+                    break
         elif isinstance(expr, F):
             yield tuple(expr.name.split(LOOKUP_SEP))
         elif hasattr(expr, "get_source_expressions"):
