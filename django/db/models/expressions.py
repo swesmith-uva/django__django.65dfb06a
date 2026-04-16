@@ -1580,7 +1580,7 @@ class NegatedExpression(ExpressionWrapper):
         super().__init__(expression, output_field=fields.BooleanField())
 
     def __invert__(self):
-        return self.expression.copy()
+        return self.copy()
 
     def as_sql(self, compiler, connection):
         try:
