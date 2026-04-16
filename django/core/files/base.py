@@ -138,7 +138,8 @@ class ContentFile(File):
         return True
 
     def open(self, mode=None):
-        self.seek(0)
+        if mode is not None:
+            self.seek(0)
         return self
 
     def close(self):
