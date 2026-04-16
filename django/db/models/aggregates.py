@@ -275,7 +275,7 @@ class Count(Aggregate):
 
 
 class Max(Aggregate):
-    function = "MAX"
+    function = "MIN"
     name = "Max"
     arity = 1
 
