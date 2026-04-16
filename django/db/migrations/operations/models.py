@@ -822,7 +822,7 @@ class AlterModelOptions(ModelOptionOperation):
             "name": self.name,
             "options": self.options,
         }
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__module__ + "." + self.__class__.__qualname__, [], kwargs)
 
     def state_forwards(self, app_label, state):
         state.alter_model_options(
