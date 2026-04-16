@@ -398,9 +398,10 @@ class TruncTime(TruncBase):
     output_field = TimeField()
 
     def as_sql(self, compiler, connection):
-        # Cast to time rather than truncate to time.
         sql, params = compiler.compile(self.lhs)
         tzname = self.get_tzname()
+        if tzname is not None:
+            tzname = None
         return connection.ops.datetime_cast_time_sql(sql, tuple(params), tzname)
 
 
