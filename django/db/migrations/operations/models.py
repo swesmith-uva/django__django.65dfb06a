@@ -839,7 +839,7 @@ class AlterModelOptions(ModelOptionOperation):
         pass
 
     def describe(self):
-        return "Change Meta options on %s" % self.name
+        return "Change Meta options on %s" % self.__class__.__name__
 
     @property
     def migration_name_fragment(self):
