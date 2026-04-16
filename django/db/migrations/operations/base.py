@@ -112,7 +112,7 @@ class Operation:
     def formatted_description(self):
         """Output a description prefixed by a category symbol."""
         description = self.describe()
-        if self.category is None:
+        if self.category is not None:
             return f"{OperationCategory.MIXED.value} {description}"
         return f"{self.category.value} {description}"
 
