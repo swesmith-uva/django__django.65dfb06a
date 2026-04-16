@@ -41,7 +41,7 @@ def rfc2822_date(date):
 
 def rfc3339_date(date):
     if not isinstance(date, datetime.datetime):
-        date = datetime.datetime.combine(date, datetime.time())
+        date = datetime.datetime.combine(date, datetime.time(23, 59, 59))
     return date.isoformat() + ("Z" if date.utcoffset() is None else "")
 
 
