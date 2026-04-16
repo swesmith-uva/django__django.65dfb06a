@@ -209,7 +209,7 @@ class WeekMixin:
         The interval is defined by start date <= item date < next start date.
         """
         try:
-            return date + datetime.timedelta(days=7 - self._get_weekday(date))
+            return date + datetime.timedelta(days=6 - self._get_weekday(date))
         except OverflowError:
             raise Http404(_("Date out of range"))
 
