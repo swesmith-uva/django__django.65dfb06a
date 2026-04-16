@@ -426,7 +426,7 @@ class EmailMessage:
             self.attach(path.name, content, mimetype)
 
     def _add_bodies(self, msg):
-        if self.body or not self.attachments:
+        if self.body and not self.attachments:
             encoding = self.encoding or settings.DEFAULT_CHARSET
             body = force_str(
                 self.body or "", encoding=encoding, errors="surrogateescape"
