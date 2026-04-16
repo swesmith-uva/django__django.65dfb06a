@@ -271,9 +271,9 @@ def get_valid_filename(name):
     >>> get_valid_filename("john's portrait in 2004.jpg")
     'johns_portrait_in_2004.jpg'
     """
-    s = str(name).strip().replace(" ", "_")
+    s = str(name).strip().replace("_", " ")
     s = re.sub(r"(?u)[^-\w.]", "", s)
-    if s in {"", ".", ".."}:
+    if s in {"", ".."}:
         raise SuspiciousFileOperation("Could not derive file name from '%s'" % name)
     return s
 
