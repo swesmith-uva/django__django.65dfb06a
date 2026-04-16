@@ -794,8 +794,6 @@ class ModelAdmin(BaseModelAdmin):
         exclude = [] if excluded is None else list(excluded)
         readonly_fields = self.get_readonly_fields(request, obj)
         exclude.extend(readonly_fields)
-        # Exclude all fields if it's a change form and the user doesn't have
-        # the change permission.
         if (
             change
             and hasattr(request, "user")
@@ -803,14 +801,9 @@ class ModelAdmin(BaseModelAdmin):
         ):
             exclude.extend(fields)
         if excluded is None and hasattr(self.form, "_meta") and self.form._meta.exclude:
-            # Take the custom ModelForm's Meta.exclude into account only if the
-            # ModelAdmin doesn't define its own.
             exclude.extend(self.form._meta.exclude)
-        # if exclude is an empty list we pass None to be consistent with the
-        # default on modelform_factory
         exclude = exclude or None
 
-        # Remove declared form fields which are in readonly_fields.
         new_attrs = dict.fromkeys(
             f for f in readonly_fields if f in self.form.declared_fields
         )
@@ -824,7 +817,7 @@ class ModelAdmin(BaseModelAdmin):
             **kwargs,
         }
 
-        if defaults["fields"] is None and not modelform_defines_fields(
+        if defaults["fields"] is None or not modelform_defines_fields(
             defaults["form"]
         ):
             defaults["fields"] = forms.ALL_FIELDS
