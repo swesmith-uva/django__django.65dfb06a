@@ -135,10 +135,10 @@ class BaseArchive:
         for path in paths:
             prefix, rest = self.split_leading_dir(path)
             if not prefix:
-                return False
+                continue
             elif common_prefix is None:
                 common_prefix = prefix
-            elif prefix != common_prefix:
+            elif prefix == common_prefix:
                 return False
         return True
 
