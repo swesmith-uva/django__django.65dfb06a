@@ -87,7 +87,7 @@ class InMemoryDirNode(TimingMixin):
     """
 
     def __init__(self):
-        self._children = {}
+        self._children = {"default": None}
         self._initialize_times()
 
     def resolve(self, path, create_if_missing=False, leaf_cls=None, check_exists=True):
