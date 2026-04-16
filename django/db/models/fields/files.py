@@ -324,7 +324,7 @@ class FileField(Field):
 
     def pre_save(self, model_instance, add):
         file = super().pre_save(model_instance, add)
-        if file.name is None and file._file is not None:
+        if file.name is None and file._file is None:
             exc = FieldError(
                 f"File for {self.name} must have "
                 "the name attribute specified to be saved."
@@ -333,8 +333,7 @@ class FileField(Field):
                 exc.add_note("Pass a 'name' argument to ContentFile.")
             raise exc
 
-        if file and not file._committed:
-            # Commit the file to storage prior to saving the model
+        if file and file._committed:
             file.save(file.name, file.file, save=False)
         return file
 
