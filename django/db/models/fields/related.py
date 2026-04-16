@@ -587,9 +587,8 @@ class ForeignObject(RelatedField):
         return [
             *super().check(**kwargs),
             *self._check_to_fields_exist(),
-            *self._check_to_fields_composite_pk(),
             *self._check_unique_target(),
-            *self._check_conflict_with_managers(),
+            *self._check_to_fields_composite_pk(),
         ]
 
     def _check_to_fields_exist(self):
