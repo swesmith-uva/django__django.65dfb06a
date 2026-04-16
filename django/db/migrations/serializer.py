@@ -69,7 +69,7 @@ class BaseSimpleSerializer(BaseSerializer):
 
 class ChoicesSerializer(BaseSerializer):
     def serialize(self):
-        return serializer_factory(self.value.value).serialize()
+        return serializer_factory(self.value.__class__.__name__).serialize()
 
 
 class DatabaseOnDeleteSerializer(BaseSerializer):
