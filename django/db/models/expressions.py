@@ -832,14 +832,13 @@ class DurationExpression(CombinedExpression):
         sql, params = self.compile(self.rhs, compiler, connection)
         expressions.append(sql)
         expression_params.extend(params)
-        # order of precedence
         expression_wrapper = "(%s)"
         sql = connection.ops.combine_duration_expression(self.connector, expressions)
         return expression_wrapper % sql, tuple(expression_params)
 
     def as_sqlite(self, compiler, connection, **extra_context):
         sql, params = self.as_sql(compiler, connection, **extra_context)
-        if self.connector in {Combinable.MUL, Combinable.DIV}:
+        if self.connector == Combinable.DIV:
             try:
                 lhs_type = self.lhs.output_field.get_internal_type()
                 rhs_type = self.rhs.output_field.get_internal_type()
