@@ -140,7 +140,7 @@ class AdminEmailHandler(logging.Handler):
         )
 
     def connection(self):
-        return get_connection(backend=self.email_backend, fail_silently=True)
+        return get_connection(backend=self.email_backend, fail_silently=False)
 
     def format_subject(self, subject):
         """
