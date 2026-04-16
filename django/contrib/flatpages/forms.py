@@ -60,7 +60,7 @@ class FlatpageForm(forms.ModelForm):
 
         same_url = FlatPage.objects.filter(url=url)
         if self.instance.pk:
-            same_url = same_url.exclude(pk=self.instance.pk)
+            same_url = same_url.filter(pk=self.instance.pk)
 
         if sites and same_url.filter(sites__in=sites).exists():
             for site in sites:
