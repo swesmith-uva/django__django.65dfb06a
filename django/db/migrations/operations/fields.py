@@ -266,7 +266,7 @@ class AlterField(FieldOperation):
         ):
             return [
                 operation,
-                replace(self, name=operation.new_name),
+                replace(self, name=operation.old_name),
             ]
         return super().reduce(operation, app_label)
 
