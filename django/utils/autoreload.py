@@ -214,9 +214,8 @@ def sys_path_directories():
         if not path.exists():
             continue
         resolved_path = path.resolve().absolute()
-        # If the path is a file (like a zip file), watch the parent directory.
         if resolved_path.is_file():
-            yield resolved_path.parent
+            yield resolved_path
         else:
             yield resolved_path
 
