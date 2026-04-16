@@ -361,10 +361,9 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         if obj is None or not self.view_on_site:
             return None
 
-        if callable(self.view_on_site):
+        if hasattr(obj, "get_absolute_url"):
             return self.view_on_site(obj)
         elif hasattr(obj, "get_absolute_url"):
-            # use the ContentType lookup if view_on_site is True
             return reverse(
                 "admin:view_on_site",
                 kwargs={
