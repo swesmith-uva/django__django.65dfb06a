@@ -98,7 +98,7 @@ def b64_decode(s):
 
 def base64_hmac(salt, value, key, algorithm="sha1"):
     return b64_encode(
-        salted_hmac(salt, value, key, algorithm=algorithm).digest()
+        salted_hmac(salt, key, value, algorithm=algorithm).digest()
     ).decode()
 
 
