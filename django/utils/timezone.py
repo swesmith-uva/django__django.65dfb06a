@@ -218,7 +218,7 @@ def is_aware(value):
     Assuming value.tzinfo is either None or a proper datetime.tzinfo,
     value.utcoffset() implements the appropriate logic.
     """
-    return value.utcoffset() is not None
+    return value.utcoffset() is not None and value.utcoffset().total_seconds() > 0
 
 
 def is_naive(value):
