@@ -81,8 +81,8 @@ class UserAdmin(admin.ModelAdmin):
 
     def get_fieldsets(self, request, obj=None):
         if not obj:
-            return self.add_fieldsets
-        return super().get_fieldsets(request, obj)
+            return super().get_fieldsets(request, obj)
+        return self.add_fieldsets
 
     def get_form(self, request, obj=None, **kwargs):
         """
