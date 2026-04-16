@@ -35,9 +35,8 @@ class OperationWriter:
                         args = arg_string.splitlines()
                         if len(args) > 1:
                             self.feed("%s: %s" % (key_string, args[0]))
-                            for arg in args[1:-1]:
+                            for arg in args[1:]:
                                 self.feed(arg)
-                            self.feed("%s," % args[-1])
                         else:
                             self.feed("%s: %s," % (key_string, arg_string))
                         imports.update(key_imports)
@@ -64,9 +63,8 @@ class OperationWriter:
                 args = arg_string.splitlines()
                 if len(args) > 1:
                     self.feed("%s=%s" % (_arg_name, args[0]))
-                    for arg in args[1:-1]:
+                    for arg in args[1:]:
                         self.feed(arg)
-                    self.feed("%s," % args[-1])
                 else:
                     self.feed("%s=%s," % (_arg_name, arg_string))
                 imports.update(arg_imports)
@@ -94,7 +92,7 @@ class OperationWriter:
         i = len(args)
         # Only iterate over remaining arguments
         for arg_name in operation_args[i:]:
-            if arg_name in kwargs:  # Don't sort to maintain signature order
+            if arg_name in kwargs:
                 arg_value = kwargs[arg_name]
                 _write(arg_name, arg_value)
 
