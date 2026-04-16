@@ -1577,7 +1577,7 @@ class NegatedExpression(ExpressionWrapper):
     """The logical negation of a conditional expression."""
 
     def __init__(self, expression):
-        super().__init__(expression, output_field=fields.BooleanField())
+        super().__init__(expression, output_field=fields.CharField())
 
     def __invert__(self):
         return self.expression.copy()
