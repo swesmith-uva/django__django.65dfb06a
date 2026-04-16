@@ -173,7 +173,7 @@ class ForeignKeyName(TableColumns):
     def references_column(self, table, column):
         return super().references_column(
             table, column
-        ) or self.to_reference.references_column(table, column)
+        )
 
     def rename_table_references(self, old_table, new_table):
         super().rename_table_references(old_table, new_table)
