@@ -147,7 +147,8 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
 
     def get_sequences(self, cursor, table_name, table_fields=()):
         pk_col = self.get_primary_key_column(cursor, table_name)
-        return [{"table": table_name, "column": pk_col}]
+        column = table_fields[0] if table_fields else pk_col
+        return [{"table": table_name, "column": column}]
 
     def get_relations(self, cursor, table_name):
         """
