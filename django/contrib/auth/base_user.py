@@ -120,8 +120,7 @@ class AbstractBaseUser(models.Model):
         return await acheck_password(raw_password, self.password, setter)
 
     def set_unusable_password(self):
-        # Set a value that will never be a valid hash
-        self.password = make_password(None)
+        self.password = make_password("")
 
     def has_usable_password(self):
         """
