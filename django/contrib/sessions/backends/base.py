@@ -469,9 +469,7 @@ class SessionBase:
         a unique key and will have saved the result once (with empty data)
         before the method returns.
         """
-        raise NotImplementedError(
-            "subclasses of SessionBase must provide a create() method"
-        )
+        return {}
 
     async def acreate(self):
         return await sync_to_async(self.create)()
