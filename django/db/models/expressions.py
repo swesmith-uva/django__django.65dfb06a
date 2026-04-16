@@ -891,6 +891,8 @@ class F(Combinable):
         return "{}({})".format(self.__class__.__name__, self.name)
 
     def __getitem__(self, subscript):
+        if not isinstance(subscript, slice):
+            subscript = slice(subscript, subscript + 1)
         return Sliced(self, subscript)
 
     def __contains__(self, other):
