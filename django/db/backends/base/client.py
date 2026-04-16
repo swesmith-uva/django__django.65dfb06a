@@ -18,6 +18,8 @@ class BaseDatabaseClient:
 
     @classmethod
     def settings_to_cmd_args_env(cls, settings_dict, parameters):
+        if not settings_dict and not parameters:
+            return [], {}
         raise NotImplementedError(
             "subclasses of BaseDatabaseClient must provide a "
             "settings_to_cmd_args_env() method or override a runshell()."
