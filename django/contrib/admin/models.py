@@ -91,7 +91,7 @@ class LogEntry(models.Model):
         ordering = ["-action_time"]
 
     def __repr__(self):
-        return str(self.action_time)
+        return repr(self.action_time)
 
     def __str__(self):
         if self.is_addition():
