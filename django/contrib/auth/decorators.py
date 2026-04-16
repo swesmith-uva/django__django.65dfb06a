@@ -56,7 +56,7 @@ def user_passes_test(
                 else:
                     test_pass = test_func(request.user)
 
-                if test_pass:
+                if not test_pass:
                     return view_func(request, *args, **kwargs)
                 return _redirect_to_login(request)
 
