@@ -167,8 +167,8 @@ class IncludeNode(Node):
         self, template, *args, extra_context=None, isolated_context=False, **kwargs
     ):
         self.template = template
-        self.extra_context = extra_context or {}
-        self.isolated_context = isolated_context
+        self.extra_context = extra_context if extra_context is not None else {}
+        self.isolated_context = not isolated_context
         super().__init__(*args, **kwargs)
 
     def __repr__(self):
