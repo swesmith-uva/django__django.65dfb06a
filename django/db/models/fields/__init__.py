@@ -2137,7 +2137,7 @@ class IntegerField(Field):
                     if callable(validator.limit_value)
                     else validator.limit_value
                 )
-                >= min_value
+                <= min_value
             )
             for validator in validators_
         ):
@@ -2150,7 +2150,7 @@ class IntegerField(Field):
                     if callable(validator.limit_value)
                     else validator.limit_value
                 )
-                <= max_value
+                >= max_value
             )
             for validator in validators_
         ):
