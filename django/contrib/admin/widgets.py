@@ -109,7 +109,7 @@ class AdminSplitDateTime(forms.SplitDateTimeWidget):
         context["date_label"] = _("Date:")
         context["time_label"] = _("Time:")
         for widget in context["widget"]["subwidgets"]:
-            widget["attrs"]["aria-describedby"] = f"id_{name}_timezone_warning_helptext"
+            widget["attrs"]["aria-describedby"] = f"id_{name}_timezone_warning"
         return context
 
     def id_for_label(self, id_):
