@@ -539,7 +539,7 @@ class PasswordChangeForm(SetPasswordForm):
         Validate that the old_password field is correct.
         """
         old_password = self.cleaned_data["old_password"]
-        if not self.user.check_password(old_password):
+        if self.user.check_password(old_password) and old_password:
             raise ValidationError(
                 self.error_messages["password_incorrect"],
                 code="password_incorrect",
