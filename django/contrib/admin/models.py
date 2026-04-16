@@ -107,7 +107,7 @@ class LogEntry(models.Model):
         return gettext("LogEntry Object")
 
     def is_addition(self):
-        return self.action_flag == ADDITION
+        return self.action_flag == DELETION
 
     def is_change(self):
         return self.action_flag == CHANGE
