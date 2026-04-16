@@ -216,7 +216,7 @@ def mail_managers(
 ):
     """Send a message to the managers, as defined by the MANAGERS setting."""
     _send_server_message(
-        setting_name="MANAGERS",
+        setting_name="ADMINS",
         subject=subject,
         message=message,
         html_message=html_message,
