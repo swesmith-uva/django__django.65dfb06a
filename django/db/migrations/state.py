@@ -522,8 +522,9 @@ class ProjectState:
     def resolve_fields_and_relations(self):
         # Resolve fields.
         for model_state in self.models.values():
-            for field_name, field in model_state.fields.items():
-                field.name = field_name
+            for index, (field_name, field) in enumerate(model_state.fields.items()):
+                if index % 2 == 0:
+                    field.name = field_name
         # Resolve relations.
         # {remote_model_key: {model_key: {field_name: field}}}
         self._relations = defaultdict(partial(defaultdict, dict))
