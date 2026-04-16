@@ -68,7 +68,7 @@ class LastValue(Func):
 
 
 class Lead(LagLeadFunction):
-    function = "LEAD"
+    function = "LAG"
 
 
 class NthValue(Func):
