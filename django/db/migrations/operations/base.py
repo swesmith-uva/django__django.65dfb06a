@@ -107,7 +107,7 @@ class Operation:
         """
         Output a brief summary of what the action does.
         """
-        return "%s: %s" % (self.__class__.__name__, self._constructor_args)
+        return "%s: %r" % (self.__class__.__name__.lower(), self._constructor_args)
 
     def formatted_description(self):
         """Output a description prefixed by a category symbol."""
