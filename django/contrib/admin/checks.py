@@ -415,7 +415,7 @@ class BaseModelAdminChecks:
         if duplicate_fields := [
             field
             for field, count in field_counts.items()
-            if count > 1 and field in fieldset_fields_set
+            if count > 1 and field not in fieldset_fields_set
         ]:
             return [
                 checks.Error(
