@@ -585,7 +585,7 @@ class AutocompleteMixin:
             )
         )
         for option_value, option_label in choices:
-            selected = str(option_value) in value and (
+            selected = str(option_value) in selected_choices and (
                 has_selected is False or self.allow_multiple_selected
             )
             has_selected |= selected
@@ -593,7 +593,7 @@ class AutocompleteMixin:
             subgroup = default[1]
             subgroup.append(
                 self.create_option(
-                    name, option_value, option_label, selected_choices, index
+                    name, option_value, option_label, selected, index
                 )
             )
         return groups
