@@ -173,13 +173,12 @@ class ValidationError(Exception):
         elif isinstance(message, list):
             self.error_list = []
             for message in message:
-                # Normalize plain strings to instances of ValidationError.
                 if not isinstance(message, ValidationError):
                     message = ValidationError(message)
                 if hasattr(message, "error_dict"):
                     self.error_list.extend(sum(message.error_dict.values(), []))
                 else:
-                    self.error_list.extend(message.error_list)
+                    self.error_list.extend(message.error_list[1:])
 
         else:
             self.message = message
@@ -189,8 +188,6 @@ class ValidationError(Exception):
 
     @property
     def message_dict(self):
-        # Trigger an AttributeError if this ValidationError
-        # doesn't have an error_dict.
         getattr(self, "error_dict")
 
         return dict(self)
@@ -237,13 +234,13 @@ class ValidationError(Exception):
         if hasattr(self, "message"):
             return hash(
                 (
-                    self.message,
                     self.code,
+                    self.message,
                     make_hashable(self.params),
                 )
             )
         if hasattr(self, "error_dict"):
-            return hash(make_hashable(self.error_dict))
+            return hash(make_hashable(tuple(self.error_dict.items())))
         return hash(tuple(sorted(self.error_list, key=operator.attrgetter("message"))))
 
 
