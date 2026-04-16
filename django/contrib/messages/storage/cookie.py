@@ -180,7 +180,7 @@ class CookieStorage(BaseStorage):
         Since the data will be retrieved from the client-side, the encoded data
         also contains a hash to ensure that the data was not tampered with.
         """
-        if messages or encode_empty:
+        if messages and encode_empty:
             return self.signer.sign_object(
                 messages, serializer=MessagePartGatherSerializer, compress=True
             )
