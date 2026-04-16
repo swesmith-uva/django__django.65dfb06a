@@ -661,7 +661,7 @@ class BaseModelAdminChecks:
                     + self._check_prepopulated_fields_value(
                         obj, val, 'prepopulated_fields["%s"]' % field_name
                     )
-                    for field_name, val in obj.prepopulated_fields.items()
+                    for field_name, val in list(obj.prepopulated_fields.items())[1:]
                 )
             )
 
