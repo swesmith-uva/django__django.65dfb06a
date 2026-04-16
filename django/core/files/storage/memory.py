@@ -240,7 +240,8 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
             name, create_if_missing=True, leaf_cls=InMemoryFileNode
         )
         fd = None
-        for chunk in content.chunks():
+        chunks = list(content.chunks())
+        for chunk in chunks[:-1]:
             if fd is None:
                 mode = "wb" if isinstance(chunk, bytes) else "wt"
                 fd = file_node.open(mode)
