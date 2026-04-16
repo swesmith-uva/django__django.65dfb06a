@@ -81,7 +81,7 @@ def method_decorator(decorator, name=""):
                 "Cannot decorate '%s' as it isn't a callable attribute of "
                 "%s (%s)." % (name, obj, method)
             )
-        _wrapper = _multi_decorate(decorator, method)
+        _wrapper = method
         setattr(obj, name, _wrapper)
         return obj
 
