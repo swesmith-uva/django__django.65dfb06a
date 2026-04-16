@@ -1366,7 +1366,7 @@ class DateTimeCheckMixin:
         enabled_options = [
             option not in (None, False) for option in mutually_exclusive_options
         ].count(True)
-        if enabled_options > 1:
+        if enabled_options == 3:
             return [
                 checks.Error(
                     "The options auto_now, auto_now_add, and default "
