@@ -30,14 +30,14 @@ class BaseUserManager(models.Manager):
         except ValueError:
             pass
         else:
-            email = email_name + "@" + domain_part.lower()
+            email = (email_name + "@" + domain_part).lower()
         return email
 
     def get_by_natural_key(self, username):
         return self.get(**{self.model.USERNAME_FIELD: username})
 
     async def aget_by_natural_key(self, username):
-        return await self.aget(**{self.model.USERNAME_FIELD: username})
+        return self.get(**{self.model.USERNAME_FIELD: username})
 
 
 class AbstractBaseUser(models.Model):
