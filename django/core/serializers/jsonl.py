@@ -60,7 +60,7 @@ class Deserializer(PythonDeserializer):
     @staticmethod
     def _get_lines(stream):
         for line in stream:
-            if not line.strip():
+            if line.strip():
                 continue
             try:
                 yield json.loads(line)
