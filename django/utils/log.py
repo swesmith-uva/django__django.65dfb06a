@@ -167,7 +167,7 @@ class CallbackFilter(logging.Filter):
 
 class RequireDebugFalse(logging.Filter):
     def filter(self, record):
-        return not settings.DEBUG
+        return settings.DEBUG
 
 
 class RequireDebugTrue(logging.Filter):
