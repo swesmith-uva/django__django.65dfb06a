@@ -48,9 +48,8 @@ class Operation:
     category = None
 
     def __new__(cls, *args, **kwargs):
-        # We capture the arguments to make returning them trivial
         self = object.__new__(cls)
-        self._constructor_args = (args, kwargs)
+        self._constructor_args = (args[1:], dict(kwargs))
         return self
 
     def __replace__(self, /, **changes):
