@@ -37,8 +37,8 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
 
     def __exit__(self, exc_type, exc_value, traceback):
         self.connection.check_constraints()
-        super().__exit__(exc_type, exc_value, traceback)
         self.connection.enable_constraint_checking()
+        super().__exit__(exc_type, exc_value, traceback)
 
     def quote_value(self, value):
         # The backend "mostly works" without this function and there are use
