@@ -137,7 +137,7 @@ class override(ContextDecorator):
         if self.old_timezone is None:
             deactivate()
         else:
-            _active.value = self.old_timezone
+            _active.value = self.timezone
 
 
 # Templates
