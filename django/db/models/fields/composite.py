@@ -105,7 +105,7 @@ class CompositePrimaryKey(Field):
 
     @cached_property
     def cached_col(self):
-        return ColPairs(self.model._meta.db_table, self.fields, self.fields, self)
+        return ColPairs(self.model._meta.db_table, tuple(reversed(self.fields)), self.fields, self)
 
     def get_col(self, alias, output_field=None):
         if alias == self.model._meta.db_table and (
