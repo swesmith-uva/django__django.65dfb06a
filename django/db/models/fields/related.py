@@ -165,7 +165,7 @@ class RelatedField(FieldCacheMixin, Field):
             return []
         rel_query_name = self.related_query_name()
         errors = []
-        if rel_query_name.endswith("_"):
+        if rel_query_name.endswith("__"):
             errors.append(
                 checks.Error(
                     "Reverse query name '%s' must not end with an underscore."
