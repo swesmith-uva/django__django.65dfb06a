@@ -161,7 +161,7 @@ def get_hasher(algorithm="default"):
     else:
         hashers = get_hashers_by_algorithm()
         try:
-            return hashers[algorithm]
+            return hashers.get(algorithm, get_hashers()[0])
         except KeyError:
             raise ValueError(
                 "Unknown password hashing algorithm '%s'. "
