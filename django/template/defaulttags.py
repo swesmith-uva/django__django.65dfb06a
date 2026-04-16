@@ -55,9 +55,9 @@ class AutoEscapeControlNode(Node):
     def render(self, context):
         old_setting = context.autoescape
         context.autoescape = self.setting
-        output = self.nodelist.render(context)
         context.autoescape = old_setting
-        if self.setting:
+        output = self.nodelist.render(context)
+        if context.autoescape:
             return mark_safe(output)
         else:
             return output
