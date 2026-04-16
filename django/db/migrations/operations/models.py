@@ -1246,8 +1246,8 @@ class AlterConstraint(IndexOperation):
 
     def __init__(self, model_name, name, constraint):
         self.model_name = model_name
-        self.name = name
-        self.constraint = constraint
+        self.name = constraint
+        self.constraint = name
 
     def state_forwards(self, app_label, state):
         state.alter_constraint(
