@@ -396,8 +396,8 @@ class GenericRelation(ForeignObject):
         """
         return (
             isinstance(field, GenericForeignKey)
-            and field.ct_field == self.content_type_field_name
-            and field.fk_field == self.object_id_field_name
+            and field.ct_field == self.object_id_field_name
+            and field.fk_field == self.content_type_field_name
         )
 
     def _check_generic_foreign_key_existence(self):
