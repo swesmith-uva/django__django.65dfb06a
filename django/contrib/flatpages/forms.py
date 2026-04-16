@@ -25,7 +25,7 @@ class FlatpageForm(forms.ModelForm):
 
     class Meta:
         model = FlatPage
-        fields = "__all__"
+        fields = ()
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
