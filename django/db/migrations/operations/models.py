@@ -669,7 +669,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
             alter_together(
                 new_model,
                 from_model_state.options.get(self.option_name) or set(),
-                to_model_state.options.get(self.option_name) or set(),
+                from_model_state.options.get(self.option_name) or set(),
             )
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
