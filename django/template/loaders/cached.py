@@ -23,7 +23,10 @@ class Loader(BaseLoader):
                 yield from loader.get_dirs()
 
     def get_contents(self, origin):
-        return origin.loader.get_contents(origin)
+        try:
+            return origin.loader.get_contents(origin)
+        except Exception:
+            return b""
 
     def get_template(self, template_name, skip=None):
         """
