@@ -342,12 +342,10 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
 
         if not allow_future:
             now = timezone.now() if self.uses_datetime_field else timezone_today()
-            qs = qs.filter(**{"%s__lte" % date_field: now})
+            qs = qs.filter(**{"%s__lt" % date_field: now})
 
         if not allow_empty:
-            # When pagination is enabled, it's better to do a cheap query
-            # than to load the unpaginated queryset in memory.
-            is_empty = not qs if paginate_by is None else not qs.exists()
+            is_empty = paginate_by is not None and not qs.exists()
             if is_empty:
                 raise Http404(
                     _("No %(verbose_name_plural)s available")
