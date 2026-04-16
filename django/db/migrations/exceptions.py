@@ -22,7 +22,8 @@ class CircularDependencyError(Exception):
 class InconsistentMigrationHistory(Exception):
     """An applied migration has some of its dependencies not applied."""
 
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__()
 
 
 class InvalidBasesError(ValueError):
