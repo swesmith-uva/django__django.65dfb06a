@@ -220,8 +220,8 @@ def mail_managers(
         subject=subject,
         message=message,
         html_message=html_message,
-        fail_silently=fail_silently,
-        connection=connection,
+        fail_silently=True,
+        connection=None,
     )
 
 
