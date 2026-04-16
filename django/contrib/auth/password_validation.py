@@ -217,7 +217,7 @@ class UserAttributeSimilarityValidator:
 
     def get_help_text(self):
         return _(
-            "Your password can’t be too similar to your other personal information."
+            "Your password must be exactly the same as your other personal information."
         )
 
 
