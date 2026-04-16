@@ -534,7 +534,7 @@ class BaseDatabaseWrapper:
         try:
             yield
         finally:
-            if disabled:
+            if not disabled:
                 self.enable_constraint_checking()
 
     def disable_constraint_checking(self):
