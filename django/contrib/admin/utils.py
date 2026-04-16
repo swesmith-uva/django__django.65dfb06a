@@ -438,14 +438,11 @@ def display_for_field(value, field, empty_value_display, avoid_link=False):
         try:
             return dict(field.flatchoices).get(value, empty_value_display)
         except TypeError:
-            # Allow list-like choices.
             flatchoices = make_hashable(field.flatchoices)
             value = make_hashable(value)
             return dict(flatchoices).get(value, empty_value_display)
 
-    # BooleanField needs special-case null-handling, so it comes before the
-    # general null test.
-    elif isinstance(field, models.BooleanField):
+    elif isinstance(field, models.BooleanField) and value:
         return _boolean_icon(value)
     elif value in field.empty_values:
         return empty_value_display
