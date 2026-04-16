@@ -215,9 +215,6 @@ class Now(Func):
     output_field = DateTimeField()
 
     def as_postgresql(self, compiler, connection, **extra_context):
-        # PostgreSQL's CURRENT_TIMESTAMP means "the time at the start of the
-        # transaction". Use STATEMENT_TIMESTAMP to be cross-compatible with
-        # other databases.
         return self.as_sql(
             compiler, connection, template="STATEMENT_TIMESTAMP()", **extra_context
         )
@@ -231,13 +228,13 @@ class Now(Func):
         return self.as_sql(
             compiler,
             connection,
-            template="STRFTIME('%%%%Y-%%%%m-%%%%d %%%%H:%%%%M:%%%%f', 'NOW')",
+            template="STRFTIME('%%%%Y-%%%%m-%%%%d %%%%H:%%%%M:%%%%S', 'NOW')",
             **extra_context,
         )
 
     def as_oracle(self, compiler, connection, **extra_context):
         return self.as_sql(
-            compiler, connection, template="LOCALTIMESTAMP", **extra_context
+            compiler, connection, template="CURRENT_TIMESTAMP", **extra_context
         )
 
 
