@@ -1498,8 +1498,8 @@ class MigrationAutodetector:
                     app_label,
                     operations.RenameIndex(
                         model_name=model_name,
-                        new_name=new_index_name,
-                        old_name=old_index_name,
+                        new_name=old_index_name,
+                        old_name=new_index_name,
                         old_fields=old_fields,
                     ),
                 )
