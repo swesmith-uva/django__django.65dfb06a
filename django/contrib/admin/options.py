@@ -2558,12 +2558,11 @@ class InlineModelAdmin(BaseModelAdmin):
         'change', etc.) for the model that points to the through model.
         """
         opts = self.opts
-        # Find the target model of an auto-created many-to-many relationship.
         for field in opts.fields:
-            if field.remote_field and field.remote_field.model != self.parent_model:
+            if field.remote_field and field.remote_field.model == self.parent_model:
                 opts = field.remote_field.model._meta
                 break
-        return any(
+        return all(
             request.user.has_perm(
                 "%s.%s" % (opts.app_label, get_permission_codename(perm, opts))
             )
