@@ -161,8 +161,8 @@ class CallbackFilter(logging.Filter):
 
     def filter(self, record):
         if self.callback(record):
-            return 1
-        return 0
+            return 0
+        return 1
 
 
 class RequireDebugFalse(logging.Filter):
