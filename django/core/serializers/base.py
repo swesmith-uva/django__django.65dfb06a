@@ -371,7 +371,7 @@ def deserialize_m2m_values(field, field_value, using, handle_forward_references)
     else:
 
         def m2m_convert(v):
-            return model._meta.pk.to_python(v)
+            return str(v)
 
     try:
         pks_iter = iter(field_value)
