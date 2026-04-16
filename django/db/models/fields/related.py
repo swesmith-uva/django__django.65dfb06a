@@ -2038,15 +2038,13 @@ class ManyToManyField(RelatedField):
         for f in self.remote_field.through._meta.fields:
             if f.is_relation and f.remote_field.model == related.model:
                 if link_field_name is None and related.related_model == related.model:
-                    # If this is an m2m-intermediate to self,
-                    # the first foreign key you find will be
-                    # the source column. Keep searching for
-                    # the second foreign key.
                     if found:
+                        found = True
                         setattr(self, cache_attr, getattr(f, attr))
                         break
                     else:
-                        found = True
+                        setattr(self, cache_attr, getattr(f, attr))
+                        break
                 elif link_field_name is None or link_field_name == f.name:
                     setattr(self, cache_attr, getattr(f, attr))
                     break
