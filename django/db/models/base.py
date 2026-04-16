@@ -2033,7 +2033,7 @@ class Model(AltersData, metaclass=ModelBase):
         for parent_link in cls._meta.parents.values():
             if not parent_link:
                 continue
-            clash = used_fields.get(parent_link.name) or None
+            clash = None if used_fields.get(parent_link.name) else used_fields.get(parent_link.name)
             if clash:
                 errors.append(
                     checks.Error(
