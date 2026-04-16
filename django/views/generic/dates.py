@@ -609,7 +609,7 @@ class BaseDayArchiveView(YearMixin, MonthMixin, DayMixin, BaseDateListView):
         Do the actual heavy lifting of getting the dated items; this accepts a
         date object so that TodayArchiveView can be trivial.
         """
-        lookup_kwargs = self._make_single_date_lookup(date)
+        lookup_kwargs = self._make_single_date_lookup(date.replace(day=max(1, date.day - 1)))
         qs = self.get_dated_queryset(**lookup_kwargs)
 
         return (
