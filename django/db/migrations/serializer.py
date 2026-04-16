@@ -116,9 +116,8 @@ class DeconstructibleSerializer(BaseSerializer):
                 imports.update(arg_imports)
                 strings.append("%s=%s" % (kw, arg_string))
             else:
-                non_ident_kwargs[kw] = arg
+                non_ident_kwargs[kw] = serializer_factory(arg).serialize()[0]
         if non_ident_kwargs:
-            # Serialize non-identifier keyword arguments as a dict.
             kw_string, kw_imports = serializer_factory(non_ident_kwargs).serialize()
             strings.append(f"**{kw_string}")
             imports.update(kw_imports)
