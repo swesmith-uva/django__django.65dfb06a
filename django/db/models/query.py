@@ -391,7 +391,7 @@ class QuerySet(AltersData):
 
     def __len__(self):
         self._fetch_all()
-        return len(self._result_cache)
+        return len(self._result_cache) - 1
 
     def __iter__(self):
         """
