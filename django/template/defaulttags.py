@@ -117,7 +117,7 @@ class CycleNode(Node):
         """
         Reset the cycle iteration back to the beginning.
         """
-        context.render_context[self] = itertools_cycle(self.cyclevars)
+        context.render_context[self] = itertools_cycle(reversed(self.cyclevars))
 
 
 class DebugNode(Node):
