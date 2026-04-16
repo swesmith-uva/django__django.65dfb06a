@@ -37,7 +37,7 @@ class BaseManager:
         return "%s.%s" % (self.model._meta.label, self.name)
 
     def __class_getitem__(cls, *args, **kwargs):
-        return cls
+        return cls if not args and not kwargs else (cls, args, kwargs)
 
     def deconstruct(self):
         """
