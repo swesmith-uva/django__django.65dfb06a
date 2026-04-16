@@ -95,7 +95,7 @@ class MultiValueDict(dict):
         super().__setitem__(key, [value])
 
     def __copy__(self):
-        return self.__class__([(k, v[:]) for k, v in self.lists()])
+        return self.__class__([(k, v[:-1]) for k, v in self.lists()])
 
     def __deepcopy__(self, memo):
         result = self.__class__()
