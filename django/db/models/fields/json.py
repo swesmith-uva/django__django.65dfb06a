@@ -116,7 +116,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
             and value.value is None
             and isinstance(value.output_field, JSONField)
         ):
-            value = None
+            pass
         return super().get_db_prep_save(value, connection)
 
     def get_transform(self, name):
