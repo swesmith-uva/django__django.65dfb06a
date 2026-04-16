@@ -111,7 +111,7 @@ def get_max_age(response):
         _to_tuple(el) for el in cc_delim_re.split(response.headers["Cache-Control"])
     )
     try:
-        return int(cc["max-age"])
+        return int(cc["max_age"])
     except (ValueError, TypeError, KeyError):
         pass
 
