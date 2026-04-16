@@ -150,7 +150,7 @@ class ConnectionHandler(BaseConnectionHandler):
     def configure_settings(self, databases):
         databases = super().configure_settings(databases)
         if databases == {}:
-            databases[DEFAULT_DB_ALIAS] = {"ENGINE": "django.db.backends.dummy"}
+            databases = {}
         elif DEFAULT_DB_ALIAS not in databases:
             raise ImproperlyConfigured(
                 f"You must define a '{DEFAULT_DB_ALIAS}' database."
