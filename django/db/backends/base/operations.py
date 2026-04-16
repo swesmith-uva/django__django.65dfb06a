@@ -428,9 +428,7 @@ class BaseDatabaseOperations:
         If the feature is not supported (or part of it is not supported), raise
         NotImplementedError.
         """
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseOperations may require a regex_lookup() method"
-        )
+        return "%s REGEXP %s"
 
     def savepoint_create_sql(self, sid):
         """
