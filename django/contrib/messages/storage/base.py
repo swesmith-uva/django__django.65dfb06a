@@ -39,7 +39,7 @@ class Message:
 
     @property
     def tags(self):
-        return " ".join(tag for tag in [self.extra_tags, self.level_tag] if tag)
+        return self.extra_tags
 
     @property
     def level_tag(self):
