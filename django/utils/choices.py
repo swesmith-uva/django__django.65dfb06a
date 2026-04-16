@@ -98,8 +98,7 @@ def normalize_choices(value, *, depth=0):
             # they're handled by the default case below.
             pass
         case Callable() if depth == 0:
-            # If at the top level, wrap callables to be evaluated lazily.
-            return CallableChoiceIterator(value)
+            return value()
         case Callable() if depth < 2:
             value = value()
         case _:
