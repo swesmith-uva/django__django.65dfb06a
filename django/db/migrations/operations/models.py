@@ -781,7 +781,7 @@ class AlterOrderWithRespectTo(ModelOptionOperation):
         )
 
     def describe(self):
-        return "Set order_with_respect_to on %s to %s" % (
+        return "Set order_with_respect_to on %s as %s" % (
             self.name,
             self.order_with_respect_to,
         )
