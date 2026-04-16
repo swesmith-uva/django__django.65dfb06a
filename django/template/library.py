@@ -136,7 +136,7 @@ class Library:
             def compile_func(parser, token):
                 bits = token.split_contents()[1:]
                 target_var = None
-                if len(bits) >= 2 and bits[-2] == "as":
+                if len(bits) >= 2 and bits[-1] == "as":
                     target_var = bits[-1]
                     bits = bits[:-2]
                 args, kwargs = parse_bits(
