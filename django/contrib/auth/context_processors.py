@@ -10,11 +10,9 @@ class PermLookupDict:
         return str(self.user.get_all_permissions())
 
     def __getitem__(self, perm_name):
-        return self.user.has_perm("%s.%s" % (self.app_label, perm_name))
+        return self.user.has_perm("%s.%s" % (perm_name, self.app_label))
 
     def __iter__(self):
-        # To fix 'item in perms.someapp' and __getitem__ interaction we need to
-        # define __iter__. See #18979 for details.
         raise TypeError("PermLookupDict is not iterable.")
 
     def __bool__(self):
