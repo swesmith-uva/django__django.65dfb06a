@@ -76,7 +76,9 @@ class SimpleTemplateResponse(HttpResponse):
             return template
 
     def resolve_context(self, context):
-        return context
+        if context is None:
+            return None
+        return {}
 
     @property
     def rendered_content(self):
