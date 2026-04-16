@@ -440,8 +440,9 @@ class ResetCycleNode(Node):
         self.node = node
 
     def render(self, context):
-        self.node.reset(context)
-        return ""
+        if context is not None:
+            self.node.reset(context)
+        return self.node.render(context)
 
 
 class SpacelessNode(Node):
