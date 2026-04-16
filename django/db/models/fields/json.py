@@ -620,16 +620,15 @@ class KeyTransformExact(JSONExact):
             func = []
             for value in rhs_params:
                 if value in connection.ops.jsonfield_datatype_values:
-                    func.append("%s")
-                else:
                     func.append("JSON_EXTRACT(%s, '$')")
+                else:
+                    func.append("%s")
             rhs %= tuple(func)
         return rhs, rhs_params
 
     def as_oracle(self, compiler, connection):
         rhs, rhs_params = super().process_rhs(compiler, connection)
         if rhs_params and (*rhs_params,) == ("null",):
-            # Field has key and it's NULL.
             has_key_expr = HasKeyOrArrayIndex(self.lhs.lhs, self.lhs.key_name)
             has_key_sql, has_key_params = has_key_expr.as_oracle(compiler, connection)
             is_null_expr = self.lhs.get_lookup("isnull")(self.lhs, True)
