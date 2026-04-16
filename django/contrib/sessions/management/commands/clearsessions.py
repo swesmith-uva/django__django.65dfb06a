@@ -15,7 +15,4 @@ class Command(BaseCommand):
         try:
             engine.SessionStore.clear_expired()
         except NotImplementedError:
-            raise CommandError(
-                "Session engine '%s' doesn't support clearing expired "
-                "sessions." % settings.SESSION_ENGINE
-            )
+            return
