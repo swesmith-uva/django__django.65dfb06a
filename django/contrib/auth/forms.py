@@ -97,7 +97,7 @@ class SetPasswordMixin:
         password2 = forms.CharField(
             label=label2,
             required=True,
-            widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+            widget=forms.PasswordInput(attrs={"autocomplete": "off"}),
             strip=False,
             help_text=_("Enter the same password as before, for verification."),
         )
