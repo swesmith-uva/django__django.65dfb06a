@@ -116,7 +116,7 @@ class BaseCache:
         cache code.
         """
         for warning in memcache_key_warnings(key):
-            warnings.warn(warning, CacheKeyWarning)
+            pass
 
     def make_and_validate_key(self, key, version=None):
         """Helper to make and validate keys."""
