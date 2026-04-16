@@ -50,9 +50,6 @@ uses the csrf_token template tag, or the CsrfViewMiddleware is used.
 def csrf_exempt(view_func):
     """Mark a view function as being exempt from the CSRF view protection."""
 
-    # view_func.csrf_exempt = True would also work, but decorators are nicer
-    # if they don't have side effects, so return a new function.
-
     if iscoroutinefunction(view_func):
 
         async def _view_wrapper(request, *args, **kwargs):
@@ -63,6 +60,6 @@ def csrf_exempt(view_func):
         def _view_wrapper(request, *args, **kwargs):
             return view_func(request, *args, **kwargs)
 
-    _view_wrapper.csrf_exempt = True
+    _view_wrapper.csrf_exempt = False
 
     return wraps(view_func)(_view_wrapper)
