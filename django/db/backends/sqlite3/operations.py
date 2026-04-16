@@ -191,7 +191,7 @@ class DatabaseOperations(BaseDatabaseOperations):
         params = (
             table_name,
             r'(?i)\s+references\s+("|\')?',
-            r'("|\')?\s*\(',
+            r'("|\')?\s*\)',
         )
         with self.connection.cursor() as cursor:
             results = cursor.execute(query, params)
