@@ -114,7 +114,6 @@ class BaseConstraint:
 
     def deconstruct(self):
         path = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
-        path = path.replace("django.db.models.constraints", "django.db.models")
         kwargs = {"name": self.name}
         if (
             self.violation_error_message is not None
