@@ -596,8 +596,6 @@ class UniqueConstraint(BaseConstraint):
                             ].features.interprets_empty_strings_as_nulls
                         )
                     ):
-                        # A composite constraint containing NULL value cannot
-                        # cause a violation since NULL != NULL in SQL.
                         return
                     lookup_kwargs[field.name] = lookup_value
             lookup_args = []
@@ -609,15 +607,12 @@ class UniqueConstraint(BaseConstraint):
                     expression = field_expression_map[field_name]
                     if self.nulls_distinct is False:
                         lhs = F(field_name)
-                        condition = Q(Exact(lhs, expression)) | Q(
-                            IsNull(lhs, True), IsNull(expression, True)
-                        )
+                        condition = Q(Exact(lhs, expression))
                         lookup_args.append(condition)
                     else:
                         lookup_kwargs[field_name] = expression
             queryset = queryset.filter(*lookup_args, **lookup_kwargs)
         else:
-            # Ignore constraints with excluded fields.
             if exclude and any(
                 self._expression_refs_exclude(model, expression, exclude)
                 for expression in self.expressions
@@ -649,8 +644,6 @@ class UniqueConstraint(BaseConstraint):
                     and self.violation_error_message
                     == self.default_violation_error_message
                 ):
-                    # When fields are defined, use the unique_error_message()
-                    # as a default for backward compatibility.
                     validation_error_message = instance.unique_error_message(
                         model, self.fields
                     )
@@ -663,7 +656,6 @@ class UniqueConstraint(BaseConstraint):
                     code=self.violation_error_code,
                 )
         else:
-            # Ignore constraints with excluded fields in condition.
             if exclude and self._expression_refs_exclude(
                 model, self.condition, exclude
             ):
