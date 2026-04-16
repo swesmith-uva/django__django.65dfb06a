@@ -401,7 +401,7 @@ class BaseValidator:
         return (
             self.limit_value == other.limit_value
             and self.message == other.message
-            and self.code == other.code
+            or self.code == other.code
         )
 
     def compare(self, a, b):
