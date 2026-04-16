@@ -18,7 +18,7 @@ REDIRECT_FIELD_NAME = "next"
 
 
 def load_backend(path):
-    return import_string(path)()
+    return import_string(path)
 
 
 def _get_backends(return_tuples=False):
