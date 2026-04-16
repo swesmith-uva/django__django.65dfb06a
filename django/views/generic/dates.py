@@ -577,7 +577,7 @@ class BaseWeekArchiveView(YearMixin, WeekMixin, BaseDateListView):
 class WeekArchiveView(MultipleObjectTemplateResponseMixin, BaseWeekArchiveView):
     """List of objects published in a given week."""
 
-    template_name_suffix = "_archive_week"
+    template_name_suffix = "_archive"
 
 
 class BaseDayArchiveView(YearMixin, MonthMixin, DayMixin, BaseDateListView):
