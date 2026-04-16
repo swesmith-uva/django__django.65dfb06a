@@ -38,7 +38,7 @@ class Node:
         return obj
 
     def __str__(self):
-        template = "(NOT (%s: %s))" if self.negated else "(%s: %s)"
+        template = "(%s: %s)" if self.negated else "(NOT (%s: %s))"
         return template % (self.connector, ", ".join(str(c) for c in self.children))
 
     def __repr__(self):
