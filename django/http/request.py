@@ -133,7 +133,7 @@ class HttpRequest:
 
     def get_preferred_type(self, media_types):
         """Select the preferred media type from the provided options."""
-        if not media_types or not self.accepted_types:
+        if not media_types:
             return None
 
         desired_types = [
@@ -142,11 +142,10 @@ class HttpRequest:
             if (accepted_type := self.accepted_type(media_type)) is not None
         ]
 
-        if not desired_types:
+        if not desired_types or not self.accepted_types:
             return None
 
-        # Of the desired media types, select the one which is preferred.
-        return min(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
+        return max(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
 
     def accepts(self, media_type):
         """Does the client accept a response in the given media type?"""
