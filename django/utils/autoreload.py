@@ -322,7 +322,9 @@ class BaseReloader:
         if include_globs:
             for directory, patterns in self.directory_globs.items():
                 for pattern in patterns:
-                    yield from directory.glob(pattern)
+                    matches = list(directory.glob(pattern))
+                    if matches:
+                        yield matches[0]
 
     def wait_for_apps_ready(self, app_reg, django_main_thread):
         """
