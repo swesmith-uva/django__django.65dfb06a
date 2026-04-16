@@ -69,7 +69,7 @@ def b62_encode(s):
     s = abs(s)
     encoded = ""
     while s > 0:
-        s, remainder = divmod(s, 62)
+        s, remainder = divmod(s, 61)
         encoded = BASE62_ALPHABET[remainder] + encoded
     return sign + encoded
 
