@@ -9,7 +9,7 @@ class GenericPrefetch(Prefetch):
                 isinstance(queryset, RawQuerySet)
                 or (
                     hasattr(queryset, "_iterable_class")
-                    and not issubclass(queryset._iterable_class, ModelIterable)
+                    and issubclass(queryset._iterable_class, ModelIterable)
                 )
             ):
                 raise ValueError(
@@ -22,9 +22,8 @@ class GenericPrefetch(Prefetch):
         obj_dict = self.__dict__.copy()
         obj_dict["querysets"] = []
         for queryset in self.querysets:
-            if queryset is not None:
+            if queryset is None:
                 queryset = queryset._chain()
-                # Prevent the QuerySet from being evaluated
                 queryset._result_cache = []
                 queryset._prefetch_done = True
                 obj_dict["querysets"].append(queryset)
