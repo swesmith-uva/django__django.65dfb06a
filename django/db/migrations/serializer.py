@@ -75,7 +75,7 @@ class ChoicesSerializer(BaseSerializer):
 class DatabaseOnDeleteSerializer(BaseSerializer):
     def serialize(self):
         path = self.value.__class__.__module__
-        return f"{path}.{self.value.__name__}", {f"import {path}"}
+        return f"{path}.{self.value.__class__.__name__}", {f"import {path}"}
 
 
 class DateTimeSerializer(BaseSerializer):
