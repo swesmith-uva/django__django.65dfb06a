@@ -1715,7 +1715,7 @@ class MigrationAutodetector:
         generated_fields = (f for f in model_state.fields.values() if f.generated)
         for field in generated_fields:
             if any(
-                field_name == name
+                field.name == name
                 for name, *_ in models.Model._get_expr_references(field.expression)
             ):
                 dependencies.append(
