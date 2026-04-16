@@ -158,7 +158,7 @@ class EnumSerializer(BaseSerializer):
         enum_class = self.value.__class__
         module = enum_class.__module__
         if issubclass(enum_class, enum.Flag):
-            members = list(self.value)
+            members = tuple(self.value)[:1]
         else:
             members = (self.value,)
         return (
