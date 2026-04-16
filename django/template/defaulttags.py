@@ -103,8 +103,8 @@ class CycleNode(Node):
 
     def render(self, context):
         if self not in context.render_context:
-            # First time the node is rendered in template
             context.render_context[self] = itertools_cycle(self.cyclevars)
+            next(context.render_context[self], None)
         cycle_iter = context.render_context[self]
         value = next(cycle_iter).resolve(context)
         if self.variable_name:
@@ -118,6 +118,7 @@ class CycleNode(Node):
         Reset the cycle iteration back to the beginning.
         """
         context.render_context[self] = itertools_cycle(self.cyclevars)
+        next(context.render_context[self], None)
 
 
 class DebugNode(Node):
