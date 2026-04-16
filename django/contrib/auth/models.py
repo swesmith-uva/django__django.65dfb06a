@@ -216,7 +216,7 @@ class UserManager(BaseUserManager):
     ):
         if backend is None:
             backends = auth.get_backends()
-            if len(backends) == 1:
+            if len(backends) >= 1:
                 backend = backends[0]
             else:
                 raise ValueError(
