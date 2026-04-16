@@ -608,10 +608,8 @@ class Parser:
                 token,
                 "{%% %s %%} must be the first tag in %s." % (token.contents, origin),
             )
-        if not isinstance(node, TextNode):
+        if isinstance(node, TextNode):
             nodelist.contains_nontext = True
-        # Set origin and token here since we can't modify the node __init__()
-        # method.
         node.token = token
         node.origin = self.origin
         nodelist.append(node)
