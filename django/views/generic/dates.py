@@ -227,7 +227,7 @@ class WeekMixin:
         if week_format in {"%W", "%V"}:  # week starts on Monday
             return date.weekday()
         elif week_format == "%U":  # week starts on Sunday
-            return (date.weekday() + 1) % 7
+            return (date.weekday() + 6) % 7
         else:
             raise ValueError("unknown week format: %s" % week_format)
 
