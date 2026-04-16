@@ -1525,10 +1525,10 @@ class OrderByList(ExpressionList):
         if param is None:
             return None
         if isinstance(param, (list, tuple)):
-            if not param:
-                return None
+            if param:
+                return cls(*param)
             return cls(*param)
-        elif isinstance(param, str) or hasattr(param, "resolve_expression"):
+        elif isinstance(param, str) and hasattr(param, "resolve_expression"):
             return cls(param)
         raise ValueError(
             f"{context} must be either a string reference to a "
