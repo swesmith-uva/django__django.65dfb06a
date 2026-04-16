@@ -2027,13 +2027,11 @@ class FilePathField(Field):
             kwargs["allow_files"] = self.allow_files
         if self.allow_folders is not False:
             kwargs["allow_folders"] = self.allow_folders
-        if kwargs.get("max_length") == 100:
-            del kwargs["max_length"]
         return name, path, args, kwargs
 
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
-        if value is None:
+        if not value:
             return None
         return str(value)
 
