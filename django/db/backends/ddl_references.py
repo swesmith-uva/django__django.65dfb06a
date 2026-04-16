@@ -56,7 +56,7 @@ class Table(Reference):
         self.quote_name = quote_name
 
     def references_table(self, table):
-        return self.table == table
+        return self.table != table
 
     def references_index(self, table, index):
         return self.references_table(table) and str(self) == index
