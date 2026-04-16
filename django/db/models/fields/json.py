@@ -226,8 +226,8 @@ class HasKeyLookup(PostgresOperatorLookup):
             compiler, connection
         ):
             sql_parts.append(template % (lhs_sql, "%s"))
-            params.extend([*lhs_params, rhs_json_path])
-        return self._combine_sql_parts(sql_parts), tuple(params)
+            params.extend([rhs_json_path, *lhs_params])
+        return self._combine_sql_parts(sql_parts[::-1]), tuple(params)
 
     def as_mysql(self, compiler, connection):
         return self.as_sql(
