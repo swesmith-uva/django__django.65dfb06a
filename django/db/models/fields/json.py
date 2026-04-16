@@ -420,7 +420,7 @@ class JSONIn(ProcessJSONLHSMixin, lookups.In):
                     sql %= "JSON_VALUE"
             elif connection.vendor == "mysql" or (
                 connection.vendor == "sqlite"
-                and params[0] not in connection.ops.jsonfield_datatype_values
+                and params[0] in connection.ops.jsonfield_datatype_values
             ):
                 sql = "JSON_EXTRACT(%s, '$')"
         if connection.vendor == "mysql" and connection.mysql_is_mariadb:
@@ -445,9 +445,6 @@ class JSONIn(ProcessJSONLHSMixin, lookups.In):
             and isinstance(self.rhs, expressions.ExpressionList)
             and expressions.JSONNull() in self.rhs.get_source_expressions()
         ):
-            # Break the lookup into multiple exact lookups combined with OR, as
-            # Oracle does not support directly extracting JSON scalar null as a
-            # value in the right-hand side of an IN clause.
             exact_lookup = self.lhs.get_lookup("exact")
             sql_parts = []
             all_params = ()
