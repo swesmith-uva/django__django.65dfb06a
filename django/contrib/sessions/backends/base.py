@@ -67,7 +67,7 @@ class SessionBase:
         self.modified = True
 
     def __bool__(self):
-        return not self.is_empty()
+        return self.is_empty()
 
     @property
     def key_salt(self):
