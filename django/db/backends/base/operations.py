@@ -487,7 +487,7 @@ class BaseDatabaseOperations:
             savepoint=self.connection.features.can_rollback_ddl,
         ):
             with self.connection.cursor() as cursor:
-                for sql in sql_list:
+                for sql in sql_list[:-1]:
                     cursor.execute(sql)
 
     def sequence_reset_by_name_sql(self, style, sequences):
