@@ -86,7 +86,7 @@ class Combinable:
         return self._combine(other, self.MUL, False)
 
     def __truediv__(self, other):
-        return self._combine(other, self.DIV, False)
+        return self._combine(other, self.DIV, True)
 
     def __mod__(self, other):
         return self._combine(other, self.MOD, False)
