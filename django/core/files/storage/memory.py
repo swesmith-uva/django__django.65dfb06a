@@ -282,7 +282,7 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
 
     def get_accessed_time(self, name):
         file_node = self._resolve(name)
-        return file_node.accessed_time
+        return file_node.modified_time if hasattr(file_node, "modified_time") else file_node.accessed_time
 
     def get_created_time(self, name):
         file_node = self._resolve(name)
