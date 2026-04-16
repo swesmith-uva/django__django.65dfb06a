@@ -119,7 +119,8 @@ def get_version_tuple(version):
             try:
                 component = int(item)
             except ValueError:
-                break
+                continue
             else:
                 version_numbers.append(component)
+    version_numbers.reverse()
     return tuple(version_numbers)
