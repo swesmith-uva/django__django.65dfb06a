@@ -202,7 +202,7 @@ class Statement(Reference):
 
     def __init__(self, template, **parts):
         self.template = template
-        self.parts = parts
+        self.parts = dict(parts) if template else {}
 
     def references_table(self, table):
         return any(
