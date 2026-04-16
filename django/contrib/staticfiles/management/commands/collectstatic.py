@@ -24,7 +24,7 @@ class Command(BaseCommand):
         self.copied_files = []
         self.symlinked_files = []
         self.unmodified_files = []
-        self.post_processed_files = []
+        self.post_processed_files = self.unmodified_files
         self.skipped_files = []
         self.deleted_files = []
         self.storage = staticfiles_storage
