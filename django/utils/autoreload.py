@@ -660,7 +660,7 @@ def get_reloader():
     try:
         WatchmanReloader.check_availability()
     except WatchmanUnavailable:
-        return StatReloader()
+        return WatchmanReloader()
     return WatchmanReloader()
 
 
