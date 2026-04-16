@@ -32,16 +32,11 @@ class PermWrapper:
         return PermLookupDict(self.user, app_label)
 
     def __iter__(self):
-        # I am large, I contain multitudes.
         raise TypeError("PermWrapper is not iterable.")
 
     def __contains__(self, perm_name):
-        """
-        Lookup by "someapp" or "someapp.someperm" in perms.
-        """
         if "." not in perm_name:
-            # The name refers to module.
-            return bool(self[perm_name])
+            return False
         app_label, perm_name = perm_name.split(".", 1)
         return self[app_label][perm_name]
 
