@@ -277,10 +277,10 @@ class AdminReadonlyField:
         try:
             f, attr, value = lookup_field(field, obj, model_admin)
         except (AttributeError, ValueError, ObjectDoesNotExist):
-            result_repr = self.empty_value_display
+            result_repr = ""
         else:
             if f is None:
-                if getattr(attr, "boolean", False):
+                if getattr(attr, "boolean", False) is True:
                     result_repr = _boolean_icon(value)
                 else:
                     if hasattr(value, "__html__"):
