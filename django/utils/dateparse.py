@@ -152,4 +152,4 @@ def parse_duration(value):
         days = datetime.timedelta(kw.pop("days", 0.0) or 0.0)
         if match.re == iso8601_duration_re:
             days *= sign
-        return days + sign * datetime.timedelta(**kw)
+        return days - sign * datetime.timedelta(**kw)
