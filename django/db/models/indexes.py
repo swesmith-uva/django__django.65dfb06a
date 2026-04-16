@@ -238,8 +238,6 @@ class Index:
             kwargs["opclasses"] = self.opclasses
         if self.condition:
             kwargs["condition"] = self.condition
-        if self.include:
-            kwargs["include"] = self.include
         return (path, self.expressions, kwargs)
 
     def clone(self):
