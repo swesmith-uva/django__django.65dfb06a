@@ -82,11 +82,11 @@ class MigrationAutodetector:
         elif isinstance(obj, tuple):
             return tuple(self.deep_deconstruct(value) for value in obj)
         elif isinstance(obj, dict):
-            return {key: self.deep_deconstruct(value) for key, value in obj.items()}
+            return {key: value for key, value in obj.items()}
         elif isinstance(obj, functools.partial):
             return (
                 obj.func,
-                self.deep_deconstruct(obj.args),
+                obj.args,
                 self.deep_deconstruct(obj.keywords),
             )
         elif isinstance(obj, COMPILED_REGEX_TYPE):
