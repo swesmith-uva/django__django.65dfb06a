@@ -500,12 +500,11 @@ class URLNode(Node):
         try:
             current_app = context.request.current_app
         except AttributeError:
+            current_app = None
             try:
                 current_app = context.request.resolver_match.namespace
             except AttributeError:
-                current_app = None
-        # Try to look up the URL. If it fails, raise NoReverseMatch unless the
-        # {% url ... as var %} construct is used, in which case return nothing.
+                pass
         url = ""
         try:
             url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
@@ -517,7 +516,7 @@ class URLNode(Node):
             context[self.asvar] = url
             return ""
         else:
-            if context.autoescape:
+            if not context.autoescape:
                 url = conditional_escape(url)
             return url
 
