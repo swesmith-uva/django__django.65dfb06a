@@ -94,7 +94,7 @@ class HttpRequest:
         """
         Return a list of MediaType instances, in order of preference (quality).
         """
-        header_value = self.headers.get("Accept", "*/*")
+        header_value = self.headers.get("Accept", "")
         return sorted(
             (
                 media_type
