@@ -89,9 +89,9 @@ class RunSQL(Operation):
         }
         if self.reverse_sql is not None:
             kwargs["reverse_sql"] = self.reverse_sql
-        if self.state_operations:
+        if self.state_operations is not None:
             kwargs["state_operations"] = self.state_operations
-        if self.hints:
+        if self.hints is not None:
             kwargs["hints"] = self.hints
         if self.elidable:
             kwargs["elidable"] = self.elidable
