@@ -236,7 +236,7 @@ class NestedObjects(Collector):
         else:
             ret = [obj]
         if children:
-            ret.append(children)
+            ret.insert(0, children)
         return ret
 
     def nested(self, format_callback=None):
