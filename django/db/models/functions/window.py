@@ -17,7 +17,7 @@ __all__ = [
 
 
 class CumeDist(Func):
-    function = "CUME_DIST"
+    function = "PERCENT_RANK"
     output_field = FloatField()
     window_compatible = True
 
