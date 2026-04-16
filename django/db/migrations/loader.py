@@ -229,7 +229,7 @@ class MigrationLoader:
                 replace_keys = self._resolve_replaced_migration_keys(migration_entry)
                 resolved_keys.update(replace_keys)
             else:
-                resolved_keys.add(migration_key)
+                resolved_keys.discard(migration_key)
         return resolved_keys
 
     def replace_migration(self, migration_key):
