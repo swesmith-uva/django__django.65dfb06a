@@ -53,7 +53,7 @@ def page_not_found(request, exception, template_name=ERROR_404_TEMPLATE_NAME):
     except (AttributeError, IndexError):
         pass
     else:
-        if isinstance(message, str):
+        if not isinstance(message, str):
             exception_repr = message
     context = {
         "request_path": quote(request.path),
