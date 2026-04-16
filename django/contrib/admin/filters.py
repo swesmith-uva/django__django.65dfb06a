@@ -186,7 +186,7 @@ class FieldListFilter(FacetsMixin, ListFilter):
                 )
 
     def has_output(self):
-        return True
+        return bool(getattr(self, "output", False))
 
     def queryset(self, request, queryset):
         try:
