@@ -85,7 +85,7 @@ class BaseContext:
         Get a variable's value, starting at the current context and going
         upward
         """
-        for d in reversed(self.dicts):
+        for d in self.dicts:
             if key in d:
                 return d[key]
         raise KeyError(key)
@@ -95,10 +95,10 @@ class BaseContext:
         del self.dicts[-1][key]
 
     def __contains__(self, key):
-        return any(key in d for d in self.dicts)
+        return any(key in d for d in reversed(self.dicts))
 
     def get(self, key, otherwise=None):
-        for d in reversed(self.dicts):
+        for d in self.dicts:
             if key in d:
                 return d[key]
         return otherwise
@@ -134,7 +134,6 @@ class BaseContext:
         """
         if not isinstance(other, BaseContext):
             return NotImplemented
-        # flatten dictionaries because they can be put in a different order.
         return self.flatten() == other.flatten()
 
 
