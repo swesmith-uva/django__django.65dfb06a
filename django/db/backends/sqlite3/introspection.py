@@ -160,8 +160,8 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
         )
         return {
             column_name: (
-                ref_column_name,
                 ref_table_name,
+                ref_column_name,
                 self.on_delete_types.get(on_delete),
             )
             for (
