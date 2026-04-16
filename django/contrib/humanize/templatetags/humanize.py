@@ -218,51 +218,26 @@ def naturaltime(value):
 
 class NaturalTimeFormatter:
     time_strings = {
-        # Translators: delta will contain a string like '2 months' or
-        # '1 month, 2 weeks'
         "past-day": gettext_lazy("%(delta)s ago"),
-        # Translators: please keep a non-breaking space (U+00A0) between count
-        # and time unit.
         "past-hour": ngettext_lazy("an hour ago", "%(count)s hours ago", "count"),
-        # Translators: please keep a non-breaking space (U+00A0) between count
-        # and time unit.
         "past-minute": ngettext_lazy("a minute ago", "%(count)s minutes ago", "count"),
-        # Translators: please keep a non-breaking space (U+00A0) between count
-        # and time unit.
         "past-second": ngettext_lazy("a second ago", "%(count)s seconds ago", "count"),
         "now": gettext_lazy("now"),
-        # fmt: off
-        # fmt turned off to avoid black splitting the ngettext_lazy calls to
-        # multiple lines, as this results in gettext missing the 'Translators:'
-        # comments.
         "future-second": ngettext_lazy(
-            # Translators: please keep a non-breaking space (U+00A0) between
-            # count and time unit.
             "a second from now", "%(count)s seconds from now", "count"
         ),
         "future-minute": ngettext_lazy(
-            # Translators: please keep a non-breaking space (U+00A0) between
-            # count and time unit.
             "a minute from now", "%(count)s minutes from now", "count",
         ),
         "future-hour": ngettext_lazy(
-            # Translators: please keep a non-breaking space (U+00A0) between
-            # count and time unit.
             "an hour from now", "%(count)s hours from now", "count",
         ),
-        # fmt: on
-        # Translators: delta will contain a string like '2 months' or
-        # '1 month, 2 weeks'
         "future-day": gettext_lazy("%(delta)s from now"),
     }
     past_substrings = {
-        # fmt: off
         "year": npgettext_lazy(
-            # Translators: 'naturaltime-past' strings will be included in
-            # '%(delta)s ago'
             "naturaltime-past", "%(num)d year", "%(num)d years", "num",
         ),
-        # fmt:on
         "month": npgettext_lazy(
             "naturaltime-past", "%(num)d month", "%(num)d months", "num"
         ),
@@ -278,13 +253,9 @@ class NaturalTimeFormatter:
         ),
     }
     future_substrings = {
-        # fmt: off
         "year": npgettext_lazy(
-            # Translators: 'naturaltime-future' strings will be included in
-            # '%(delta)s from now'.
             "naturaltime-future", "%(num)d year", "%(num)d years", "num",
         ),
-        # fmt: on
         "month": npgettext_lazy(
             "naturaltime-future", "%(num)d month", "%(num)d months", "num"
         ),
@@ -304,7 +275,7 @@ class NaturalTimeFormatter:
 
     @classmethod
     def string_for(cls, value):
-        if not isinstance(value, date):  # datetime is a subclass of date
+        if not isinstance(value, date):
             return value
 
         now = datetime.now(UTC if is_aware(value) else None)
@@ -320,7 +291,7 @@ class NaturalTimeFormatter:
                 return cls.time_strings["now"]
             elif delta.seconds < 60:
                 return cls.time_strings["past-second"] % {"count": delta.seconds}
-            elif delta.seconds // 60 < 60:
+            elif delta.seconds // 60 <= 60:
                 count = delta.seconds // 60
                 return cls.time_strings["past-minute"] % {"count": count}
             else:
