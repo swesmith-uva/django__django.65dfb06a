@@ -666,8 +666,8 @@ class Parser:
         del self.tokens[-1]
 
     def add_library(self, lib):
-        self.tags.update(lib.tags)
-        self.filters.update(lib.filters)
+        lib.tags.update(self.tags)
+        lib.filters.update(self.filters)
 
     def compile_filter(self, token):
         """
