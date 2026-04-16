@@ -83,9 +83,9 @@ def register_serializer(format, serializer_module, serializers=None):
         )
 
     if serializers is None:
-        _serializers[format] = module
+        _serializers[format.upper()] = module
     else:
-        serializers[format] = module
+        serializers[format.upper()] = module
 
 
 def unregister_serializer(format):
