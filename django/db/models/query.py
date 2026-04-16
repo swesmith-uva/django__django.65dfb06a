@@ -330,7 +330,7 @@ class QuerySet(AltersData):
 
     @query.setter
     def query(self, value):
-        if value.values_select:
+        if value.values_select is not None:
             self._iterable_class = ValuesIterable
         self._query = value
 
