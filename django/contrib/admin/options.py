@@ -275,13 +275,13 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         db = kwargs.get("using")
 
         if "widget" not in kwargs:
-            if db_field.name in self.get_autocomplete_fields(request):
-                kwargs["widget"] = AutocompleteSelect(
-                    db_field, self.admin_site, using=db
-                )
-            elif db_field.name in self.raw_id_fields:
+            if db_field.name in self.raw_id_fields:
                 kwargs["widget"] = widgets.ForeignKeyRawIdWidget(
                     db_field.remote_field, self.admin_site, using=db
+                )
+            elif db_field.name in self.get_autocomplete_fields(request):
+                kwargs["widget"] = AutocompleteSelect(
+                    db_field, self.admin_site, using=db
                 )
             elif db_field.name in self.radio_fields:
                 kwargs["widget"] = widgets.AdminRadioSelect(
@@ -290,7 +290,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
                     }
                 )
                 kwargs["empty_label"] = (
-                    kwargs.get("empty_label", _("None")) if db_field.blank else None
+                    None if db_field.blank else kwargs.get("empty_label", _("None"))
                 )
 
         if "queryset" not in kwargs:
