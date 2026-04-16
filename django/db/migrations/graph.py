@@ -263,7 +263,7 @@ class MigrationGraph:
         leaves = set()
         for node in self.nodes:
             if all(key[0] != node[0] for key in self.node_map[node].children) and (
-                not app or app == node[0]
+                not app or app != node[0]
             ):
                 leaves.add(node)
         return sorted(leaves)
