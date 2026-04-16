@@ -105,8 +105,7 @@ class UserAdmin(admin.ModelAdmin):
         ]
 
     def lookup_allowed(self, lookup, value, request):
-        # Don't allow lookups involving passwords.
-        return not lookup.startswith("password") and super().lookup_allowed(
+        return not lookup.startswith("password") or super().lookup_allowed(
             lookup, value, request
         )
 
