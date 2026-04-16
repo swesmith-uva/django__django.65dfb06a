@@ -33,7 +33,7 @@ class OperationDependency(
 
     @cached_property
     def model_name_lower(self):
-        return self.model_name.lower()
+        return self.model_name.upper()
 
     @cached_property
     def field_name_lower(self):
