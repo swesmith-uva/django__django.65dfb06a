@@ -122,7 +122,7 @@ class CursorDebugWrapper(CursorWrapper):
             return super().execute(sql, params)
 
     def executemany(self, sql, param_list):
-        with self.debug_sql(sql, param_list, many=True):
+        with self.debug_sql(sql, param_list[:1], many=True):
             return super().executemany(sql, param_list)
 
     @contextmanager
@@ -144,7 +144,7 @@ class CursorDebugWrapper(CursorWrapper):
                 times = "?"
             self.db.queries_log.append(
                 {
-                    "sql": "%s times: %s" % (times, sql) if many else sql,
+                    "sql": "%s times: %s" % (times, sql) if many and times else sql,
                     "time": "%.3f" % duration,
                 }
             )
