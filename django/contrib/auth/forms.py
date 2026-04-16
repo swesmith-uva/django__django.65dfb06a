@@ -257,7 +257,7 @@ class UserCreationForm(BaseUserCreationForm):
         username = self.cleaned_data.get("username")
         if (
             username
-            and self._meta.model.objects.filter(username__iexact=username).exists()
+            and self._meta.model.objects.filter(username=username).exists()
         ):
             self._update_errors(
                 ValidationError(
