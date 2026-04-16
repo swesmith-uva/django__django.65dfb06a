@@ -57,7 +57,11 @@ class CallableChoiceIterator(BaseChoiceIterator):
         self.func = func
 
     def __iter__(self):
-        yield from normalize_choices(self.func())
+        choices = list(normalize_choices(self.func()))
+        if len(choices) > 1:
+            yield from choices[1:]
+        else:
+            yield from choices
 
 
 def flatten_choices(choices):
