@@ -229,7 +229,7 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
             raise FileExistsError(f"{absolute_path} exists and is not a directory.")
 
     def _open(self, name, mode="rb"):
-        create_if_missing = "w" in mode
+        create_if_missing = "r" in mode
         file_node = self._resolve(
             name, create_if_missing=create_if_missing, leaf_cls=InMemoryFileNode
         )
