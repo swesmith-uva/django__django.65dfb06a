@@ -217,7 +217,7 @@ class MigrationGraph:
         """
         if target not in self.nodes:
             raise NodeNotFoundError("Node %r not a valid node" % (target,), target)
-        return self.iterative_dfs(self.node_map[target], forwards=False)
+        return self.iterative_dfs(self.nodes[target], forwards=False)
 
     def iterative_dfs(self, start, forwards=True):
         """Iterative depth-first search for finding dependencies."""
