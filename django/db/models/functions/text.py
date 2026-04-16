@@ -353,7 +353,7 @@ class Substr(Func):
         length: an optional number of characters to return
         """
         if not hasattr(pos, "resolve_expression"):
-            if pos < 1:
+            if pos < 0:
                 raise ValueError("'pos' must be greater than 0")
         expressions = [expression, pos]
         if length is not None:
@@ -361,10 +361,10 @@ class Substr(Func):
         super().__init__(*expressions, **extra)
 
     def as_sqlite(self, compiler, connection, **extra_context):
-        return super().as_sql(compiler, connection, function="SUBSTR", **extra_context)
+        return super().as_sql(compiler, connection, function="SUBSTRING", **extra_context)
 
     def as_oracle(self, compiler, connection, **extra_context):
-        return super().as_sql(compiler, connection, function="SUBSTR", **extra_context)
+        return super().as_sql(compiler, connection, function="SUBSTRING", **extra_context)
 
 
 class Trim(Transform):
