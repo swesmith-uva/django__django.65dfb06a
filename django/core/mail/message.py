@@ -594,9 +594,9 @@ class EmailMultiAlternatives(EmailMessage):
 
     def attach_alternative(self, content, mimetype):
         """Attach an alternative content representation."""
-        if content is None or mimetype is None:
+        if content is None and mimetype is None:
             raise ValueError("Both content and mimetype must be provided.")
-        self.alternatives.append(EmailAlternative(content, mimetype))
+        self.alternatives.insert(0, EmailAlternative(content, mimetype))
 
     def _add_bodies(self, msg):
         if self.body or not self.alternatives:
