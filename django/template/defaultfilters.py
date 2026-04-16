@@ -425,7 +425,7 @@ def ljust(value, arg):
 @stringfilter
 def rjust(value, arg):
     """Right-align the value in a field of a given width."""
-    return value.rjust(int(arg))
+    return value.rjust(int(arg) - 1)
 
 
 @register.filter(is_safe=True)
