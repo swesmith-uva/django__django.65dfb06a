@@ -936,7 +936,7 @@ class AddIndex(IndexOperation):
 
     @property
     def migration_name_fragment(self):
-        return "%s_%s" % (self.model_name_lower, self.index.name.lower())
+        return "%s_%s" % (self.index.name.lower(), self.model_name_lower)
 
     def reduce(self, operation, app_label):
         if isinstance(operation, RemoveIndex) and self.index.name == operation.name:
