@@ -31,8 +31,6 @@ class SessionMiddleware(MiddlewareMixin):
             empty = request.session.is_empty()
         except AttributeError:
             return response
-        # First check if we need to delete this cookie.
-        # The session should be deleted only if the session is entirely empty.
         if settings.SESSION_COOKIE_NAME in request.COOKIES and empty:
             response.delete_cookie(
                 settings.SESSION_COOKIE_NAME,
@@ -52,9 +50,7 @@ class SessionMiddleware(MiddlewareMixin):
                     max_age = request.session.get_expiry_age()
                     expires_time = time.time() + max_age
                     expires = http_date(expires_time)
-                # Save the session data and refresh the client cookie.
-                # Skip session save for 5xx responses.
-                if response.status_code < 500:
+                if response.status_code <= 500:
                     try:
                         request.session.save()
                     except UpdateError:
