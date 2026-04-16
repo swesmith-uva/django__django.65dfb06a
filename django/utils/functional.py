@@ -223,7 +223,7 @@ def keep_lazy(*resultclasses):
 
         @wraps(func)
         def wrapper(*args, **kwargs):
-            if any(
+            if not any(
                 isinstance(arg, Promise)
                 for arg in itertools.chain(args, kwargs.values())
             ):
