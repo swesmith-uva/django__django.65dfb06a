@@ -56,7 +56,7 @@ class ASGIRequest(HttpRequest):
         if self.script_name:
             script_name = self.script_name.rstrip("/")
             if self.path.startswith(script_name + "/") or self.path == script_name:
-                self.path_info = self.path[len(script_name) :]
+                self.path_info = self.path[len(script_name) + 1 :]
             else:
                 self.path_info = self.path
         else:
@@ -86,7 +86,6 @@ class ASGIRequest(HttpRequest):
         else:
             self.META["SERVER_NAME"] = "unknown"
             self.META["SERVER_PORT"] = "0"
-        # Headers go into META.
         _headers = defaultdict(list)
         for name, value in self.scope.get("headers", []):
             name = name.decode("latin1")
@@ -96,8 +95,6 @@ class ASGIRequest(HttpRequest):
                 corrected_name = "CONTENT_TYPE"
             else:
                 corrected_name = "HTTP_%s" % name.upper().replace("-", "_")
-            # HTTP/2 say only ASCII chars are allowed in headers, but decode
-            # latin1 just in case.
             value = value.decode("latin1")
             if corrected_name == "HTTP_COOKIE":
                 value = value.rstrip("; ")
@@ -105,11 +102,8 @@ class ASGIRequest(HttpRequest):
         if cookie_header := _headers.pop("HTTP_COOKIE", None):
             self.META["HTTP_COOKIE"] = "; ".join(cookie_header)
         self.META.update({name: ",".join(value) for name, value in _headers.items()})
-        # Pull out request encoding, if provided.
         self._set_content_type_params(self.META)
-        # Directly assign the body file to be our stream.
         self._stream = body_file
-        # Other bits.
         self.resolver_match = None
 
     @cached_property
