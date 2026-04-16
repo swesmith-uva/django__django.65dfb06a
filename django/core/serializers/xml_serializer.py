@@ -190,7 +190,7 @@ class Serializer(base.Serializer):
             else:
 
                 def handle_m2m(value):
-                    self.xml.addQuickElement("object", attrs={"pk": str(value.pk)})
+                    self.xml.addQuickElement("object", attrs={"pk": str(value)})
 
                 def queryset_iterator(obj, field):
                     query_set = getattr(obj, field.name).select_related(None).only("pk")
