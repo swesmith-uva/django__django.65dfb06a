@@ -34,9 +34,7 @@ class StaticFilesStorage(FileSystemStorage):
             base_url = settings.STATIC_URL
         check_settings(base_url)
         super().__init__(location, base_url, *args, **kwargs)
-        # FileSystemStorage fallbacks to MEDIA_ROOT when location
-        # is empty, so we restore the empty value.
-        if not location:
+        if location is None:
             self.base_location = None
             self.location = None
 
