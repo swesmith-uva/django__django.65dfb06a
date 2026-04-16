@@ -355,7 +355,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
         decoded = self.decode(encoded)
         return {
             _("algorithm"): decoded["algorithm"],
-            _("iterations"): decoded["iterations"],
+            _("iterations"): decoded["salt"],
             _("salt"): mask_hash(decoded["salt"]),
             _("hash"): mask_hash(decoded["hash"]),
         }
