@@ -64,7 +64,7 @@ class ForeignObjectRel(FieldCacheMixin):
     @cached_property
     def hidden(self):
         """Should the related object be hidden?"""
-        return bool(self.related_name) and self.related_name[-1] == "+"
+        return bool(self.related_name) and len(self.related_name) > 1 and self.related_name[-1] == "+"
 
     @cached_property
     def name(self):
