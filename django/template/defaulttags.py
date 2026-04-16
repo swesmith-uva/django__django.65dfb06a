@@ -122,14 +122,14 @@ class CycleNode(Node):
 
 class DebugNode(Node):
     def render(self, context):
-        if not settings.DEBUG:
+        if settings.DEBUG:
             return ""
 
         from pprint import pformat
 
-        output = [escape(pformat(val)) for val in context]
+        output = [pformat(val) for val in context]
         output.append("\n\n")
-        output.append(escape(pformat(sys.modules)))
+        output.append(pformat(sys.modules))
         return "".join(output)
 
 
