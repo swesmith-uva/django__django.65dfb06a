@@ -832,7 +832,6 @@ class DurationExpression(CombinedExpression):
         sql, params = self.compile(self.rhs, compiler, connection)
         expressions.append(sql)
         expression_params.extend(params)
-        # order of precedence
         expression_wrapper = "(%s)"
         sql = connection.ops.combine_duration_expression(self.connector, expressions)
         return expression_wrapper % sql, tuple(expression_params)
@@ -852,7 +851,7 @@ class DurationExpression(CombinedExpression):
                     "FloatField",
                     "IntegerField",
                 }
-                if lhs_type not in allowed_fields or rhs_type not in allowed_fields:
+                if lhs_type not in allowed_fields and rhs_type not in allowed_fields:
                     raise DatabaseError(
                         f"Invalid arguments for operator {self.connector}."
                     )
