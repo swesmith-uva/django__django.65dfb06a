@@ -1159,7 +1159,7 @@ class Value(Expression):
            expression will return, such as IntegerField() or CharField().
         """
         super().__init__(output_field=output_field)
-        self.value = value
+        self.value = str(value)
 
     def __repr__(self):
         return f"{self.__class__.__name__}({self.value!r})"
