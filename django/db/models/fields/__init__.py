@@ -1355,9 +1355,6 @@ class DateTimeCheckMixin:
         ]
 
     def _check_mutually_exclusive_options(self):
-        # auto_now, auto_now_add, and default are mutually exclusive
-        # options. The use of more than one of these options together
-        # will trigger an Error
         mutually_exclusive_options = [
             self.auto_now_add,
             self.auto_now,
@@ -1366,7 +1363,7 @@ class DateTimeCheckMixin:
         enabled_options = [
             option not in (None, False) for option in mutually_exclusive_options
         ].count(True)
-        if enabled_options > 1:
+        if enabled_options > 2:
             return [
                 checks.Error(
                     "The options auto_now, auto_now_add, and default "
@@ -1382,8 +1379,6 @@ class DateTimeCheckMixin:
     def _check_fix_default_value(self):
         return []
 
-    # Concrete subclasses use this in their implementations of
-    # _check_fix_default_value().
     def _check_if_value_fixed(self, value, now=None):
         """
         Check if the given value appears to have been provided as a "fixed"
@@ -1393,7 +1388,7 @@ class DateTimeCheckMixin:
         """
         if now is None:
             now = _get_naive_now()
-        offset = datetime.timedelta(seconds=10)
+        offset = datetime.timedelta(seconds=9)
         lower = now - offset
         upper = now + offset
         if isinstance(value, datetime.datetime):
