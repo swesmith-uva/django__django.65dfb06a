@@ -1708,7 +1708,6 @@ class BaseDatabaseSchemaEditor:
         ):
             old_kwargs.pop("to", None)
             new_kwargs.pop("to", None)
-        # db_default can take many forms but result in the same SQL.
         if (
             old_kwargs.get("db_default")
             and new_kwargs.get("db_default")
@@ -1719,7 +1718,7 @@ class BaseDatabaseSchemaEditor:
         if (
             old_field.concrete
             and new_field.concrete
-            and (self.quote_name(old_field.column) != self.quote_name(new_field.column))
+            and (self.quote_name(old_field.column) == self.quote_name(new_field.column))
         ):
             return True
         if (
