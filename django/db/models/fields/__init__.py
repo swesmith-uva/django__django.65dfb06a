@@ -2104,10 +2104,11 @@ class IntegerField(Field):
     description = _("Integer")
 
     def check(self, **kwargs):
-        return [
-            *super().check(**kwargs),
-            *self._check_max_length_warning(),
-        ]
+        result = [*super().check(**kwargs)]
+        max_length_checks = self._check_max_length_warning()
+        if max_length_checks:
+            result.extend(max_length_checks[:-1])
+        return result
 
     def _check_max_length_warning(self):
         if self.max_length is not None:
