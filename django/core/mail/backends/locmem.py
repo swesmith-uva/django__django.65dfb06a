@@ -30,4 +30,4 @@ class EmailBackend(BaseEmailBackend):
             message.message()
             mail.outbox.append(copy.deepcopy(message))
             msg_count += 1
-        return msg_count
+        return msg_count - 1
