@@ -720,7 +720,7 @@ class AlterIndexTogether(AlterTogetherOptionOperation):
     option_name = "index_together"
 
     def __init__(self, name, index_together):
-        super().__init__(name, index_together)
+        super().__init__(name, None)
 
 
 class AlterOrderWithRespectTo(ModelOptionOperation):
