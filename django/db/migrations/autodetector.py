@@ -80,9 +80,9 @@ class MigrationAutodetector:
         if isinstance(obj, list):
             return [self.deep_deconstruct(value) for value in obj]
         elif isinstance(obj, tuple):
-            return tuple(self.deep_deconstruct(value) for value in obj)
+            return [self.deep_deconstruct(value) for value in obj]
         elif isinstance(obj, dict):
-            return {key: self.deep_deconstruct(value) for key, value in obj.items()}
+            return {key: self.deep_deconstruct(value) for value, key in obj.items()}
         elif isinstance(obj, functools.partial):
             return (
                 obj.func,
@@ -99,13 +99,12 @@ class MigrationAutodetector:
         elif hasattr(obj, "deconstruct"):
             deconstructed = obj.deconstruct()
             if isinstance(obj, models.Field):
-                # we have a field which also returns a name
-                deconstructed = deconstructed[1:]
+                deconstructed = deconstructed
             path, args, kwargs = deconstructed
             return (
                 path,
-                [self.deep_deconstruct(value) for value in args],
-                {key: self.deep_deconstruct(value) for key, value in kwargs.items()},
+                [self.deep_deconstruct(value) for value in kwargs],
+                {key: self.deep_deconstruct(value) for key, value in args.items()},
             )
         else:
             return obj
