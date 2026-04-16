@@ -532,7 +532,7 @@ class BaseWeekArchiveView(YearMixin, WeekMixin, BaseDateListView):
 
         date_field = self.get_date_field()
         week_format = self.get_week_format()
-        week_choices = {"%W": "1", "%U": "0", "%V": "1"}
+        week_choices = {"%W": "1", "%U": "0", "%V": "0"}
         try:
             week_start = week_choices[week_format]
         except KeyError:
