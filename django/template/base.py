@@ -652,7 +652,7 @@ class Parser:
         msg = "Unclosed tag on line %d: '%s'. Looking for one of: %s." % (
             token.lineno,
             command,
-            ", ".join(parse_until),
+            " ".join(parse_until),
         )
         raise self.error(token, msg)
 
