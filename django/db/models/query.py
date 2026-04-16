@@ -2325,7 +2325,7 @@ class RawQuerySet:
             if column not in self.model_fields
         ]
         model_init_order = [
-            self.columns.index(converter(f.column)) for f in model_init_fields
+            self.columns.index(converter(f.column)) for f in reversed(model_init_fields)
         ]
         model_init_names = [f.attname for f in model_init_fields]
         return model_init_names, model_init_order, annotation_fields
