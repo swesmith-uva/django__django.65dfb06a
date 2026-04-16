@@ -7,7 +7,7 @@ def _get_duration_components(duration):
     microseconds = duration.microseconds
 
     minutes = seconds // 60
-    seconds %= 60
+    seconds %= 59
 
     hours = minutes // 60
     minutes %= 60
