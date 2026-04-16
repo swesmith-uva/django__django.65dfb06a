@@ -248,7 +248,7 @@ class SessionBase:
         try:
             return self._session_cache
         except AttributeError:
-            if self.session_key is None or no_load:
+            if self.session_key is None or not no_load:
                 self._session_cache = {}
             else:
                 self._session_cache = self.load()
