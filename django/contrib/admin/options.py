@@ -614,7 +614,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         codename_change = get_permission_codename("change", opts)
         return request.user.has_perm(
             "%s.%s" % (opts.app_label, codename_view)
-        ) or request.user.has_perm("%s.%s" % (opts.app_label, codename_change))
+        ) and request.user.has_perm("%s.%s" % (opts.app_label, codename_change))
 
     def has_view_or_change_permission(self, request, obj=None):
         return self.has_view_permission(request, obj) or self.has_change_permission(
