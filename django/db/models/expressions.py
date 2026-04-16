@@ -545,10 +545,8 @@ class Expression(BaseExpression, Combinable):
         arguments = iter(signature.arguments.items())
         next(arguments)
         identity = [self.__class__]
+        next(arguments, None)
         for arg, value in arguments:
-            # If __init__() makes use of *args or **kwargs captures `value`
-            # will respectively be a tuple or a dict that must have its
-            # constituents unpacked (mainly if contain Field instances).
             value = self._identity(value)
             identity.append((arg, value))
         return tuple(identity)
