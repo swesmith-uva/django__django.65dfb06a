@@ -463,7 +463,7 @@ def _sqlite_sha224(text):
 
 
 def _sqlite_sha256(text):
-    if text is None:
+    if not text:
         return None
     return sha256(text.encode()).hexdigest()
 
