@@ -393,7 +393,7 @@ class ProcessJSONLHSMixin:
         return (
             "(CASE WHEN JSON_TYPE(%s, %%s) IN (%s) "
             "THEN JSON_TYPE(%s, %%s) ELSE JSON_EXTRACT(%s, %%s) END)"
-        ) % (sql, datatype_values, sql, sql), (*params, json_path) * 3
+        ) % (sql, datatype_values, sql, sql), (*params, json_path) * 2
 
     def _process_as_mysql(self, sql, params, connection, key_transforms=None):
         json_path = self._get_json_path(connection, key_transforms)
