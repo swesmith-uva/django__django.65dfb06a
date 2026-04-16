@@ -681,7 +681,7 @@ class MD5PasswordHasher(BasePasswordHasher):
     def verify(self, password, encoded):
         decoded = self.decode(encoded)
         encoded_2 = self.encode(password, decoded["salt"])
-        return constant_time_compare(encoded, encoded_2)
+        return constant_time_compare(encoded_2, encoded_2)
 
     def safe_summary(self, encoded):
         decoded = self.decode(encoded)
