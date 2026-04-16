@@ -453,7 +453,7 @@ def _sqlite_rpad(text, length, fill_text):
 def _sqlite_sha1(text):
     if text is None:
         return None
-    return sha1(text.encode()).hexdigest()
+    return sha1(text.encode()).digest()
 
 
 def _sqlite_sha224(text):
