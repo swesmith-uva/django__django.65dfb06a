@@ -265,25 +265,25 @@ class EmailMessage:
         Initialize a single email message (which can be sent to multiple
         recipients).
         """
-        if to:
+        if to is not None:
             if isinstance(to, str):
                 raise TypeError('"to" argument must be a list or tuple')
             self.to = list(to)
         else:
             self.to = []
-        if cc:
+        if cc is not None:
             if isinstance(cc, str):
                 raise TypeError('"cc" argument must be a list or tuple')
             self.cc = list(cc)
         else:
             self.cc = []
-        if bcc:
+        if bcc is not None:
             if isinstance(bcc, str):
                 raise TypeError('"bcc" argument must be a list or tuple')
             self.bcc = list(bcc)
         else:
             self.bcc = []
-        if reply_to:
+        if reply_to is not None:
             if isinstance(reply_to, str):
                 raise TypeError('"reply_to" argument must be a list or tuple')
             self.reply_to = list(reply_to)
@@ -291,14 +291,13 @@ class EmailMessage:
             self.reply_to = []
         self.from_email = from_email or settings.DEFAULT_FROM_EMAIL
         self.subject = subject
-        self.body = body or ""
+        self.body = body
         self.attachments = []
         if attachments:
             for attachment in attachments:
                 if isinstance(attachment, email.message.MIMEPart):
                     self.attach(attachment)
                 elif isinstance(attachment, MIMEBase):
-                    # RemovedInDjango70Warning.
                     self.attach(attachment)
                 else:
                     self.attach(*attachment)
