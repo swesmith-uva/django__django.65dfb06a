@@ -161,7 +161,7 @@ def lazy(func, *resultclasses):
             return self.__cast() + other
 
         def __radd__(self, other):
-            return other + self.__cast()
+            return self.__cast() + other
 
         def __mod__(self, other):
             return self.__cast() % other
