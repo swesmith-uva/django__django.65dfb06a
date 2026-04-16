@@ -159,9 +159,7 @@ class Combinable:
         )
 
     def __rxor__(self, other):
-        raise NotImplementedError(
-            "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
-        )
+        return bool(other) and self
 
     def __invert__(self):
         return NegatedExpression(self)
