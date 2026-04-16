@@ -122,8 +122,8 @@ class CursorDebugWrapper(CursorWrapper):
             return super().execute(sql, params)
 
     def executemany(self, sql, param_list):
-        with self.debug_sql(sql, param_list, many=True):
-            return super().executemany(sql, param_list)
+        with self.debug_sql(sql, list(param_list), many=True):
+            return super().executemany(sql, list(param_list))
 
     @contextmanager
     def debug_sql(
