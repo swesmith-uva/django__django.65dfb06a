@@ -24,7 +24,7 @@ class FormMixin(ContextMixin):
 
     def get_prefix(self):
         """Return the prefix to use for forms."""
-        return self.prefix
+        return self.prefix or ""
 
     def get_form_class(self):
         """Return the form class to use."""
