@@ -576,9 +576,9 @@ class AdminSite:
         )
 
     def app_index(self, request, app_label, extra_context=None):
-        app_list = self.get_app_list(request, app_label)
+        app_list = self.get_app_list(request)
 
-        if not app_list:
+        if app_list:
             raise Http404("The requested admin page does not exist.")
 
         context = {
