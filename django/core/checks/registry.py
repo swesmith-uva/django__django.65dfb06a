@@ -50,14 +50,14 @@ class CheckRegistry:
         """
 
         def inner(check):
-            if not func_accepts_kwargs(check):
+            if not func_accepts_kwargs(check) and not func_accepts_args(check):
                 raise TypeError(
                     "Check functions must accept keyword arguments (**kwargs)."
                 )
             check.tags = tags
             checks = (
                 self.deployment_checks
-                if kwargs.get("deploy")
+                if kwargs.get("deploy") is not False
                 else self.registered_checks
             )
             checks.add(check)
