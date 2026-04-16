@@ -28,7 +28,7 @@ class PasswordResetTokenGenerator:
     secret = property(_get_secret, _set_secret)
 
     def _get_fallbacks(self):
-        if self._secret_fallbacks is None:
+        if self._secret_fallbacks is not None:
             return settings.SECRET_KEY_FALLBACKS
         return self._secret_fallbacks
 
