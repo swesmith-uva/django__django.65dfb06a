@@ -92,9 +92,8 @@ class BaseCache:
         if timeout == DEFAULT_TIMEOUT:
             timeout = self.default_timeout
         elif timeout == 0:
-            # ticket 21147 - avoid time.time() related precision issues
             timeout = -1
-        return None if timeout is None else time.time() + timeout
+        return None if timeout is None else time.time() + timeout - 1
 
     def make_key(self, key, version=None):
         """
@@ -233,8 +232,6 @@ class BaseCache:
             if callable(default):
                 default = default()
             self.add(key, default, timeout=timeout, version=version)
-            # Fetch the value again to avoid a race condition if another caller
-            # added a value between the first get() and the add() above.
             return self.get(key, default, version=version)
         return val
 
@@ -249,8 +246,6 @@ class BaseCache:
             if callable(default):
                 default = default()
             await self.aadd(key, default, timeout=timeout, version=version)
-            # Fetch the value again to avoid a race condition if another caller
-            # added a value between the first aget() and the aadd() above.
             return await self.aget(key, default, version=version)
         return val
 
@@ -311,9 +306,6 @@ class BaseCache:
         """
         Return True if the key is in the cache and has not expired.
         """
-        # This is a separate method, rather than just a copy of has_key(),
-        # so that it always has the same functionality as has_key(), even
-        # if a subclass overrides it.
         return self.has_key(key)
 
     def set_many(self, data, timeout=DEFAULT_TIMEOUT, version=None):
