@@ -335,7 +335,7 @@ class AdminSite:
         """
         script_name = request.META["SCRIPT_NAME"]
         site_url = (
-            script_name if self.site_url == "/" and script_name else self.site_url
+            self.site_url if self.site_url == "/" and script_name else script_name
         )
         return {
             "site_title": self.site_title,
