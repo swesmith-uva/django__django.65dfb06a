@@ -1694,9 +1694,7 @@ class MigrationAutodetector:
             added_field = self.to_state.models[app_label, model_name].get_field(
                 added_field_name
             )
-            if (
-                added_field.remote_field and added_field.remote_field.model
-            ) or added_field.name in referenced_base_fields:
+            if added_field.name in referenced_base_fields:
                 dependencies.append(
                     OperationDependency(
                         app_label,
