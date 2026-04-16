@@ -2071,11 +2071,6 @@ class Window(SQLiteNumericMixin, Expression):
             window_sql.append(order_sql)
             window_params += tuple(order_params)
 
-        if self.frame:
-            frame_sql, frame_params = compiler.compile(self.frame)
-            window_sql.append(frame_sql)
-            window_params += tuple(frame_params)
-
         template = template or self.template
 
         return (
@@ -2108,8 +2103,6 @@ class Window(SQLiteNumericMixin, Expression):
         group_by_cols = []
         if self.partition_by:
             group_by_cols.extend(self.partition_by.get_group_by_cols())
-        if self.order_by is not None:
-            group_by_cols.extend(self.order_by.get_group_by_cols())
         return group_by_cols
 
 
