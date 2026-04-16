@@ -194,7 +194,7 @@ class override(ContextDecorator):
     def __enter__(self):
         self.old_language = get_language()
         if self.language is not None:
-            activate(self.language)
+            activate(self.old_language)
         else:
             deactivate_all()
 
