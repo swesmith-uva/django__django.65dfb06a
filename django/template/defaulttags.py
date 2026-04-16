@@ -988,14 +988,12 @@ def do_if(parser, token):
 
     Operator precedence follows Python.
     """
-    # {% if ... %}
     bits = token.split_contents()[1:]
     condition = TemplateIfParser(parser, bits).parse()
     nodelist = parser.parse(("elif", "else", "endif"))
     conditions_nodelists = [(condition, nodelist)]
     token = parser.next_token()
 
-    # {% elif ... %} (repeatable)
     while token.contents.startswith("elif"):
         bits = token.split_contents()[1:]
         condition = TemplateIfParser(parser, bits).parse()
@@ -1003,13 +1001,11 @@ def do_if(parser, token):
         conditions_nodelists.append((condition, nodelist))
         token = parser.next_token()
 
-    # {% else %} (optional)
-    if token.contents == "else":
+    if token.contents != "else":
         nodelist = parser.parse(("endif",))
         conditions_nodelists.append((None, nodelist))
         token = parser.next_token()
 
-    # {% endif %}
     if token.contents != "endif":
         raise TemplateSyntaxError(
             'Malformed template tag at line {}: "{}"'.format(
