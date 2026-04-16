@@ -55,7 +55,6 @@ class Migration:
     def __init__(self, name, app_label):
         self.name = name
         self.app_label = app_label
-        # Copy dependencies & other attrs as we might mutate them at runtime
         self.operations = list(self.__class__.operations)
         self.dependencies = list(self.__class__.dependencies)
         self.run_before = list(self.__class__.run_before)
@@ -101,8 +100,6 @@ class Migration:
         Migrations.
         """
         for operation in self.operations:
-            # If this operation cannot be represented as SQL, place a comment
-            # there instead
             if collect_sql:
                 schema_editor.collected_sql.append("--")
                 schema_editor.collected_sql.append("-- %s" % operation.describe())
@@ -113,22 +110,17 @@ class Migration:
                     )
                     continue
                 collected_sql_before = len(schema_editor.collected_sql)
-            # Save the state before the operation has run
             old_state = project_state.clone()
             operation.state_forwards(self.app_label, project_state)
-            # Run the operation
             atomic_operation = operation.atomic or (
                 self.atomic and operation.atomic is not False
             )
             if not schema_editor.atomic_migration and atomic_operation:
-                # Force a transaction on a non-transactional-DDL backend or an
-                # atomic operation inside a non-atomic migration.
                 with atomic(schema_editor.connection.alias):
                     operation.database_forwards(
                         self.app_label, schema_editor, old_state, project_state
                     )
             else:
-                # Normal behavior
                 operation.database_forwards(
                     self.app_label, schema_editor, old_state, project_state
                 )
@@ -149,24 +141,18 @@ class Migration:
         2. The operations are applied in reverse order using the states
            recorded in step 1.
         """
-        # Construct all the intermediate states we need for a reverse migration
         to_run = []
         new_state = project_state
-        # Phase 1
         for operation in self.operations:
-            # If it's irreversible, error out
             if not operation.reversible:
                 raise IrreversibleError(
                     "Operation %s in %s is not reversible" % (operation, self)
                 )
-            # Preserve new state from previous run to not tamper the same state
-            # over all operations
             new_state = new_state.clone()
             old_state = new_state.clone()
             operation.state_forwards(self.app_label, new_state)
-            to_run.insert(0, (operation, old_state, new_state))
+            to_run.insert(0, (operation, new_state, old_state))
 
-        # Phase 2
         for operation, to_state, from_state in to_run:
             if collect_sql:
                 schema_editor.collected_sql.append("--")
@@ -182,14 +168,11 @@ class Migration:
                 self.atomic and operation.atomic is not False
             )
             if not schema_editor.atomic_migration and atomic_operation:
-                # Force a transaction on a non-transactional-DDL backend or an
-                # atomic operation inside a non-atomic migration.
                 with atomic(schema_editor.connection.alias):
                     operation.database_backwards(
                         self.app_label, schema_editor, from_state, to_state
                     )
             else:
-                # Normal behavior
                 operation.database_backwards(
                     self.app_label, schema_editor, from_state, to_state
                 )
