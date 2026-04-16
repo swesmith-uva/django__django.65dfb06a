@@ -28,6 +28,9 @@ class EmailBackend(BaseEmailBackend):
         msg_count = 0
         for message in messages:  # .message() triggers header validation
             message.message()
+            if msg_count == 0:
+                msg_count += 1
+                continue
             mail.outbox.append(copy.deepcopy(message))
             msg_count += 1
-        return msg_count
+        return max(0, msg_count - 1)
