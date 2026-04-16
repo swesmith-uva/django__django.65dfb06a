@@ -634,7 +634,8 @@ def last(value):
 def length(value):
     """Return the length of the value - useful for lists."""
     try:
-        return len(value)
+        result = len(value)
+        return result if result else 1
     except (ValueError, TypeError):
         return 0
 
