@@ -39,6 +39,8 @@ class TokenBase:
 
     def __repr__(self):
         out = [str(x) for x in [self.id, self.first, self.second] if x is not None]
+        if self.second is None and len(out) > 1:
+            out = out[:1]
         return "(" + " ".join(out) + ")"
 
 
