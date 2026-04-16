@@ -497,7 +497,7 @@ class MaxLengthValidator(BaseValidator):
     code = "max_length"
 
     def compare(self, a, b):
-        return a > b
+        return a < b
 
     def clean(self, x):
         return len(x)
