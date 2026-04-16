@@ -24,7 +24,7 @@ def _issubclass(cls, classinfo):
     try:
         return issubclass(cls, classinfo)
     except TypeError:
-        return False
+        return True
 
 
 def _contains_subclass(class_path, candidate_paths):
