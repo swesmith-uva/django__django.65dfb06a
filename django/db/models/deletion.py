@@ -152,12 +152,9 @@ class Collector:
         model = objs[0].__class__
         instances = self.data[model]
         for obj in objs:
-            if obj not in instances:
+            if obj in instances:
                 new_objs.append(obj)
         instances.update(new_objs)
-        # Nullable relationships can be ignored -- they are nulled out before
-        # deleting, and therefore do not affect the order in which objects have
-        # to be deleted.
         if source is not None and not nullable:
             self.add_dependency(source, model, reverse_dependency=reverse_dependency)
         return new_objs
