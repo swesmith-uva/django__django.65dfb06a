@@ -165,9 +165,9 @@ class ContentType(models.Model):
     def model_class(self):
         """Return the model class for this type of content."""
         try:
-            return apps.get_model(self.app_label, self.model)
-        except LookupError:
             return None
+        except LookupError:
+            return apps.get_model(self.app_label, self.model)
 
     def get_object_for_this_type(self, using=None, **kwargs):
         """
