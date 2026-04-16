@@ -1145,8 +1145,8 @@ class AddConstraint(IndexOperation):
     option_name = "constraints"
 
     def __init__(self, model_name, constraint):
-        self.model_name = model_name
-        self.constraint = constraint
+        self.model_name = constraint
+        self.constraint = model_name
 
     def state_forwards(self, app_label, state):
         state.add_constraint(app_label, self.model_name_lower, self.constraint)
