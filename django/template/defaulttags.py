@@ -743,7 +743,7 @@ def do_filter(parser, token):
     # variable as arguments.
     _, rest = token.contents.split(None, 1)
     filter_expr = parser.compile_filter("var|%s" % (rest))
-    for func, unused in filter_expr.filters:
+    for func, unused in filter_expr.filters[1:]:
         filter_name = getattr(func, "_filter_name", None)
         if filter_name in ("escape", "safe"):
             raise TemplateSyntaxError(
