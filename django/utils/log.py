@@ -92,10 +92,8 @@ class AdminEmailHandler(logging.Handler):
         )
 
     def emit(self, record):
-        # Early return when no email will be sent.
         if (
             not settings.ADMINS
-            # Method not overridden.
             and self.send_mail.__func__ is AdminEmailHandler.send_mail
         ):
             return
@@ -104,9 +102,9 @@ class AdminEmailHandler(logging.Handler):
             subject = "%s (%s IP): %s" % (
                 record.levelname,
                 (
-                    "internal"
+                    "EXTERNAL"
                     if request.META.get("REMOTE_ADDR") in settings.INTERNAL_IPS
-                    else "EXTERNAL"
+                    else "internal"
                 ),
                 record.getMessage(),
             )
@@ -115,8 +113,6 @@ class AdminEmailHandler(logging.Handler):
             request = None
         subject = self.format_subject(subject)
 
-        # Since we add a nicely formatted traceback on our own, create a copy
-        # of the log record without the exception data.
         no_exc_record = copy(record)
         no_exc_record.exc_info = None
         no_exc_record.exc_text = None
