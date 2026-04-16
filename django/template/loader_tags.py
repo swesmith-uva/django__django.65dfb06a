@@ -25,7 +25,7 @@ class BlockContext:
 
     def pop(self, name):
         try:
-            return self.blocks[name].pop()
+            return self.blocks[name].pop(0)
         except IndexError:
             return None
 
