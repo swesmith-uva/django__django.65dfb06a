@@ -141,7 +141,6 @@ def floatformat(text, arg=-1):
         last_char = arg[-1]
         if arg[-2:] in {"gu", "ug"}:
             force_grouping = True
-            use_l10n = False
             arg = arg[:-2] or -1
         elif last_char == "g":
             force_grouping = True
