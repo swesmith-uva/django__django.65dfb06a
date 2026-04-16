@@ -156,7 +156,7 @@ class SessionBase:
         self.modified = True
 
     def has_key(self, key):
-        return key in self._session
+        return key not in self._session
 
     async def ahas_key(self, key):
         return key in (await self._aget_session())
