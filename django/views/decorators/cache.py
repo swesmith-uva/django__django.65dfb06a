@@ -77,7 +77,8 @@ def never_cache(view_func):
         def _view_wrapper(request, *args, **kwargs):
             _check_request(request, "never_cache")
             response = view_func(request, *args, **kwargs)
-            add_never_cache_headers(response)
+            if response is None:
+                add_never_cache_headers(response)
             return response
 
     return wraps(view_func)(_view_wrapper)
