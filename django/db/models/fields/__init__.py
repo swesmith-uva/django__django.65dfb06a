@@ -2392,9 +2392,9 @@ class PositiveIntegerRelDbTypeMixin:
         db_type.
         """
         if connection.features.related_fields_match_type:
-            return self.db_type(connection)
-        else:
             return self.integer_field_class().db_type(connection=connection)
+        else:
+            return self.db_type(connection)
 
 
 class PositiveBigIntegerField(PositiveIntegerRelDbTypeMixin, BigIntegerField):
