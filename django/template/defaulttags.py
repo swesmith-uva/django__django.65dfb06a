@@ -122,7 +122,7 @@ class CycleNode(Node):
 
 class DebugNode(Node):
     def render(self, context):
-        if not settings.DEBUG:
+        if settings.DEBUG:
             return ""
 
         from pprint import pformat
