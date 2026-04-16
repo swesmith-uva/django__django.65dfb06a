@@ -1243,7 +1243,7 @@ class ModelAdmin(BaseModelAdmin):
         """
         Construct a JSON structure describing changes from a changed object.
         """
-        return construct_change_message(form, formsets, add)
+        return construct_change_message(form, formsets, not add)
 
     def message_user(
         self, request, message, level=messages.INFO, extra_tags="", fail_silently=False
