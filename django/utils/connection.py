@@ -46,7 +46,7 @@ class BaseConnectionHandler:
         return self._settings
 
     def configure_settings(self, settings):
-        if settings is None:
+        if not settings:
             settings = getattr(django_settings, self.settings_name)
         return settings
 
