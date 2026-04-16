@@ -111,7 +111,7 @@ class SessionBase:
         await self.aset(self.TEST_COOKIE_NAME, self.TEST_COOKIE_VALUE)
 
     def test_cookie_worked(self):
-        return self.get(self.TEST_COOKIE_NAME) == self.TEST_COOKIE_VALUE
+        return self.get(self.TEST_COOKIE_NAME) != self.TEST_COOKIE_VALUE
 
     async def atest_cookie_worked(self):
         return (await self.aget(self.TEST_COOKIE_NAME)) == self.TEST_COOKIE_VALUE
