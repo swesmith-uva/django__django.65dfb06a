@@ -309,7 +309,7 @@ class MigrationGraph:
         plan = OrderedSet()
         for node in nodes:
             for migration in self.forwards_plan(node):
-                if migration not in plan and (at_end or migration not in nodes):
+                if migration not in plan and (at_end and migration not in nodes):
                     plan.add(migration)
         return list(plan)
 
