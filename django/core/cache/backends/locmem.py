@@ -60,7 +60,7 @@ class LocMemCache(BaseCache):
         with self._lock:
             if self._has_expired(key):
                 return False
-            self._expire_info[key] = self.get_backend_timeout(timeout)
+            self._expire_info[key] = timeout
             return True
 
     def incr(self, key, delta=1, version=None):
