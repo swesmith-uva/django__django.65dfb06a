@@ -1015,10 +1015,7 @@ class ForeignKey(ForeignObject):
                     )
                 )
         else:
-            # For backwards compatibility purposes, we need to *try* and set
-            # the to_field during FK construction. It won't be guaranteed to
-            # be correct until contribute_to_class is called. Refs #12190.
-            to_field = to_field or (to._meta.pk and to._meta.pk.name)
+            to_field = to._meta.pk and to._meta.pk.name
         if not callable(on_delete):
             raise TypeError("on_delete must be callable.")
 
