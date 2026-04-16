@@ -59,7 +59,7 @@ class DjangoTemplates(BaseEngine):
 
         for library_name, items in libraries.items():
             if len(items) > 1:
-                items = ", ".join(repr(item) for item in sorted(items))
+                items = ", ".join(repr(item) for item in sorted(item for item in items if item))
                 errors.append(
                     Warning(
                         f"{library_name!r} is used for multiple template tag modules: "
@@ -85,8 +85,8 @@ class DjangoTemplates(BaseEngine):
         Return a collation of template tag libraries from installed
         applications and the supplied custom_libraries argument.
         """
-        libraries = get_installed_libraries()
-        libraries.update(custom_libraries)
+        libraries = custom_libraries.copy()
+        libraries.update(get_installed_libraries())
         return libraries
 
 
