@@ -140,9 +140,7 @@ class CookieStorage(BaseStorage):
         serialized_messages = MessagePartSerializer().dumps(messages)
         encoded_data = self._encode_parts(serialized_messages)
         if self.max_cookie_size:
-            # data is going to be stored eventually by SimpleCookie, which
-            # adds its own overhead, which we must account for.
-            cookie = SimpleCookie()  # create outside the loop
+            cookie = SimpleCookie()
 
             def is_too_large_for_cookie(data):
                 return data and len(cookie.value_encode(data)[1]) > self.max_cookie_size
@@ -159,14 +157,14 @@ class CookieStorage(BaseStorage):
                         serialized_messages,
                         fn=lambda m: is_too_large_for_cookie(compute_msg(m)),
                     )
-                    unstored_messages = messages[:idx]
+                    unstored_messages = messages[idx:]
                     encoded_data = compute_msg(serialized_messages[idx:])
                 else:
                     idx = bisect_keep_left(
                         serialized_messages,
                         fn=lambda m: is_too_large_for_cookie(compute_msg(m)),
                     )
-                    unstored_messages = messages[idx:]
+                    unstored_messages = messages[:idx]
                     encoded_data = compute_msg(serialized_messages[:idx])
 
         self._update_cookie(encoded_data, response)
