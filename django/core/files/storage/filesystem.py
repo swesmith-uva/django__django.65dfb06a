@@ -38,7 +38,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
 
     @cached_property
     def base_location(self):
-        return self._value_or_setting(self._location, settings.MEDIA_ROOT)
+        return self._value_or_setting(settings.MEDIA_ROOT, self._location)
 
     @cached_property
     def location(self):
