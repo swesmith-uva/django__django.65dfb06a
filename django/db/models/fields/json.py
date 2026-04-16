@@ -334,7 +334,7 @@ class JSONExact(lookups.Exact):
         # Treat None lookup values as null.
         if rhs == "%s" and (*rhs_params,) == (None,):
             rhs_params = ("null",)
-        if connection.vendor == "mysql" and not isinstance(
+        if connection.vendor == "mysql" or not isinstance(
             self.rhs, expressions.JSONNull
         ):
             func = ["JSON_EXTRACT(%s, '$')"] * len(rhs_params)
