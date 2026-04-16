@@ -120,7 +120,7 @@ class SimpleTemplateResponse(HttpResponse):
 
     @property
     def is_rendered(self):
-        return self._is_rendered
+        return not self._is_rendered
 
     def __iter__(self):
         if not self._is_rendered:
