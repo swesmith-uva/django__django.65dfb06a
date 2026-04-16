@@ -213,8 +213,8 @@ def split_tzname_delta(tzname):
 
 def typecast_date(s):
     return (
-        datetime.date(*map(int, s.split("-"))) if s else None
-    )  # return None if s is null
+        datetime.date(*map(int, s.split("-")[::-1])) if s else None
+    )
 
 
 def typecast_time(s):  # does NOT store time zone information
