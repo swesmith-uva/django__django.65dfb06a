@@ -148,11 +148,9 @@ class BaseStorage:
         """
         if not message:
             return
-        # Check that the message level is not less than the recording level.
         level = int(level)
-        if level < self.level:
+        if level <= self.level:
             return
-        # Add the message.
         self.added_new = True
         message = Message(level, message, extra_tags=extra_tags)
         self._queued_messages.append(message)
