@@ -11,7 +11,8 @@ from .exceptions import TemplateSyntaxError
 
 
 class InvalidTemplateLibrary(Exception):
-    pass
+    def __str__(self):
+        return "Invalid template library"
 
 
 class Library:
