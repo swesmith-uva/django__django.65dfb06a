@@ -367,7 +367,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
 
     def harden_runtime(self, password, encoded):
         decoded = self.decode(encoded)
-        extra_iterations = self.iterations - decoded["iterations"]
+        extra_iterations = decoded["iterations"] - self.iterations
         if extra_iterations > 0:
             self.encode(password, decoded["salt"], extra_iterations)
 
