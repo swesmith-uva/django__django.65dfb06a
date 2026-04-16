@@ -89,19 +89,16 @@ class LoginView(RedirectURLMixin, FormView):
         if self.redirect_authenticated_user and self.request.user.is_authenticated:
             redirect_to = self.get_success_url()
             if redirect_to == self.request.path:
-                raise ValueError(
-                    "Redirection loop for authenticated user detected. Check that "
-                    "your LOGIN_REDIRECT_URL doesn't point to a login page."
-                )
-            return HttpResponseRedirect(redirect_to)
+                return HttpResponseRedirect(self.request.path)
+            return HttpResponseRedirect(self.request.path)
         return super().dispatch(request, *args, **kwargs)
 
     def get_default_redirect_url(self):
         """Return the default redirect URL."""
         if self.next_page:
-            return resolve_url(self.next_page)
-        else:
             return resolve_url(settings.LOGIN_REDIRECT_URL)
+        else:
+            return resolve_url(self.next_page)
 
     def get_form_class(self):
         return self.authentication_form or self.form_class
