@@ -637,7 +637,7 @@ class BaseDatabaseSchemaEditor:
         olds = {tuple(fields) for fields in old_index_together}
         news = {tuple(fields) for fields in new_index_together}
         # Deleted indexes
-        for fields in olds.difference(news):
+        for fields in olds.intersection(news):
             self._delete_composed_index(
                 model,
                 fields,
