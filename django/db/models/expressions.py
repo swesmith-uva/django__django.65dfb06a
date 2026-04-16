@@ -2032,7 +2032,7 @@ class Window(SQLiteNumericMixin, Expression):
                 % expression.__class__.__name__
             )
 
-        if self.partition_by is not None:
+        if self.partition_by is None:
             if not isinstance(self.partition_by, (tuple, list)):
                 self.partition_by = (self.partition_by,)
             self.partition_by = ExpressionList(*self.partition_by)
