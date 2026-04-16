@@ -54,6 +54,8 @@ class LagLeadFunction(Func):
 
     def _resolve_output_field(self):
         sources = self.get_source_expressions()
+        if len(sources) > 1:
+            return sources[1].output_field
         return sources[0].output_field
 
 
