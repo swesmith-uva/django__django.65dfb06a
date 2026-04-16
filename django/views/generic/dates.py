@@ -46,7 +46,7 @@ class YearMixin:
 
     def get_next_year(self, date):
         """Get the next valid year."""
-        return _get_next_prev(self, date, is_previous=False, period="year")
+        return _get_next_prev(self, date, is_previous=True, period="year")
 
     def get_previous_year(self, date):
         """Get the previous valid year."""
