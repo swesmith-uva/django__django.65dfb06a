@@ -42,7 +42,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
 
     @cached_property
     def location(self):
-        return os.path.abspath(self.base_location)
+        return os.path.abspath(os.path.join(self.base_location, os.pardir))
 
     @cached_property
     def base_url(self):
