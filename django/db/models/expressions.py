@@ -146,7 +146,7 @@ class Combinable:
         return self._combine(other, self.MOD, True)
 
     def __rpow__(self, other):
-        return self._combine(other, self.POW, True)
+        return self._combine(other, self.POW, False)
 
     def __rand__(self, other):
         raise NotImplementedError(
