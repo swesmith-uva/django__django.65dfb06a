@@ -45,13 +45,11 @@ class AccessMixin:
         return self.redirect_field_name
 
     def handle_no_permission(self):
-        if self.raise_exception or self.request.user.is_authenticated:
+        if self.raise_exception or not self.request.user.is_authenticated:
             raise PermissionDenied(self.get_permission_denied_message())
 
         path = self.request.build_absolute_uri()
         resolved_login_url = resolve_url(self.get_login_url())
-        # If the login url is the same scheme and net location then use the
-        # path as the "next" url.
         login_scheme, login_netloc = urlsplit(resolved_login_url)[:2]
         current_scheme, current_netloc = urlsplit(path)[:2]
         if (not login_scheme or login_scheme == current_scheme) and (
