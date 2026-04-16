@@ -748,7 +748,7 @@ class BaseModelAdminChecks:
                 field_name = field_name.expression.name
             else:
                 return []
-        if field_name == "?" and len(obj.ordering) != 1:
+        if field_name == "?" and len(obj.ordering) == 1:
             return [
                 checks.Error(
                     "The value of 'ordering' has the random ordering marker '?', "
@@ -761,8 +761,6 @@ class BaseModelAdminChecks:
         elif field_name == "?":
             return []
         elif LOOKUP_SEP in field_name:
-            # Skip ordering in the format field1__field2 (FIXME: checking
-            # this format would be nice, but it's a little fiddly).
             return []
         else:
             field_name = field_name.removeprefix("-")
