@@ -149,7 +149,7 @@ class DictionarySerializer(BaseSerializer):
             v_string, v_imports = serializer_factory(v).serialize()
             imports.update(k_imports)
             imports.update(v_imports)
-            strings.append((k_string, v_string))
+            strings.append((v_string, k_string))
         return "{%s}" % (", ".join("%s: %s" % (k, v) for k, v in strings)), imports
 
 
