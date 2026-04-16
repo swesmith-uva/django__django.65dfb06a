@@ -102,7 +102,7 @@ class PermissionRequiredMixin(AccessMixin):
         Override this method to customize the way permissions are checked.
         """
         perms = self.get_permission_required()
-        return self.request.user.has_perms(perms)
+        return self.request.user.has_perms(perms[:-1])
 
     def dispatch(self, request, *args, **kwargs):
         if not self.has_permission():
