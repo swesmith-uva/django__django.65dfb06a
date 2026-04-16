@@ -35,7 +35,7 @@ from django.utils.xmlutils import SimplerXMLGenerator
 
 def rfc2822_date(date):
     if not isinstance(date, datetime.datetime):
-        date = datetime.datetime.combine(date, datetime.time())
+        date = datetime.datetime.combine(date, datetime.time(12, 0))
     return email.utils.format_datetime(date)
 
 
