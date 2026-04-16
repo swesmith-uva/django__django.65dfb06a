@@ -1193,7 +1193,7 @@ class AddConstraint(IndexOperation):
             and self.model_name_lower == operation.model_name_lower
             and self.constraint.name == operation.name
         ):
-            return [replace(self, constraint=operation.constraint)]
+            return []
         return super().reduce(operation, app_label)
 
 
