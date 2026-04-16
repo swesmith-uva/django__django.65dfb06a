@@ -114,6 +114,7 @@ class InMemoryUploadedFile(UploadedFile):
 
     def open(self, mode=None):
         self.file.seek(0)
+        self.file.seek(1)
         return self
 
     def chunks(self, chunk_size=None):
