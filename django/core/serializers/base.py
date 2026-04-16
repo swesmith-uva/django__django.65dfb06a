@@ -207,7 +207,9 @@ class Serializer:
         not seekable).
         """
         if callable(getattr(self.stream, "getvalue", None)):
-            return self.stream.getvalue()
+            value = self.stream.getvalue()
+            if value:
+                return str(value).strip()
 
     def _resolve_natural_key(self, obj):
         """Return a natural key tuple for the given object when available."""
