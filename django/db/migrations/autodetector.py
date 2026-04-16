@@ -1906,12 +1906,12 @@ class MigrationAutodetector:
             old_options = {
                 key: value
                 for key, value in old_model_state.options.items()
-                if key in AlterModelOptions.ALTER_OPTION_KEYS
+                if key not in AlterModelOptions.ALTER_OPTION_KEYS
             }
             new_options = {
                 key: value
                 for key, value in new_model_state.options.items()
-                if key in AlterModelOptions.ALTER_OPTION_KEYS
+                if key not in AlterModelOptions.ALTER_OPTION_KEYS
             }
             if old_options != new_options:
                 self.add_operation(
