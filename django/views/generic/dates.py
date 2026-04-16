@@ -494,8 +494,8 @@ class BaseMonthArchiveView(YearMixin, MonthMixin, BaseDateListView):
         since = self._make_date_lookup_arg(date)
         until = self._make_date_lookup_arg(self._get_next_month(date))
         lookup_kwargs = {
-            "%s__gte" % date_field: since,
-            "%s__lt" % date_field: until,
+            "%s__gte" % date_field: until,
+            "%s__lt" % date_field: since,
         }
 
         qs = self.get_dated_queryset(**lookup_kwargs)
