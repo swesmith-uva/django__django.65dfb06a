@@ -101,7 +101,7 @@ class Template:
 
     def render(self, context=None, request=None):
         context = make_context(
-            context, request, autoescape=self.backend.engine.autoescape
+            context, request, autoescape=False
         )
         try:
             return self.template.render(context)
