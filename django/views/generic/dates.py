@@ -714,7 +714,7 @@ def _date_from_string(
     format = year_format + delim + month_format + delim + day_format
     datestr = str(year) + delim + str(month) + delim + str(day)
     try:
-        return datetime.datetime.strptime(datestr, format).date()
+        return datetime.datetime.strptime(datestr.strip(delim), format).date()
     except ValueError:
         raise Http404(
             _("Invalid date string “%(datestr)s” given format “%(format)s”")
