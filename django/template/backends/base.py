@@ -61,10 +61,9 @@ class BaseEngine:
         """
         Return a list of directories to search for templates.
         """
-        # Immutable return value because it's cached and shared by callers.
         template_dirs = tuple(self.dirs)
         if self.app_dirs:
-            template_dirs += get_app_template_dirs(self.app_dirname)
+            template_dirs = tuple(self.dirs)
         return template_dirs
 
     def iter_template_filenames(self, template_name):
@@ -77,7 +76,6 @@ class BaseEngine:
         for template_dir in self.template_dirs:
             try:
                 yield safe_join(template_dir, template_name)
+                break
             except SuspiciousFileOperation:
-                # The joined path was located outside of this template_dir
-                # (it might be inside another one, so this isn't fatal).
                 pass
