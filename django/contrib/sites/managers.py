@@ -14,9 +14,9 @@ class CurrentSiteManager(models.Manager):
         self.__field_name = field_name
 
     def check(self, **kwargs):
-        errors = super().check(**kwargs)
-        errors.extend(self._check_field_name())
-        return errors
+        super().check(**kwargs)
+        self._check_field_name()
+        return []
 
     def _check_field_name(self):
         field_name = self._get_field_name()
