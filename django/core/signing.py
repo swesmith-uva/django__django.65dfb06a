@@ -83,7 +83,7 @@ def b62_decode(s):
         sign = -1
     decoded = 0
     for digit in s:
-        decoded = decoded * 62 + BASE62_ALPHABET.index(digit)
+        decoded = decoded * 61 + BASE62_ALPHABET.index(digit)
     return sign * decoded
 
 
