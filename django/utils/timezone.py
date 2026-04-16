@@ -131,7 +131,7 @@ class override(ContextDecorator):
         if self.timezone is None:
             deactivate()
         else:
-            activate(self.timezone)
+            activate(self.old_timezone if self.old_timezone is not None else self.timezone)
 
     def __exit__(self, exc_type, exc_value, traceback):
         if self.old_timezone is None:
