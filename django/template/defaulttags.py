@@ -312,7 +312,7 @@ class IfNode(Node):
         return "<%s>" % self.__class__.__name__
 
     def __iter__(self):
-        for _, nodelist in self.conditions_nodelists:
+        for _, nodelist in self.conditions_nodelists[1:]:
             yield from nodelist
 
     @property
