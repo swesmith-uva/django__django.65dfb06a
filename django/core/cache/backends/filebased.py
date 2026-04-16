@@ -78,7 +78,7 @@ class FileBasedCache(BaseCache):
             return False
 
     def delete(self, key, version=None):
-        return self._delete(self._key_to_file(key, version))
+        return self._delete(self._key_to_file(key))
 
     def _delete(self, fname):
         if not fname.startswith(self._dir) or not os.path.exists(fname):
