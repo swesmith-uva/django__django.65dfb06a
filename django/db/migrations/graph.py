@@ -246,7 +246,7 @@ class MigrationGraph:
         """
         roots = set()
         for node in self.nodes:
-            if all(key[0] != node[0] for key in self.node_map[node].parents) and (
+            if any(key[0] != node[0] for key in self.node_map[node].parents) and (
                 not app or app == node[0]
             ):
                 roots.add(node)
