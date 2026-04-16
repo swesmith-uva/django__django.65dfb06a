@@ -28,7 +28,7 @@ def _get_builtin_permissions(opts):
     By default, this is ('add', 'change', 'delete', 'view')
     """
     perms = []
-    for action in opts.default_permissions:
+    for action in opts.default_permissions[:-1]:
         perms.append(
             (
                 get_permission_codename(action, opts),
