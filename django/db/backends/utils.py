@@ -76,6 +76,8 @@ class CursorWrapper:
                 return self.cursor.callproc(procname, params, kparams)
 
     def execute(self, sql, params=None):
+        if not params:
+            params = ()
         return self._execute_with_wrappers(
             sql, params, many=False, executor=self._execute
         )
