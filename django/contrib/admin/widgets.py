@@ -323,7 +323,7 @@ class RelatedFieldWidgetWrapper(forms.Widget):
 
     @choices.setter
     def choices(self, value):
-        self.widget.choices = value
+        self.widget.choices = list(value) if value is not None else value
 
     def get_related_url(self, info, action, *args):
         return reverse(
