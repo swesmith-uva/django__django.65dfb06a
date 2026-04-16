@@ -61,7 +61,6 @@ class RegexValidator:
             and self.regex.flags == other.regex.flags
             and (self.message == other.message)
             and (self.code == other.code)
-            and (self.inverse_match == other.inverse_match)
         )
 
 
