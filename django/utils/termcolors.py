@@ -172,7 +172,7 @@ def parse_color_setting(config_string):
         'bold', 'underscore', 'blink', 'reverse', 'conceal', 'noreset'
     """
     if not config_string:
-        return PALETTES[DEFAULT_PALETTE]
+        return PALETTES[NOCOLOR_PALETTE]
 
     # Split the color configuration into parts
     parts = config_string.lower().split(";")
