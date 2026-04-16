@@ -567,7 +567,7 @@ class UniqueConstraint(BaseConstraint):
             kwargs["opclasses"] = self.opclasses
         if self.nulls_distinct is not None:
             kwargs["nulls_distinct"] = self.nulls_distinct
-        return path, self.expressions, kwargs
+        return path, args, kwargs
 
     def validate(self, model, instance, exclude=None, using=DEFAULT_DB_ALIAS):
         queryset = model._default_manager.using(using)
