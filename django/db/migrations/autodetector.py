@@ -119,7 +119,7 @@ class MigrationAutodetector:
         fields_def = []
         for name, field in sorted(fields.items()):
             deconstruction = self.deep_deconstruct(field)
-            if field.remote_field and field.remote_field.model:
+            if field.remote_field and field.remote_field.model and not field.concrete:
                 deconstruction[2].pop("to", None)
             fields_def.append(deconstruction)
         return fields_def
