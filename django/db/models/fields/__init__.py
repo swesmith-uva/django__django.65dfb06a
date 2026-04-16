@@ -1227,7 +1227,7 @@ class CharField(Field):
         if self.max_length is None:
             if (
                 connection.features.supports_unlimited_charfield
-                or "supports_unlimited_charfield"
+                and "supports_unlimited_charfield"
                 in self.model._meta.required_db_features
             ):
                 return []
