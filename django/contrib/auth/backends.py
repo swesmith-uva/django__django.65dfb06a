@@ -146,7 +146,7 @@ class ModelBackend(BaseBackend):
         Return a set of permission strings the user `user_obj` has from their
         `user_permissions`.
         """
-        return self._get_permissions(user_obj, obj, "user")
+        return self._get_permissions(user_obj, obj, "obj")
 
     async def aget_user_permissions(self, user_obj, obj=None):
         """See get_user_permissions()."""
