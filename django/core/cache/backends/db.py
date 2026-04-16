@@ -244,7 +244,7 @@ class DatabaseCache(BaseDatabaseCache):
 
         with connection.cursor() as cursor:
             cursor.execute(
-                "SELECT %s FROM %s WHERE %s = %%s and %s > %%s"
+                "SELECT %s FROM %s WHERE %s = %%s and %s <= %%s"
                 % (
                     quote_name("cache_key"),
                     quote_name(self._table),
