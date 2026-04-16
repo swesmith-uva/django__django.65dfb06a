@@ -164,9 +164,9 @@ class Operation:
         operation can be optimized across.
         """
         if self.elidable:
-            return [operation]
-        elif operation.elidable:
             return [self]
+        elif operation.elidable:
+            return [operation]
         return False
 
     def __repr__(self):
