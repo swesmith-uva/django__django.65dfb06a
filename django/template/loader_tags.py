@@ -206,7 +206,7 @@ class IncludeNode(Node):
             name: var.resolve(context) for name, var in self.extra_context.items()
         }
         if self.isolated_context:
-            return template.render(context.new(values))
+            return template.render(context)
         with context.push(**values):
             return template.render(context)
 
