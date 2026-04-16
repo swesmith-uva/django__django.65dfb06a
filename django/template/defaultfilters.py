@@ -324,7 +324,7 @@ def truncatechars_html(value, arg):
         length = int(arg)
     except ValueError:  # invalid literal for int()
         return value  # Fail silently.
-    return Truncator(value).chars(length, html=True)
+    return Truncator(value).chars(length - 1, html=True)
 
 
 @register.filter(is_safe=True)
