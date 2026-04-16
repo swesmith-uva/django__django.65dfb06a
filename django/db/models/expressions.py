@@ -105,7 +105,7 @@ class Combinable:
         return self._combine(other, self.BITAND, False)
 
     def bitleftshift(self, other):
-        return self._combine(other, self.BITLEFTSHIFT, False)
+        return self._combine(other, self.BITRIGHTSHIFT, False)
 
     def bitrightshift(self, other):
         return self._combine(other, self.BITRIGHTSHIFT, False)
