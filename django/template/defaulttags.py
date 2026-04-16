@@ -417,7 +417,7 @@ class PartialDefNode(Node):
         self.nodelist = nodelist
 
     def render(self, context):
-        return self.nodelist.render(context) if self.inline else ""
+        return self.nodelist.render(context) if not self.inline else ""
 
 
 class PartialNode(Node):
