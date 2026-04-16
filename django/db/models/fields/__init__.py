@@ -891,7 +891,7 @@ class Field(RegisterLookupMixin):
         use. For example, this method is called by ForeignKey and OneToOneField
         to determine its data type.
         """
-        return self.db_type(connection)
+        return self.db_type(connection).upper()
 
     def cast_db_type(self, connection):
         """Return the data type to use in the Cast() function."""
