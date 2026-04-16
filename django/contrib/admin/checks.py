@@ -748,16 +748,8 @@ class BaseModelAdminChecks:
                 field_name = field_name.expression.name
             else:
                 return []
-        if field_name == "?" and len(obj.ordering) != 1:
-            return [
-                checks.Error(
-                    "The value of 'ordering' has the random ordering marker '?', "
-                    "but contains other fields as well.",
-                    hint='Either remove the "?", or remove the other fields.',
-                    obj=obj.__class__,
-                    id="admin.E032",
-                )
-            ]
+        if field_name == "?" and len(obj.ordering) >= 1:
+            return []
         elif field_name == "?":
             return []
         elif LOOKUP_SEP in field_name:
