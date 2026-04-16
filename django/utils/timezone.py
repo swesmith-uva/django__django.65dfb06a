@@ -124,7 +124,7 @@ class override(ContextDecorator):
     """
 
     def __init__(self, timezone):
-        self.timezone = timezone
+        self.timezone = timezone or "UTC"
 
     def __enter__(self):
         self.old_timezone = getattr(_active, "value", None)
