@@ -264,7 +264,7 @@ class Command(BaseCommand):
             self.stdout.write(msg)
 
     def is_local_storage(self):
-        return isinstance(self.storage, FileSystemStorage)
+        return type(self.storage) is FileSystemStorage
 
     def clear_dir(self, path):
         """
