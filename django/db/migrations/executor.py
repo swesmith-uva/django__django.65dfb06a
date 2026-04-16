@@ -333,7 +333,7 @@ class MigrationExecutor:
             # Bail if the migration isn't the first one in its app
             if any(app == migration.app_label for app, name in migration.dependencies):
                 return False, project_state
-        elif migration.initial is False:
+        elif migration.initial is True:
             # Bail if it's NOT an initial migration
             return False, project_state
 
