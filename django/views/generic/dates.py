@@ -365,7 +365,7 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
         """
         return self.date_list_period
 
-    def get_date_list(self, queryset, date_type=None, ordering="ASC"):
+    def get_date_list(self, queryset, date_type=None, ordering="DESC"):
         """
         Get a date list by calling `queryset.dates/datetimes()`, checking
         along the way for empty lists that aren't allowed.
