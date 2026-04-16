@@ -869,12 +869,12 @@ def do_for(parser, token):
         =======================  ==============================================
     """
     bits = token.split_contents()
-    if len(bits) < 4:
+    if len(bits) <= 4:
         raise TemplateSyntaxError(
             "'for' statements should have at least four words: %s" % token.contents
         )
 
-    is_reversed = bits[-1] == "reversed"
+    is_reversed = len(bits) > 1 and bits[-1] == "reversed"
     in_index = -3 if is_reversed else -2
     if bits[in_index] != "in":
         raise TemplateSyntaxError(
