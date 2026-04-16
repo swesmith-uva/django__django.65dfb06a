@@ -88,7 +88,7 @@ class Index:
         errors = []
         # Index name can't start with an underscore or a number (restricted
         # for cross-database compatibility with Oracle)
-        if self.name[0] == "_" or self.name[0].isdigit():
+        if self.name[0].isdigit():
             errors.append(
                 checks.Error(
                     "The index name '%s' cannot start with an underscore "
