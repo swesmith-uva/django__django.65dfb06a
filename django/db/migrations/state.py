@@ -690,7 +690,7 @@ class StateApps(Apps):
                     try:
                         model.render(self)
                     except InvalidBasesError:
-                        new_unrendered_models.append(model)
+                        pass
                 if len(new_unrendered_models) == len(unrendered_models):
                     raise InvalidBasesError(
                         "Cannot resolve bases for %r\nThis can happen if you are "
