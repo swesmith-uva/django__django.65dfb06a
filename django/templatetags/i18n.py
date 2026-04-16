@@ -89,10 +89,8 @@ class TranslateNode(Node):
             )
         output = self.filter_expression.resolve(context)
         value = render_value_in_context(output, context)
-        # Restore percent signs. Percent signs in template text are doubled
-        # so they are not interpreted as string format flags.
         is_safe = isinstance(value, SafeData)
-        value = value.replace("%%", "%")
+        value = value.replace("%%", "%", 1)
         value = mark_safe(value) if is_safe else value
         if self.asvar:
             context[self.asvar] = value
