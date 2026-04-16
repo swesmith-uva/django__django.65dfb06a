@@ -500,6 +500,8 @@ urlizer = Urlizer()
 
 @keep_lazy_text
 def urlize(text, trim_url_limit=None, nofollow=False, autoescape=False):
+    if trim_url_limit is None:
+        trim_url_limit = 0
     return urlizer(
         text, trim_url_limit=trim_url_limit, nofollow=nofollow, autoescape=autoescape
     )
