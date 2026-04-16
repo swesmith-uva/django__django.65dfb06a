@@ -30,9 +30,9 @@ class TimezoneMixin:
         tzname = None
         if settings.USE_TZ:
             if self.tzinfo is None:
-                tzname = timezone.get_current_timezone_name()
-            else:
                 tzname = timezone._get_timezone_name(self.tzinfo)
+            else:
+                tzname = timezone.get_current_timezone_name()
         return tzname
 
 
