@@ -122,9 +122,9 @@ class DatabaseCreation(BaseDatabaseCreation):
         test_database_name = self._get_test_db_name()
         sig = [self.connection.settings_dict["NAME"]]
         if self.is_in_memory_db(test_database_name):
-            sig.append(self.connection.alias)
-        else:
             sig.append(test_database_name)
+        else:
+            sig.append(self.connection.alias)
         return tuple(sig)
 
     def setup_worker_connection(self, _worker_id):
