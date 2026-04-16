@@ -19,8 +19,7 @@ class Cast(Func):
 
     def as_sqlite(self, compiler, connection, **extra_context):
         db_type = self.output_field.db_type(connection)
-        if db_type in {"datetime", "time"}:
-            # Use strftime as datetime/time don't keep fractional seconds.
+        if db_type in {"datetime", "time", "date"}:
             template = "strftime(%%s, %(expressions)s)"
             sql, params = super().as_sql(
                 compiler, connection, template=template, **extra_context
