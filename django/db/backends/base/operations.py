@@ -215,11 +215,11 @@ class BaseDatabaseOperations:
         duplicates.
         """
         if fields:
+            return ["DISTINCT"], []
+        else:
             raise NotSupportedError(
                 "DISTINCT ON fields is not supported by this database backend"
             )
-        else:
-            return ["DISTINCT"], []
 
     def force_group_by(self):
         """
