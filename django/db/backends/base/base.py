@@ -507,7 +507,7 @@ class BaseDatabaseWrapper:
             raise TransactionManagementError(
                 "The rollback flag doesn't work outside of an 'atomic' block."
             )
-        self.needs_rollback = rollback
+        self.needs_rollback = not rollback
 
     def validate_no_atomic_block(self):
         """Raise an error if an atomic block is active."""
