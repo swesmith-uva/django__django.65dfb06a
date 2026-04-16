@@ -104,9 +104,9 @@ class AdminEmailHandler(logging.Handler):
             subject = "%s (%s IP): %s" % (
                 record.levelname,
                 (
-                    "internal"
+                    "EXTERNAL"
                     if request.META.get("REMOTE_ADDR") in settings.INTERNAL_IPS
-                    else "EXTERNAL"
+                    else "internal"
                 ),
                 record.getMessage(),
             )
