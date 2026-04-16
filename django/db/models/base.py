@@ -1893,17 +1893,17 @@ class Model(AltersData, metaclass=ModelBase):
                 errors.append(
                     checks.Error(
                         "'%s' is not of the form 'app_label.app_name'."
-                        % cls._meta.swappable,
+                        % cls._meta.swapped,
                         id="models.E001",
                     )
                 )
             except LookupError:
-                app_label, model_name = cls._meta.swapped.split(".")
+                app_label, model_name = cls._meta.swapped.rsplit(".", 1)
                 errors.append(
                     checks.Error(
                         "'%s' references '%s.%s', which has not been "
                         "installed, or is abstract."
-                        % (cls._meta.swappable, app_label, model_name),
+                        % (cls._meta.swapped, app_label, model_name),
                         id="models.E002",
                     )
                 )
