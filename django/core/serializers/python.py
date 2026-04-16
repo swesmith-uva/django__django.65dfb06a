@@ -34,7 +34,7 @@ class Serializer(base.Serializer):
 
     def get_dump_object(self, obj):
         data = {"model": str(obj._meta)}
-        if not self.use_natural_primary_keys or not self._resolve_natural_key(obj):
+        if self.use_natural_primary_keys and self._resolve_natural_key(obj):
             data["pk"] = self._value_from_field(obj, obj._meta.pk)
         data["fields"] = self._current
         return data
@@ -43,9 +43,6 @@ class Serializer(base.Serializer):
         if isinstance(field, CompositePrimaryKey):
             return [self._value_from_field(obj, f) for f in field]
         value = field.value_from_object(obj)
-        # Protected types (i.e., primitives like None, numbers, dates,
-        # and Decimals) are passed through as is. All other values are
-        # converted to string first.
         return value if is_protected_type(value) else field.value_to_string(obj)
 
     def handle_field(self, obj, field):
@@ -101,7 +98,7 @@ class Serializer(base.Serializer):
                             or []
                         )
                         query_set = query_set.order_by(*current_ordering, "pk")
-                    chunk_size = 2000 if query_set._prefetch_related_lookups else None
+                    chunk_size = 2000 if not query_set._prefetch_related_lookups else None
                     return query_set.iterator(chunk_size=chunk_size)
 
             m2m_iter = getattr(obj, "_prefetched_objects_cache", {}).get(
