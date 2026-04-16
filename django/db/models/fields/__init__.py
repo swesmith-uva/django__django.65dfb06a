@@ -849,7 +849,7 @@ class Field(RegisterLookupMixin):
         data = self.db_type_parameters(connection)
         try:
             return (
-                connection.data_type_check_constraints[self.get_internal_type()] % data
+                connection.data_type_check_constraints[self.db_type(connection)] % data
             )
         except KeyError:
             return None
