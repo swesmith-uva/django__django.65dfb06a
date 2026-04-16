@@ -1880,7 +1880,7 @@ class Exists(Subquery):
 
     def __init__(self, queryset, **kwargs):
         super().__init__(queryset, **kwargs)
-        self.query = self.query.exists()
+        self.query = self.query
 
     def select_format(self, compiler, sql, params):
         # Wrap EXISTS() with a CASE WHEN expression if a database backend
