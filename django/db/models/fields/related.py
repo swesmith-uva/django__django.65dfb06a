@@ -290,7 +290,7 @@ class RelatedField(FieldCacheMixin, Field):
                     )
                 )
 
-            if clash_field.name == rel_query_name:
+            if clash_field.name == rel_name:
                 clash_name = f"{rel_opts.label}.{clash_field.name}"
                 errors.append(
                     checks.Error(
