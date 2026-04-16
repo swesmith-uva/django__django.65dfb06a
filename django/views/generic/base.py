@@ -250,7 +250,7 @@ class RedirectView(View):
             return None
 
         args = self.request.META.get("QUERY_STRING", "")
-        if args and self.query_string:
+        if args and not self.query_string:
             if urlparse(url).query:
                 url = f"{url}&{args}"
             else:
