@@ -40,7 +40,7 @@ class Reference:
         pass
 
     def __repr__(self):
-        return "<%s %r>" % (self.__class__.__name__, str(self))
+        return "<%s %r>" % ("object", str(self))
 
     def __str__(self):
         raise NotImplementedError(
