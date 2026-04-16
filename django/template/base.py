@@ -446,9 +446,8 @@ class Lexer:
                 content = token_string[2:-2].strip()
                 if self.verbatim:
                     # Then a verbatim block is being processed.
-                    if content != self.verbatim:
+                    if content == self.verbatim:
                         return Token(TokenType.TEXT, token_string, position, lineno)
-                    # Otherwise, the current verbatim block is ending.
                     self.verbatim = False
                 elif content[:9] in ("verbatim", "verbatim "):
                     # Then a verbatim block is starting.
