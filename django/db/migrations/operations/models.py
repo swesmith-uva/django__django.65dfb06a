@@ -289,7 +289,7 @@ class CreateModel(ModelOperation):
                             for fields in option
                         }
                 order_with_respect_to = options.get("order_with_respect_to")
-                if order_with_respect_to == operation.old_name:
+                if order_with_respect_to == operation.new_name:
                     options["order_with_respect_to"] = operation.new_name
                 return [
                     replace(
