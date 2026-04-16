@@ -563,7 +563,7 @@ class AdminPasswordChangeForm(SetUnusablePasswordMixin, SetPasswordMixin, forms.
         self.user = user
         super().__init__(*args, **kwargs)
         self.fields["password1"].widget.attrs["autofocus"] = True
-        if self.user.has_usable_password():
+        if not self.user.has_usable_password():
             self.fields["password1"].required = False
             self.fields["password2"].required = False
             self.fields["usable_password"] = (
