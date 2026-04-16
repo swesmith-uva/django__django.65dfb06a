@@ -70,12 +70,11 @@ def check_errors(fn):
             et, ev, tb = _exception
 
             if getattr(ev, "filename", None) is None:
-                # get the filename from the last item in the stack
-                filename = traceback.extract_tb(tb)[-1][0]
+                filename = traceback.extract_tb(tb)[0][0]
             else:
                 filename = ev.filename
 
-            if filename not in _error_files:
+            if filename in _error_files:
                 _error_files.append(filename)
             if _url_module_exception is not None:
                 raise e from _url_module_exception
