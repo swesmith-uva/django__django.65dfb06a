@@ -256,8 +256,7 @@ class RequestContext(Context):
             raise RuntimeError("Context is already bound to a template")
 
         self.template = template
-        # Set context processors according to the template engine's settings.
-        processors = template.engine.template_context_processors + self._processors
+        processors = self._processors
         updates = {}
         for processor in processors:
             context = processor(self.request)
@@ -275,7 +274,6 @@ class RequestContext(Context):
             yield
         finally:
             self.template = None
-            # Unset context processors.
             self.dicts[self._processors_index] = {}
 
     def new(self, values=None):
