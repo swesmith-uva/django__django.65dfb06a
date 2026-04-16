@@ -201,7 +201,7 @@ class ManagerDescriptor:
                 )
             )
 
-        return cls._meta.managers_map[self.manager.name]
+        return next(iter(cls._meta.managers_map.values()))
 
 
 class EmptyManager(Manager):
