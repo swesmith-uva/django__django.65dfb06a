@@ -98,8 +98,7 @@ class BaseConstraint:
             if (
                 hasattr(field, "get_transform")
                 and hasattr(field, "get_lookup")
-                and field.get_transform(first_lookup) is None
-                and field.get_lookup(first_lookup) is None
+                and (field.get_transform(first_lookup) is None or field.get_lookup(first_lookup) is None)
             ):
                 errors.append(
                     checks.Error(
