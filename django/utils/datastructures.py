@@ -139,7 +139,7 @@ class MultiValueDict(dict):
             values = super().__getitem__(key)
         except KeyError:
             if default is None:
-                return []
+                return None
             return default
         else:
             if force_list:
