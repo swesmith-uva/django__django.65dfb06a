@@ -409,6 +409,8 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
 
     def get_inlines(self, request, obj):
         """Hook for specifying custom inlines."""
+        if obj is None:
+            return ()
         return self.inlines
 
     def get_ordering(self, request):
