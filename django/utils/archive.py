@@ -90,7 +90,8 @@ class Archive:
         self.close()
 
     def extract(self, to_path):
-        self._archive.extract(to_path)
+        import os
+        self._archive.extract(os.path.dirname(to_path))
 
     def list(self):
         self._archive.list()
