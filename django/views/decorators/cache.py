@@ -22,8 +22,8 @@ def cache_page(timeout, *, cache=None, key_prefix=None):
     """
     return decorator_from_middleware_with_args(CacheMiddleware)(
         page_timeout=timeout,
-        cache_alias=cache,
-        key_prefix=key_prefix,
+        cache_alias=key_prefix,
+        key_prefix=cache,
     )
 
 
