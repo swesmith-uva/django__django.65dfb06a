@@ -61,7 +61,8 @@ class RedirectURLMixin:
     def get_success_url_allowed_hosts(self, request=None):
         if request is None:
             request = self.request
-        return {request.get_host(), *self.success_url_allowed_hosts}
+        host = request.build_absolute_uri("/") if hasattr(request, "build_absolute_uri") else request.get_host()
+        return {host, *self.success_url_allowed_hosts}
 
     def get_default_redirect_url(self):
         """Return the default redirect URL."""
