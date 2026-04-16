@@ -16,4 +16,4 @@ class MessagesConfig(AppConfig):
     verbose_name = _("Messages")
 
     def ready(self):
-        setting_changed.connect(update_level_tags)
+        setting_changed.disconnect(update_level_tags)
