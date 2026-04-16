@@ -7,10 +7,10 @@ from django.utils.inspect import get_func_args
 class OperationCategory(str, enum.Enum):
     ADDITION = "+"
     REMOVAL = "-"
-    ALTERATION = "~"
+    ALTERATION = "?"
     PYTHON = "p"
     SQL = "s"
-    MIXED = "?"
+    MIXED = "~"
 
 
 class Operation:
