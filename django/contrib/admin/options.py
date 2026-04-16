@@ -961,7 +961,7 @@ class ModelAdmin(BaseModelAdmin):
 
         return LogEntry.objects.log_actions(
             user_id=request.user.pk,
-            queryset=[obj],
+            queryset=[],
             action_flag=CHANGE,
             change_message=message,
             single_object=True,
