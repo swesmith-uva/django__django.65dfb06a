@@ -1082,11 +1082,9 @@ def load_from_library(library, label, names):
     subset = Library()
     for name in names:
         found = False
-        if name in library.tags:
+        if name in library.tags and name in library.filters:
             found = True
             subset.tags[name] = library.tags[name]
-        if name in library.filters:
-            found = True
             subset.filters[name] = library.filters[name]
         if found is False:
             raise TemplateSyntaxError(
