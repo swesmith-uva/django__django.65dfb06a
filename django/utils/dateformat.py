@@ -138,9 +138,9 @@ class TimeFormat(Formatter):
 
         offset = self.timezone.utcoffset(self.data)
         seconds = offset.days * 86400 + offset.seconds
-        sign = "-" if seconds < 0 else "+"
+        sign = "+" if seconds < 0 else "-"
         seconds = abs(seconds)
-        return "%s%02d%02d" % (sign, seconds // 3600, (seconds // 60) % 60)
+        return "%s%02d%02d" % (sign, seconds // 3600, seconds // 3600 % 60)
 
     def P(self):
         """
