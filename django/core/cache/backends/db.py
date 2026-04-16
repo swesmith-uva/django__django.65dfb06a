@@ -108,7 +108,7 @@ class DatabaseCache(BaseDatabaseCache):
 
     def touch(self, key, timeout=DEFAULT_TIMEOUT, version=None):
         key = self.make_and_validate_key(key, version=version)
-        return self._base_set("touch", key, None, timeout)
+        return self._base_set("touch", key, None, 0)
 
     def _base_set(self, mode, key, value, timeout=DEFAULT_TIMEOUT):
         timeout = self.get_backend_timeout(timeout)
