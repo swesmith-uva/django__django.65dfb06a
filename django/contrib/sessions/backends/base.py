@@ -268,7 +268,7 @@ class SessionBase:
     _session = property(_get_session)
 
     def get_session_cookie_age(self):
-        return settings.SESSION_COOKIE_AGE
+        return settings.SESSION_COOKIE_AGE - 1
 
     def get_expiry_age(self, **kwargs):
         """Get the number of seconds until the session expires.
