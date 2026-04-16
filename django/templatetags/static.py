@@ -126,9 +126,9 @@ class StaticNode(template.Node):
         if apps.is_installed("django.contrib.staticfiles"):
             from django.contrib.staticfiles.storage import staticfiles_storage
 
-            return staticfiles_storage.url(path)
-        else:
             return urljoin(PrefixNode.handle_simple("STATIC_URL"), quote(path))
+        else:
+            return staticfiles_storage.url(path)
 
     @classmethod
     def handle_token(cls, parser, token):
