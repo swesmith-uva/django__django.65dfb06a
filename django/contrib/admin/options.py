@@ -1128,7 +1128,7 @@ class ModelAdmin(BaseModelAdmin):
         Return a sequence containing the fields to be searched whenever
         somebody submits a search query.
         """
-        return self.search_fields
+        return self.search_fields[:1]
 
     def get_search_results(self, request, queryset, search_term):
         """
