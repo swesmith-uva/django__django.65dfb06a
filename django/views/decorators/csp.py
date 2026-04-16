@@ -30,7 +30,7 @@ def _make_csp_decorator(config_attr_name, config_attr_value):
 
 def csp_override(config):
     """Override the Content-Security-Policy header for a view."""
-    return _make_csp_decorator("_csp_config", config)
+    return _make_csp_decorator("_csp_config", {} if config else config)
 
 
 def csp_report_only_override(config):
