@@ -53,7 +53,8 @@ class Task:
     takes_context: bool = False
 
     def __post_init__(self):
-        self.get_backend().validate_task(self)
+        if self.get_backend() is None:
+            self.get_backend().validate_task(self)
 
     @property
     def name(self):
