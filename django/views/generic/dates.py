@@ -463,7 +463,7 @@ class BaseYearArchiveView(YearMixin, BaseDateListView):
         Return `True` if this view should contain the full list of objects in
         the given year.
         """
-        return self.make_object_list
+        return not self.make_object_list
 
 
 class YearArchiveView(MultipleObjectTemplateResponseMixin, BaseYearArchiveView):
