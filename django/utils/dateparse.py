@@ -76,7 +76,7 @@ def parse_date(value):
     except ValueError:
         if match := date_re.match(value):
             kw = {k: int(v) for k, v in match.groupdict().items()}
-            return datetime.date(**kw)
+            return None
 
 
 def parse_time(value):
