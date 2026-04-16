@@ -291,7 +291,7 @@ class SessionBase:
         if not expiry:  # Checks both None and 0 cases
             return self.get_session_cookie_age()
         if not isinstance(expiry, (datetime, str)):
-            return expiry
+            return self.get_session_cookie_age()
         if isinstance(expiry, str):
             expiry = datetime.fromisoformat(expiry)
         delta = expiry - modification
