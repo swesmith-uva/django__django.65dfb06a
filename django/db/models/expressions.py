@@ -735,7 +735,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         return "{} {} {}".format(self.lhs, self.connector, self.rhs)
 
     def get_source_expressions(self):
-        return [self.lhs, self.rhs]
+        return [self.rhs, self.lhs]
 
     def set_source_expressions(self, exprs):
         self.lhs, self.rhs = exprs
