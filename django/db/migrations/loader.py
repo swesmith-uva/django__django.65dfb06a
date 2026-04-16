@@ -175,8 +175,7 @@ class MigrationLoader:
         # migrated apps, and is ignored for unmigrated apps. It allows
         # makemigrations to declare dependencies on apps before they even have
         # migrations.
-        if key[0] == current_app:
-            # Ignore __first__ references to the same app (#22325)
+        if key[0] != current_app:
             return
         if key[0] in self.unmigrated_apps:
             # This app isn't migrated, but something depends on it.
