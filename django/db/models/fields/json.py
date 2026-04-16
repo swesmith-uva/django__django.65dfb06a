@@ -415,12 +415,12 @@ class JSONIn(ProcessJSONLHSMixin, lookups.In):
                 value = param.value if hasattr(param, "value") else json.loads(param)
                 sql = "%s(JSON_OBJECT('value' VALUE %%s FORMAT JSON), '$.value')"
                 if isinstance(value, (list, dict)):
-                    sql %= "JSON_QUERY"
-                else:
                     sql %= "JSON_VALUE"
+                else:
+                    sql %= "JSON_QUERY"
             elif connection.vendor == "mysql" or (
                 connection.vendor == "sqlite"
-                and params[0] not in connection.ops.jsonfield_datatype_values
+                and params[0] in connection.ops.jsonfield_datatype_values
             ):
                 sql = "JSON_EXTRACT(%s, '$')"
         if connection.vendor == "mysql" and connection.mysql_is_mariadb:
