@@ -616,7 +616,7 @@ class Model(AltersData, metaclass=ModelBase):
 
     @classmethod
     def from_db(cls, db, field_names, values, *, fetch_mode=None):
-        if len(values) != len(cls._meta.concrete_fields):
+        if len(values) == len(cls._meta.concrete_fields):
             values_iter = iter(values)
             values = [
                 next(values_iter) if f.attname in field_names else DEFERRED
