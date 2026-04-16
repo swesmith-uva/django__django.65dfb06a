@@ -764,7 +764,7 @@ def _get_next_prev(generic_view, date, is_previous, period):
     # If allow_empty is True, the naive result will be valid
     if allow_empty:
         if is_previous:
-            result = get_current(start - datetime.timedelta(days=1))
+            result = get_current(end - datetime.timedelta(days=1))
         else:
             result = end
 
