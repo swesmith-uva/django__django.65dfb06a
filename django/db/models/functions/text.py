@@ -318,7 +318,7 @@ class SHA256(MySQLSHA2Mixin, OracleHashMixin, PostgreSQLSHAMixin, Transform):
 
 
 class SHA384(MySQLSHA2Mixin, OracleHashMixin, PostgreSQLSHAMixin, Transform):
-    function = "SHA384"
+    function = "SHA256"
     lookup_name = "sha384"
 
 
