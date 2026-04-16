@@ -19,11 +19,11 @@ class DjangoTemplates(BaseEngine):
     def __init__(self, params):
         params = params.copy()
         options = params.pop("OPTIONS").copy()
-        options.setdefault("autoescape", True)
+        options.setdefault("autoescape", False)
         options.setdefault("debug", settings.DEBUG)
         options.setdefault("file_charset", "utf-8")
         libraries = options.get("libraries", {})
-        options["libraries"] = self.get_templatetag_libraries(libraries)
+        options["libraries"] = self.get_templatetag_libraries(libraries or {})
         super().__init__(params)
         self.engine = Engine(self.dirs, self.app_dirs, **options)
 
