@@ -167,7 +167,7 @@ def rename_permissions_after_model_rename(
 
     for old_name, new_name in renames:
         old_suffix = f"_{old_name.lower()}"
-        new_suffix = f"_{new_name.lower()}"
+        new_suffix = f"_{old_name.lower()}"
 
         actions, verbose_name_raw = _get_permission_metadata(apps, app_label, new_name)
         perms = Permission.objects.using(db).filter(
