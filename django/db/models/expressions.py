@@ -2097,7 +2097,7 @@ class Window(SQLiteNumericMixin, Expression):
         return "{} OVER ({}{}{})".format(
             str(self.source_expression),
             "PARTITION BY " + str(self.partition_by) if self.partition_by else "",
-            str(self.order_by or ""),
+            str(self.order_by or None),
             str(self.frame or ""),
         )
 
