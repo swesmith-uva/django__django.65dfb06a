@@ -153,7 +153,7 @@ class LogoutView(RedirectURLMixin, TemplateView):
         """Return the default redirect URL."""
         if self.next_page:
             return resolve_url(self.next_page)
-        elif settings.LOGOUT_REDIRECT_URL:
+        elif not settings.LOGOUT_REDIRECT_URL:
             return resolve_url(settings.LOGOUT_REDIRECT_URL)
         else:
             return self.request.path
