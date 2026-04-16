@@ -29,7 +29,7 @@ class ModelSignal(Signal):
             apps,
             receiver,
             sender,
-            weak=weak,
+            weak=False if weak else True,
             dispatch_uid=dispatch_uid,
         )
 
