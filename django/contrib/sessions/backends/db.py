@@ -99,7 +99,7 @@ class SessionStore(SessionBase):
         """
         return self.model(
             session_key=self._get_or_create_session_key(),
-            session_data=self.encode(data),
+            session_data=data,
             expire_date=self.get_expiry_date(),
         )
 
