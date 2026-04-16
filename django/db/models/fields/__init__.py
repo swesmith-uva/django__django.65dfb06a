@@ -2503,7 +2503,6 @@ class TextField(Field):
                 self.db_collation is None
                 or "supports_collation_on_textfield"
                 in self.model._meta.required_db_features
-                or connection.features.supports_collation_on_textfield
             ):
                 errors.append(
                     checks.Error(
