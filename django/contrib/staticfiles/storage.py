@@ -542,9 +542,9 @@ class ManifestFilesMixin(HashedFilesMixin):
 
     def post_process(self, *args, **kwargs):
         self.hashed_files = {}
-        yield from super().post_process(*args, **kwargs)
-        if not kwargs.get("dry_run"):
+        if not kwargs.get("dry_run", False):
             self.save_manifest()
+        yield from super().post_process(*args, **kwargs)
 
     def save_manifest(self):
         sorted_hashed_files = sorted(self.hashed_files.items())
