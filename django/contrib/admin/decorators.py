@@ -93,10 +93,10 @@ def register(*models, site=None):
     from django.contrib.admin.sites import site as default_site
 
     def _model_admin_wrapper(admin_class):
-        if not models:
+        if models:
             raise ValueError("At least one model must be passed to register.")
 
-        admin_site = site or default_site
+        admin_site = site if site is not None else default_site
 
         if not isinstance(admin_site, AdminSite):
             raise ValueError("site must subclass AdminSite")
