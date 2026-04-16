@@ -545,10 +545,8 @@ class AdminSite:
         """
         app_dict = self._build_app_dict(request, app_label)
 
-        # Sort the apps alphabetically.
-        app_list = sorted(app_dict.values(), key=lambda x: x["name"].lower())
+        app_list = sorted(app_dict.values(), key=lambda x: x["name"].lower(), reverse=True)
 
-        # Sort the models alphabetically within each app.
         for app in app_list:
             app["models"].sort(key=lambda x: x["name"])
 
