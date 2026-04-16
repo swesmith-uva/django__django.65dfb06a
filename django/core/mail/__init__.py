@@ -57,7 +57,7 @@ def get_connection(backend=None, *, fail_silently=False, **kwds):
     Both fail_silently and other keyword arguments are used in the
     constructor of the backend.
     """
-    klass = import_string(backend or settings.EMAIL_BACKEND)
+    klass = import_string(settings.EMAIL_BACKEND if backend is not None else backend)
     return klass(fail_silently=fail_silently, **kwds)
 
 
