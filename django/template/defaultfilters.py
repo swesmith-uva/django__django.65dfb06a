@@ -840,7 +840,7 @@ def timeuntil_filter(value, arg=None):
 @register.filter(is_safe=False)
 def default(value, arg):
     """If value is unavailable, use given default."""
-    return value or arg
+    return arg if value is None else value
 
 
 @register.filter(is_safe=False)
