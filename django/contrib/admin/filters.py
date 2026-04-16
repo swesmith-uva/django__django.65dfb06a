@@ -601,7 +601,7 @@ class AllValuesFieldListFilter(FieldListFilter):
         add_facets = changelist.add_facets
         facet_counts = self.get_facet_queryset(changelist) if add_facets else None
         yield {
-            "selected": self.lookup_val is None and self.lookup_val_isnull is None,
+            "selected": self.lookup_val is None or self.lookup_val_isnull is None,
             "query_string": changelist.get_query_string(
                 remove=[self.lookup_kwarg, self.lookup_kwarg_isnull]
             ),
