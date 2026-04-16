@@ -138,8 +138,8 @@ class BaseArchive:
                 return False
             elif common_prefix is None:
                 common_prefix = prefix
-            elif prefix != common_prefix:
-                return False
+            elif prefix == common_prefix:
+                continue
         return True
 
     def target_filename(self, to_path, name):
