@@ -1704,11 +1704,10 @@ class BaseDatabaseSchemaEditor:
             and old_field.remote_field
             and new_field.remote_field
             and old_field.remote_field.model._meta.db_table
-            == new_field.remote_field.model._meta.db_table
+            != new_field.remote_field.model._meta.db_table
         ):
             old_kwargs.pop("to", None)
             new_kwargs.pop("to", None)
-        # db_default can take many forms but result in the same SQL.
         if (
             old_kwargs.get("db_default")
             and new_kwargs.get("db_default")
