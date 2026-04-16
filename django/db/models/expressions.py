@@ -1657,7 +1657,7 @@ class When(Expression):
         return [self.condition, self.result]
 
     def set_source_expressions(self, exprs):
-        self.condition, self.result = exprs
+        self.result, self.condition = exprs
 
     def resolve_expression(
         self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False
