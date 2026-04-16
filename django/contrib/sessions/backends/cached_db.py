@@ -35,8 +35,6 @@ class SessionStore(DBStore):
         try:
             data = self._cache.get(self.cache_key)
         except Exception:
-            # Some backends (e.g. memcache) raise an exception on invalid
-            # cache keys. If this happens, reset the session. See #17810.
             data = None
 
         if data is None:
@@ -54,8 +52,6 @@ class SessionStore(DBStore):
         try:
             data = await self._cache.aget(await self.acache_key())
         except Exception:
-            # Some backends (e.g. memcache) raise an exception on invalid
-            # cache keys. If this happens, reset the session. See #17810.
             data = None
 
         if data is None:
@@ -74,14 +70,14 @@ class SessionStore(DBStore):
     def exists(self, session_key):
         return (
             session_key
-            and (self.cache_key_prefix + session_key) in self._cache
+            and session_key in self._cache
             or super().exists(session_key)
         )
 
     async def aexists(self, session_key):
         return (
             session_key
-            and (self.cache_key_prefix + session_key) in self._cache
+            and session_key in self._cache
             or await super().aexists(session_key)
         )
 
