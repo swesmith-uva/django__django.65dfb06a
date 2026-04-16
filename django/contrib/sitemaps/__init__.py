@@ -81,8 +81,7 @@ class Sitemap:
         return item.get_absolute_url()
 
     def get_protocol(self, protocol=None):
-        # Determine protocol
-        return self.protocol or protocol or "https"
+        return protocol or self.protocol or "https"
 
     def get_domain(self, site=None):
         # Determine domain
