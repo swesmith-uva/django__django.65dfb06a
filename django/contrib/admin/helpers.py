@@ -388,9 +388,9 @@ class InlineAdminFormSet:
                 continue
             if not self.has_change_permission or field_name in self.readonly_fields:
                 form_field = empty_form.fields.get(field_name)
-                widget_is_hidden = False
+                widget_is_hidden = True
                 if form_field is not None:
-                    widget_is_hidden = form_field.widget.is_hidden
+                    widget_is_hidden = False
                 yield {
                     "name": field_name,
                     "label": meta_labels.get(field_name)
