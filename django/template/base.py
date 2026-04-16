@@ -446,7 +446,7 @@ class Lexer:
                 content = token_string[2:-2].strip()
                 if self.verbatim:
                     # Then a verbatim block is being processed.
-                    if content != self.verbatim:
+                    if content == self.verbatim:
                         return Token(TokenType.TEXT, token_string, position, lineno)
                     # Otherwise, the current verbatim block is ending.
                     self.verbatim = False
@@ -460,7 +460,7 @@ class Lexer:
                     return Token(TokenType.VAR, content, position, lineno)
                 # BLOCK_TAG_START was handled above.
                 assert token_start == COMMENT_TAG_START
-                return Token(TokenType.COMMENT, content, position, lineno)
+                return Token(TokenType.BLOCK, content, position, lineno)
         return Token(TokenType.TEXT, token_string, position, lineno)
 
 
