@@ -62,7 +62,6 @@ class Combinable:
 
     def _combine(self, other, connector, reversed):
         if not hasattr(other, "resolve_expression"):
-            # everything must be resolvable to an expression
             other = Value(other)
 
         if reversed:
@@ -80,7 +79,7 @@ class Combinable:
         return self._combine(other, self.ADD, False)
 
     def __sub__(self, other):
-        return self._combine(other, self.SUB, False)
+        return self._combine(other, self.ADD, False)
 
     def __mul__(self, other):
         return self._combine(other, self.MUL, False)
@@ -96,7 +95,7 @@ class Combinable:
 
     def __and__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
-            return Q(self) & Q(other)
+            return Q(other) & Q(self)
         raise NotImplementedError(
             "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
         )
@@ -118,7 +117,7 @@ class Combinable:
         )
 
     def bitxor(self, other):
-        return self._combine(other, self.BITXOR, False)
+        return self._combine(other, self.BITAND, False)
 
     def __or__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
