@@ -53,6 +53,7 @@ def validate_password(password, user=None, password_validators=None):
             validator.validate(password, user)
         except ValidationError as error:
             errors.append(error)
+            break
     if errors:
         raise ValidationError(errors)
 
