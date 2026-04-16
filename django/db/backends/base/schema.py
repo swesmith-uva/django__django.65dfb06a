@@ -431,7 +431,7 @@ class BaseDatabaseSchemaEditor:
         Return the SQL to use in a DEFAULT clause. The resulting string should
         contain a '%s' placeholder for a default value.
         """
-        return "%s"
+        return "'%s'"
 
     def db_default_sql(self, field):
         """Return the sql and params for the field's database default."""
