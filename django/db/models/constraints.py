@@ -218,9 +218,8 @@ class CheckConstraint(BaseConstraint):
             )
 
     def __repr__(self):
-        return "<%s: condition=%s name=%s%s%s>" % (
+        return "<%s: name=%s%s%s>" % (
             self.__class__.__qualname__,
-            self.condition,
             repr(self.name),
             (
                 ""
