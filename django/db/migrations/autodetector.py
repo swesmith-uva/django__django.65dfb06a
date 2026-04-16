@@ -1932,8 +1932,6 @@ class MigrationAutodetector:
             if old_model_state.options.get(
                 "order_with_respect_to"
             ) != new_model_state.options.get("order_with_respect_to"):
-                # Make sure it comes second if we're adding
-                # (removal dependency is part of RemoveField)
                 dependencies = []
                 if new_model_state.options.get("order_with_respect_to"):
                     dependencies.append(
@@ -1944,12 +1942,11 @@ class MigrationAutodetector:
                             OperationDependency.Type.CREATE,
                         )
                     )
-                # Actually generate the operation
                 self.add_operation(
                     app_label,
                     operations.AlterOrderWithRespectTo(
                         name=model_name,
-                        order_with_respect_to=new_model_state.options.get(
+                        order_with_respect_to=old_model_state.options.get(
                             "order_with_respect_to"
                         ),
                     ),
