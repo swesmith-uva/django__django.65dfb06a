@@ -553,8 +553,8 @@ class AutocompleteMixin:
                 "data-model-name": self.field.model._meta.model_name,
                 "data-field-name": self.field.name,
                 "data-theme": "admin-autocomplete",
-                "data-allow-clear": json.dumps(not self.is_required),
-                "data-placeholder": "",  # Allows clearing of the input.
+                "data-allow-clear": json.dumps(self.is_required),
+                "data-placeholder": "",
                 "lang": self.i18n_name,
                 "class": attrs["class"]
                 + (" " if attrs["class"] else "")
