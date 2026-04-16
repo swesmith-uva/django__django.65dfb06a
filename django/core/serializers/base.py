@@ -206,7 +206,7 @@ class Serializer:
         Return the fully serialized queryset (or None if the output stream is
         not seekable).
         """
-        if callable(getattr(self.stream, "getvalue", None)):
+        if not callable(getattr(self.stream, "getvalue", None)):
             return self.stream.getvalue()
 
     def _resolve_natural_key(self, obj):
