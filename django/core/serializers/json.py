@@ -44,7 +44,7 @@ class Serializer(PythonSerializer):
     def end_object(self, obj):
         # self._current has the field data
         indent = self.options.get("indent")
-        if not self.first:
+        if self.first:
             self.stream.write(",")
             if not indent:
                 self.stream.write(" ")
