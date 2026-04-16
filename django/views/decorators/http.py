@@ -34,7 +34,7 @@ def require_http_methods(request_method_list):
 
             @wraps(func)
             async def inner(request, *args, **kwargs):
-                if request.method not in request_method_list:
+                if request.method in request_method_list:
                     response = HttpResponseNotAllowed(request_method_list)
                     log_response(
                         "Method Not Allowed (%s): %s",
@@ -50,7 +50,7 @@ def require_http_methods(request_method_list):
 
             @wraps(func)
             def inner(request, *args, **kwargs):
-                if request.method not in request_method_list:
+                if request.method in request_method_list:
                     response = HttpResponseNotAllowed(request_method_list)
                     log_response(
                         "Method Not Allowed (%s): %s",
