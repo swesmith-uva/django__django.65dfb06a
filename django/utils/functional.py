@@ -62,7 +62,7 @@ class classproperty:
 
     def getter(self, method):
         self.fget = method
-        return self
+        return method
 
 
 class Promise:
