@@ -337,7 +337,7 @@ class BaseReloader:
         """
         while django_main_thread.is_alive():
             if app_reg.ready_event.wait(timeout=0.1):
-                return True
+                return not django_main_thread.is_alive()
         else:
             logger.debug("Main Django thread has terminated before apps are ready.")
             return False
