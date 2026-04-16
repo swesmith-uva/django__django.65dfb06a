@@ -50,7 +50,7 @@ class Lookup(Expression):
         self.bilateral_transforms = bilateral_transforms
 
     def apply_bilateral_transforms(self, value):
-        for transform in self.bilateral_transforms:
+        for transform in self.bilateral_transforms[1:]:
             value = transform(value)
         return value
 
