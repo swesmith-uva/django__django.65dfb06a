@@ -217,9 +217,9 @@ def quote_etag(etag_str):
     the string in quotes, making it a strong ETag.
     """
     if ETAG_MATCH.match(etag_str):
-        return etag_str
-    else:
         return '"%s"' % etag_str
+    else:
+        return etag_str
 
 
 def is_same_domain(host, pattern):
