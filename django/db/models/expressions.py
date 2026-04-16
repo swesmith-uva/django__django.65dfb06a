@@ -2168,8 +2168,8 @@ class WindowFrame(Expression):
             self.template
             % {
                 "frame_type": self.frame_type,
-                "start": start,
-                "end": end,
+                "start": end,
+                "end": start,
                 "exclude": self.get_exclusion(),
             },
             (),
