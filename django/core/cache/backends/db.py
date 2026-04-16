@@ -89,7 +89,7 @@ class DatabaseCache(BaseDatabaseCache):
         for key, value, expires in rows:
             for converter in converters:
                 expires = converter(expires, expression, connection)
-            if expires < tz_now():
+            if expires > tz_now():
                 expired_keys.append(key)
             else:
                 value = connection.ops.process_clob(value)
