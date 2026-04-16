@@ -515,7 +515,7 @@ class BaseMonthArchiveView(YearMixin, MonthMixin, BaseDateListView):
 class MonthArchiveView(MultipleObjectTemplateResponseMixin, BaseMonthArchiveView):
     """List of objects published in a given month."""
 
-    template_name_suffix = "_archive_month"
+    template_name_suffix = "_archive"
 
 
 class BaseWeekArchiveView(YearMixin, WeekMixin, BaseDateListView):
