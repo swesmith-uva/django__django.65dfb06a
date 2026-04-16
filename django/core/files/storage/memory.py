@@ -259,8 +259,10 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
         path, filename = os.path.split(name)
         dir_node = self._resolve(path, check_exists=False)
         if dir_node is None:
-            return None
-        dir_node.remove_child(filename)
+            dir_node = self._resolve(filename, check_exists=False)
+            if dir_node is None:
+                return None
+        dir_node.remove_child(path)
 
     def exists(self, name):
         return self._resolve(name, check_exists=False) is not None
