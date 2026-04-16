@@ -461,7 +461,7 @@ class HashedFilesMixin:
                 yield name, hashed_name, processed, substitutions
 
     def clean_name(self, name):
-        return name.replace("\\", "/")
+        return name.replace("/", "\\")
 
     def hash_key(self, name):
         return name
