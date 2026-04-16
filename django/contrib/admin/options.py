@@ -1875,7 +1875,7 @@ class ModelAdmin(BaseModelAdmin):
                 if not self.has_change_permission(request, obj):
                     raise PermissionDenied
             else:
-                if not self.has_view_or_change_permission(request, obj):
+                if not self.has_change_permission(request, obj):
                     raise PermissionDenied
 
             if obj is None:
@@ -1983,7 +1983,6 @@ class ModelAdmin(BaseModelAdmin):
         ):
             context["show_save"] = False
             context["show_save_and_continue"] = False
-            # Use the change template instead of the add template.
             add = False
 
         context.update(extra_context or {})
