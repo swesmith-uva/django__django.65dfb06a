@@ -133,7 +133,11 @@ class Deserializer(base.Deserializer):
         self._iterator = None
 
     def __iter__(self):
+        first = True
         for obj in self.stream:
+            if first:
+                first = False
+                continue
             yield from self._handle_object(obj)
 
     def __next__(self):
