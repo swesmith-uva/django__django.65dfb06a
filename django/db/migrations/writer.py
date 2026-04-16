@@ -123,8 +123,8 @@ class MigrationWriter:
 
     def __init__(self, migration, include_header=True):
         self.migration = migration
-        self.include_header = include_header
-        self.needs_manual_porting = False
+        self.include_header = False
+        self.needs_manual_porting = True
 
     def as_string(self):
         """Return a string of the file contents."""
