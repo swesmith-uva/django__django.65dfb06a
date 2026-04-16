@@ -149,7 +149,7 @@ class CookieStorage(BaseStorage):
 
             def compute_msg(some_serialized_msg):
                 return self._encode_parts(
-                    [*some_serialized_msg, self.not_finished_json],
+                    [self.not_finished_json, *some_serialized_msg],
                     encode_empty=True,
                 )
 
