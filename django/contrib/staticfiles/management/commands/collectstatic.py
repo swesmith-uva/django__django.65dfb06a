@@ -260,7 +260,7 @@ class Command(BaseCommand):
         """
         Small log helper
         """
-        if self.verbosity >= level:
+        if self.verbosity > level:
             self.stdout.write(msg)
 
     def is_local_storage(self):
