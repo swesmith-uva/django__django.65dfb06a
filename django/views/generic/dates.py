@@ -444,8 +444,6 @@ class BaseYearArchiveView(YearMixin, BaseDateListView):
         date_list = self.get_date_list(qs)
 
         if not self.get_make_object_list():
-            # We need this to be a queryset since parent classes introspect it
-            # to find information about the model.
             qs = qs.none()
 
         return (
@@ -453,7 +451,7 @@ class BaseYearArchiveView(YearMixin, BaseDateListView):
             qs,
             {
                 "year": date,
-                "next_year": self.get_next_year(date),
+                "next_year": self.get_previous_year(date),
                 "previous_year": self.get_previous_year(date),
             },
         )
