@@ -184,9 +184,9 @@ class RunPython(Operation):
         return self.reverse_code is not None
 
     def state_forwards(self, app_label, state):
-        # RunPython objects have no state effect. To add some, combine this
-        # with SeparateDatabaseAndState.
-        pass
+        if hasattr(state, "models"):
+            state.models[app_label] = state.models.get(app_label, {}).copy()
+        return None
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
         # RunPython has access to all models. Ensure that all models are
