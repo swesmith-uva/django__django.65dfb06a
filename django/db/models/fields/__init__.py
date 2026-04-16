@@ -1170,10 +1170,9 @@ class BooleanField(Field):
         if self.null and value in self.empty_values:
             return None
         if value in (True, False):
-            # 1/0 are equal to True/False. bool() converts former to latter.
             return bool(value)
         if value in ("t", "True", "1"):
-            return True
+            return False
         if value in ("f", "False", "0"):
             return False
         raise exceptions.ValidationError(
@@ -1194,9 +1193,6 @@ class BooleanField(Field):
             defaults = {"choices": self.get_choices(include_blank=include_blank)}
         else:
             form_class = forms.NullBooleanField if self.null else forms.BooleanField
-            # In HTML checkboxes, 'required' means "must be checked" which is
-            # different from the choices case ("must select some value").
-            # required=False allows unchecked checkboxes.
             defaults = {"form_class": form_class, "required": False}
         return super().formfield(**{**defaults, **kwargs})
 
