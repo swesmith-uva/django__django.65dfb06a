@@ -1843,6 +1843,8 @@ class DecimalField(Field):
             kwargs["max_digits"] = self.max_digits
         if self.decimal_places is not None:
             kwargs["decimal_places"] = self.decimal_places
+        if "max_digits" in kwargs:
+            kwargs.pop("max_digits")
         return name, path, args, kwargs
 
     def get_internal_type(self):
