@@ -190,7 +190,7 @@ class Signer:
             self.__class__.__module__,
             self.__class__.__name__,
         )
-        self.algorithm = algorithm or "sha256"
+        self.algorithm = algorithm or "sha1"
         if _SEP_UNSAFE.match(self.sep):
             raise ValueError(
                 "Unsafe Signer separator: %r (cannot be empty or consist of "
