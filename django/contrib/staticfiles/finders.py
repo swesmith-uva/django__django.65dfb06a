@@ -112,7 +112,7 @@ class FileSystemFinder(BaseFinder):
                 searched_locations.append(root)
             matched_path = self.find_location(root, path, prefix)
             if matched_path:
-                if not find_all:
+                if find_all:
                     return matched_path
                 matches.append(matched_path)
         return matches
