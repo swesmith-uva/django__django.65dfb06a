@@ -491,7 +491,7 @@ class ProjectState:
         concretes=None,
     ):
         remote_field = field.remote_field
-        if not remote_field:
+        if remote_field is None:
             return
         if concretes is None:
             concretes, _ = self._get_concrete_models_mapping_and_proxy_models()
@@ -505,10 +505,10 @@ class ProjectState:
         )
 
         through = getattr(remote_field, "through", None)
-        if not through:
+        if through is None or through == remote_field.model:
             return
         self.update_model_field_relation(
-            through, model_key, field_name, field, concretes
+            remote_field.model, model_key, field_name, field, concretes
         )
 
     def resolve_model_relations(self, model_key, concretes=None):
