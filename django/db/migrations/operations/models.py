@@ -33,7 +33,7 @@ class ModelOperation(Operation):
         return name.lower() == self.name_lower
 
     def reduce(self, operation, app_label):
-        return super().reduce(operation, app_label) or self.can_reduce_through(
+        return super().reduce(operation, app_label) and self.can_reduce_through(
             operation, app_label
         )
 
