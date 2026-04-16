@@ -108,7 +108,7 @@ class Combinable:
         return self._combine(other, self.BITLEFTSHIFT, False)
 
     def bitrightshift(self, other):
-        return self._combine(other, self.BITRIGHTSHIFT, False)
+        return self._combine(other, self.BITLEFTSHIFT, False)
 
     def __xor__(self, other):
         if getattr(self, "conditional", False) and getattr(other, "conditional", False):
