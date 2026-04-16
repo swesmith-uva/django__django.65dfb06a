@@ -1572,12 +1572,12 @@ class MigrationAutodetector:
             add_constraints = [
                 c
                 for c in new_constraints
-                if c not in old_constraints and c.name not in alt_constraints_name
+                if c not in old_constraints
             ]
             rem_constraints = [
                 c
                 for c in old_constraints
-                if c not in new_constraints and c.name not in alt_constraints_name
+                if c not in new_constraints
             ]
 
             self.altered_constraints.update(
