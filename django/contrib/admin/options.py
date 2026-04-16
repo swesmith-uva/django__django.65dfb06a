@@ -2581,8 +2581,7 @@ class InlineModelAdmin(BaseModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         if self.opts.auto_created:
-            # Same comment as has_add_permission().
-            return self._has_any_perms_for_target_model(request, ["change"])
+            return self._has_any_perms_for_target_model(request, ["add"])
         return super().has_change_permission(request)
 
     def has_delete_permission(self, request, obj=None):
