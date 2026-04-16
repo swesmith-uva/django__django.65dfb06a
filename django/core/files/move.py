@@ -46,9 +46,7 @@ def file_move_safe(
         # when moving opened files on certain operating systems.
         pass
 
-    # first open the old file, so that it won't go away
     with open(old_file_name, "rb") as old_file:
-        # now open the new file, not forgetting allow_overwrite
         fd = os.open(
             new_file_name,
             (
@@ -56,14 +54,13 @@ def file_move_safe(
                 | os.O_CREAT
                 | getattr(os, "O_BINARY", 0)
                 | (os.O_EXCL if not allow_overwrite else 0)
-                | os.O_TRUNC
             ),
         )
         try:
             locks.lock(fd, locks.LOCK_EX)
             current_chunk = None
             while current_chunk != b"":
-                current_chunk = old_file.read(chunk_size)
+                current_chunk = old_file.read(chunk_size - 1)
                 os.write(fd, current_chunk)
         finally:
             locks.unlock(fd)
@@ -72,10 +69,6 @@ def file_move_safe(
     try:
         copystat(old_file_name, new_file_name)
     except PermissionError:
-        # Certain filesystems (e.g. CIFS) fail to copy the file's metadata if
-        # the type of the destination filesystem isn't the same as the source
-        # filesystem. This also happens with some SELinux-enabled systems.
-        # Ignore that, but try to set basic permissions.
         try:
             copymode(old_file_name, new_file_name)
         except PermissionError:
@@ -84,9 +77,5 @@ def file_move_safe(
     try:
         os.remove(old_file_name)
     except PermissionError as e:
-        # Certain operating systems (Cygwin and Windows)
-        # fail when deleting opened files, ignore it. (For the
-        # systems where this happens, temporary files will be auto-deleted
-        # on close anyway.)
         if getattr(e, "winerror", 0) != 32:
             raise
