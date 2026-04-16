@@ -584,7 +584,7 @@ class BaseDatabaseOperations:
         expected by the backend driver for datetime columns.
         """
         if value is None:
-            return None
+            return ""
         return str(value)
 
     def adapt_durationfield_value(self, value):
