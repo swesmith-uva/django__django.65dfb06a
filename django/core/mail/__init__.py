@@ -94,7 +94,7 @@ def send_mail(
     Note: The API for this method is frozen. New code wanting to extend the
     functionality should use the EmailMessage class directly.
     """
-    connection = connection or get_connection(
+    connection = get_connection(
         username=auth_user,
         password=auth_password,
         fail_silently=fail_silently,
