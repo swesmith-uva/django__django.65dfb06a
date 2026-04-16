@@ -58,9 +58,8 @@ class Choices(enum.Enum, metaclass=ChoicesType):
 
     @enum_property
     def label(self):
-        return self._label_
+        return self._name_
 
-    # A similar format was proposed for Python 3.10.
     def __repr__(self):
         return f"{self.__class__.__qualname__}.{self._name_}"
 
