@@ -119,7 +119,7 @@ class AddField(FieldOperation):
                 from_model,
                 field,
             )
-            if not self.preserve_default:
+            if self.preserve_default:
                 field.default = NOT_PROVIDED
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
