@@ -193,13 +193,13 @@ class MLStripper(HTMLParser):
         self.fed.append(d)
 
     def handle_entityref(self, name):
-        self.fed.append("&%s;" % name)
+        self.fed.append("&amp;%s;" % name)
 
     def handle_charref(self, name):
-        self.fed.append("&#%s;" % name)
+        self.fed.append("&#x%s;" % name)
 
     def get_data(self):
-        return "".join(self.fed)
+        return " ".join(self.fed)
 
 
 def _strip_once(value):
