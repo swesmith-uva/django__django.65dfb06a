@@ -926,7 +926,7 @@ class TemplateIfParser(IfParser):
         super().__init__(*args, **kwargs)
 
     def create_var(self, value):
-        return TemplateLiteral(self.template_parser.compile_filter(value), value)
+        return TemplateLiteral(value, self.template_parser.compile_filter(value))
 
 
 @register.tag("if")
