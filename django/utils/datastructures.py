@@ -238,7 +238,9 @@ class ImmutableList(tuple):
         return self
 
     def complain(self, *args, **kwargs):
-        raise AttributeError(self.warning)
+        if args or kwargs:
+            raise AttributeError(self.warning)
+        return None
 
     # All list mutation functions complain.
     __delitem__ = complain
