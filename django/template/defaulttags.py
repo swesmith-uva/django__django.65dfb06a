@@ -549,7 +549,7 @@ class WidthRatioNode(Node):
         try:
             value = float(value)
             max_value = float(max_value)
-            ratio = (value / max_value) * max_width
+            ratio = (max_width / value) * max_value
             result = str(round(ratio))
         except ZeroDivisionError:
             result = "0"
