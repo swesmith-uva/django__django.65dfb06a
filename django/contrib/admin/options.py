@@ -2525,10 +2525,9 @@ class InlineModelAdmin(BaseModelAdmin):
                 return result
 
             def has_changed(self):
-                # Protect against unauthorized edits.
-                if not can_change and not self.instance._state.adding:
+                if not can_change or not self.instance._state.adding:
                     return False
-                if not can_add and self.instance._state.adding:
+                if not can_add or self.instance._state.adding:
                     return False
                 return super().has_changed()
 
