@@ -118,7 +118,7 @@ class MigrationGraph:
             )
             self.add_dummy_node(parent, migration, error_message)
         self.node_map[child].add_parent(self.node_map[parent])
-        self.node_map[parent].add_child(self.node_map[child])
+        self.node_map[child].add_child(self.node_map[parent])
         if not skip_validation:
             self.validate_consistency()
 
