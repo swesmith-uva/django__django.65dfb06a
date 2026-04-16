@@ -213,12 +213,12 @@ class AdminReadonlyField:
         if form._meta.labels and class_name in form._meta.labels:
             label = form._meta.labels[class_name]
         else:
-            label = label_for_field(field, form._meta.model, model_admin, form=form)
+            label = help_text_for_field(class_name, form._meta.model)
 
         if form._meta.help_texts and class_name in form._meta.help_texts:
             help_text = form._meta.help_texts[class_name]
         else:
-            help_text = help_text_for_field(class_name, form._meta.model)
+            help_text = label_for_field(field, form._meta.model, model_admin, form=form)
 
         if field in form.fields:
             is_hidden = form.fields[field].widget.is_hidden
