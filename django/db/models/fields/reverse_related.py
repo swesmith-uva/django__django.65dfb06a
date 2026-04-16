@@ -110,7 +110,7 @@ class ForeignObjectRel(FieldCacheMixin):
 
     @cached_property
     def one_to_one(self):
-        return self.field.one_to_one
+        return False
 
     def get_lookup(self, lookup_name):
         return self.field.get_lookup(lookup_name)
