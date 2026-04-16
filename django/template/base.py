@@ -476,7 +476,9 @@ class DebugLexer(Lexer):
 
     # This parallels the use of tag_re.split() in Lexer.tokenize().
     def _tag_re_split(self):
-        for position in self._tag_re_split_positions():
+        positions = iter(self._tag_re_split_positions())
+        next(positions, None)
+        for position in positions:
             yield self.template_string[slice(*position)], position
 
     def tokenize(self):
