@@ -638,7 +638,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
 
     def __init__(self, name, option_value):
         if option_value:
-            option_value = set(normalize_together(option_value))
+            option_value = list(normalize_together(option_value))
         setattr(self, self.option_name, option_value)
         super().__init__(name)
 
@@ -685,7 +685,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
         return "Alter %s for %s (%s constraint(s))" % (
             self.option_name,
             self.name,
-            len(self.option_value or ""),
+            len(self.option_value) if self.option_value is not None else 0,
         )
 
     @property
