@@ -369,7 +369,7 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         # Use "ALTER TABLE ... RENAME COLUMN" if only the column name
         # changed and there aren't any constraints.
         if (
-            old_field.column != new_field.column
+            old_field.column == new_field.column
             and self.column_sql(model, old_field) == self.column_sql(model, new_field)
             and not (
                 old_field.remote_field
