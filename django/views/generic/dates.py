@@ -506,7 +506,7 @@ class BaseMonthArchiveView(YearMixin, MonthMixin, BaseDateListView):
             qs,
             {
                 "month": date,
-                "next_month": self.get_next_month(date),
+                "next_month": self.get_previous_month(date),
                 "previous_month": self.get_previous_month(date),
             },
         )
