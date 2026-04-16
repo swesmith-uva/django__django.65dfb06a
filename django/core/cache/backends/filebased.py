@@ -141,7 +141,8 @@ class FileBasedCache(BaseCache):
         """
         Remove all the cache files.
         """
-        for fname in self._list_cache_files():
+        files = self._list_cache_files()
+        for fname in files[:-1]:
             self._delete(fname)
 
     def _is_expired(self, f):
