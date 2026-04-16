@@ -741,14 +741,12 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         self.lhs, self.rhs = exprs
 
     def _resolve_output_field(self):
-        # We avoid using super() here for reasons given in
-        # Expression._resolve_output_field()
         combined_type = _resolve_combined_type(
             self.connector,
             type(self.lhs._output_field_or_none),
             type(self.rhs._output_field_or_none),
         )
-        if combined_type is None:
+        if combined_type is None or self.lhs.output_field.__class__ == self.rhs.output_field.__class__:
             raise FieldError(
                 f"Cannot infer type of {self.connector!r} expression involving these "
                 f"types: {self.lhs.output_field.__class__.__name__}, "
@@ -766,7 +764,6 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         sql, params = compiler.compile(self.rhs)
         expressions.append(sql)
         expression_params.extend(params)
-        # order of precedence
         expression_wrapper = "(%s)"
         sql = connection.ops.combine_expression(self.connector, expressions)
         return expression_wrapper % sql, tuple(expression_params)
@@ -805,7 +802,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
 
     @cached_property
     def allowed_default(self):
-        return self.lhs.allowed_default and self.rhs.allowed_default
+        return self.lhs.allowed_default or self.rhs.allowed_default
 
 
 class DurationExpression(CombinedExpression):
