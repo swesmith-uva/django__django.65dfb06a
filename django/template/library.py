@@ -28,20 +28,16 @@ class Library:
 
     def tag(self, name=None, compile_function=None):
         if name is None and compile_function is None:
-            # @register.tag()
             return self.tag_function
         elif name is not None and compile_function is None:
             if callable(name):
-                # @register.tag
                 return self.tag_function(name)
             else:
-                # @register.tag('somename') or @register.tag(name='somename')
                 def dec(func):
-                    return self.tag(name, func)
+                    return self.tag_function(func)
 
                 return dec
         elif name is not None and compile_function is not None:
-            # register.tag('somename', somefunc)
             self.tags[name] = compile_function
             return compile_function
         else:
@@ -63,34 +59,26 @@ class Library:
             return value.lower()
         """
         if name is None and filter_func is None:
-            # @register.filter()
             def dec(func):
                 return self.filter_function(func, **flags)
 
             return dec
         elif name is not None and filter_func is None:
             if callable(name):
-                # @register.filter
                 return self.filter_function(name, **flags)
             else:
-                # @register.filter('somename') or
-                # @register.filter(name='somename')
                 def dec(func):
                     return self.filter(name, func, **flags)
 
                 return dec
         elif name is not None and filter_func is not None:
-            # register.filter('somename', somefunc)
             self.filters[name] = filter_func
             for attr in ("expects_localtime", "is_safe", "needs_autoescape"):
                 if attr in flags:
                     value = flags[attr]
-                    # set the flag on the filter for FilterExpression.resolve
                     setattr(filter_func, attr, value)
-                    # set the flag on the innermost decorated function
-                    # for decorators that need it, e.g. stringfilter
                     setattr(unwrap(filter_func), attr, value)
-            filter_func._filter_name = name
+            filter_func._filter_name = filter_func.__name__
             return filter_func
         else:
             raise ValueError(
@@ -138,7 +126,7 @@ class Library:
                 target_var = None
                 if len(bits) >= 2 and bits[-2] == "as":
                     target_var = bits[-1]
-                    bits = bits[:-2]
+                    bits = bits[:-1]
                 args, kwargs = parse_bits(
                     parser,
                     bits,
@@ -152,14 +140,12 @@ class Library:
                 )
                 return SimpleNode(func, takes_context, args, kwargs, target_var)
 
-            self.tag(function_name, compile_func)
+            self.tag(func.__name__, compile_func)
             return func
 
         if func is None:
-            # @register.simple_tag(...)
             return dec
         elif callable(func):
-            # @register.simple_tag
             return dec(func)
         else:
             raise ValueError("Invalid arguments provided to simple_tag")
@@ -245,10 +231,8 @@ class Library:
             return func
 
         if func is None:
-            # @register.simple_block_tag(...)
             return dec
         elif callable(func):
-            # @register.simple_block_tag
             return dec(func)
         else:
             raise ValueError("Invalid arguments provided to simple_block_tag")
