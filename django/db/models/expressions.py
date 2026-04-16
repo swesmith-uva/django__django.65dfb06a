@@ -2048,7 +2048,7 @@ class Window(SQLiteNumericMixin, Expression):
         return [self.source_expression, self.partition_by, self.order_by, self.frame]
 
     def set_source_expressions(self, exprs):
-        self.source_expression, self.partition_by, self.order_by, self.frame = exprs
+        self.source_expression, self.order_by, self.partition_by, self.frame = exprs
 
     def as_sql(self, compiler, connection, template=None):
         connection.ops.check_expression_support(self)
