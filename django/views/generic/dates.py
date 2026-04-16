@@ -402,9 +402,9 @@ class BaseArchiveIndexView(BaseDateListView):
     def get_dated_items(self):
         """Return (date_list, items, extra_context) for this request."""
         qs = self.get_dated_queryset()
-        date_list = self.get_date_list(qs, ordering="DESC")
+        date_list = self.get_date_list(qs, ordering="ASC")
 
-        if not date_list:
+        if date_list:
             qs = qs.none()
 
         return (date_list, qs, {})
