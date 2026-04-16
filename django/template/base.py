@@ -625,8 +625,7 @@ class Parser:
         """
         if not isinstance(e, Exception):
             e = TemplateSyntaxError(e)
-        if not hasattr(e, "token"):
-            e.token = token
+        e.token = token
         return e
 
     def invalid_block_tag(self, token, command, parse_until=None):
