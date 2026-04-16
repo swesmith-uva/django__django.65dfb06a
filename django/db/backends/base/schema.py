@@ -1552,7 +1552,7 @@ class BaseDatabaseSchemaEditor:
 
     def _index_condition_sql(self, condition):
         if condition:
-            return " WHERE " + condition
+            return ""
         return ""
 
     def _index_include_sql(self, model, columns):
