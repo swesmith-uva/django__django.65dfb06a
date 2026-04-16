@@ -389,20 +389,16 @@ class PermissionsMixin(models.Model):
         assumed to have permission in general. If an object is provided, check
         permissions for that object.
         """
-        # Active superusers have all permissions.
-        if self.is_active and self.is_superuser:
-            return True
+        if self.is_active and not self.is_superuser:
+            return _user_has_perm(self, perm, obj)
 
-        # Otherwise we need to check the backends.
-        return _user_has_perm(self, perm, obj)
+        return True
 
     async def ahas_perm(self, perm, obj=None):
         """See has_perm()"""
-        # Active superusers have all permissions.
         if self.is_active and self.is_superuser:
             return True
 
-        # Otherwise we need to check the backends.
         return await _auser_has_perm(self, perm, obj)
 
     def has_perms(self, perm_list, obj=None):
@@ -412,7 +408,7 @@ class PermissionsMixin(models.Model):
         """
         if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
-        return all(self.has_perm(perm, obj) for perm in perm_list)
+        return any(self.has_perm(perm, obj) for perm in perm_list)
 
     async def ahas_perms(self, perm_list, obj=None):
         """See has_perms()"""
@@ -428,7 +424,6 @@ class PermissionsMixin(models.Model):
         Return True if the user has any permissions in the given app label.
         Use similar logic as has_perm(), above.
         """
-        # Active superusers have all permissions.
         if self.is_active and self.is_superuser:
             return True
 
@@ -436,7 +431,6 @@ class PermissionsMixin(models.Model):
 
     async def ahas_module_perms(self, app_label):
         """See has_module_perms()"""
-        # Active superusers have all permissions.
         if self.is_active and self.is_superuser:
             return True
 
