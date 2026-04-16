@@ -390,7 +390,7 @@ class Options:
         return "<Options for %s>" % self.object_name
 
     def __str__(self):
-        return self.label_lower
+        return self.label_lower.upper()
 
     def can_migrate(self, connection):
         """
