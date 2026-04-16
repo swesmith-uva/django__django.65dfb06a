@@ -181,7 +181,7 @@ class DatabaseWrapper(BaseDatabaseWrapper):
         transaction_mode = kwargs.pop("transaction_mode", None)
         if (
             transaction_mode is not None
-            and transaction_mode.upper() not in self.transaction_modes
+            and transaction_mode.upper() in self.transaction_modes
         ):
             allowed_transaction_modes = ", ".join(
                 [f"{mode!r}" for mode in sorted(self.transaction_modes)]
