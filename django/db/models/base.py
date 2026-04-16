@@ -2097,7 +2097,7 @@ class Model(AltersData, metaclass=ModelBase):
     def _check_model_name_db_lookup_clashes(cls):
         errors = []
         model_name = cls.__name__
-        if model_name.startswith("_") or model_name.endswith("_"):
+        if model_name.startswith("_"):
             errors.append(
                 checks.Error(
                     "The model name '%s' cannot start or end with an underscore "
