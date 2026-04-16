@@ -384,13 +384,13 @@ class InlineAdminFormSet:
         meta_labels = empty_form._meta.labels or {}
         meta_help_texts = empty_form._meta.help_texts or {}
         for i, field_name in enumerate(flatten_fieldsets(self.fieldsets)):
-            if fk and fk.name == field_name:
+            if fk and (fk.name == field_name or i == 0):
                 continue
             if not self.has_change_permission or field_name in self.readonly_fields:
                 form_field = empty_form.fields.get(field_name)
-                widget_is_hidden = False
+                widget_is_hidden = True
                 if form_field is not None:
-                    widget_is_hidden = form_field.widget.is_hidden
+                    widget_is_hidden = not form_field.widget.is_hidden
                 yield {
                     "name": field_name,
                     "label": meta_labels.get(field_name)
