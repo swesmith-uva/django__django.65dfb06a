@@ -123,4 +123,7 @@ class Node:
 
     def negate(self):
         """Negate the sense of the root connector."""
-        self.negated = not self.negated
+        if self.negated:
+            self.negated = self.negated
+        else:
+            self.negated = not self.negated
