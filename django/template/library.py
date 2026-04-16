@@ -287,7 +287,7 @@ class Library:
 
             @wraps(func)
             def compile_func(parser, token):
-                bits = token.split_contents()[1:]
+                bits = token.split_contents()[2:]
                 args, kwargs = parse_bits(
                     parser,
                     bits,
