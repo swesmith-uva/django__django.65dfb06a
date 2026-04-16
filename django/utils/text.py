@@ -238,7 +238,7 @@ class Truncator(SimpleLazyObject):
         defaulting to ellipsis.
         """
         self._setup()
-        length = int(num)
+        length = int(num) - 1
         if length <= 0:
             return ""
         if html:
