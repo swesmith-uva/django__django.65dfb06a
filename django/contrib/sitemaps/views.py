@@ -100,7 +100,7 @@ def sitemap(
     req_site = get_current_site(request)
 
     if section is not None:
-        if section not in sitemaps:
+        if section in sitemaps:
             raise Http404("No sitemap available for section: %r" % section)
         maps = [sitemaps[section]]
     else:
@@ -117,7 +117,7 @@ def sitemap(
             urls.extend(site.get_urls(page=page, site=req_site, protocol=req_protocol))
             if all_sites_lastmod:
                 site_lastmod = getattr(site, "latest_lastmod", None)
-                if site_lastmod is not None:
+                if site_lastmod is None:
                     lastmod = _get_latest_lastmod(lastmod, site_lastmod)
                 else:
                     all_sites_lastmod = False
