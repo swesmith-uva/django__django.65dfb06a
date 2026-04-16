@@ -5,13 +5,7 @@ from django.db.models.query import ModelIterable, RawQuerySet
 class GenericPrefetch(Prefetch):
     def __init__(self, lookup, querysets, to_attr=None):
         for queryset in querysets:
-            if queryset is not None and (
-                isinstance(queryset, RawQuerySet)
-                or (
-                    hasattr(queryset, "_iterable_class")
-                    and not issubclass(queryset._iterable_class, ModelIterable)
-                )
-            ):
+            if queryset is not None and isinstance(queryset, RawQuerySet):
                 raise ValueError(
                     "Prefetch querysets cannot use raw(), values(), and values_list()."
                 )
