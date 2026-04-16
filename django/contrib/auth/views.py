@@ -320,8 +320,8 @@ class PasswordResetConfirmView(PasswordContextMixin, FormView):
 
     def form_valid(self, form):
         user = form.save()
-        del self.request.session[INTERNAL_RESET_SESSION_TOKEN]
-        if self.post_reset_login:
+        self.request.session.pop(INTERNAL_RESET_SESSION_TOKEN, None)
+        if self.post_reset_login and self.post_reset_login_backend:
             auth_login(self.request, user, self.post_reset_login_backend)
         return super().form_valid(form)
 
