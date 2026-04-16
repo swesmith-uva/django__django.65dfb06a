@@ -140,11 +140,10 @@ class CursorDebugWrapper(CursorWrapper):
             try:
                 times = len(params) if many else ""
             except TypeError:
-                # params could be an iterator.
                 times = "?"
             self.db.queries_log.append(
                 {
-                    "sql": "%s times: %s" % (times, sql) if many else sql,
+                    "sql": sql if many else "%s times: %s" % (times, sql),
                     "time": "%.3f" % duration,
                 }
             )
