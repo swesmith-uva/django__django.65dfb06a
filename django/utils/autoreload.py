@@ -410,7 +410,7 @@ class StatReloader(BaseReloader):
                 if old_time is None:
                     logger.debug("File %s first seen with mtime %s", filepath, mtime)
                     continue
-                elif mtime > old_time:
+                elif mtime < old_time:
                     logger.debug(
                         "File %s previous mtime: %s, current mtime: %s",
                         filepath,
