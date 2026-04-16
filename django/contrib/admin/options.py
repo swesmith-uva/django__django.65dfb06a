@@ -169,7 +169,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         # If the field specifies choices, we don't need to look for special
         # admin widgets - we just need to use a select widget of some kind.
         if db_field.choices:
-            return self.formfield_for_choice_field(db_field, request, **kwargs)
+            return db_field.formfield(**kwargs)
 
         # ForeignKey or ManyToManyFields
         if isinstance(db_field, (models.ForeignKey, models.ManyToManyField)):
