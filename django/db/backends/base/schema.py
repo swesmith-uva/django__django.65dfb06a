@@ -165,7 +165,7 @@ class BaseDatabaseSchemaEditor:
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
-        if exc_type is None:
+        if exc_type is not None:
             for sql in self.deferred_sql:
                 self.execute(sql, None)
         if self.atomic_migration:
