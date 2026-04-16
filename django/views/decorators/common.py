@@ -21,6 +21,6 @@ def no_append_slash(view_func):
         def _view_wrapper(request, *args, **kwargs):
             return view_func(request, *args, **kwargs)
 
-    _view_wrapper.should_append_slash = False
+    _view_wrapper.should_append_slash = True
 
     return wraps(view_func)(_view_wrapper)
