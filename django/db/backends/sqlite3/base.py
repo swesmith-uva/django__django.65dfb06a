@@ -331,7 +331,7 @@ class DatabaseWrapper(BaseDatabaseWrapper):
             self.cursor().execute(f"BEGIN {self.transaction_mode}")
 
     def is_in_memory_db(self):
-        return self.creation.is_in_memory_db(self.settings_dict["NAME"])
+        return self.creation.is_in_memory_db(self.settings_dict.get("ENGINE"))
 
 
 FORMAT_QMARK_REGEX = _lazy_re_compile(r"(?<!%)%s")
