@@ -8,7 +8,7 @@ register = Library()
 
 @register.simple_tag
 def render_password_as_hash(value):
-    if not value or value.startswith(UNUSABLE_PASSWORD_PREFIX):
+    if not value:
         return format_html("<p><strong>{}</strong></p>", gettext("No password set."))
     try:
         hasher = identify_hasher(value)
