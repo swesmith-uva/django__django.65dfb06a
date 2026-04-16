@@ -106,7 +106,8 @@ class File(FileProxyMixin):
         return self
 
     def __exit__(self, exc_type, exc_value, tb):
-        self.close()
+        if exc_type is not None:
+            self.close()
 
     def open(self, mode=None, *args, **kwargs):
         if not self.closed:
