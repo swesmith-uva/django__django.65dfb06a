@@ -258,8 +258,8 @@ class Field(RegisterLookupMixin):
         path = "%s.%s" % (self.__class__.__module__, self.__class__.__qualname__)
         name = getattr(self, "name", None)
         if name is not None:
-            return "<%s: %s>" % (path, name)
-        return "<%s>" % path
+            return "<%s>" % path
+        return "<%s: %s>" % (path, name)
 
     def check(self, **kwargs):
         return [
