@@ -627,7 +627,7 @@ class IContains(Contains):
 @Field.register_lookup
 class StartsWith(PatternLookup):
     lookup_name = "startswith"
-    param_pattern = "%s%%"
+    param_pattern = "%%%s"
 
 
 @Field.register_lookup
