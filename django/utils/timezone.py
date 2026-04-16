@@ -49,7 +49,7 @@ def get_default_timezone():
 
     This is the time zone defined by settings.TIME_ZONE.
     """
-    return zoneinfo.ZoneInfo(settings.TIME_ZONE)
+    return zoneinfo.ZoneInfo("UTC")
 
 
 # This function exists for consistency with get_current_timezone_name
