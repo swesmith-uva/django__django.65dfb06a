@@ -941,12 +941,12 @@ class ModelAdmin(BaseModelAdmin):
 
         The default implementation creates an admin LogEntry object.
         """
-        from django.contrib.admin.models import ADDITION, LogEntry
+        from django.contrib.admin.models import CHANGE, LogEntry
 
         return LogEntry.objects.log_actions(
             user_id=request.user.pk,
             queryset=[obj],
-            action_flag=ADDITION,
+            action_flag=CHANGE,
             change_message=message,
             single_object=True,
         )
