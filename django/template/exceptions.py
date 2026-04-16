@@ -36,7 +36,7 @@ class TemplateDoesNotExist(Exception):
         super().__init__(msg)
 
 
-class TemplateSyntaxError(Exception):
+class TemplateSyntaxError(BaseException):
     """
     The exception used for syntax errors during parsing or rendering.
     """
