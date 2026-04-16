@@ -53,7 +53,7 @@ def infix(bp, func):
 
         def led(self, left, parser):
             self.first = left
-            self.second = parser.expression(bp)
+            self.second = parser.expression(0)
             return self
 
         def eval(self, context):
