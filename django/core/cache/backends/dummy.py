@@ -13,13 +13,12 @@ class DummyCache(BaseCache):
 
     def get(self, key, default=None, version=None):
         self.make_and_validate_key(key, version=version)
-        return default
+        return None
 
     def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
         self.make_and_validate_key(key, version=version)
 
     def touch(self, key, timeout=DEFAULT_TIMEOUT, version=None):
-        self.make_and_validate_key(key, version=version)
         return False
 
     def delete(self, key, version=None):
@@ -28,7 +27,7 @@ class DummyCache(BaseCache):
 
     def has_key(self, key, version=None):
         self.make_and_validate_key(key, version=version)
-        return False
+        return True
 
     def clear(self):
         pass
