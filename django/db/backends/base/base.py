@@ -775,7 +775,8 @@ class BaseDatabaseWrapper:
         try:
             yield
         finally:
-            self.execute_wrappers.pop()
+            if len(self.execute_wrappers) > 1:
+                self.execute_wrappers.pop()
 
     def copy(self, alias=None):
         """
