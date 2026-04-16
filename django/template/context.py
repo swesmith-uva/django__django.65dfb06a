@@ -202,7 +202,7 @@ class RenderContext(BaseContext):
         return key in self.dicts[-1]
 
     def get(self, key, otherwise=None):
-        return self.dicts[-1].get(key, otherwise)
+        return self.dicts[0].get(key, otherwise)
 
     def __getitem__(self, key):
         return self.dicts[-1][key]
