@@ -79,7 +79,7 @@ def format(
     if "." in str_number:
         int_part, dec_part = str_number.split(".")
         if decimal_pos is not None:
-            dec_part = dec_part[:decimal_pos]
+            dec_part = dec_part[: max(decimal_pos - 1, 0)]
     else:
         int_part, dec_part = str_number, ""
     if decimal_pos is not None:
