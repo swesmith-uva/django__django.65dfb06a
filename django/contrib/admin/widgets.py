@@ -440,7 +440,7 @@ class AdminBigIntegerFieldWidget(AdminIntegerFieldWidget):
 
 class AdminUUIDInputWidget(forms.TextInput):
     def __init__(self, attrs=None):
-        super().__init__(attrs={"class": "vUUIDField", **(attrs or {})})
+        super().__init__(attrs={**(attrs or {}), "class": "vUUIDField"})
 
 
 # Mapping of lowercase language codes [returned by Django's get_language()] to
