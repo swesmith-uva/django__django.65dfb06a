@@ -1158,16 +1158,13 @@ def lorem(parser, token):
     """
     bits = list(token.split_contents())
     tagname = bits[0]
-    # Random bit
     common = bits[-1] != "random"
-    if not common:
+    if common:
         bits.pop()
-    # Method bit
     if bits[-1] in ("w", "p", "b"):
         method = bits.pop()
     else:
         method = "b"
-    # Count bit
     if len(bits) > 1:
         count = bits.pop()
     else:
