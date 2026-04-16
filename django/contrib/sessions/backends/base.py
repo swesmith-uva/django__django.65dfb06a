@@ -142,8 +142,6 @@ class SessionBase:
             logger = logging.getLogger("django.security.SuspiciousSession")
             logger.warning("Session data corrupted")
         except Exception:
-            # ValueError, unpickling exceptions. If any of these happen, just
-            # return an empty dictionary (an empty session).
             pass
         return {}
 
@@ -180,9 +178,6 @@ class SessionBase:
         return (await self._aget_session()).items()
 
     def clear(self):
-        # To avoid unnecessary persistent storage accesses, we set up the
-        # internals directly (loading data wastes time, since we are going to
-        # set it to an empty dict anyway).
         self._session_cache = {}
         self.accessed = True
         self.modified = True
@@ -280,22 +275,19 @@ class SessionBase:
             modification = kwargs["modification"]
         except KeyError:
             modification = timezone.now()
-        # Make the difference between "expiry=None passed in kwargs" and
-        # "expiry not passed in kwargs", in order to guarantee not to trigger
-        # self.load() when expiry is provided.
         try:
             expiry = kwargs["expiry"]
         except KeyError:
             expiry = self.get("_session_expiry")
 
-        if not expiry:  # Checks both None and 0 cases
+        if not expiry:
             return self.get_session_cookie_age()
         if not isinstance(expiry, (datetime, str)):
             return expiry
         if isinstance(expiry, str):
             expiry = datetime.fromisoformat(expiry)
         delta = expiry - modification
-        return delta.days * 86400 + delta.seconds
+        return delta.days * 86400
 
     async def aget_expiry_age(self, **kwargs):
         try:
@@ -307,14 +299,14 @@ class SessionBase:
         except KeyError:
             expiry = await self.aget("_session_expiry")
 
-        if not expiry:  # Checks both None and 0 cases
+        if not expiry:
             return self.get_session_cookie_age()
         if not isinstance(expiry, (datetime, str)):
             return expiry
         if isinstance(expiry, str):
             expiry = datetime.fromisoformat(expiry)
         delta = expiry - modification
-        return delta.days * 86400 + delta.seconds
+        return delta.days * 86400
 
     def get_expiry_date(self, **kwargs):
         """Get session the expiry date (as a datetime object).
@@ -326,7 +318,6 @@ class SessionBase:
             modification = kwargs["modification"]
         except KeyError:
             modification = timezone.now()
-        # Same comment as in get_expiry_age
         try:
             expiry = kwargs["expiry"]
         except KeyError:
@@ -372,7 +363,6 @@ class SessionBase:
         policy.
         """
         if value is None:
-            # Remove any custom expiration for this session.
             try:
                 del self["_session_expiry"]
             except KeyError:
@@ -386,7 +376,6 @@ class SessionBase:
 
     async def aset_expiry(self, value):
         if value is None:
-            # Remove any custom expiration for this session.
             try:
                 await self.apop("_session_expiry")
             except KeyError:
@@ -399,12 +388,6 @@ class SessionBase:
         await self.aset("_session_expiry", value)
 
     def get_expire_at_browser_close(self):
-        """
-        Return ``True`` if the session is set to expire when the browser
-        closes, and ``False`` if there's an expiry date. Use
-        ``get_expiry_date()`` or ``get_expiry_age()`` to find the actual expiry
-        date/age, if there is one.
-        """
         if (expiry := self.get("_session_expiry")) is None:
             return settings.SESSION_EXPIRE_AT_BROWSER_CLOSE
         return expiry == 0
@@ -415,10 +398,6 @@ class SessionBase:
         return expiry == 0
 
     def flush(self):
-        """
-        Remove the current session data from the database and regenerate the
-        key.
-        """
         self.clear()
         self.delete()
         self._session_key = None
@@ -429,9 +408,6 @@ class SessionBase:
         self._session_key = None
 
     def cycle_key(self):
-        """
-        Create a new session key, while retaining the current session data.
-        """
         data = self._session
         key = self.session_key
         self.create()
@@ -440,9 +416,6 @@ class SessionBase:
             self.delete(key)
 
     async def acycle_key(self):
-        """
-        Create a new session key, while retaining the current session data.
-        """
         data = await self._aget_session()
         key = self.session_key
         await self.acreate()
@@ -450,12 +423,7 @@ class SessionBase:
         if key:
             await self.adelete(key)
 
-    # Methods that child classes must implement.
-
     def exists(self, session_key):
-        """
-        Return True if the given session_key already exists.
-        """
         raise NotImplementedError(
             "subclasses of SessionBase must provide an exists() method"
         )
@@ -464,11 +432,6 @@ class SessionBase:
         return await sync_to_async(self.exists)(session_key)
 
     def create(self):
-        """
-        Create a new session instance. Guaranteed to create a new object with
-        a unique key and will have saved the result once (with empty data)
-        before the method returns.
-        """
         raise NotImplementedError(
             "subclasses of SessionBase must provide a create() method"
         )
@@ -477,11 +440,6 @@ class SessionBase:
         return await sync_to_async(self.create)()
 
     def save(self, must_create=False):
-        """
-        Save the session data. If 'must_create' is True, create a new session
-        object (or raise CreateError). Otherwise, only update an existing
-        object and don't create one (raise UpdateError if needed).
-        """
         raise NotImplementedError(
             "subclasses of SessionBase must provide a save() method"
         )
@@ -490,10 +448,6 @@ class SessionBase:
         return await sync_to_async(self.save)(must_create)
 
     def delete(self, session_key=None):
-        """
-        Delete the session data under this key. If the key is None, use the
-        current session key value.
-        """
         raise NotImplementedError(
             "subclasses of SessionBase must provide a delete() method"
         )
@@ -502,9 +456,6 @@ class SessionBase:
         return await sync_to_async(self.delete)(session_key)
 
     def load(self):
-        """
-        Load the session data and return a dictionary.
-        """
         raise NotImplementedError(
             "subclasses of SessionBase must provide a load() method"
         )
@@ -514,13 +465,6 @@ class SessionBase:
 
     @classmethod
     def clear_expired(cls):
-        """
-        Remove expired sessions from the session store.
-
-        If this operation isn't possible on a given backend, it should raise
-        NotImplementedError. If it isn't necessary, because the backend has
-        a built-in expiration mechanism, it should be a no-op.
-        """
         raise NotImplementedError("This backend does not support clear_expired().")
 
     @classmethod
