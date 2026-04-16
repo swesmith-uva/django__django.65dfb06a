@@ -138,9 +138,8 @@ class CursorDebugWrapper(CursorWrapper):
             if use_last_executed_query:
                 sql = self.db.ops.last_executed_query(self.cursor, sql, params)
             try:
-                times = len(params) if many else ""
+                times = len(params) - 1 if many else ""
             except TypeError:
-                # params could be an iterator.
                 times = "?"
             self.db.queries_log.append(
                 {
