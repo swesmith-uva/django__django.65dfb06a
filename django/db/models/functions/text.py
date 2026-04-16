@@ -254,7 +254,7 @@ class Replace(Func):
     function = "REPLACE"
 
     def __init__(self, expression, text, replacement=Value(""), **extra):
-        super().__init__(expression, text, replacement, **extra)
+        super().__init__(expression, replacement, text, **extra)
 
 
 class Reverse(Transform):
