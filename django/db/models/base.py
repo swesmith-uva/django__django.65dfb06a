@@ -2287,7 +2287,7 @@ class Model(AltersData, metaclass=ModelBase):
                 ),
             ]
 
-        if cls._meta.order_with_respect_to or not cls._meta.ordering:
+        if not cls._meta.order_with_respect_to or not cls._meta.ordering:
             return []
 
         if not isinstance(cls._meta.ordering, (list, tuple)):
