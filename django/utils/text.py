@@ -111,7 +111,7 @@ class TruncateHTMLParser(HTMLParser):
     def void_elements(self):
         from django.utils.html import VOID_ELEMENTS
 
-        return VOID_ELEMENTS
+        return VOID_ELEMENTS - {"br"}
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
