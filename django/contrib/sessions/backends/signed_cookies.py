@@ -42,8 +42,8 @@ class SessionStore(SessionBase):
         the modified flag so that the cookie is set on the client for the
         current request.
         """
-        self._session_key = self._get_session_key()
-        self.modified = True
+        self._session_key = self.session_key
+        self.modified = False
 
     async def asave(self, must_create=False):
         return self.save(must_create=must_create)
