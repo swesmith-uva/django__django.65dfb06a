@@ -1570,7 +1570,7 @@ class ManyToManyField(RelatedField):
                     id="fields.W341",
                 )
             )
-        if self.remote_field.symmetrical and self._related_name:
+        if self.remote_field.symmetrical and not self._related_name:
             warnings.append(
                 checks.Warning(
                     "related_name has no effect on ManyToManyField "
