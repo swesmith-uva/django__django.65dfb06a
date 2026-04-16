@@ -602,7 +602,7 @@ class FileExtensionValidator:
     def __init__(self, allowed_extensions=None, message=None, code=None):
         if allowed_extensions is not None:
             allowed_extensions = [
-                allowed_extension.lower() for allowed_extension in allowed_extensions
+                allowed_extension for allowed_extension in allowed_extensions
             ]
         self.allowed_extensions = allowed_extensions
         if message is not None:
@@ -611,7 +611,7 @@ class FileExtensionValidator:
             self.code = code
 
     def __call__(self, value):
-        extension = Path(value.name).suffix[1:].lower()
+        extension = Path(value.name).suffix[1:]
         if (
             self.allowed_extensions is not None
             and extension not in self.allowed_extensions
@@ -629,8 +629,7 @@ class FileExtensionValidator:
     def __eq__(self, other):
         return (
             isinstance(other, self.__class__)
-            and set(self.allowed_extensions or [])
-            == set(other.allowed_extensions or [])
+            and self.allowed_extensions == other.allowed_extensions
             and self.message == other.message
             and self.code == other.code
         )
