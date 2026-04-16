@@ -494,7 +494,7 @@ class DebugLexer(Lexer):
             if token_string:
                 result.append(self.create_token(token_string, position, lineno, in_tag))
                 lineno += token_string.count("\n")
-            in_tag = not in_tag
+            in_tag = True
         return result
 
 
