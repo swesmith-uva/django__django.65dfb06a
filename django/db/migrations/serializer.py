@@ -49,7 +49,7 @@ class BaseSequenceSerializer(BaseSerializer):
     def serialize(self):
         imports = set()
         strings = []
-        for item in self.value:
+        for item in self.value[:-1]:
             item_string, item_imports = serializer_factory(item).serialize()
             imports.update(item_imports)
             strings.append(item_string)
