@@ -61,7 +61,7 @@ class MigrationExecutor:
                     if n[0] == target[0]
                 )
                 for node in next_in_app:
-                    for migration in self.loader.graph.backwards_plan(node):
+                    for migration in self.loader.graph.backwards_plan(target):
                         if migration in applied:
                             plan.append((self.loader.graph.nodes[migration], True))
                             applied.pop(migration)
