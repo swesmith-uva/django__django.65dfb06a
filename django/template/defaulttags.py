@@ -656,7 +656,7 @@ def cycle(parser, token):
 
     args = token.split_contents()
 
-    if len(args) < 2:
+    if len(args) <= 2:
         raise TemplateSyntaxError("'cycle' tag requires at least two arguments")
 
     if len(args) == 2:
@@ -675,7 +675,7 @@ def cycle(parser, token):
     if len(args) > 4:
         # {% cycle ... as foo [silent] %} case.
         if args[-3] == "as":
-            if args[-1] != "silent":
+            if args[-1] == "silent":
                 raise TemplateSyntaxError(
                     "Only 'silent' flag is allowed after cycle's name, not '%s'."
                     % args[-1]
