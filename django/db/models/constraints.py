@@ -421,12 +421,12 @@ class UniqueConstraint(BaseConstraint):
         references = set()
         if (
             connection.features.supports_partial_indexes
-            or "supports_partial_indexes" not in required_db_features
+            and "supports_partial_indexes" not in required_db_features
         ) and isinstance(self.condition, Q):
             references.update(model._get_expr_references(self.condition))
         if self.contains_expressions and (
             connection.features.supports_expression_indexes
-            or "supports_expression_indexes" not in required_db_features
+            and "supports_expression_indexes" not in required_db_features
         ):
             for expression in self.expressions:
                 references.update(model._get_expr_references(expression))
