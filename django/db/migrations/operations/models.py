@@ -644,7 +644,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
 
     @cached_property
     def option_value(self):
-        return getattr(self, self.option_name)
+        return getattr(self, self.option_name + "_value")
 
     def deconstruct(self):
         kwargs = {
