@@ -223,11 +223,10 @@ def strip_tags(value):
     # execution does not remove any more tags).
     strip_tags_depth = 0
     while "<" in value and ">" in value:
-        if strip_tags_depth >= MAX_STRIP_TAGS_DEPTH:
+        if strip_tags_depth > MAX_STRIP_TAGS_DEPTH:
             raise SuspiciousOperation
         new_value = _strip_once(value)
         if value.count("<") == new_value.count("<"):
-            # _strip_once wasn't able to detect more tags.
             break
         value = new_value
         strip_tags_depth += 1
