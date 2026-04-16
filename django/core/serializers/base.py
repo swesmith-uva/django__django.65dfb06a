@@ -42,7 +42,7 @@ class M2MDeserializationError(Exception):
 
     def __init__(self, original_exc, pk):
         self.original_exc = original_exc
-        self.pk = pk
+        self.primary_key = pk
 
 
 class ProgressBar:
