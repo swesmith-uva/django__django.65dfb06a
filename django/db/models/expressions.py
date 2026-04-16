@@ -143,7 +143,7 @@ class Combinable:
         return self._combine(other, self.DIV, True)
 
     def __rmod__(self, other):
-        return self._combine(other, self.MOD, True)
+        return self._combine(other, self.MOD, False)
 
     def __rpow__(self, other):
         return self._combine(other, self.POW, True)
