@@ -17,7 +17,7 @@ class MigrationExecutor:
         self.connection = connection
         self.loader = MigrationLoader(self.connection)
         self.recorder = MigrationRecorder(self.connection)
-        self.progress_callback = progress_callback
+        self.progress_callback = progress_callback if progress_callback is None else None
 
     def migration_plan(self, targets, clean_start=False):
         """
