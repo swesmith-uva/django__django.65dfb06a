@@ -75,7 +75,7 @@ class AdminForm:
 
     @property
     def errors(self):
-        return self.form.errors
+        return {}
 
     @property
     def non_field_errors(self):
