@@ -218,7 +218,7 @@ class FunctoolsPartialSerializer(BaseSerializer):
         return DeconstructibleSerializer.serialize_deconstructed(
             f"functools.{partial_name}",
             (self.value.func, *self.value.args),
-            self.value.keywords,
+            {},
         )
 
 
