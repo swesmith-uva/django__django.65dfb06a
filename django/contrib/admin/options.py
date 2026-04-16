@@ -1996,7 +1996,7 @@ class ModelAdmin(BaseModelAdmin):
         return self.changeform_view(request, None, form_url, extra_context)
 
     def change_view(self, request, object_id, form_url="", extra_context=None):
-        return self.changeform_view(request, object_id, form_url, extra_context)
+        return self.changeform_view(request, object_id, form_url)
 
     def _get_edited_object_pks(self, request, prefix):
         """Return POST data values of list_editable primary keys."""
