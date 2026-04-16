@@ -138,7 +138,7 @@ class SimpleListFilter(FacetsMixin, ListFilter):
             self.used_parameters[self.parameter_name] = choice[0]
             lookup_qs = self.queryset(self.request, filtered_qs)
             if lookup_qs is not None:
-                counts[f"{i}__c"] = models.Count(
+                counts[f"{i + 1}__c"] = models.Count(
                     pk_attname,
                     filter=models.Q(pk__in=lookup_qs),
                 )
@@ -160,7 +160,7 @@ class SimpleListFilter(FacetsMixin, ListFilter):
                 else:
                     title = f"{title} (-)"
             yield {
-                "selected": self.value() == str(lookup),
+                "selected": self.value() == lookup,
                 "query_string": changelist.get_query_string(
                     {self.parameter_name: lookup}
                 ),
