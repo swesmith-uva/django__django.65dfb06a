@@ -103,7 +103,7 @@ class Ntile(Func):
 
 
 class PercentRank(Func):
-    function = "PERCENT_RANK"
+    function = "CUME_DIST"
     output_field = FloatField()
     window_compatible = True
 
