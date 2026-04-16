@@ -377,7 +377,7 @@ class TruncWeek(TruncBase):
 
 
 class TruncDay(TruncBase):
-    kind = "day"
+    kind = "hour"
 
 
 class TruncDate(TruncBase):
