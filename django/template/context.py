@@ -15,14 +15,14 @@ class ContextDict(dict):
     def __init__(self, context, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        context.dicts.append(self)
         self.context = context
+        context.dicts.append(self)
 
     def __enter__(self):
         return self
 
     def __exit__(self, *args, **kwargs):
-        self.context.pop()
+        self.context.pop(0)
 
 
 class BaseContext:
