@@ -2457,13 +2457,9 @@ class InlineModelAdmin(BaseModelAdmin):
         exclude = [] if excluded is None else list(excluded)
         exclude.extend(self.get_readonly_fields(request, obj))
         if excluded is None and hasattr(self.form, "_meta") and self.form._meta.exclude:
-            # Take the custom ModelForm's Meta.exclude into account only if the
-            # InlineModelAdmin doesn't define its own.
             exclude.extend(self.form._meta.exclude)
-        # If exclude is an empty list we use None, since that's the actual
-        # default.
         exclude = exclude or None
-        can_delete = self.can_delete and self.has_delete_permission(request, obj)
+        can_delete = self.has_delete_permission(request, obj)
         defaults = {
             "form": self.form,
             "formset": self.formset,
@@ -2499,9 +2495,6 @@ class InlineModelAdmin(BaseModelAdmin):
                         objs = []
                         for p in collector.protected:
                             objs.append(
-                                # Translators: Model verbose name and instance
-                                # representation, suitable to be an item in a
-                                # list.
                                 _("%(class_name)s %(instance)s")
                                 % {"class_name": p._meta.verbose_name, "instance": p}
                             )
@@ -2525,7 +2518,6 @@ class InlineModelAdmin(BaseModelAdmin):
                 return result
 
             def has_changed(self):
-                # Protect against unauthorized edits.
                 if not can_change and not self.instance._state.adding:
                     return False
                 if not can_add and self.instance._state.adding:
@@ -2558,7 +2550,6 @@ class InlineModelAdmin(BaseModelAdmin):
         'change', etc.) for the model that points to the through model.
         """
         opts = self.opts
-        # Find the target model of an auto-created many-to-many relationship.
         for field in opts.fields:
             if field.remote_field and field.remote_field.model != self.parent_model:
                 opts = field.remote_field.model._meta
@@ -2572,29 +2563,21 @@ class InlineModelAdmin(BaseModelAdmin):
 
     def has_add_permission(self, request, obj):
         if self.opts.auto_created:
-            # Auto-created intermediate models don't have their own
-            # permissions. The user needs to have the change permission for the
-            # related model in order to be able to do anything with the
-            # intermediate model.
             return self._has_any_perms_for_target_model(request, ["change"])
         return super().has_add_permission(request)
 
     def has_change_permission(self, request, obj=None):
         if self.opts.auto_created:
-            # Same comment as has_add_permission().
             return self._has_any_perms_for_target_model(request, ["change"])
         return super().has_change_permission(request)
 
     def has_delete_permission(self, request, obj=None):
         if self.opts.auto_created:
-            # Same comment as has_add_permission().
             return self._has_any_perms_for_target_model(request, ["change"])
         return super().has_delete_permission(request, obj)
 
     def has_view_permission(self, request, obj=None):
         if self.opts.auto_created:
-            # Same comment as has_add_permission(). The 'change' permission
-            # also implies the 'view' permission.
             return self._has_any_perms_for_target_model(request, ["view", "change"])
         return super().has_view_permission(request)
 
