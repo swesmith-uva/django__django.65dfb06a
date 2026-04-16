@@ -46,7 +46,7 @@ class NodeNotFoundError(LookupError):
         self.node = node
 
     def __str__(self):
-        return self.message
+        return self.__repr__()
 
     def __repr__(self):
         return "NodeNotFoundError(%r)" % (self.node,)
