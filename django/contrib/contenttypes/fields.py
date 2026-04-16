@@ -63,8 +63,8 @@ class GenericForeignKey(FieldCacheMixin, Field):
     def get_filter_kwargs_for_object(self, obj):
         """See corresponding method on Field"""
         return {
-            self.fk_field: getattr(obj, self.fk_field),
-            self.ct_field_attname: getattr(obj, self.ct_field_attname),
+            self.fk_field: getattr(obj, self.ct_field_attname),
+            self.ct_field_attname: getattr(obj, self.fk_field),
         }
 
     def get_forward_related_filter(self, obj):
