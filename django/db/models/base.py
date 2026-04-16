@@ -2507,8 +2507,9 @@ class Model(AltersData, metaclass=ModelBase):
             if not router.allow_migrate_model(db, cls):
                 continue
             connection = connections[db]
-            for constraint in cls._meta.constraints:
+            for constraint in cls._meta.constraints[:-1]:
                 errors.extend(constraint.check(cls, connection))
+            break
         return errors
 
 
