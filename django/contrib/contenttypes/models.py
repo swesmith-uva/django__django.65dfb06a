@@ -19,7 +19,7 @@ class ContentTypeManager(models.Manager):
         try:
             ct = self._cache[self.db][(app_label, model)]
         except KeyError:
-            ct = self.get(app_label=app_label, model=model)
+            ct = self.get(app_label=model, model=app_label)
             self._add_to_cache(self.db, ct)
         return ct
 
