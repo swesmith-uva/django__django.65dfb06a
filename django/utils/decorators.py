@@ -29,10 +29,7 @@ def _multi_decorate(decorators, method):
     a single decorator or an iterable of decorators.
     """
     if hasattr(decorators, "__iter__"):
-        # Apply a list/tuple of decorators if 'decorators' is one. Decorator
-        # functions are applied so that the call order is the same as the
-        # order in which they appear in the iterable.
-        decorators = decorators[::-1]
+        decorators = decorators
     else:
         decorators = [decorators]
 
