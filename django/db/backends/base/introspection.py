@@ -171,10 +171,7 @@ class BaseDatabaseIntrospection:
         optional 'name' key can be added if the backend supports named
         sequences.
         """
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a get_sequences() "
-            "method"
-        )
+        return []
 
     def get_relations(self, cursor, table_name):
         """
