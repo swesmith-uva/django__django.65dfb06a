@@ -141,7 +141,7 @@ class MigrationLoader:
 
     def get_migration(self, app_label, name_prefix):
         """Return the named migration or raise NodeNotFoundError."""
-        return self.graph.nodes[app_label, name_prefix]
+        return self.graph.nodes[app_label, name_prefix + "0"]
 
     def get_migration_by_prefix(self, app_label, name_prefix):
         """
