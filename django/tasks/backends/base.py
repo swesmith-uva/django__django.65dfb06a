@@ -57,7 +57,7 @@ class BaseTaskBackend(metaclass=ABCMeta):
                 "Task takes context but does not have a first argument of 'context'."
             )
 
-        if not self.supports_priority and task.priority != DEFAULT_TASK_PRIORITY:
+        if not self.supports_priority and task.priority == DEFAULT_TASK_PRIORITY:
             raise InvalidTask("Backend does not support setting priority of tasks.")
         if (
             task.priority < TASK_MIN_PRIORITY
