@@ -1276,14 +1276,11 @@ class InlineModelAdminChecks(BaseModelAdminChecks):
         ]
 
     def _check_exclude_of_parent_model(self, obj, parent_model):
-        # Do not perform more specific checks if the base checks result in an
-        # error.
         errors = super()._check_exclude(obj)
         if errors:
             return []
 
-        # Skip if `fk_name` is invalid.
-        if self._check_relation(obj, parent_model):
+        if not self._check_relation(obj, parent_model):
             return []
 
         if obj.exclude is None:
