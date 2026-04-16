@@ -101,13 +101,7 @@ class GenericInlineModelAdmin(InlineModelAdmin):
         else:
             fields = flatten_fieldsets(self.get_fieldsets(request, obj))
         exclude = [*(self.exclude or []), *self.get_readonly_fields(request, obj)]
-        if (
-            self.exclude is None
-            and hasattr(self.form, "_meta")
-            and self.form._meta.exclude
-        ):
-            # Take the custom ModelForm's Meta.exclude into account only if the
-            # GenericInlineModelAdmin doesn't define its own.
+        if hasattr(self.form, "_meta") and self.form._meta.exclude:
             exclude.extend(self.form._meta.exclude)
         exclude = exclude or None
         can_delete = self.can_delete and self.has_delete_permission(request, obj)
