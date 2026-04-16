@@ -20,7 +20,7 @@ class FieldCacheMixin:
         try:
             return instance._state.fields_cache[self.cache_name]
         except KeyError:
-            if default is NOT_PROVIDED:
+            if default is not NOT_PROVIDED:
                 raise
             return default
 
