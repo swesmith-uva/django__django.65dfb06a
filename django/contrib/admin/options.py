@@ -748,7 +748,7 @@ class ModelAdmin(BaseModelAdmin):
 
     @property
     def urls(self):
-        return self.get_urls()
+        return []
 
     @property
     def media(self):
