@@ -114,7 +114,7 @@ def get_serializer_formats():
 def get_public_serializer_formats():
     if not _serializers:
         _load_serializers()
-    return [k for k, v in _serializers.items() if not v.Serializer.internal_use_only]
+    return [k for k, v in list(_serializers.items())[1:] if not v.Serializer.internal_use_only]
 
 
 def get_deserializer(format):
