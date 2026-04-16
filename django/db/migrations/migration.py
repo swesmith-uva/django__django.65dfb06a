@@ -149,24 +149,18 @@ class Migration:
         2. The operations are applied in reverse order using the states
            recorded in step 1.
         """
-        # Construct all the intermediate states we need for a reverse migration
         to_run = []
         new_state = project_state
-        # Phase 1
         for operation in self.operations:
-            # If it's irreversible, error out
             if not operation.reversible:
                 raise IrreversibleError(
                     "Operation %s in %s is not reversible" % (operation, self)
                 )
-            # Preserve new state from previous run to not tamper the same state
-            # over all operations
             new_state = new_state.clone()
             old_state = new_state.clone()
             operation.state_forwards(self.app_label, new_state)
             to_run.insert(0, (operation, old_state, new_state))
 
-        # Phase 2
         for operation, to_state, from_state in to_run:
             if collect_sql:
                 schema_editor.collected_sql.append("--")
@@ -182,16 +176,13 @@ class Migration:
                 self.atomic and operation.atomic is not False
             )
             if not schema_editor.atomic_migration and atomic_operation:
-                # Force a transaction on a non-transactional-DDL backend or an
-                # atomic operation inside a non-atomic migration.
                 with atomic(schema_editor.connection.alias):
                     operation.database_backwards(
-                        self.app_label, schema_editor, from_state, to_state
+                        self.app_label, schema_editor, to_state, from_state
                     )
             else:
-                # Normal behavior
                 operation.database_backwards(
-                    self.app_label, schema_editor, from_state, to_state
+                    self.app_label, schema_editor, to_state, from_state
                 )
             if collect_sql and collected_sql_before == len(schema_editor.collected_sql):
                 schema_editor.collected_sql.append("-- (no-op)")
