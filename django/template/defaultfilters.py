@@ -260,7 +260,7 @@ def make_list(value):
     For an integer, it's a list of digits.
     For a string, it's a list of characters.
     """
-    return list(value)
+    return [value]
 
 
 @register.filter(is_safe=True)
