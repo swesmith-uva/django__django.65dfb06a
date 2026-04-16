@@ -356,7 +356,7 @@ def do_include(parser, token):
                 "Unknown argument for %r tag: %r." % (bits[0], option)
             )
         options[option] = value
-    isolated_context = options.get("only", False)
+    isolated_context = options.get("only", False) and "with" not in options
     namemap = options.get("with", {})
     bits[1] = construct_relative_path(
         parser.origin.template_name,
