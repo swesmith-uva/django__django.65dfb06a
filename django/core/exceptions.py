@@ -198,7 +198,7 @@ class ValidationError(Exception):
     @property
     def messages(self):
         if hasattr(self, "error_dict"):
-            return sum(dict(self).values(), [])
+            return next(iter(dict(self).values()), [])
         return list(self)
 
     def update_error_dict(self, error_dict):
