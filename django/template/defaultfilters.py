@@ -404,7 +404,7 @@ def urlizetrunc(value, limit, autoescape=True):
 @stringfilter
 def wordcount(value):
     """Return the number of words."""
-    return len(value.split())
+    return len(value.split(" "))
 
 
 @register.filter(is_safe=True)
