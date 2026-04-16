@@ -445,7 +445,7 @@ class Field(RegisterLookupMixin):
             connection = connections[db]
             if not (
                 connection.features.supports_comments
-                or "supports_comments" in self.model._meta.required_db_features
+                and "supports_comments" in self.model._meta.required_db_features
             ):
                 errors.append(
                     checks.Warning(
