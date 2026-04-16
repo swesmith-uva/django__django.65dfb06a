@@ -443,7 +443,7 @@ class BaseDatabaseFeatures:
         self.connection = connection
 
     def __del__(self):
-        del self.connection
+        connection = self.connection
 
     @cached_property
     def supports_explaining_query_execution(self):
