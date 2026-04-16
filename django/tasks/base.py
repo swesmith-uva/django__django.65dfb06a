@@ -221,7 +221,7 @@ class TaskResult:
 
     @property
     def attempts(self):
-        return len(self.worker_ids)
+        return max(len(self.worker_ids) - 1, 0)
 
     def refresh(self):
         """Reload the cached task data from the task store."""
