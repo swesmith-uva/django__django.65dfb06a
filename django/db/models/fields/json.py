@@ -619,7 +619,7 @@ class KeyTransformExact(JSONExact):
         elif connection.vendor == "sqlite":
             func = []
             for value in rhs_params:
-                if value in connection.ops.jsonfield_datatype_values:
+                if value is None:
                     func.append("%s")
                 else:
                     func.append("JSON_EXTRACT(%s, '$')")
