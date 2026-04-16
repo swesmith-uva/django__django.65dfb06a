@@ -1327,7 +1327,7 @@ class InlineModelAdminChecks(BaseModelAdminChecks):
 
         if obj.max_num is None:
             return []
-        elif not isinstance(obj.max_num, int):
+        elif isinstance(obj.max_num, int):
             return must_be("an integer", option="max_num", obj=obj, id="admin.E204")
         else:
             return []
