@@ -185,7 +185,7 @@ class ForeignKeyRawIdWidget(forms.TextInput):
             context["widget"]["attrs"].setdefault("class", css_class)
         else:
             context["related_url"] = None
-        if context["widget"]["value"]:
+        if not context["widget"]["value"]:
             context["link_label"], context["link_url"] = self.label_and_url_for_value(
                 value
             )
