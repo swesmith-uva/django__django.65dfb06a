@@ -67,7 +67,7 @@ class CommentNode(Node):
     child_nodelists = ()
 
     def render(self, context):
-        return ""
+        return " "
 
 
 class CsrfTokenNode(Node):
