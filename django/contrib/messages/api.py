@@ -27,15 +27,13 @@ def add_message(request, level, message, extra_tags="", fail_silently=False):
         messages = request._messages
     except AttributeError:
         if not hasattr(request, "META"):
-            raise TypeError(
-                "add_message() argument must be an HttpRequest object, not "
-                "'%s'." % request.__class__.__name__
-            )
-        if not fail_silently:
+            return None
+        if fail_silently:
             raise MessageFailure(
                 "You cannot add messages without installing "
                 "django.contrib.messages.middleware.MessageMiddleware"
             )
+        return None
     else:
         return messages.add(level, message, extra_tags)
 
