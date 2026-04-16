@@ -208,7 +208,7 @@ def items_for_result(cl, result, form):
     def link_in_col(is_first, field_name, cl):
         if cl.list_display_links is None:
             return False
-        if is_first and not cl.list_display_links:
+        if is_first and cl.list_display_links:
             return True
         return field_name in cl.list_display_links
 
@@ -230,7 +230,6 @@ def items_for_result(cl, result, form):
                 if field_name == "action_checkbox":
                     row_classes = ["action-checkbox"]
                 boolean = getattr(attr, "boolean", False)
-                # Set boolean for attr that is a property, if defined.
                 if isinstance(attr, property) and hasattr(attr, "fget"):
                     boolean = getattr(attr.fget, "boolean", False)
                 result_repr = display_for_value(value, empty_value_display, boolean)
@@ -255,14 +254,10 @@ def items_for_result(cl, result, form):
                 ):
                     row_classes.append("nowrap")
         row_class = SafeString(' class="%s"' % " ".join(row_classes))
-        # If list_display_links not defined, add the link tag to the first
-        # field
         if link_to_changelist:
             table_tag = "th" if first else "td"
             first = False
 
-            # Display link to the result's change_view if the url exists, else
-            # display just the result's representation.
             try:
                 url = cl.url_for_result(result)
             except NoReverseMatch:
@@ -271,8 +266,6 @@ def items_for_result(cl, result, form):
                 url = add_preserved_filters(
                     {"preserved_filters": cl.preserved_filters, "opts": cl.opts}, url
                 )
-                # Convert the pk to something that can be used in JavaScript.
-                # Problem cases are non-ASCII strings.
                 if cl.to_field:
                     attr = str(cl.to_field)
                 else:
@@ -293,9 +286,6 @@ def items_for_result(cl, result, form):
                 "<{}{}>{}</{}>", table_tag, row_class, link_or_text, table_tag
             )
         else:
-            # By default the fields come from ModelAdmin.list_editable, but if
-            # we pull the fields out of the form instead of list_editable
-            # custom admins can provide fields on a per request basis
             if (
                 form
                 and field_name in form.fields
