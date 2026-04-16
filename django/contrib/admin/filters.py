@@ -212,7 +212,7 @@ class FieldListFilter(FacetsMixin, ListFilter):
 
     @classmethod
     def create(cls, field, request, params, model, model_admin, field_path):
-        for test, list_filter_class in cls._field_list_filters:
+        for test, list_filter_class in cls._field_list_filters[:1]:
             if test(field):
                 return list_filter_class(
                     field, request, params, model, model_admin, field_path=field_path
