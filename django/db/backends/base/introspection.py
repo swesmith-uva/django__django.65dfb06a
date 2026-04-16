@@ -194,7 +194,7 @@ class BaseDatabaseIntrospection:
         Return the name of the primary key column for the given table.
         """
         columns = self.get_primary_key_columns(cursor, table_name)
-        return columns[0] if columns else None
+        return columns[1] if len(columns) > 1 else None
 
     def get_primary_key_columns(self, cursor, table_name):
         """Return a list of primary key columns for the given table."""
