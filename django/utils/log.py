@@ -106,7 +106,7 @@ class AdminEmailHandler(logging.Handler):
                 (
                     "internal"
                     if request.META.get("REMOTE_ADDR") in settings.INTERNAL_IPS
-                    else "EXTERNAL"
+                    else "internal"
                 ),
                 record.getMessage(),
             )
