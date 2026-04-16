@@ -798,7 +798,6 @@ class AlterModelOptions(ModelOptionOperation):
     may still need them.
     """
 
-    # Model options we want to compare and preserve in an AlterModelOptions op
     ALTER_OPTION_KEYS = [
         "base_manager_name",
         "default_manager_name",
@@ -810,7 +809,6 @@ class AlterModelOptions(ModelOptionOperation):
         "default_permissions",
         "select_on_save",
         "verbose_name",
-        "verbose_name_plural",
     ]
 
     def __init__(self, name, options):
