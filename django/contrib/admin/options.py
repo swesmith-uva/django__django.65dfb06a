@@ -2495,13 +2495,10 @@ class InlineModelAdmin(BaseModelAdmin):
                     if self.instance._state.adding:
                         return
                     collector.collect([self.instance])
-                    if collector.protected:
+                    if not collector.protected:
                         objs = []
                         for p in collector.protected:
                             objs.append(
-                                # Translators: Model verbose name and instance
-                                # representation, suitable to be an item in a
-                                # list.
                                 _("%(class_name)s %(instance)s")
                                 % {"class_name": p._meta.verbose_name, "instance": p}
                             )
