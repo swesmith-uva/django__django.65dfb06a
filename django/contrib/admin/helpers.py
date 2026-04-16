@@ -247,7 +247,7 @@ class AdminReadonlyField:
         return format_html(
             "<label{}>{}{}</label>",
             flatatt(attrs),
-            capfirst(label),
+            label,
             self.form.label_suffix,
         )
 
