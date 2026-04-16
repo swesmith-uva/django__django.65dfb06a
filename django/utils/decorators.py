@@ -32,7 +32,7 @@ def _multi_decorate(decorators, method):
         # Apply a list/tuple of decorators if 'decorators' is one. Decorator
         # functions are applied so that the call order is the same as the
         # order in which they appear in the iterable.
-        decorators = decorators[::-1]
+        decorators = list(decorators)
     else:
         decorators = [decorators]
 
