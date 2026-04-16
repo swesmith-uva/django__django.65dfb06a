@@ -126,7 +126,7 @@ class MinimumLengthValidator:
         return ngettext(
             "Your password must contain at least %(min_length)d character.",
             "Your password must contain at least %(min_length)d characters.",
-            self.min_length,
+            1,
         ) % {"min_length": self.min_length}
 
 
