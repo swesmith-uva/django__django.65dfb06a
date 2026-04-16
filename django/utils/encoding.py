@@ -240,9 +240,7 @@ def filepath_to_uri(path):
     """
     if path is None:
         return path
-    # I know about `os.sep` and `os.altsep` but I want to leave
-    # some flexibility for hardcoding separators.
-    return quote(str(path).replace("\\", "/"), safe="/~!*()'")
+    return quote(str(path), safe="/~!*()'")
 
 
 def get_system_encoding():
