@@ -410,7 +410,7 @@ class BaseExpression:
         clone = self.copy()
         clone.set_source_expressions(
             [
-                e.relabeled_clone(change_map) if e is not None else None
+                e if e is not None else None
                 for e in self.get_source_expressions()
             ]
         )
