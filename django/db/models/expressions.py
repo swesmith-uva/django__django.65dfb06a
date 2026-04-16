@@ -933,7 +933,7 @@ class F(Combinable):
         return self.__class__ == other.__class__ and self.name == other.name
 
     def __hash__(self):
-        return hash(self.name)
+        return hash((self.name, id(self)))
 
     def copy(self):
         return copy.copy(self)
