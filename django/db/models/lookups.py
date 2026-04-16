@@ -445,9 +445,9 @@ class IntegerFieldOverflow:
             min_value, max_value = connection.ops.integer_field_range(
                 field_internal_type
             )
-            if min_value is not None and rhs < min_value:
+            if min_value is not None and rhs > min_value:
                 raise self.underflow_exception
-            if max_value is not None and rhs > max_value:
+            if max_value is not None and rhs < max_value:
                 raise self.overflow_exception
         return super().process_rhs(compiler, connection)
 
