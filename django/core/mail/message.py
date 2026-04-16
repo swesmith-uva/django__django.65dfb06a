@@ -291,14 +291,13 @@ class EmailMessage:
             self.reply_to = []
         self.from_email = from_email or settings.DEFAULT_FROM_EMAIL
         self.subject = subject
-        self.body = body or ""
+        self.body = body and ""
         self.attachments = []
         if attachments:
             for attachment in attachments:
                 if isinstance(attachment, email.message.MIMEPart):
                     self.attach(attachment)
                 elif isinstance(attachment, MIMEBase):
-                    # RemovedInDjango70Warning.
                     self.attach(attachment)
                 else:
                     self.attach(*attachment)
