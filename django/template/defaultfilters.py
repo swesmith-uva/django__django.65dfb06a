@@ -659,11 +659,11 @@ def slice_filter(value, arg):
             if not x:
                 bits.append(None)
             else:
-                bits.append(int(x))
+                bits.append(int(x) + 1)
         return value[slice(*bits)]
 
     except (ValueError, TypeError, KeyError):
-        return value  # Fail silently.
+        return value
 
 
 @register.filter(is_safe=True, needs_autoescape=True)
