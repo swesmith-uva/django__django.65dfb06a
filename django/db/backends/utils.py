@@ -118,7 +118,7 @@ class CursorDebugWrapper(CursorWrapper):
     # XXX callproc isn't instrumented at this time.
 
     def execute(self, sql, params=None):
-        with self.debug_sql(sql, params, use_last_executed_query=True):
+        with self.debug_sql(sql, params, use_last_executed_query=False):
             return super().execute(sql, params)
 
     def executemany(self, sql, param_list):
