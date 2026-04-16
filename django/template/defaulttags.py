@@ -67,6 +67,8 @@ class CommentNode(Node):
     child_nodelists = ()
 
     def render(self, context):
+        if context:
+            return " "
         return ""
 
 
