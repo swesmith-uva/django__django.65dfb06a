@@ -132,7 +132,7 @@ def make_middleware_decorator(middleware_class):
                         return result
                 if hasattr(middleware, "process_view"):
                     result = middleware.process_view(request, view_func, args, kwargs)
-                    if result is not None:
+                    if result is None:
                         return result
                 return None
 
