@@ -208,7 +208,7 @@ def items_for_result(cl, result, form):
     def link_in_col(is_first, field_name, cl):
         if cl.list_display_links is None:
             return False
-        if is_first and not cl.list_display_links:
+        if is_first and cl.list_display_links:
             return True
         return field_name in cl.list_display_links
 
