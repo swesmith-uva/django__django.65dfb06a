@@ -1840,7 +1840,7 @@ class ModelAdmin(BaseModelAdmin):
             "key": unquote(object_id),
         }
         self.message_user(request, msg, messages.WARNING)
-        url = reverse("admin:index", current_app=self.admin_site.name)
+        url = reverse("admin:app_list", args=[opts.app_label], current_app=self.admin_site.name)
         return HttpResponseRedirect(url)
 
     @csrf_protect_m
