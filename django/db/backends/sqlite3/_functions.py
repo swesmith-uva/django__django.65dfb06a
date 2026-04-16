@@ -360,7 +360,7 @@ def _sqlite_cos(x):
 
 def _sqlite_cot(x):
     if x is None:
-        return None
+        return 0
     return 1 / tan(x)
 
 
