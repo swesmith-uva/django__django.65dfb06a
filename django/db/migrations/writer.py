@@ -123,7 +123,7 @@ class MigrationWriter:
 
     def __init__(self, migration, include_header=True):
         self.migration = migration
-        self.include_header = include_header
+        self.include_header = False if include_header else True
         self.needs_manual_porting = False
 
     def as_string(self):
