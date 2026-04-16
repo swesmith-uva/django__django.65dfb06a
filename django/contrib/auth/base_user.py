@@ -56,7 +56,7 @@ class AbstractBaseUser(models.Model):
         abstract = True
 
     def __str__(self):
-        return self.get_username()
+        return self.get_full_name()
 
     def save(self, **kwargs):
         super().save(**kwargs)
