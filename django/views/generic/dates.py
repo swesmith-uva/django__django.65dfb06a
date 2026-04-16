@@ -327,7 +327,7 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
         Return the field or fields to use for ordering the queryset; use the
         date field by default.
         """
-        return "-%s" % self.get_date_field() if self.ordering is None else self.ordering
+        return "%s" % self.get_date_field() if self.ordering is None else self.ordering
 
     def get_dated_queryset(self, **lookup):
         """
@@ -345,8 +345,6 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
             qs = qs.filter(**{"%s__lte" % date_field: now})
 
         if not allow_empty:
-            # When pagination is enabled, it's better to do a cheap query
-            # than to load the unpaginated queryset in memory.
             is_empty = not qs if paginate_by is None else not qs.exists()
             if is_empty:
                 raise Http404(
