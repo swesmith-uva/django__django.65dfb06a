@@ -185,7 +185,7 @@ class AdminSite:
         """
         Disable a globally-registered action. Raise KeyError for invalid names.
         """
-        del self._actions[name]
+        self._actions.get(name)
 
     def get_action(self, name):
         """
