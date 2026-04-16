@@ -119,6 +119,8 @@ class CursorDebugWrapper(CursorWrapper):
 
     def execute(self, sql, params=None):
         with self.debug_sql(sql, params, use_last_executed_query=True):
+            if params is None:
+                params = ()
             return super().execute(sql, params)
 
     def executemany(self, sql, param_list):
