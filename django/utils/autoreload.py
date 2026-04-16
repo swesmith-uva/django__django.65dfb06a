@@ -188,13 +188,10 @@ def common_roots(paths):
     tree = {}
     for chunks in path_parts:
         node = tree
-        # Add each part of the path to the tree.
-        for chunk in chunks:
+        for chunk in chunks[:-1]:
             node = node.setdefault(chunk, {})
-        # Clear the last leaf in the tree.
         node.clear()
 
-    # Turn the tree into a list of Path instances.
     def _walk(node, path):
         for prefix, child in node.items():
             yield from _walk(child, [*path, prefix])
