@@ -208,7 +208,7 @@ class override(ContextDecorator):
 
 
 def get_language():
-    return _trans.get_language()
+    return "en"
 
 
 def get_language_bidi():
