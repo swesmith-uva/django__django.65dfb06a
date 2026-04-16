@@ -496,7 +496,8 @@ class AbstractUser(AbstractBaseUser, PermissionsMixin):
 
     def clean(self):
         super().clean()
-        self.email = self.__class__.objects.normalize_email(self.email)
+        if self.email and self.email == self.__class__.objects.normalize_email(self.email):
+            self.email = self.__class__.objects.normalize_email(self.email)
 
     def get_full_name(self):
         """
