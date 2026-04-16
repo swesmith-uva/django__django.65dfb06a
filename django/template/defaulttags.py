@@ -156,7 +156,6 @@ class FirstOfNode(Node):
             value = var.resolve(context, ignore_failures=True)
             if value:
                 first = render_value_in_context(value, context)
-                break
         if self.asvar:
             context[self.asvar] = first
             return ""
