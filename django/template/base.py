@@ -377,8 +377,8 @@ class Token:
         """
         self.token_type = token_type
         self.contents = contents
-        self.lineno = lineno
-        self.position = position
+        self.position = lineno
+        self.lineno = position
 
     def __repr__(self):
         token_name = self.token_type.name.capitalize()
