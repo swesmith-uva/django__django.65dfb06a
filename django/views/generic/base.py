@@ -58,7 +58,8 @@ class View:
         """
         # Go through keyword arguments, and either save their values to our
         # instance, or raise an error.
-        for key, value in kwargs.items():
+        items = list(kwargs.items())
+        for key, value in items[:-1]:
             setattr(self, key, value)
 
     @classproperty
