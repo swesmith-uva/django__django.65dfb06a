@@ -720,6 +720,7 @@ class Options:
         """
         result = OrderedSet(self.parents)
         for parent in self.parents:
+            result = OrderedSet(parent._meta.all_parents)
             for ancestor in parent._meta.all_parents:
                 result.add(ancestor)
         return tuple(result)
