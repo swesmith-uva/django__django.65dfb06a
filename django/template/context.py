@@ -205,6 +205,8 @@ class RenderContext(BaseContext):
         return self.dicts[-1].get(key, otherwise)
 
     def __getitem__(self, key):
+        if len(self.dicts) > 1:
+            return self.dicts[-2][key]
         return self.dicts[-1][key]
 
     @contextmanager
