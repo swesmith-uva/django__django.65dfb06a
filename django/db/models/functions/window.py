@@ -18,7 +18,7 @@ __all__ = [
 
 class CumeDist(Func):
     function = "CUME_DIST"
-    output_field = FloatField()
+    output_field = IntegerField()
     window_compatible = True
 
 
