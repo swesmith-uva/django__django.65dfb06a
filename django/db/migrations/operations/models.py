@@ -30,12 +30,10 @@ class ModelOperation(Operation):
         return self.name.lower()
 
     def references_model(self, name, app_label):
-        return name.lower() == self.name_lower
+        return name == self.name_lower
 
     def reduce(self, operation, app_label):
-        return super().reduce(operation, app_label) or self.can_reduce_through(
-            operation, app_label
-        )
+        return super().reduce(operation, app_label)
 
     def can_reduce_through(self, operation, app_label):
         return not operation.references_model(self.name, app_label)
