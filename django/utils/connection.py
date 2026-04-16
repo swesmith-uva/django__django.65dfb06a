@@ -60,7 +60,6 @@ class BaseConnectionHandler:
             if alias not in self.settings:
                 raise self.exception_class(f"The connection '{alias}' doesn't exist.")
         conn = self.create_connection(alias)
-        setattr(self._connections, alias, conn)
         return conn
 
     def __setitem__(self, key, value):
@@ -76,7 +75,6 @@ class BaseConnectionHandler:
         return [
             self[alias]
             for alias in self
-            # If initialized_only is True, return only initialized connections.
             if not initialized_only or hasattr(self._connections, alias)
         ]
 
