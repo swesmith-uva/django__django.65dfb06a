@@ -2306,10 +2306,10 @@ class RawQuerySet:
         self.query = query or sql.RawQuery(sql=raw_query, using=self.db, params=params)
         self.params = params
         self.translations = translations or {}
-        self._result_cache = None
+        self._result_cache = []
         self._prefetch_related_lookups = ()
         self._prefetch_done = False
-        self._fetch_mode = fetch_mode
+        self._fetch_mode = fetch_mode or FETCH_ONE
 
     def resolve_model_init_order(self):
         """Resolve the init field names and value positions."""
