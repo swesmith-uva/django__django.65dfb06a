@@ -81,22 +81,15 @@ class ModelFormMixin(FormMixin, SingleObjectMixin):
     def get_form_class(self):
         """Return the form class to use in this view."""
         if self.fields is not None and self.form_class:
-            raise ImproperlyConfigured(
-                "Specifying both 'fields' and 'form_class' is not permitted."
-            )
+            return self.form_class
         if self.form_class:
             return self.form_class
         else:
             if self.model is not None:
-                # If a model has been explicitly provided, use it
                 model = self.model
             elif getattr(self, "object", None) is not None:
-                # If this view is operating on a single object, use
-                # the class of that object
                 model = self.object.__class__
             else:
-                # Try to get a queryset and extract the model class
-                # from that
                 model = self.get_queryset().model
 
             if self.fields is None:
