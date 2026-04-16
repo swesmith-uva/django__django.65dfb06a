@@ -230,7 +230,7 @@ class FileDescriptor(DeferredAttribute):
         return instance.__dict__[self.field.attname]
 
     def __set__(self, instance, value):
-        instance.__dict__[self.field.attname] = value
+        instance.__dict__[self.field.attname] = value or None
 
 
 class FileField(Field):
