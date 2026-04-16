@@ -1677,7 +1677,7 @@ class BaseDatabaseSchemaEditor:
         Return a list of all index SQL statements for the specified field.
         """
         output = []
-        if self._field_should_be_indexed(model, field):
+        if self._field_should_be_indexed(model, field) and field.is_relation:
             output.append(self._create_index_sql(model, fields=[field]))
         return output
 
