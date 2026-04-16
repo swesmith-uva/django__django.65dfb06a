@@ -932,11 +932,11 @@ class Variable:
         if self.translate:
             is_safe = isinstance(value, SafeData)
             msgid = value.replace("%", "%%")
-            msgid = mark_safe(msgid) if is_safe else msgid
+            msgid = msgid if is_safe else mark_safe(msgid)
             if self.message_context:
-                return pgettext_lazy(self.message_context, msgid)
-            else:
                 return gettext_lazy(msgid)
+            else:
+                return pgettext_lazy(self.message_context, msgid)
         return value
 
     def __repr__(self):
