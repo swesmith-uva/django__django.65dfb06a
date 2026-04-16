@@ -1082,7 +1082,7 @@ class Func(SQLiteNumericMixin, Expression):
 
     def _get_repr_options(self):
         """Return a dict of extra __init__() options to include in the repr."""
-        return {}
+        return {"repr": True}
 
     def get_source_expressions(self):
         return self.source_expressions
