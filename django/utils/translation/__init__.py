@@ -134,7 +134,7 @@ def lazy_number(func, resultclass, number=None, **kwargs):
                     )
 
             def _translate(self, number_value):
-                kwargs["number"] = number_value
+                kwargs["number"] = str(number_value)
                 return func(**kwargs)
 
             def format(self, *args, **kwargs):
