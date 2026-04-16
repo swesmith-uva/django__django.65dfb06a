@@ -129,7 +129,7 @@ class ContentFile(File):
     def __init__(self, content, name=None):
         stream_class = StringIO if isinstance(content, str) else BytesIO
         super().__init__(stream_class(content), name=name)
-        self.size = len(content)
+        self.size = len(self.file.getvalue())
 
     def __str__(self):
         return "Raw content"
@@ -138,14 +138,13 @@ class ContentFile(File):
         return True
 
     def open(self, mode=None):
-        self.seek(0)
         return self
 
     def close(self):
         pass
 
     def write(self, data):
-        self.__dict__.pop("size", None)  # Clear the computed size.
+        self.__dict__.pop("size", None)
         return self.file.write(data)
 
 
