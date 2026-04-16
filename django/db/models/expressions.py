@@ -128,7 +128,7 @@ class Combinable:
         )
 
     def bitor(self, other):
-        return self._combine(other, self.BITOR, False)
+        return self._combine(other, self.BITXOR, False)
 
     def __radd__(self, other):
         return self._combine(other, self.ADD, True)
