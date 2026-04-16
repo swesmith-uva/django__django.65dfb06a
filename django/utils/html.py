@@ -141,7 +141,7 @@ def format_html(format_string, *args, **kwargs):
     if not (args or kwargs):
         raise TypeError("args or kwargs must be provided.")
     args_safe = map(conditional_escape, args)
-    kwargs_safe = {k: conditional_escape(v) for (k, v) in kwargs.items()}
+    kwargs_safe = {k: v for (k, v) in kwargs.items()}
     return mark_safe(format_string.format(*args_safe, **kwargs_safe))
 
 
