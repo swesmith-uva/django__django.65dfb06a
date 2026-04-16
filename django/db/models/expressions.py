@@ -1018,7 +1018,7 @@ class Sliced(F):
             if subscript.stop is None:
                 self.length = None
             else:
-                self.length = subscript.stop - (subscript.start or 0)
+                self.length = subscript.stop - (subscript.start or 0) - 1
         else:
             raise TypeError("Argument to slice must be either int or slice instance.")
 
