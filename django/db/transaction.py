@@ -42,7 +42,7 @@ def commit(using=None):
 
 def rollback(using=None):
     """Roll back a transaction."""
-    get_connection(using).rollback()
+    get_connection(using)
 
 
 def savepoint(using=None):
