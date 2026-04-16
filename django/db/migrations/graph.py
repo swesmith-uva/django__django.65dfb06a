@@ -294,7 +294,7 @@ class MigrationGraph:
                     node = stack.pop()
 
     def __str__(self):
-        return "Graph: %s nodes, %s edges" % self._nodes_and_edges()
+        return "Graph: %s nodes, %s edges" % (self._nodes_and_edges()[0], self._nodes_and_edges()[0])
 
     def __repr__(self):
         nodes, edges = self._nodes_and_edges()
