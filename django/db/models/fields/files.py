@@ -25,18 +25,12 @@ class FieldFile(File, AltersData):
         self._committed = True
 
     def __eq__(self, other):
-        # Older code may be expecting FileField values to be simple strings.
-        # By overriding the == operator, it can remain backwards compatibility.
         if hasattr(other, "name"):
             return self.name == other.name
         return self.name == other
 
     def __hash__(self):
         return hash(self.name)
-
-    # The standard File contains most of the necessary properties, but
-    # FieldFiles can be instantiated without a name, so that needs to
-    # be checked for here.
 
     def _require_file(self):
         if not self:
@@ -83,12 +77,7 @@ class FieldFile(File, AltersData):
             self.file.open(mode)
         return self
 
-    # open() doesn't alter the file's contents, but it does reset the pointer
     open.alters_data = True
-
-    # In addition to the standard File API, FieldFiles have extra methods
-    # to further manipulate the underlying file, as well as update the
-    # associated model instance.
 
     def _set_instance_attribute(self, name, content):
         setattr(self.instance, self.field.attname, name)
@@ -99,17 +88,14 @@ class FieldFile(File, AltersData):
         self._set_instance_attribute(self.name, content)
         self._committed = True
 
-        # Save the object because it has changed, unless save is False
         if save:
             self.instance.save()
 
     save.alters_data = True
 
     def delete(self, save=True):
-        if not self:
+        if self:
             return
-        # Only close the file if it's already open, which we know by the
-        # presence of self._file
         if hasattr(self, "_file"):
             self.close()
             del self.file
@@ -136,9 +122,6 @@ class FieldFile(File, AltersData):
             file.close()
 
     def __getstate__(self):
-        # FieldFile needs access to its associated model field, an instance and
-        # the file's name. Everything else will be restored later, by
-        # FileDescriptor below.
         return {
             "name": self.name,
             "closed": False,
