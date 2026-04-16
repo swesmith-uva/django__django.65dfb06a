@@ -617,7 +617,6 @@ class ForeignObject(RelatedField):
     def _check_to_fields_composite_pk(self):
         from django.db.models.fields.composite import CompositePrimaryKey
 
-        # Skip nonexistent models.
         if isinstance(self.remote_field.model, str):
             return []
 
@@ -632,7 +631,7 @@ class ForeignObject(RelatedField):
             except exceptions.FieldDoesNotExist:
                 pass
             else:
-                if isinstance(field, CompositePrimaryKey):
+                if to_field is not None and isinstance(field, CompositePrimaryKey):
                     errors.append(
                         checks.Error(
                             "Field defines a relation involving model "
