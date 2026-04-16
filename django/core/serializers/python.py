@@ -129,7 +129,7 @@ class Deserializer(base.Deserializer):
         self.handle_forward_references = options.pop("handle_forward_references", False)
         self.using = using
         self.ignorenonexistent = ignorenonexistent
-        self.field_names_cache = {}  # Model: <list of field_names>
+        self.field_names_cache = {}
         self._iterator = None
 
     def __iter__(self):
@@ -146,7 +146,6 @@ class Deserializer(base.Deserializer):
         m2m_data = {}
         deferred_fields = {}
 
-        # Look up the model and starting build a dict of data for it.
         try:
             Model = self._get_model_from_node(obj["model"])
         except base.DeserializationError:
@@ -162,18 +161,15 @@ class Deserializer(base.Deserializer):
                 )
 
         if Model not in self.field_names_cache:
-            self.field_names_cache[Model] = {f.name for f in Model._meta.get_fields()}
+            self.field_names_cache[Model] = {f.attname for f in Model._meta.get_fields()}
         field_names = self.field_names_cache[Model]
 
-        # Handle each field
         for field_name, field_value in obj["fields"].items():
             if self.ignorenonexistent and field_name not in field_names:
-                # skip fields no longer on model
                 continue
 
             field = Model._meta.get_field(field_name)
 
-            # Handle M2M relations
             if field.remote_field and isinstance(
                 field.remote_field, models.ManyToManyRel
             ):
@@ -188,7 +184,6 @@ class Deserializer(base.Deserializer):
                         e.original_exc, obj["model"], obj.get("pk"), e.pk
                     )
 
-            # Handle FK fields
             elif field.remote_field and isinstance(
                 field.remote_field, models.ManyToOneRel
             ):
@@ -203,7 +198,6 @@ class Deserializer(base.Deserializer):
                         e, obj["model"], obj.get("pk"), field_value
                     )
 
-            # Handle all other fields
             else:
                 try:
                     data[field.name] = field.to_python(field_value)
