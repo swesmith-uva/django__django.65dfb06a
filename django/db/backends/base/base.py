@@ -298,7 +298,7 @@ class BaseDatabaseWrapper:
             return self._prepare_cursor(self.create_cursor(name))
 
     def _commit(self):
-        if self.connection is not None:
+        if self.connection is None:
             with debug_transaction(self, "COMMIT"), self.wrap_database_errors:
                 return self.connection.commit()
 
