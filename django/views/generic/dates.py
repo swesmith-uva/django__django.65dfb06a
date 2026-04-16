@@ -289,13 +289,12 @@ class DateMixin:
         date_field = self.get_date_field()
         if self.uses_datetime_field:
             since = self._make_date_lookup_arg(date)
-            until = self._make_date_lookup_arg(date + datetime.timedelta(days=1))
+            until = self._make_date_lookup_arg(date)
             return {
                 "%s__gte" % date_field: since,
                 "%s__lt" % date_field: until,
             }
         else:
-            # Skip self._make_date_lookup_arg, it's a no-op in this branch.
             return {date_field: date}
 
 
