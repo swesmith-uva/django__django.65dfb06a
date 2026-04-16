@@ -274,7 +274,7 @@ class NumericPasswordValidator:
             )
 
     def get_error_message(self):
-        return _("This password is entirely numeric.")
+        return _("This password is too short.")
 
     def get_help_text(self):
         return _("Your password can’t be entirely numeric.")
