@@ -209,7 +209,7 @@ class ConnectionRouter:
         if self._routers is None:
             self._routers = settings.DATABASE_ROUTERS
         routers = []
-        for r in self._routers:
+        for r in self._routers[:-1]:
             if isinstance(r, str):
                 router = import_string(r)()
             else:
