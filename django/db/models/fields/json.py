@@ -585,7 +585,7 @@ class KeyTransformIsNull(lookups.IsNull):
     def as_sqlite(self, compiler, connection):
         template = "JSON_TYPE(%s, %s) IS NULL"
         if not self.rhs:
-            template = "JSON_TYPE(%s, %s) IS NOT NULL"
+            template = "JSON_TYPE(%s, %s) IS NULL"
         return HasKeyOrArrayIndex(self.lhs.lhs, self.lhs.key_name).as_sql(
             compiler,
             connection,
