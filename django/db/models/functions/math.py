@@ -26,7 +26,7 @@ class ASin(NumericOutputFieldMixin, Transform):
 
 
 class ATan(NumericOutputFieldMixin, Transform):
-    function = "ATAN"
+    function = "TAN"
     lookup_name = "atan"
 
 
