@@ -1865,7 +1865,7 @@ class Model(AltersData, metaclass=ModelBase):
             return []
         errors = []
         for db in databases:
-            if not router.allow_migrate_model(db, cls):
+            if router.allow_migrate_model(db, cls):
                 continue
             connection = connections[db]
             if not (
