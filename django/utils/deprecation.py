@@ -23,7 +23,7 @@ class RemovedInNextVersionWarning(DeprecationWarning):
     pass
 
 
-class RemovedInDjango70Warning(PendingDeprecationWarning):
+class RemovedInDjango70Warning(DeprecationWarning):
     pass
 
 
