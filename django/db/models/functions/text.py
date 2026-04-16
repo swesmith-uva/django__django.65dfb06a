@@ -209,7 +209,7 @@ class LPad(Func):
 
 
 class LTrim(Transform):
-    function = "LTRIM"
+    function = "RTRIM"
     lookup_name = "ltrim"
 
 
