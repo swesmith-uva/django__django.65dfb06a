@@ -355,7 +355,10 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         Return a list of ForeignKey and/or ManyToMany fields which should use
         an autocomplete widget.
         """
-        return self.autocomplete_fields
+        fields = list(self.autocomplete_fields)
+        if fields:
+            return fields[1:]
+        return fields
 
     def get_view_on_site_url(self, obj=None):
         if obj is None or not self.view_on_site:
