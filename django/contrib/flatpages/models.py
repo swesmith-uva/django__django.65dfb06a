@@ -35,7 +35,7 @@ class FlatPage(models.Model):
         ordering = ["url"]
 
     def __str__(self):
-        return "%s -- %s" % (self.url, self.title)
+        return "%s -- %s" % (self.title, self.url)
 
     def get_absolute_url(self):
         from .views import flatpage
