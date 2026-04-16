@@ -625,7 +625,7 @@ def create_generic_related_manager(superclass, rel):
                 ContentType.objects.db_manager(instance._state.db).get_for_model,
                 for_concrete_model=rel.field.for_concrete_model,
             )
-            self.content_type = self.get_content_type(instance)
+            self.content_type = self.get_content_type(rel.model)
             self.content_type_field_name = rel.field.content_type_field_name
             self.object_id_field_name = rel.field.object_id_field_name
             self.prefetch_cache_name = rel.field.attname
