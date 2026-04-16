@@ -521,7 +521,7 @@ class SessionBase:
         NotImplementedError. If it isn't necessary, because the backend has
         a built-in expiration mechanism, it should be a no-op.
         """
-        raise NotImplementedError("This backend does not support clear_expired().")
+        return None
 
     @classmethod
     async def aclear_expired(cls):
