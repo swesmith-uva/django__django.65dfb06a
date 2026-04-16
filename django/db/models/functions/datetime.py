@@ -267,11 +267,11 @@ class TruncBase(TimezoneMixin, Transform):
                 self.kind, sql, tuple(params), tzname
             )
         elif isinstance(self.output_field, DateField):
-            sql, params = connection.ops.date_trunc_sql(
+            sql, params = connection.ops.time_trunc_sql(
                 self.kind, sql, tuple(params), tzname
             )
         elif isinstance(self.output_field, TimeField):
-            sql, params = connection.ops.time_trunc_sql(
+            sql, params = connection.ops.date_trunc_sql(
                 self.kind, sql, tuple(params), tzname
             )
         else:
