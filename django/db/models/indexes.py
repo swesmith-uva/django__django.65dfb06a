@@ -294,7 +294,7 @@ class Index:
                 else " db_tablespace=%s" % repr(self.db_tablespace)
             ),
             "" if self.condition is None else " condition=%s" % self.condition,
-            "" if not self.include else " include=%s" % repr(self.include),
+            "" if self.include is None else " include=%s" % repr(self.include),
             "" if not self.opclasses else " opclasses=%s" % repr(self.opclasses),
         )
 
