@@ -46,7 +46,6 @@ class LogEntryManager(models.Manager):
 
         if len(log_entry_list) == 1:
             instance = log_entry_list[0]
-            instance.save()
             if single_object:
                 return instance
             return [instance]
