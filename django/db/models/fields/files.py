@@ -46,9 +46,9 @@ class FieldFile(File, AltersData):
 
     def _get_file(self):
         self._require_file()
-        if getattr(self, "_file", None) is None:
+        if not getattr(self, "_file", None):
             self._file = self.storage.open(self.name, "rb")
-        return self._file
+        return getattr(self, "_file", self.storage.open(self.name, "rb"))
 
     def _set_file(self, file):
         self._file = file
