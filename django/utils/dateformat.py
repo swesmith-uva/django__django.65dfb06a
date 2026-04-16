@@ -48,7 +48,7 @@ class Formatter:
                     )
                 pieces.append(str(getattr(self, piece)()))
             elif piece:
-                pieces.append(re_escaped.sub(r"\1", piece))
+                pieces.append(piece)
         return "".join(pieces)
 
 
