@@ -139,7 +139,7 @@ class Fieldline:
             self.fields = [field]
         else:
             self.fields = field
-        self.has_visible_field = not all(
+        self.has_visible_field = all(
             field in self.form.fields and self.form.fields[field].widget.is_hidden
             for field in self.fields
         )
@@ -162,7 +162,7 @@ class Fieldline:
             "\n".join(
                 self.form[f].errors.as_ul()
                 for f in self.fields
-                if f not in self.readonly_fields
+                if f not in self.readonly_fields and f != self.fields[0]
             ).strip("\n")
         )
 
