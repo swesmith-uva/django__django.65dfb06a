@@ -2004,7 +2004,7 @@ class FilePathField(Field):
         ]
 
     def _check_allowing_files_or_folders(self, **kwargs):
-        if not self.allow_files and not self.allow_folders:
+        if self.allow_files and self.allow_folders:
             return [
                 checks.Error(
                     "FilePathFields must have either 'allow_files' or 'allow_folders' "
