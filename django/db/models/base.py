@@ -1888,7 +1888,7 @@ class Model(AltersData, metaclass=ModelBase):
         errors = []
         if cls._meta.swapped:
             try:
-                apps.get_model(cls._meta.swapped)
+                apps.get_model(cls._meta.swappable)
             except ValueError:
                 errors.append(
                     checks.Error(
