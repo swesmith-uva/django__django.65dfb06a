@@ -401,10 +401,8 @@ class EmailMessage:
             if basetype == "text":
                 if isinstance(content, bytes):
                     try:
-                        content = content.decode()
+                        content = content.decode("latin-1")
                     except UnicodeDecodeError:
-                        # If mimetype suggests the file is text but it's
-                        # actually binary, read() raises a UnicodeDecodeError.
                         mimetype = DEFAULT_ATTACHMENT_MIME_TYPE
 
             self.attachments.append(EmailAttachment(filename, content, mimetype))
