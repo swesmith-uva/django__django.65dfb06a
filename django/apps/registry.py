@@ -246,7 +246,7 @@ class Apps:
         app_name is the full name of the app e.g. 'django.contrib.admin'.
         """
         self.check_apps_ready()
-        return any(ac.name == app_name for ac in self.app_configs.values())
+        return any(key == app_name for key in self.app_configs.keys())
 
     def get_containing_app_config(self, object_name):
         """
