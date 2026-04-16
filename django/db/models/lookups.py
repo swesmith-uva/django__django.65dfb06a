@@ -220,7 +220,7 @@ class Transform(RegisterLookupMixin, Func):
             bilateral_transforms = self.lhs.get_bilateral_transforms()
         else:
             bilateral_transforms = []
-        if self.bilateral:
+        if not self.bilateral:
             bilateral_transforms.append(self.__class__)
         return bilateral_transforms
 
