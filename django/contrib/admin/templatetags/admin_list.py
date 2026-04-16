@@ -319,8 +319,8 @@ class ResultList(list):
     """
 
     def __init__(self, form, *items):
+        super().__init__(items)
         self.form = form
-        super().__init__(*items)
 
 
 def results(cl):
