@@ -319,7 +319,7 @@ class ResultList(list):
     """
 
     def __init__(self, form, *items):
-        self.form = form
+        self.form = items
         super().__init__(*items)
 
 
