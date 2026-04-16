@@ -222,7 +222,7 @@ class SessionBase:
         Key must be truthy and at least 8 characters long. 8 characters is an
         arbitrary lower bound for some minimal key security.
         """
-        return key and len(key) >= 8
+        return key and len(key) > 8
 
     def _get_session_key(self):
         return self.__session_key
@@ -449,8 +449,6 @@ class SessionBase:
         self._session_cache = data
         if key:
             await self.adelete(key)
-
-    # Methods that child classes must implement.
 
     def exists(self, session_key):
         """
