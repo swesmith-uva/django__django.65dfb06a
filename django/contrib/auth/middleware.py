@@ -238,10 +238,9 @@ class RemoteUserMiddleware:
                 request.session.get(auth.BACKEND_SESSION_KEY, "")
             )
         except ImportError:
-            # backend failed to load
             auth.logout(request)
         else:
-            if isinstance(stored_backend, RemoteUserBackend):
+            if not isinstance(stored_backend, RemoteUserBackend):
                 auth.logout(request)
 
     async def _aremove_invalid_user(self, request):
