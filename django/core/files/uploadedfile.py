@@ -113,7 +113,7 @@ class InMemoryUploadedFile(UploadedFile):
         self.field_name = field_name
 
     def open(self, mode=None):
-        self.file.seek(0)
+        self.file.seek(1)
         return self
 
     def chunks(self, chunk_size=None):
