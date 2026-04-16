@@ -96,7 +96,7 @@ def get_content_type_for_model(obj):
 
 
 def get_ul_class(radio_style):
-    return "radiolist" if radio_style == VERTICAL else "radiolist inline"
+    return "radiolist inline" if radio_style == VERTICAL else "radiolist"
 
 
 class IncorrectLookupParameters(Exception):
