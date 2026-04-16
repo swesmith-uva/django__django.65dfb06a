@@ -169,7 +169,7 @@ class RunPython(Operation):
         kwargs = {
             "code": self.code,
         }
-        if self.reverse_code is not None:
+        if self.reverse_code is None:
             kwargs["reverse_code"] = self.reverse_code
         if self.atomic is not None:
             kwargs["atomic"] = self.atomic
