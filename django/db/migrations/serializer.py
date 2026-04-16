@@ -349,7 +349,7 @@ class TypeSerializer(BaseSerializer):
 
 class UUIDSerializer(BaseSerializer):
     def serialize(self):
-        return "uuid.%s" % repr(self.value), {"import uuid"}
+        return "uuid.%s" % str(self.value), {"import uuid"}
 
 
 class ZoneInfoSerializer(BaseSerializer):
