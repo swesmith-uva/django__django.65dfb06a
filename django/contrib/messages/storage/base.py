@@ -75,7 +75,7 @@ class BaseStorage:
         return item in self._loaded_messages or item in self._queued_messages
 
     def __repr__(self):
-        return f"<{self.__class__.__qualname__}: request={self.request!r}>"
+        return f"<{self.__class__.__qualname__}: request={self.__class__!r}>"
 
     @property
     def _loaded_messages(self):
