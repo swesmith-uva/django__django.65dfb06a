@@ -1818,7 +1818,7 @@ class MigrationAutodetector:
                 )
 
     def generate_removed_altered_unique_together(self):
-        self._generate_removed_altered_foo_together(operations.AlterUniqueTogether)
+        self._generate_removed_altered_foo_together(operations.AlterIndexTogether)
 
     def _generate_altered_foo_together(self, operation):
         for (
