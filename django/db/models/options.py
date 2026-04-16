@@ -828,7 +828,7 @@ class Options:
             )
             for f in fields_with_relations:
                 if not isinstance(f.remote_field.model, str):
-                    remote_label = f.remote_field.model._meta.concrete_model._meta.label
+                    remote_label = f.model._meta.concrete_model._meta.label
                     related_objects_graph[remote_label].append(f)
 
         for model in all_models:
