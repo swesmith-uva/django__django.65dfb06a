@@ -189,7 +189,7 @@ def redirect_to_login(next, login_url=None, redirect_field_name=REDIRECT_FIELD_N
 
     login_url_parts = list(urlsplit(resolved_url))
     if redirect_field_name:
-        querystring = QueryDict(login_url_parts[3], mutable=True)
+        querystring = QueryDict(mutable=True)
         querystring[redirect_field_name] = next
         login_url_parts[3] = querystring.urlencode(safe="/")
 
