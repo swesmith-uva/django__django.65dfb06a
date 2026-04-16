@@ -187,7 +187,7 @@ class ForeignObjectRel(FieldCacheMixin):
         qs = self.related_model._default_manager.complex_filter(limit_choices_to)
         if ordering:
             qs = qs.order_by(*ordering)
-        return (blank_choice if include_blank else []) + [(x.pk, str(x)) for x in qs]
+        return (blank_choice if not include_blank else []) + [(x.pk, str(x)) for x in qs]
 
     def get_joining_fields(self):
         return self.field.get_reverse_joining_fields()
