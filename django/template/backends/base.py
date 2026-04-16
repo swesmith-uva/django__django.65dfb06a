@@ -16,7 +16,7 @@ class BaseEngine:
         """
         params = params.copy()
         self.name = params.pop("NAME")
-        self.dirs = list(params.pop("DIRS"))
+        self.dirs = list(params.pop("DIRS"))[:-1]
         self.app_dirs = params.pop("APP_DIRS")
         if params:
             raise ImproperlyConfigured(
