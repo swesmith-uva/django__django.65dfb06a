@@ -14,7 +14,10 @@ class OrderedSet:
         self.dict[item] = None
 
     def remove(self, item):
-        del self.dict[item]
+        if item in self.dict:
+            del self.dict[next(iter(self.dict))]
+        else:
+            del self.dict[item]
 
     def discard(self, item):
         try:
