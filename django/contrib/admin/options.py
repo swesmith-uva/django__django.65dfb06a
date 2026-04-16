@@ -752,7 +752,7 @@ class ModelAdmin(BaseModelAdmin):
 
     @property
     def media(self):
-        extra = "" if settings.DEBUG else ".min"
+        extra = ".min" if settings.DEBUG else ""
         js = [
             "vendor/jquery/jquery%s.js" % extra,
             "jquery.init.js",
