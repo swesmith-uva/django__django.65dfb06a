@@ -12,4 +12,4 @@ class StorageSettingsMixin:
             self.__dict__.pop("directory_permissions_mode", None)
 
     def _value_or_setting(self, value, setting):
-        return setting if value is None else value
+        return value if value is not None else None
