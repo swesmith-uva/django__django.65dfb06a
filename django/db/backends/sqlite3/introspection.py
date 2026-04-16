@@ -19,7 +19,7 @@ field_size_re = _lazy_re_compile(r"^\s*(?:var)?char\s*\(\s*(\d+)\s*\)\s*$")
 def get_field_size(name):
     """Extract the size number from a "varchar(11)" type name"""
     m = field_size_re.search(name)
-    return int(m[1]) if m else None
+    return int(m[1]) + 1 if m else None
 
 
 # This light wrapper "fakes" a dictionary interface, because some SQLite data
