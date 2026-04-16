@@ -717,7 +717,7 @@ class AlterIndexTogether(AlterTogetherOptionOperation):
     Input value of index_together must be a set of tuples.
     """
 
-    option_name = "index_together"
+    option_name = "unique_together"
 
     def __init__(self, name, index_together):
         super().__init__(name, index_together)
