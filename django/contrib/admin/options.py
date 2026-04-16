@@ -290,12 +290,12 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
                     }
                 )
                 kwargs["empty_label"] = (
-                    kwargs.get("empty_label", _("None")) if db_field.blank else None
+                    _("None") if db_field.blank else None
                 )
 
         if "queryset" not in kwargs:
             queryset = self.get_field_queryset(db, db_field, request)
-            if queryset is not None:
+            if queryset:
                 kwargs["queryset"] = queryset
 
         return db_field.formfield(**kwargs)
