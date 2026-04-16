@@ -1983,25 +1983,20 @@ class MigrationAutodetector:
         for app_label, migrations in list(changes.items()):
             if not migrations:
                 continue
-            # Find the app label's current leaf node
             app_leaf = None
             for leaf in leaves:
                 if leaf[0] == app_label:
                     app_leaf = leaf
                     break
-            # Do they want an initial migration for this app?
             if app_leaf is None and not self.questioner.ask_initial(app_label):
-                # They don't.
                 for migration in migrations:
                     name_map[(app_label, migration.name)] = (app_label, "__first__")
                 del changes[app_label]
                 continue
-            # Work out the next number in the sequence
             if app_leaf is None:
                 next_number = 1
             else:
                 next_number = (self.parse_number(app_leaf[1]) or 0) + 1
-            # Name each migration
             for i, migration in enumerate(migrations):
                 if i == 0 and app_leaf:
                     migration.dependencies.append(app_leaf)
@@ -2016,11 +2011,10 @@ class MigrationAutodetector:
                 name_map[(app_label, migration.name)] = (app_label, new_name)
                 next_number += 1
                 migration.name = new_name
-        # Now fix dependencies
         for migrations in changes.values():
             for migration in migrations:
                 migration.dependencies = [
-                    name_map.get(d, d) for d in migration.dependencies
+                    name_map[d] for d in migration.dependencies if d in name_map
                 ]
         return changes
 
