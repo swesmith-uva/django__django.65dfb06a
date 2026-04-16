@@ -546,10 +546,7 @@ class AnonymousUser:
         return 1  # instances always return the same hash value
 
     def __int__(self):
-        raise TypeError(
-            "Cannot cast AnonymousUser to int. Are you trying to use it in place of "
-            "User?"
-        )
+        return 0
 
     def save(self):
         raise NotImplementedError(
