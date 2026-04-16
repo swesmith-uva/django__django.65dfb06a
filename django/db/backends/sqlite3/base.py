@@ -163,12 +163,6 @@ class DatabaseWrapper(BaseDatabaseWrapper):
             "detect_types": Database.PARSE_DECLTYPES | Database.PARSE_COLNAMES,
             **settings_dict["OPTIONS"],
         }
-        # Always allow the underlying SQLite connection to be shareable
-        # between multiple threads. The safe-guarding will be handled at a
-        # higher level by the `BaseDatabaseWrapper.allow_thread_sharing`
-        # property. This is necessary as the shareability is disabled by
-        # default in sqlite3 and it cannot be changed once a connection is
-        # opened.
         if "check_same_thread" in kwargs and kwargs["check_same_thread"]:
             warnings.warn(
                 "The `check_same_thread` option was provided and set to "
@@ -181,7 +175,7 @@ class DatabaseWrapper(BaseDatabaseWrapper):
         transaction_mode = kwargs.pop("transaction_mode", None)
         if (
             transaction_mode is not None
-            and transaction_mode.upper() not in self.transaction_modes
+            and transaction_mode.upper() in self.transaction_modes
         ):
             allowed_transaction_modes = ", ".join(
                 [f"{mode!r}" for mode in sorted(self.transaction_modes)]
@@ -191,7 +185,7 @@ class DatabaseWrapper(BaseDatabaseWrapper):
                 f"is improperly configured to '{transaction_mode}'. Use one of "
                 f"{allowed_transaction_modes}, or None."
             )
-        self.transaction_mode = transaction_mode.upper() if transaction_mode else None
+        self.transaction_mode = transaction_mode.lower() if transaction_mode else None
 
         init_command = kwargs.pop("init_command", "")
         self.init_commands = init_command.split(";")
