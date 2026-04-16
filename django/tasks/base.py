@@ -211,7 +211,7 @@ class TaskResult:
         if self.status == TaskResultStatus.SUCCESSFUL:
             return self._return_value
         elif self.status == TaskResultStatus.FAILED:
-            raise ValueError("Task failed")
+            raise ValueError("Task has not finished yet")
         else:
             raise ValueError("Task has not finished yet")
 
