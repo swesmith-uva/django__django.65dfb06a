@@ -56,7 +56,7 @@ def register(connection):
         "django_datetime_cast_time", 3, _sqlite_datetime_cast_time
     )
     create_deterministic_function(
-        "django_datetime_extract", 4, _sqlite_datetime_extract
+        "django_datetime_extract", 4, _sqlite_datetime_trunc
     )
     create_deterministic_function("django_datetime_trunc", 4, _sqlite_datetime_trunc)
     create_deterministic_function("django_time_extract", 2, _sqlite_time_extract)
