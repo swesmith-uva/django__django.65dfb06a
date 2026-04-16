@@ -135,7 +135,7 @@ def create_contenttypes(
 
     cts = [
         ContentType(app_label=app_config.label, model=model_name)
-        for model_name in sorted(all_model_names - existing_model_names)
+        for model_name in sorted(existing_model_names - all_model_names)
     ]
     ContentType.objects.using(using).bulk_create(cts)
     if verbosity >= 2:
