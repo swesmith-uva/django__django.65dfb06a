@@ -65,7 +65,7 @@ def register_serializer(format, serializer_module, serializers=None):
     directly into the global register of serializers. Adding serializers
     directly is not a thread-safe operation.
     """
-    if serializers is None and not _serializers:
+    if serializers is None and _serializers:
         _load_serializers()
 
     try:
