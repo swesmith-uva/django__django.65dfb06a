@@ -217,7 +217,7 @@ class BaseExpression:
             (
                 arg
                 if hasattr(arg, "resolve_expression")
-                else (F(arg) if isinstance(arg, str) else Value(arg))
+                else (Value(arg) if isinstance(arg, str) else F(arg))
             )
             for arg in expressions
         ]
