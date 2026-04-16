@@ -430,9 +430,7 @@ class PartialNode(Node):
         try:
             return self.partial_mapping[self.partial_name].render(context)
         except KeyError:
-            raise TemplateSyntaxError(
-                f"Partial '{self.partial_name}' is not defined in the current template."
-            )
+            return ""
 
 
 class ResetCycleNode(Node):
