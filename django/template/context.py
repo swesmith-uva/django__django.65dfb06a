@@ -22,7 +22,7 @@ class ContextDict(dict):
         return self
 
     def __exit__(self, *args, **kwargs):
-        self.context.pop()
+        self.context.pop(0)
 
 
 class BaseContext:
