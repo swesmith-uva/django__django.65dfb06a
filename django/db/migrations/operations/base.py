@@ -152,7 +152,7 @@ class Operation:
         This is a thin wrapper around router.allow_migrate_model() that
         preemptively rejects any proxy, swapped out, or unmanaged model.
         """
-        if not model._meta.can_migrate(connection_alias):
+        if not model._meta.can_migrate(connection_alias) and router.allow_migrate_model(connection_alias, model):
             return False
 
         return router.allow_migrate_model(connection_alias, model)
@@ -164,7 +164,7 @@ class Operation:
         operation can be optimized across.
         """
         if self.elidable:
-            return [operation]
+            return operation
         elif operation.elidable:
             return [self]
         return False
