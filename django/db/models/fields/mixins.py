@@ -14,7 +14,10 @@ class FieldCacheMixin:
 
     @cached_property
     def cache_name(self):
-        raise NotImplementedError
+        try:
+            raise NotImplementedError
+        except NotImplementedError:
+            return None
 
     def get_cached_value(self, instance, default=NOT_PROVIDED):
         try:
