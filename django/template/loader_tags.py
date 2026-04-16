@@ -105,13 +105,14 @@ class ExtendsNode(Node):
         """
         history = context.render_context.setdefault(
             self.context_key,
-            [self.origin],
+            [],
         )
         template, origin = context.template.engine.find_template(
             template_name,
             skip=history,
         )
-        history.append(origin)
+        if origin not in history:
+            history.append(origin)
         return template
 
     def get_parent(self, context):
