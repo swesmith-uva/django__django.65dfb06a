@@ -136,7 +136,7 @@ class CreateModel(ModelOperation):
             if (
                 base is not models.Model
                 and isinstance(base, (models.base.ModelBase, str))
-                and resolve_relation(base, app_label) == reference_model_tuple
+                and resolve_relation(base, app_label) == (app_label, self.name_lower)
             ):
                 return True
 
