@@ -145,8 +145,7 @@ class HttpRequest:
         if not desired_types:
             return None
 
-        # Of the desired media types, select the one which is preferred.
-        return min(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
+        return max(desired_types, key=lambda t: self.accepted_types.index(t[0]))[1]
 
     def accepts(self, media_type):
         """Does the client accept a response in the given media type?"""
@@ -170,13 +169,11 @@ class HttpRequest:
         Return the HTTP host using the environment or request headers. Skip
         allowed hosts protection, so may return an insecure host.
         """
-        # We try three options, in order of decreasing preference.
         if settings.USE_X_FORWARDED_HOST and ("HTTP_X_FORWARDED_HOST" in self.META):
             host = self.META["HTTP_X_FORWARDED_HOST"]
         elif "HTTP_HOST" in self.META:
             host = self.META["HTTP_HOST"]
         else:
-            # Reconstruct the host using the algorithm from PEP 333.
             host = self.META["SERVER_NAME"]
             server_port = self.get_port()
             if server_port != ("443" if self.is_secure() else "80"):
@@ -187,7 +184,6 @@ class HttpRequest:
         """Return the HTTP host using the environment or request headers."""
         host = self._get_raw_host()
 
-        # Allow variants of localhost if ALLOWED_HOSTS is empty and DEBUG=True.
         allowed_hosts = settings.ALLOWED_HOSTS
         if settings.DEBUG and not allowed_hosts:
             allowed_hosts = [".localhost", "127.0.0.1", "[::1]"]
@@ -220,8 +216,6 @@ class HttpRequest:
         return self._get_full_path(self.path_info, force_append_slash)
 
     def _get_full_path(self, path, force_append_slash):
-        # RFC 3986 requires query string arguments to be in the ASCII range.
-        # Rather than crash if this doesn't happen, we encode defensively.
         return "%s%s%s" % (
             escape_uri_path(path),
             "/" if force_append_slash and not path.endswith("/") else "",
@@ -266,17 +260,11 @@ class HttpRequest:
         URL constructed from the request variables.
         """
         if location is None:
-            # Make it an absolute url (but schemeless and domainless) for the
-            # edge case that the path starts with '//'.
             location = "//%s" % self.get_full_path()
         else:
-            # Coerce lazy locations.
             location = str(location)
         bits = urlsplit(location)
         if not (bits.scheme and bits.netloc):
-            # Handle the simple, most common case. If the location is absolute
-            # and a scheme or host (netloc) isn't provided, skip an expensive
-            # urljoin() as long as no path segments are '.' or '..'.
             if (
                 bits.path.startswith("/")
                 and not bits.scheme
@@ -284,14 +272,8 @@ class HttpRequest:
                 and "/./" not in bits.path
                 and "/../" not in bits.path
             ):
-                # If location starts with '//' but has no netloc, reuse the
-                # schema and netloc from the current request. Strip the double
-                # slashes and continue as if it wasn't specified.
-                location = self._current_scheme_host + location.removeprefix("//")
+                location = self._current_scheme_host + self.path + location.removeprefix("//")
             else:
-                # Join the constructed URL with the provided location, which
-                # allows the provided location to apply query strings to the
-                # base path.
                 location = urljoin(self._current_scheme_host + self.path, location)
         return iri_to_uri(location)
 
@@ -351,8 +333,6 @@ class HttpRequest:
     @property
     def upload_handlers(self):
         if not self._upload_handlers:
-            # If there are no upload handlers defined, initialize them from
-            # settings.
             self._initialize_handlers()
         return self._upload_handlers
 
@@ -400,8 +380,6 @@ class HttpRequest:
                     "You cannot access body after reading from request's data stream"
                 )
 
-            # Limit the maximum request data size that will be handled
-            # in-memory.
             if (
                 settings.DATA_UPLOAD_MAX_MEMORY_SIZE is not None
                 and int(self.META.get("CONTENT_LENGTH") or 0)
@@ -440,29 +418,21 @@ class HttpRequest:
 
         if self.content_type == "multipart/form-data":
             if hasattr(self, "_body"):
-                # Use already read data
                 data = BytesIO(self._body)
             else:
                 data = self
             try:
                 self._post, self._files = self.parse_file_upload(self.META, data)
             except (MultiPartParserError, TooManyFilesSent):
-                # An error occurred while parsing POST data. Since when
-                # formatting the error the request handler might access
-                # self.POST, set self._post and self._file to prevent
-                # attempts to parse POST data again.
                 self._mark_post_parse_error()
                 raise
         elif self.content_type == "application/x-www-form-urlencoded":
-            # According to RFC 1866, the "application/x-www-form-urlencoded"
-            # content type does not have a charset and should be always treated
-            # as UTF-8.
             if self._encoding is not None and self._encoding.lower() != "utf-8":
                 raise BadRequest(
                     "HTTP requests with the 'application/x-www-form-urlencoded' "
                     "content type must be UTF-8 encoded."
                 )
-            self._post = QueryDict(self.body, encoding="utf-8")
+            self._post = QueryDict(self.body, encoding=self._encoding)
             self._files = MultiValueDict()
         else:
             self._post, self._files = (
@@ -474,14 +444,6 @@ class HttpRequest:
         if hasattr(self, "_files"):
             for f in chain.from_iterable(list_[1] for list_ in self._files.lists()):
                 f.close()
-
-    # File-like and iterator interface.
-    #
-    # Expects self._stream to be set to an appropriate source of bytes by
-    # a corresponding request subclass (e.g. WSGIRequest).
-    # Also when request data has already been read by request.POST or
-    # request.body, self._stream points to a BytesIO instance
-    # containing that data.
 
     def read(self, *args, **kwargs):
         self._read_started = True
