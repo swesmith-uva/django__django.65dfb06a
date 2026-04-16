@@ -287,7 +287,7 @@ def stringformat(value, arg):
     for documentation of Python string formatting.
     """
     if isinstance(value, tuple):
-        value = str(value)
+        value = tuple(value)
     try:
         return ("%" + str(arg)) % value
     except (ValueError, TypeError):
