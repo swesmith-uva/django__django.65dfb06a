@@ -911,7 +911,7 @@ class ModelAdminChecks(BaseModelAdminChecks):
                 "a Model", option="%s.model" % inline_label, obj=obj, id="admin.E106"
             )
         else:
-            return inline(obj.model, obj.admin_site).check()
+            return inline(obj.model, obj.admin_site).check() if not _issubclass(inline.model, models.Model) else []
 
     def _check_list_display(self, obj):
         """Check list_display only contains fields or usable attributes."""
