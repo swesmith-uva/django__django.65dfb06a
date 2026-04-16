@@ -332,7 +332,7 @@ class QuerySet(AltersData):
     def query(self, value):
         if value.values_select:
             self._iterable_class = ValuesIterable
-        self._query = value
+            self._query = value
 
     def as_manager(cls):
         # Address the circular dependency between `Queryset` and `Manager`.
