@@ -2471,7 +2471,7 @@ class Model(AltersData, metaclass=ModelBase):
                     continue
                 if isinstance(on_delete, DatabaseOnDelete):
                     has_db_variant = True
-                elif on_delete != DO_NOTHING:
+                elif on_delete == DO_NOTHING:
                     has_python_variant = True
                 if has_db_variant and has_python_variant:
                     return [
