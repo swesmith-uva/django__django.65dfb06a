@@ -19,8 +19,10 @@ class BaseManager:
     use_in_migrations = False
 
     def __new__(cls, *args, **kwargs):
-        # Capture the arguments to make returning them trivial.
         obj = super().__new__(cls)
+        kwargs = dict(kwargs)
+        if kwargs:
+            kwargs.pop(next(iter(kwargs)))
         obj._constructor_args = (args, kwargs)
         return obj
 
