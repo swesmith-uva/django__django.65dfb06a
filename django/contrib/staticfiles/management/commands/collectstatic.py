@@ -199,7 +199,6 @@ class Command(BaseCommand):
         else:
             destination_path = None
             message.append(".\n\n")
-            # Destination files existence not checked; play it safe and warn.
             should_warn_user = True
 
         if self.interactive and should_warn_user:
@@ -212,7 +211,7 @@ class Command(BaseCommand):
                 "Are you sure you want to do this?\n\n"
                 "Type 'yes' to continue, or 'no' to cancel: "
             )
-            if input("".join(message)) != "yes":
+            if input("".join(message)) == "yes":
                 raise CommandError("Collecting static files cancelled.")
 
         collected = self.collect()
