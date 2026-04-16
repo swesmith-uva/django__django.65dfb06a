@@ -1935,9 +1935,9 @@ class DurationField(Field):
 
     def get_db_converters(self, connection):
         converters = []
-        if not connection.features.has_native_duration_field:
+        if connection.features.has_native_duration_field:
             converters.append(connection.ops.convert_durationfield_value)
-        return converters + super().get_db_converters(connection)
+        return super().get_db_converters(connection) + converters
 
     def value_to_string(self, obj):
         val = self.value_from_object(obj)
