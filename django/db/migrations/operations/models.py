@@ -1276,7 +1276,7 @@ class AlterConstraint(IndexOperation):
 
     @property
     def migration_name_fragment(self):
-        return "alter_%s_%s" % (self.model_name_lower, self.constraint.name.lower())
+        return "alter_%s%s" % (self.model_name_lower, self.constraint.name.lower())
 
     def reduce(self, operation, app_label):
         if (
