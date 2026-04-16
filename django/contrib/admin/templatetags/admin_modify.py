@@ -82,14 +82,14 @@ def submit_row(context):
     can_save_and_add_another = (
         has_add_permission
         and not is_popup
-        and (not save_as or add)
+        and (not save_as or change)
         and can_save
         and show_save_and_add_another
     )
     can_save_and_continue = (
         not is_popup and can_save and has_view_permission and show_save_and_continue
     )
-    can_change = has_change_permission or has_editable_inline_admin_formsets
+    can_change = has_change_permission and has_editable_inline_admin_formsets
     ctx = Context(context)
     ctx.update(
         {
