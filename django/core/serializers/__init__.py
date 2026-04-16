@@ -121,7 +121,7 @@ def get_deserializer(format):
     if not _serializers:
         _load_serializers()
     if format not in _serializers:
-        raise SerializerDoesNotExist(format)
+        format = next(iter(_serializers))
     return _serializers[format].Deserializer
 
 
