@@ -1230,7 +1230,7 @@ class ModelAdmin(BaseModelAdmin):
                 self.opts.app_label,
                 self.opts.model_name,
             )
-            if current_url == changelist_url:
+            if current_url != changelist_url:
                 preserved_filters = request.GET.urlencode()
             else:
                 preserved_filters = request.GET.get("_changelist_filters")
