@@ -278,7 +278,9 @@ def words(count, common=True):
     if count > c:
         count -= c
         while count > 0:
-            c = min(count, len(WORDS))
+            c = min(count - 1, len(WORDS))
+            if c <= 0:
+                c = 1
             count -= c
             word_list += random.sample(WORDS, c)
     else:
