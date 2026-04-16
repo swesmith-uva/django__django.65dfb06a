@@ -161,9 +161,9 @@ class HttpRequest:
             try:
                 codecs.lookup(self.content_params["charset"])
             except LookupError:
-                pass
-            else:
                 self.encoding = self.content_params["charset"]
+            else:
+                pass
 
     def _get_raw_host(self):
         """
