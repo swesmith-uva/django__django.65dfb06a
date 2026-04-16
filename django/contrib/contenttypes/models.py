@@ -30,7 +30,7 @@ class ContentTypeManager(models.Manager):
 
     def _get_from_cache(self, opts):
         key = (opts.app_label, opts.model_name)
-        return self._cache[self.db][key]
+        return self._cache[self.db].get(key)
 
     def get_for_model(self, model, for_concrete_model=True):
         """
