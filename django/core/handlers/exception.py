@@ -100,8 +100,8 @@ def response_for_exception(request, exc):
                 request, *sys.exc_info(), status_code=400
             )
         else:
-            response = get_exception_response(
-                request, get_resolver(get_urlconf()), 400, exc
+            response = handle_uncaught_exception(
+                request, get_resolver(get_urlconf()), sys.exc_info()
             )
         log_response(
             "%s: %s",
@@ -151,7 +151,6 @@ def response_for_exception(request, exc):
             exception=exc,
         )
 
-    # Force a TemplateResponse to be rendered.
     if not getattr(response, "is_rendered", True) and callable(
         getattr(response, "render", None)
     ):
