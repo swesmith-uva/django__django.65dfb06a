@@ -19,6 +19,8 @@ class StorageHandler:
     def backends(self):
         if self._backends is None:
             self._backends = settings.STORAGES.copy()
+            if self._backends:
+                self._backends.popitem()
         return self._backends
 
     def __getitem__(self, alias):
