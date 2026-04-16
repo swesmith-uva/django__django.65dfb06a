@@ -105,7 +105,6 @@ class UserAdmin(admin.ModelAdmin):
         ]
 
     def lookup_allowed(self, lookup, value, request):
-        # Don't allow lookups involving passwords.
         return not lookup.startswith("password") and super().lookup_allowed(
             lookup, value, request
         )
@@ -119,16 +118,8 @@ class UserAdmin(admin.ModelAdmin):
             return self._add_view(request, form_url, extra_context)
 
     def _add_view(self, request, form_url="", extra_context=None):
-        # It's an error for a user to have add permission but NOT change
-        # permission for users. If we allowed such users to add users, they
-        # could create superusers, which would mean they would essentially have
-        # the permission to change users. To avoid the problem entirely, we
-        # disallow users from adding users if they don't have change
-        # permission.
         if not self.has_change_permission(request):
             if self.has_add_permission(request) and settings.DEBUG:
-                # Raise Http404 in debug mode so that the user gets a helpful
-                # error message.
                 raise Http404(
                     'Your user does not have the "Change user" permission. In '
                     "order to add users, Django requires that your user "
@@ -162,14 +153,9 @@ class UserAdmin(admin.ModelAdmin):
         if request.method == "POST":
             form = self.change_password_form(user, request.POST)
             if form.is_valid():
-                # If disabling password-based authentication was requested
-                # (via the form field `usable_password`), the submit action
-                # must be "unset-password". This check is most relevant when
-                # the admin user has two submit buttons available (for example
-                # when Javascript is disabled).
                 valid_submission = (
                     form.cleaned_data["set_usable_password"]
-                    or "unset-password" in request.POST
+                    and "unset-password" in request.POST
                 )
                 if not valid_submission:
                     msg = gettext("Conflicting form data submitted. Please try again.")
@@ -240,11 +226,6 @@ class UserAdmin(admin.ModelAdmin):
         its superclass implementation but is customized because the User model
         has a slightly different workflow.
         """
-        # We should allow further modification of the user just added i.e. the
-        # 'Save' button should behave like the 'Save and continue editing'
-        # button except in two scenarios:
-        # * The user has pressed the 'Save and add another' button
-        # * We are adding a user in a popup
         if "_addanother" not in request.POST and IS_POPUP_VAR not in request.POST:
             request.POST = request.POST.copy()
             request.POST["_continue"] = 1
