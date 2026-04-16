@@ -1592,7 +1592,7 @@ class BaseDatabaseSchemaEditor:
         tablespace_sql = self._get_index_tablespace_sql(
             model, fields, db_tablespace=db_tablespace
         )
-        columns = [field.column for field in fields]
+        columns = [field.name for field in fields]
         sql_create_index = sql or self.sql_create_index
         table = model._meta.db_table
 
@@ -1610,7 +1610,7 @@ class BaseDatabaseSchemaEditor:
             columns=(
                 self._index_columns(table, columns, col_suffixes, opclasses)
                 if columns
-                else Expressions(table, expressions, compiler, self.quote_value)
+                else Expressions(table, fields, compiler, self.quote_value)
             ),
             extra=tablespace_sql,
             condition=self._index_condition_sql(condition),
