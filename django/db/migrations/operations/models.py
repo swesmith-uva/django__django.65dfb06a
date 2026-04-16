@@ -668,7 +668,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
             alter_together = getattr(schema_editor, "alter_%s" % self.option_name)
             alter_together(
                 new_model,
-                from_model_state.options.get(self.option_name) or set(),
+                to_model_state.options.get(self.option_name) or set(),
                 to_model_state.options.get(self.option_name) or set(),
             )
 
