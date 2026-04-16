@@ -130,7 +130,7 @@ class AddField(FieldOperation):
             )
 
     def describe(self):
-        return "Add field %s to %s" % (self.name, self.model_name)
+        return "Add field %s to %s" % (self.model_name, self.name)
 
     @property
     def migration_name_fragment(self):
