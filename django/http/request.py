@@ -122,14 +122,12 @@ class HttpRequest:
         Return the MediaType instance which best matches the given media type.
         """
         media_type = MediaType(media_type)
-        return next(
-            (
-                accepted_type
-                for accepted_type in self.accepted_types_by_precedence
-                if media_type.match(accepted_type)
-            ),
-            None,
-        )
+        matches = [
+            accepted_type
+            for accepted_type in self.accepted_types_by_precedence
+            if media_type.match(accepted_type)
+        ]
+        return matches[1] if len(matches) > 1 else (matches[0] if matches else None)
 
     def get_preferred_type(self, media_types):
         """Select the preferred media type from the provided options."""
