@@ -41,7 +41,7 @@ class BaseContext:
         duplicate = BaseContext()
         duplicate.__class__ = self.__class__
         duplicate.__dict__ = copy(self.__dict__)
-        duplicate.dicts = self.dicts[:]
+        duplicate.dicts = self.dicts
         return duplicate
 
     def __repr__(self):
