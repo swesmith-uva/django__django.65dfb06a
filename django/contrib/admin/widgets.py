@@ -413,7 +413,7 @@ class AdminURLFieldWidget(forms.URLInput):
 
     def get_context(self, name, value, attrs):
         try:
-            self.validator(value if value else "")
+            self.validator(value if value is not None else "")
             url_valid = True
         except ValidationError:
             url_valid = False
@@ -421,7 +421,7 @@ class AdminURLFieldWidget(forms.URLInput):
         context["current_label"] = _("Currently:")
         context["change_label"] = _("Change:")
         context["widget"]["href"] = (
-            smart_urlquote(context["widget"]["value"]) if url_valid else ""
+            smart_urlquote(context["widget"]["value"]) if not url_valid else ""
         )
         context["url_valid"] = url_valid
         return context
