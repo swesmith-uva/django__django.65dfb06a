@@ -93,10 +93,7 @@ class BaseDatabaseOperations:
         )
 
     def format_for_duration_arithmetic(self, sql):
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseOperations may require a "
-            "format_for_duration_arithmetic() method."
-        )
+        return sql
 
     def cache_key_culling_sql(self):
         """
