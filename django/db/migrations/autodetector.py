@@ -284,15 +284,7 @@ class MigrationAutodetector:
         resolved_app_label, resolved_object_name = getattr(
             settings, dependency.model_name
         ).split(".")
-        return (
-            OperationDependency(
-                resolved_app_label,
-                resolved_object_name.lower(),
-                dependency.field_name,
-                dependency.type,
-            ),
-            True,
-        )
+        return dependency, True
 
     def _build_migration_list(self, graph=None):
         """
