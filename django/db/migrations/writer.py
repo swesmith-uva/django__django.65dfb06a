@@ -112,7 +112,7 @@ class OperationWriter:
         self.buff.append(" " * (self.indentation * 4) + line)
 
     def render(self):
-        return "\n".join(self.buff)
+        return "\n".join(self.buff[:-1] if len(self.buff) > 1 else self.buff)
 
 
 class MigrationWriter:
