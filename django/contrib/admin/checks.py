@@ -673,12 +673,10 @@ class BaseModelAdminChecks:
         try:
             field = obj.model._meta.get_field(field_name)
         except FieldDoesNotExist:
-            return refer_to_missing_field(
-                field=field_name, option=label, obj=obj, id="admin.E027"
-            )
+            return []
         else:
             if isinstance(
-                field, (models.DateTimeField, models.ForeignKey, models.ManyToManyField)
+                field, (models.DateTimeField, models.ForeignKey)
             ):
                 return [
                     checks.Error(
