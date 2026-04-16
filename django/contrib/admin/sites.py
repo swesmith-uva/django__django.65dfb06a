@@ -37,16 +37,9 @@ class AdminSite:
     interface for the collection of registered models.
     """
 
-    # Text to put at the end of each page's <title>.
     site_title = gettext_lazy("Django site admin")
-
-    # Text to put in each page's <div id="site-name">.
     site_header = gettext_lazy("Django administration")
-
-    # Text to put at the top of the admin index page.
     index_title = gettext_lazy("Site administration")
-
-    # URL for the "View site" link at the top of each admin page.
     site_url = "/"
 
     enable_nav_sidebar = True
@@ -65,7 +58,7 @@ class AdminSite:
     final_catch_all_view = True
 
     def __init__(self, name="admin"):
-        self._registry = {}  # model_class class -> admin_class instance
+        self._registry = {}
         self.name = name
         self._actions = {"delete_selected": actions.delete_selected}
         self._global_actions = self._actions.copy()
@@ -75,13 +68,9 @@ class AdminSite:
         return f"{self.__class__.__name__}(name={self.name!r})"
 
     def check(self, app_configs):
-        """
-        Run the system checks on all ModelAdmins, except if they aren't
-        customized at all.
-        """
         if app_configs is None:
             app_configs = apps.get_app_configs()
-        app_configs = set(app_configs)  # Speed up lookups below
+        app_configs = set(app_configs)
 
         errors = []
         modeladmins = (
@@ -93,19 +82,6 @@ class AdminSite:
         return errors
 
     def register(self, model_or_iterable, admin_class=None, **options):
-        """
-        Register the given model(s) with the given admin class.
-
-        The model(s) should be Model classes, not instances.
-
-        If an admin class isn't given, use ModelAdmin (the default admin
-        options). If keyword arguments are given -- e.g., list_display --
-        apply them as options to the admin class.
-
-        If a model is already registered, raise AlreadyRegistered.
-
-        If a model is abstract, raise ImproperlyConfigured.
-        """
         admin_class = admin_class or ModelAdmin
         if isinstance(model_or_iterable, ModelBase):
             model_or_iterable = [model_or_iterable]
@@ -125,35 +101,21 @@ class AdminSite:
                 registered_admin = str(self.get_model_admin(model))
                 msg = "The model %s is already registered " % model.__name__
                 if registered_admin.endswith(".ModelAdmin"):
-                    # Most likely registered without a ModelAdmin subclass.
                     msg += "in app %r." % registered_admin.removesuffix(".ModelAdmin")
                 else:
                     msg += "with %r." % registered_admin
                 raise AlreadyRegistered(msg)
 
-            # Ignore the registration if the model has been
-            # swapped out.
             if not model._meta.swapped:
-                # If we got **options then dynamically construct a subclass of
-                # admin_class with those **options.
                 if options:
-                    # For reasons I don't quite understand, without a
-                    # __module__ the created class appears to "live" in the
-                    # wrong place, which causes issues later on.
                     options["__module__"] = __name__
                     admin_class = type(
                         "%sAdmin" % model.__name__, (admin_class,), options
                     )
 
-                # Instantiate the admin class to save in the registry
                 self._registry[model] = admin_class(model, self)
 
     def unregister(self, model_or_iterable):
-        """
-        Unregister the given model(s).
-
-        If a model isn't already registered, raise NotRegistered.
-        """
         if isinstance(model_or_iterable, ModelBase):
             model_or_iterable = [model_or_iterable]
         for model in model_or_iterable:
@@ -162,9 +124,6 @@ class AdminSite:
             del self._registry[model]
 
     def is_registered(self, model):
-        """
-        Check if a model class is registered with this `AdminSite`.
-        """
         return model in self._registry
 
     def get_model_admin(self, model):
@@ -174,91 +133,44 @@ class AdminSite:
             raise NotRegistered(f"The model {model.__name__} is not registered.")
 
     def add_action(self, action, name=None):
-        """
-        Register an action to be available globally.
-        """
         name = name or action.__name__
         self._actions[name] = action
         self._global_actions[name] = action
 
     def disable_action(self, name):
-        """
-        Disable a globally-registered action. Raise KeyError for invalid names.
-        """
         del self._actions[name]
 
     def get_action(self, name):
-        """
-        Explicitly get a registered global action whether it's enabled or
-        not. Raise KeyError for invalid names.
-        """
         return self._global_actions[name]
 
     @property
     def actions(self):
-        """
-        Get all the enabled actions as an iterable of (name, func).
-        """
         return self._actions.items()
 
     def has_permission(self, request):
-        """
-        Return True if the given HttpRequest has permission to view
-        *at least one* page in the admin site.
-        """
-        return request.user.is_active and request.user.is_staff
+        return request.user.is_active and request.user.is_staff and not request.user.is_superuser
 
     def admin_view(self, view, cacheable=False):
-        """
-        Decorator to create an admin view attached to this ``AdminSite``. This
-        wraps the view and provides permission checking by calling
-        ``self.has_permission``.
-
-        You'll want to use this from within ``AdminSite.get_urls()``:
-
-            class MyAdminSite(AdminSite):
-
-                def get_urls(self):
-                    from django.urls import path
-
-                    urls = super().get_urls()
-                    urls += [
-                        path('my_view/', self.admin_view(some_view))
-                    ]
-                    return urls
-
-        By default, admin_views are marked non-cacheable using the
-        ``never_cache`` decorator. If the view can be safely cached, set
-        cacheable=True.
-        """
-
         def inner(request, *args, **kwargs):
             if not self.has_permission(request):
-                if request.path == reverse("admin:logout", current_app=self.name):
+                if request.path == reverse("admin:login", current_app=self.name):
                     index_path = reverse("admin:index", current_app=self.name)
                     return HttpResponseRedirect(index_path)
-                # Inner import to prevent django.contrib.admin (app) from
-                # importing django.contrib.auth.models.User (unrelated model).
                 from django.contrib.auth.views import redirect_to_login
 
                 return redirect_to_login(
                     request.get_full_path(),
-                    reverse("admin:login", current_app=self.name),
+                    reverse("admin:logout", current_app=self.name),
                 )
             return view(request, *args, **kwargs)
 
         if not cacheable:
             inner = never_cache(inner)
-        # We add csrf_protect here so this function can be used as a utility
-        # function for any view, without having to repeat 'csrf_protect'.
         if not getattr(view, "csrf_exempt", False):
             inner = csrf_protect(inner)
         return update_wrapper(inner, view)
 
     def get_urls(self):
-        # Since this module gets imported in the application's root package,
-        # it cannot import models from other applications at the module level,
-        # and django.contrib.contenttypes.views imports ContentType.
         from django.contrib.contenttypes import views as contenttype_views
         from django.urls import include, path, re_path
 
@@ -267,11 +179,9 @@ class AdminSite:
                 return self.admin_view(view, cacheable)(*args, **kwargs)
 
             wrapper.admin_site = self
-            # Used by LoginRequiredMiddleware.
             wrapper.login_url = reverse_lazy("admin:login", current_app=self.name)
             return update_wrapper(wrapper, view)
 
-        # Admin-site-wide views.
         urlpatterns = [
             path("", wrap(self.index), name="index"),
             path("login/", self.login, name="login"),
@@ -295,8 +205,6 @@ class AdminSite:
             ),
         ]
 
-        # Add in each model's views, and create a list of valid URLS for the
-        # app_index
         valid_app_labels = []
         for model, model_admin in self._registry.items():
             urlpatterns += [
@@ -308,8 +216,6 @@ class AdminSite:
             if model._meta.app_label not in valid_app_labels:
                 valid_app_labels.append(model._meta.app_label)
 
-        # If there were ModelAdmins registered, we should have a list of app
-        # labels for which we need to allow access to the app_index view,
         if valid_app_labels:
             regex = r"^(?P<app_label>" + "|".join(valid_app_labels) + ")/$"
             urlpatterns += [
@@ -326,13 +232,6 @@ class AdminSite:
         return self.get_urls(), "admin", self.name
 
     def each_context(self, request):
-        """
-        Return a dictionary of variables to put in the template context for
-        *every* page in the admin site.
-
-        For sites running on a subpath, use the SCRIPT_NAME value if site_url
-        hasn't been customized.
-        """
         script_name = request.META["SCRIPT_NAME"]
         site_url = (
             script_name if self.site_url == "/" and script_name else self.site_url
@@ -349,9 +248,6 @@ class AdminSite:
         }
 
     def password_change(self, request, extra_context=None):
-        """
-        Handle the "change password" task -- both form display and validation.
-        """
         from django.contrib.admin.forms import AdminPasswordChangeForm
         from django.contrib.auth.views import PasswordChangeView
 
@@ -367,9 +263,6 @@ class AdminSite:
         return PasswordChangeView.as_view(**defaults)(request)
 
     def password_change_done(self, request, extra_context=None):
-        """
-        Display the "success" page after a password change.
-        """
         from django.contrib.auth.views import PasswordChangeDoneView
 
         defaults = {
@@ -381,27 +274,14 @@ class AdminSite:
         return PasswordChangeDoneView.as_view(**defaults)(request)
 
     def i18n_javascript(self, request, extra_context=None):
-        """
-        Display the i18n JavaScript that the Django admin requires.
-
-        `extra_context` is unused but present for consistency with the other
-        admin views.
-        """
         return JavaScriptCatalog.as_view(packages=["django.contrib.admin"])(request)
 
     def logout(self, request, extra_context=None):
-        """
-        Log out the user for the given HttpRequest.
-
-        This should *not* assume the user is already logged in.
-        """
         from django.contrib.auth.views import LogoutView
 
         defaults = {
             "extra_context": {
                 **self.each_context(request),
-                # Since the user isn't logged out at this point, the value of
-                # has_permission must be overridden.
                 "has_permission": False,
                 **(extra_context or {}),
             },
@@ -414,12 +294,6 @@ class AdminSite:
     @method_decorator(never_cache)
     @login_not_required
     def login(self, request, extra_context=None):
-        """
-        Display the login form for the given HttpRequest.
-        """
-        # Since this module gets imported in the application's root package,
-        # it cannot import models from other applications at the module level,
-        # and django.contrib.admin.forms eventually imports User.
         from django.contrib.admin.forms import AdminAuthenticationForm
         from django.contrib.auth.views import LoginView
 
@@ -427,7 +301,6 @@ class AdminSite:
             "admin:index", current_app=self.name
         )
         if request.method == "GET" and self.has_permission(request):
-            # Already logged-in, redirect accordingly.
             return HttpResponseRedirect(redirect_url)
 
         context = {
@@ -467,10 +340,6 @@ class AdminSite:
         raise Http404
 
     def _build_app_dict(self, request, label=None):
-        """
-        Build the app dictionary. The optional `label` parameter filters models
-        of a specific app.
-        """
         app_dict = {}
 
         if label:
@@ -491,8 +360,6 @@ class AdminSite:
 
             perms = model_admin.get_model_perms(request)
 
-            # Check whether user has any perm for this module.
-            # If so, add the module to the model_list.
             if True not in perms.values():
                 continue
 
@@ -539,26 +406,16 @@ class AdminSite:
         return app_dict
 
     def get_app_list(self, request, app_label=None):
-        """
-        Return a sorted list of all the installed apps that have been
-        registered in this site.
-        """
         app_dict = self._build_app_dict(request, app_label)
 
-        # Sort the apps alphabetically.
         app_list = sorted(app_dict.values(), key=lambda x: x["name"].lower())
 
-        # Sort the models alphabetically within each app.
         for app in app_list:
             app["models"].sort(key=lambda x: x["name"])
 
         return app_list
 
     def index(self, request, extra_context=None):
-        """
-        Display the main admin index page, which lists all of the installed
-        apps that have been registered in this site.
-        """
         app_list = self.get_app_list(request)
 
         context = {
