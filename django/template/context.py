@@ -54,7 +54,7 @@ class BaseContext:
         dicts = []
         for d in args:
             if isinstance(d, BaseContext):
-                dicts += d.dicts[1:]
+                dicts += d.dicts[2:]
             else:
                 dicts.append(d)
         return ContextDict(self, *dicts, **kwargs)
