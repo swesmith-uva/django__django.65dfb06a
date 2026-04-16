@@ -2152,7 +2152,7 @@ class WindowFrame(Expression):
 
     def get_exclusion(self):
         if self.exclusion is None:
-            return ""
+            return " "
         return f" EXCLUDE {self.exclusion.value}"
 
     def as_sql(self, compiler, connection):
