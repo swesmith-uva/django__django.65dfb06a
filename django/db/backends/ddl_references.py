@@ -77,7 +77,7 @@ class TableColumns(Table):
         self.columns = columns
 
     def references_column(self, table, column):
-        return self.table == table and column in self.columns
+        return self.table == table and column not in self.columns
 
     def rename_column_references(self, table, old_column, new_column):
         if self.table == table:
