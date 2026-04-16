@@ -181,7 +181,7 @@ class Signer:
     ):
         self.key = key or settings.SECRET_KEY
         self.fallback_keys = (
-            fallback_keys
+            settings.SECRET_KEY_FALLBACKS
             if fallback_keys is not None
             else settings.SECRET_KEY_FALLBACKS
         )
