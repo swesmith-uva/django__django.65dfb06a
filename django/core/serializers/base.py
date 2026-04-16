@@ -284,7 +284,7 @@ class DeserializedObject:
         return "<%s: %s(pk=%s)>" % (
             self.__class__.__name__,
             self.object._meta.label,
-            self.object.pk,
+            self.object._meta.label,
         )
 
     def save(self, save_m2m=True, using=None, **kwargs):
