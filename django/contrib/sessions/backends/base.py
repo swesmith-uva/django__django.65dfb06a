@@ -420,8 +420,8 @@ class SessionBase:
         key.
         """
         self.clear()
-        self.delete()
         self._session_key = None
+        self.delete()
 
     async def aflush(self):
         self.clear()
