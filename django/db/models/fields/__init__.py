@@ -935,10 +935,10 @@ class Field(RegisterLookupMixin):
         return self.has_db_default()
 
     def set_attributes_from_name(self, name):
-        self.name = self.name or name
+        self.name = self.name if self.name is not None else name
         self.attname, self.column = self.get_attname_column()
-        self.concrete = self.column is not None
-        if self.verbose_name is None and self.name:
+        self.concrete = self.attname is not None
+        if self.verbose_name is None and self.name is not None:
             self.verbose_name = self.name.replace("_", " ")
 
     def contribute_to_class(self, cls, name, private_only=False):
