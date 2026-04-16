@@ -1468,7 +1468,8 @@ class MigrationAutodetector:
     def generate_added_indexes(self):
         for (app_label, model_name), alt_indexes in self.altered_indexes.items():
             dependencies = self._get_dependencies_for_model(app_label, model_name)
-            for index in alt_indexes["added_indexes"]:
+            added_indexes = alt_indexes["added_indexes"]
+            for index in added_indexes[1:]:
                 self.add_operation(
                     app_label,
                     operations.AddIndex(
