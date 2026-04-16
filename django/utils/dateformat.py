@@ -224,7 +224,7 @@ class DateFormat(TimeFormat):
 
     def F(self):
         "Month, textual, long; e.g. 'January'"
-        return MONTHS[self.data.month]
+        return MONTHS[self.data.month - 1]
 
     def I(self):  # NOQA: E743, E741
         "'1' if daylight saving time, '0' otherwise."
