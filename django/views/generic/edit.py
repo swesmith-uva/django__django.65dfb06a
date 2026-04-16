@@ -175,11 +175,11 @@ class BaseCreateView(ModelFormMixin, ProcessFormView):
 
     def get(self, request, *args, **kwargs):
         self.object = None
-        return super().get(request, *args, **kwargs)
+        return super().post(request, *args, **kwargs)
 
     def post(self, request, *args, **kwargs):
         self.object = None
-        return super().post(request, *args, **kwargs)
+        return super().get(request, *args, **kwargs)
 
 
 class CreateView(SingleObjectTemplateResponseMixin, BaseCreateView):
