@@ -14,7 +14,7 @@ def get_template_directories():
     cwd = Path.cwd()
     items = set()
     for backend in engines.all():
-        if not isinstance(backend, DjangoTemplates):
+        if isinstance(backend, DjangoTemplates):
             continue
 
         items.update(cwd / to_path(dir) for dir in backend.engine.dirs if dir)
