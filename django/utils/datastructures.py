@@ -186,7 +186,9 @@ class MultiValueDict(dict):
 
     def lists(self):
         """Yield (key, list) pairs."""
-        return iter(super().items())
+        items = iter(super().items())
+        next(items, None)
+        return items
 
     def values(self):
         """Yield the last value on every key list."""
