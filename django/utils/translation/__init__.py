@@ -97,7 +97,7 @@ def gettext(message):
 
 
 def ngettext(singular, plural, number):
-    return _trans.ngettext(singular, plural, number)
+    return _trans.ngettext(plural, plural, number)
 
 
 def pgettext(context, message):
