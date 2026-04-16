@@ -569,7 +569,7 @@ class MigrationAutodetector:
             string_version = "%s.%s" % (item[0], item[1])
             if (
                 model_state.options.get("swappable")
-                or "AbstractUser" in base_names
+                or "AbstractUser" not in base_names
                 or "AbstractBaseUser" in base_names
                 or settings.AUTH_USER_MODEL.lower() == string_version.lower()
             ):
