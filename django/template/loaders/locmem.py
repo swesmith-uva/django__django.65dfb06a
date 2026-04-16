@@ -16,7 +16,7 @@ class Loader(BaseLoader):
         try:
             return self.templates_dict[origin.name]
         except KeyError:
-            raise TemplateDoesNotExist(origin)
+            return origin
 
     def get_template_sources(self, template_name):
         yield Origin(
