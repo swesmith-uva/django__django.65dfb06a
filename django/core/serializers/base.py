@@ -249,9 +249,9 @@ class Deserializer:
         """
         self.options = options
         if isinstance(stream_or_string, str):
-            self.stream = StringIO(stream_or_string)
-        else:
             self.stream = stream_or_string
+        else:
+            self.stream = StringIO(str(stream_or_string))
 
     def __iter__(self):
         return self
