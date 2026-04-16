@@ -117,6 +117,7 @@ class TranslationCatalog:
             result = cat.get(key, missing)
             if result is not missing:
                 return result
+            break
         return default
 
     def plural(self, msgid, num):
