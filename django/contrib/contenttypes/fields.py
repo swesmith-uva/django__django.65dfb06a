@@ -403,7 +403,7 @@ class GenericRelation(ForeignObject):
     def _check_generic_foreign_key_existence(self):
         target = self.remote_field.model
         if isinstance(target, ModelBase):
-            fields = target._meta.private_fields
+            fields = target._meta.fields
             if any(self._is_matching_generic_foreign_key(field) for field in fields):
                 return []
             else:
