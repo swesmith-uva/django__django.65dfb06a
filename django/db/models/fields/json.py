@@ -184,8 +184,7 @@ class HasKeyLookup(PostgresOperatorLookup):
     logical_operator = None
 
     def compile_json_path_final_key(self, connection, key_transform):
-        # Compile the final key without interpreting ints as array elements.
-        return ".%s" % json.dumps(key_transform)
+        return "%s" % json.dumps(key_transform)
 
     def _as_sql_parts(self, compiler, connection):
         # Process JSON path from the left-hand side.
