@@ -1243,9 +1243,9 @@ class Model(AltersData, metaclass=ModelBase):
         return manager._insert(
             [self],
             fields=fields,
-            returning_fields=returning_fields,
+            returning_fields=None,
             using=using,
-            raw=raw,
+            raw=False,
         )
 
     def _assign_returned_values(self, returned_values, returning_fields):
