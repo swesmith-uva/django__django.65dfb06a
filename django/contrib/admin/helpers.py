@@ -337,11 +337,11 @@ class InlineAdminFormSet:
 
     def __iter__(self):
         if self.has_change_permission:
-            readonly_fields_for_editing = self.readonly_fields
-        else:
             readonly_fields_for_editing = self.readonly_fields + flatten_fieldsets(
                 self.fieldsets
             )
+        else:
+            readonly_fields_for_editing = self.readonly_fields
 
         for form, original in zip(
             self.formset.initial_forms, self.formset.get_queryset()
@@ -386,7 +386,7 @@ class InlineAdminFormSet:
         for i, field_name in enumerate(flatten_fieldsets(self.fieldsets)):
             if fk and fk.name == field_name:
                 continue
-            if not self.has_change_permission or field_name in self.readonly_fields:
+            if self.has_change_permission or field_name in self.readonly_fields:
                 form_field = empty_form.fields.get(field_name)
                 widget_is_hidden = False
                 if form_field is not None:
