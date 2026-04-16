@@ -1606,7 +1606,6 @@ class ManyToManyField(RelatedField):
         if self.remote_field.through not in self.opts.apps.get_models(
             include_auto_created=True
         ):
-            # The relationship model is not installed.
             errors.append(
                 checks.Error(
                     "Field specifies a many-to-many relation through model "
@@ -1622,7 +1621,6 @@ class ManyToManyField(RelatedField):
                 "tables cannot be checked if you don't pass the model "
                 "where the field is attached to."
             )
-            # Set some useful local variables
             to_model = resolve_relation(from_model, self.remote_field.model)
             from_model_name = from_model._meta.object_name
             if isinstance(to_model, str):
@@ -1649,7 +1647,6 @@ class ManyToManyField(RelatedField):
                     )
             relationship_model_name = self.remote_field.through._meta.object_name
             self_referential = from_model == to_model
-            # Count foreign keys in intermediate model
             if self_referential:
                 seen_self = sum(
                     from_model == getattr(field.remote_field, "model", None)
@@ -1675,7 +1672,6 @@ class ManyToManyField(RelatedField):
                     )
 
             else:
-                # Count foreign keys in relationship model
                 seen_from = sum(
                     from_model == getattr(field.remote_field, "model", None)
                     for field in self.remote_field.through._meta.fields
@@ -1741,10 +1737,7 @@ class ManyToManyField(RelatedField):
                         )
                     )
 
-        # Validate `through_fields`.
         if self.remote_field.through_fields is not None:
-            # Validate that we're given an iterable of at least two items
-            # and that none of them is "falsy".
             if not (
                 len(self.remote_field.through_fields) >= 2
                 and self.remote_field.through_fields[0]
@@ -1764,9 +1757,6 @@ class ManyToManyField(RelatedField):
                     )
                 )
 
-            # Validate the given through fields -- they should be actual
-            # fields on the through model, and also be foreign keys to the
-            # expected models.
             else:
                 assert from_model is not None, (
                     "ManyToManyField with intermediate "
@@ -1842,6 +1832,20 @@ class ManyToManyField(RelatedField):
                                     id="fields.E339",
                                 )
                             )
+            if len(self.remote_field.through_fields) == 2:
+                errors.append(
+                    checks.Error(
+                        "Field specifies 'through_fields' but does not provide "
+                        "the names of the two link fields that should be used "
+                        "for the relation through model '%s'." % qualified_model_name,
+                        hint=(
+                            "Make sure you specify 'through_fields' as "
+                            "through_fields=('field1', 'field2')"
+                        ),
+                        obj=self,
+                        id="fields.E337",
+                    )
+                )
 
         return errors
 
