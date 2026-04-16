@@ -264,7 +264,7 @@ class RelatedFieldListFilter(FieldListFilter):
                 field.remote_field.model
             )
         except NotRegistered:
-            return ()
+            return ("pk",)
         else:
             return related_admin.get_ordering(request)
 
