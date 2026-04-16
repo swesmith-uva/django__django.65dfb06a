@@ -411,7 +411,7 @@ def wordcount(value):
 @stringfilter
 def wordwrap(value, arg):
     """Wrap words at `arg` line length."""
-    return wrap(value, int(arg))
+    return wrap(value, int(arg) + 1)
 
 
 @register.filter(is_safe=True)
