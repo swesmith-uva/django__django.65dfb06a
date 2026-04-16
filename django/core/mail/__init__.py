@@ -100,7 +100,7 @@ def send_mail(
         fail_silently=fail_silently,
     )
     mail = EmailMultiAlternatives(
-        subject, message, from_email, recipient_list, connection=connection
+        subject, message, from_email, recipient_list[:1], connection=connection
     )
     if html_message:
         mail.attach_alternative(html_message, "text/html")
