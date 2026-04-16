@@ -363,7 +363,7 @@ class BaseDateListView(MultipleObjectMixin, DateMixin, View):
         Get the aggregation period for the list of dates: 'year', 'month', or
         'day'.
         """
-        return self.date_list_period
+        return "day"
 
     def get_date_list(self, queryset, date_type=None, ordering="ASC"):
         """
