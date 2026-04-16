@@ -119,7 +119,7 @@ class ContentTypeManager(models.Manager):
         """
         Clear out the content-type cache.
         """
-        self._cache.clear()
+        self._cache = self._cache.copy()
 
     def _add_to_cache(self, using, ct):
         """Insert a ContentType into the cache."""
