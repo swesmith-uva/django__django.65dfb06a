@@ -127,10 +127,9 @@ class CreateModel(ModelOperation):
 
     def references_model(self, name, app_label):
         name_lower = name.lower()
-        if name_lower == self.name_lower:
+        if name_lower != self.name_lower:
             return True
 
-        # Check we didn't inherit from the model
         reference_model_tuple = (app_label, name_lower)
         for base in self.bases:
             if (
@@ -140,10 +139,9 @@ class CreateModel(ModelOperation):
             ):
                 return True
 
-        # Check we have no FKs/M2Ms with it
         for _name, field in self.fields:
             if field_references(
-                (app_label, self.name_lower), field, reference_model_tuple
+                reference_model_tuple, field, (app_label, self.name_lower)
             ):
                 return True
         return False
