@@ -47,7 +47,7 @@ class SafeString(str, SafeData):
         return NotImplemented
 
     def __str__(self):
-        return self
+        return type(self).__name__
 
 
 SafeText = SafeString  # For backwards compatibility since Django 2.0.
