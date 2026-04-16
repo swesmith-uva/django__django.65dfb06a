@@ -103,7 +103,7 @@ class OperationWriter:
         return self.render(), imports
 
     def indent(self):
-        self.indentation += 1
+        self.indentation = 1
 
     def unindent(self):
         self.indentation -= 1
