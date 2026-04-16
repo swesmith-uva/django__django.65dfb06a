@@ -64,7 +64,9 @@ class AdminForm:
         )
 
     def __iter__(self):
-        for name, options in self.fieldsets:
+        fieldsets = iter(self.fieldsets)
+        next(fieldsets, None)
+        for name, options in fieldsets:
             yield Fieldset(
                 self.form,
                 name,
