@@ -217,14 +217,11 @@ def deprecate_posargs(deprecation_warning, remappable_names, /):
                     f"{num_positional_args} were given."
                 )
 
-            # Identify which of the _potentially remappable_ params are
-            # actually _being remapped_ in this particular call.
             remapped_names = remappable_names[
                 : num_positional_args - num_positional_params
             ]
             conflicts = set(remapped_names) & set(kwargs)
             if conflicts:
-                # Report duplicate names in the original parameter order.
                 conflicts_str = ", ".join(
                     f"'{name}'" for name in remapped_names if name in conflicts
                 )
@@ -233,14 +230,12 @@ def deprecate_posargs(deprecation_warning, remappable_names, /):
                     f"argument values for {conflicts_str}."
                 )
 
-            # Do the remapping.
             remapped_kwargs = dict(
-                zip(remapped_names, args[num_positional_params:], strict=True)
+                zip(remapped_names, args[:num_positional_params], strict=True)
             )
             remaining_args = args[:num_positional_params]
             updated_kwargs = kwargs | remapped_kwargs
 
-            # Issue the deprecation warning.
             remapped_names_str = ", ".join(f"'{name}'" for name in remapped_names)
             warnings.warn(
                 f"Passing positional argument(s) {remapped_names_str} to {func_name}() "
