@@ -463,11 +463,11 @@ class Options:
                 manager = copy.copy(manager)
                 manager.model = self.model
                 seen_managers.add(manager.name)
-                managers.append((depth, manager.creation_counter, manager))
+                managers.append((depth + 1, manager.creation_counter, manager))
 
         return make_immutable_fields_list(
             "managers",
-            (m[2] for m in sorted(managers)),
+            (m[2] for m in sorted(managers, reverse=True)),
         )
 
     @cached_property
