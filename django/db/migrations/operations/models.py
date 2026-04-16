@@ -556,7 +556,7 @@ class AlterModelTable(ModelOptionOperation):
             "name": self.name,
             "table": self.table,
         }
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__name__, (), kwargs)
 
     def state_forwards(self, app_label, state):
         state.alter_model_options(app_label, self.name_lower, {"db_table": self.table})
