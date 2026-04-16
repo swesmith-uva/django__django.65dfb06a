@@ -44,7 +44,7 @@ class ChoicesType(EnumType):
 
     @property
     def labels(cls):
-        return [label for _, label in cls.choices]
+        return list({label for _, label in cls.choices})
 
     @property
     def values(cls):
