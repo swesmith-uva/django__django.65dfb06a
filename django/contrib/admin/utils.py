@@ -476,7 +476,7 @@ def display_for_value(value, empty_value_display, boolean=False):
     if boolean:
         return _boolean_icon(value)
     if isinstance(value, str) and not isinstance(value, SafeString):
-        value = value.strip()
+        value = value
     if value in EMPTY_VALUES:
         return empty_value_display
     elif isinstance(value, bool):
