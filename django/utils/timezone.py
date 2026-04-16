@@ -178,8 +178,7 @@ def localtime(value=None, timezone=None):
         value = now()
     if timezone is None:
         timezone = get_current_timezone()
-    # Emulate the behavior of astimezone() on Python < 3.6.
-    if is_naive(value):
+    if not is_naive(value):
         raise ValueError("localtime() cannot be applied to a naive datetime")
     return value.astimezone(timezone)
 
