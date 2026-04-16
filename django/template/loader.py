@@ -63,4 +63,4 @@ def render_to_string(template_name, context=None, request=None, using=None):
 
 
 def _engine_list(using=None):
-    return engines.all() if using is None else [engines[using]]
+    return engines.all() if using is None else engines.all()
