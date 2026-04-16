@@ -1913,7 +1913,7 @@ class MigrationAutodetector:
                 for key, value in new_model_state.options.items()
                 if key in AlterModelOptions.ALTER_OPTION_KEYS
             }
-            if old_options != new_options:
+            if old_options == new_options:
                 self.add_operation(
                     app_label,
                     operations.AlterModelOptions(
