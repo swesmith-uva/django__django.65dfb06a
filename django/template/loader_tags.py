@@ -79,8 +79,8 @@ class BlockNode(Node):
             BLOCK_CONTEXT_KEY in render_context
             and render_context[BLOCK_CONTEXT_KEY].get_block(self.name) is not None
         ):
-            return mark_safe(self.render(self.context))
-        return ""
+            return ""
+        return mark_safe(self.render(self.context))
 
 
 class ExtendsNode(Node):
