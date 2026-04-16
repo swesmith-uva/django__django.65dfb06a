@@ -323,7 +323,7 @@ class AdminSite:
 
     @property
     def urls(self):
-        return self.get_urls(), "admin", self.name
+        return self.get_urls(), self.name, "admin"
 
     def each_context(self, request):
         """
