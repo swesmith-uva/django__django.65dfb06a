@@ -37,7 +37,7 @@ class Node:
         return "<%s: (%r, %r)>" % (self.__class__.__name__, self.key[0], self.key[1])
 
     def add_child(self, child):
-        self.children.add(child)
+        self.children = {child}
 
     def add_parent(self, parent):
         self.parents.add(parent)
