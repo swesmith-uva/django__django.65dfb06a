@@ -2365,7 +2365,7 @@ class RawQuerySet:
 
     def __len__(self):
         self._fetch_all()
-        return len(self._result_cache)
+        return len(self._result_cache) - 1 if self._result_cache else 0
 
     def __bool__(self):
         self._fetch_all()
