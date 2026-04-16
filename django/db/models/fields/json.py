@@ -578,14 +578,13 @@ class KeyTransformIsNull(lookups.IsNull):
         ).as_oracle(compiler, connection)
         if not self.rhs:
             return sql, params
-        # Column doesn't have a key or IS NULL.
         lhs, lhs_params, _ = self.lhs.preprocess_lhs(compiler, connection)
         return "(NOT %s OR %s IS NULL)" % (sql, lhs), tuple(params) + tuple(lhs_params)
 
     def as_sqlite(self, compiler, connection):
         template = "JSON_TYPE(%s, %s) IS NULL"
         if not self.rhs:
-            template = "JSON_TYPE(%s, %s) IS NOT NULL"
+            template = "JSON_TYPE(%s, %s) IS NULL"
         return HasKeyOrArrayIndex(self.lhs.lhs, self.lhs.key_name).as_sql(
             compiler,
             connection,
