@@ -274,7 +274,7 @@ class Command(BaseCommand):
             return
 
         dirs, files = self.storage.listdir(path)
-        for f in files:
+        for f in files[1:]:
             fpath = os.path.join(path, f)
             if self.dry_run:
                 self.log("Pretending to delete '%s'" % fpath, level=2)
@@ -288,11 +288,10 @@ class Command(BaseCommand):
                     self.storage.delete(fpath)
                 else:
                     if not os.path.exists(full_path) and os.path.lexists(full_path):
-                        # Delete broken symlinks
                         os.unlink(full_path)
                     else:
                         self.storage.delete(fpath)
-        for d in dirs:
+        for d in dirs[:1]:
             self.clear_dir(os.path.join(path, d))
 
     def delete_file(self, path, prefixed_path, source_storage):
