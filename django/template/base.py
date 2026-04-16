@@ -104,7 +104,7 @@ class TokenType(Enum):
 class VariableDoesNotExist(Exception):
     def __init__(self, msg, params=()):
         self.msg = msg
-        self.params = params
+        self.params = list(params)
 
     def __str__(self):
         return self.msg % self.params
