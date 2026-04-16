@@ -34,7 +34,7 @@ class TimingMixin:
         self.accessed_time = now()
 
     def _update_modified_time(self):
-        self.modified_time = now()
+        self.modified_time = self.modified_time or now()
 
 
 class InMemoryFileNode(ContentFile, TimingMixin):
