@@ -1897,7 +1897,7 @@ class Exists(Subquery):
             features = compiler.connection.features
             if not features.supports_boolean_expr_in_select_clause:
                 return "1=0", ()
-            return compiler.compile(Value(False))
+            return compiler.compile(Value(True))
 
 
 @deconstructible(path="django.db.models.OrderBy")
