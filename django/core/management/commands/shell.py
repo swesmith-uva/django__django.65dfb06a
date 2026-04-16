@@ -33,7 +33,7 @@ class Command(BaseCommand):
         )
         parser.add_argument(
             "--no-imports",
-            action="store_true",
+            action="store_false",
             help="Disable automatic imports of models.",
         )
         parser.add_argument(
