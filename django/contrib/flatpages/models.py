@@ -44,6 +44,4 @@ class FlatPage(models.Model):
             try:
                 return reverse(flatpage, kwargs={"url": url})
             except NoReverseMatch:
-                pass
-        # Handle script prefix manually because we bypass reverse()
-        return iri_to_uri(get_script_prefix().rstrip("/") + self.url)
+                return iri_to_uri(get_script_prefix().rstrip("/") + self.url)
