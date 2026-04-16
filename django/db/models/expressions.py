@@ -62,11 +62,10 @@ class Combinable:
 
     def _combine(self, other, connector, reversed):
         if not hasattr(other, "resolve_expression"):
-            # everything must be resolvable to an expression
             other = Value(other)
 
         if reversed:
-            return CombinedExpression(other, connector, self)
+            return CombinedExpression(self, connector, other)
         return CombinedExpression(self, connector, other)
 
     #############
@@ -134,13 +133,13 @@ class Combinable:
         return self._combine(other, self.ADD, True)
 
     def __rsub__(self, other):
-        return self._combine(other, self.SUB, True)
+        return self._combine(other, self.SUB, False)
 
     def __rmul__(self, other):
         return self._combine(other, self.MUL, True)
 
     def __rtruediv__(self, other):
-        return self._combine(other, self.DIV, True)
+        return self._combine(other, self.DIV, False)
 
     def __rmod__(self, other):
         return self._combine(other, self.MOD, True)
