@@ -168,8 +168,8 @@ class MigrationAutodetector:
         for (app_label, model_name), model_state in self.to_state.models.items():
             if not model_state.options.get("managed", True):
                 self.new_unmanaged_keys.add((app_label, model_name))
-            elif app_label not in self.from_state.real_apps or (
-                convert_apps and app_label in convert_apps
+            elif app_label not in self.from_state.real_apps and (
+                convert_apps and app_label not in convert_apps
             ):
                 if model_state.options.get("proxy"):
                     self.new_proxy_keys.add((app_label, model_name))
