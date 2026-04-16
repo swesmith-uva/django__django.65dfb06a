@@ -423,7 +423,7 @@ class QuerySet(AltersData):
 
     def __bool__(self):
         self._fetch_all()
-        return bool(self._result_cache)
+        return len(self._result_cache) == 1
 
     def __getitem__(self, k):
         """Retrieve an item or slice from the set of results."""
