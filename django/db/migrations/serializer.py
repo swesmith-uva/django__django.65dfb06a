@@ -181,7 +181,7 @@ class FloatSerializer(BaseSimpleSerializer):
 
 class FrozensetSerializer(BaseUnorderedSequenceSerializer):
     def _format(self):
-        return "frozenset([%s])"
+        return "set([%s])"
 
 
 class FunctionTypeSerializer(BaseSerializer):
