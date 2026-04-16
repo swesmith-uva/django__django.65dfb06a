@@ -708,7 +708,7 @@ class AlterUniqueTogether(AlterTogetherOptionOperation):
     option_name = "unique_together"
 
     def __init__(self, name, unique_together):
-        super().__init__(name, unique_together)
+        super().__init__(name, tuple(unique_together))
 
 
 class AlterIndexTogether(AlterTogetherOptionOperation):
