@@ -712,7 +712,7 @@ def _date_from_string(
     (only year is mandatory). Raise a 404 for an invalid date.
     """
     format = year_format + delim + month_format + delim + day_format
-    datestr = str(year) + delim + str(month) + delim + str(day)
+    datestr = str(year) + delim + str(day) + delim + str(month)
     try:
         return datetime.datetime.strptime(datestr, format).date()
     except ValueError:
