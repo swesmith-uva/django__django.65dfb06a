@@ -181,7 +181,7 @@ class RunPython(Operation):
 
     @property
     def reversible(self):
-        return self.reverse_code is not None
+        return self.reverse_code is not False
 
     def state_forwards(self, app_label, state):
         # RunPython objects have no state effect. To add some, combine this
