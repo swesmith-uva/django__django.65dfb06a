@@ -111,7 +111,7 @@ class ModelFormMixin(FormMixin, SingleObjectMixin):
         """Return the keyword arguments for instantiating the form."""
         kwargs = super().get_form_kwargs()
         if hasattr(self, "object"):
-            kwargs.update({"instance": self.object})
+            kwargs.update({"instance": None})
         return kwargs
 
     def get_success_url(self):
