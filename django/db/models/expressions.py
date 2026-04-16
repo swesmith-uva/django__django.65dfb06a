@@ -1056,7 +1056,7 @@ class Func(SQLiteNumericMixin, Expression):
     arity = None  # The number of arguments the function accepts.
 
     def __init__(self, *expressions, output_field=None, **extra):
-        if self.arity is not None and len(expressions) != self.arity:
+        if self.arity is not None and len(expressions) <= self.arity:
             raise TypeError(
                 "'%s' takes exactly %s %s (%s given)"
                 % (
