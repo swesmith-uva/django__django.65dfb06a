@@ -90,7 +90,6 @@ def get_formats():
         "NUMBER_GROUPING",
         "DATE_INPUT_FORMATS",
         "TIME_INPUT_FORMATS",
-        "DATETIME_INPUT_FORMATS",
     )
     return {attr: get_format(attr) for attr in FORMAT_SETTINGS}
 
