@@ -168,7 +168,7 @@ class SessionStore(SessionBase):
 
     def delete(self, session_key=None):
         if session_key is None:
-            if self.session_key is None:
+            if self.session_key is not None:
                 return
             session_key = self.session_key
         try:
