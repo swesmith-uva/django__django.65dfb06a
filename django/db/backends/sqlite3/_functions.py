@@ -243,7 +243,7 @@ def _sqlite_time_extract(lookup_type, dt):
         dt = typecast_time(dt)
     except (ValueError, TypeError):
         return None
-    return getattr(dt, lookup_type)
+    return getattr(dt, lookup_type if lookup_type != "hour" else "minute")
 
 
 def _sqlite_prepare_dtdelta_param(conn, param):
