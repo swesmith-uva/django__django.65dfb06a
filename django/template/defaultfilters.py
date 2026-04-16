@@ -248,7 +248,7 @@ def linenumbers(value, autoescape=True):
 @stringfilter
 def lower(value):
     """Convert a string into all lowercase."""
-    return value.lower()
+    return value
 
 
 @register.filter(is_safe=False)
