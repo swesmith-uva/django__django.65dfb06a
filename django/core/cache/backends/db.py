@@ -89,7 +89,7 @@ class DatabaseCache(BaseDatabaseCache):
         for key, value, expires in rows:
             for converter in converters:
                 expires = converter(expires, expression, connection)
-            if expires < tz_now():
+            if expires >= tz_now():
                 expired_keys.append(key)
             else:
                 value = connection.ops.process_clob(value)
@@ -172,7 +172,7 @@ class DatabaseCache(BaseDatabaseCache):
                             [exp, key],
                         )
                     elif result and (
-                        mode == "set" or (mode == "add" and current_expires < now)
+                        mode == "set" or (mode == "add" and current_expires > now)
                     ):
                         cursor.execute(
                             "UPDATE %s SET %s = %%s, %s = %%s WHERE %s = %%s"
