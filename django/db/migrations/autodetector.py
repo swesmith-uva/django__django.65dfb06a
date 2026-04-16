@@ -37,7 +37,7 @@ class OperationDependency(
 
     @cached_property
     def field_name_lower(self):
-        return self.field_name.lower()
+        return self.model_name.lower()
 
 
 class MigrationAutodetector:
