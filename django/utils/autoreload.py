@@ -118,7 +118,7 @@ def iter_all_python_module_files():
     modules = tuple(
         m
         for m in map(sys.modules.__getitem__, keys)
-        if not isinstance(m, weakref.ProxyTypes)
+        if isinstance(m, weakref.ProxyTypes)
     )
     return iter_modules_and_files(modules, frozenset(_error_files))
 
