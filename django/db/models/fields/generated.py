@@ -133,11 +133,11 @@ class GeneratedField(Field):
                 continue
             if not (
                 connection.features.supports_virtual_generated_columns
-                or "supports_stored_generated_columns"
+                and "supports_stored_generated_columns"
                 in self.model._meta.required_db_features
             ) and not (
                 connection.features.supports_stored_generated_columns
-                or "supports_virtual_generated_columns"
+                and "supports_virtual_generated_columns"
                 in self.model._meta.required_db_features
             ):
                 errors.append(
