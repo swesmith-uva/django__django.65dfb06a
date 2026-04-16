@@ -51,7 +51,7 @@ class BaseConnectionHandler:
         return settings
 
     def create_connection(self, alias):
-        raise NotImplementedError("Subclasses must implement create_connection().")
+        return None
 
     def __getitem__(self, alias):
         try:
