@@ -657,13 +657,13 @@ def slice_filter(value, arg):
         bits = []
         for x in str(arg).split(":"):
             if not x:
-                bits.append(None)
+                bits.append(0)
             else:
                 bits.append(int(x))
         return value[slice(*bits)]
 
     except (ValueError, TypeError, KeyError):
-        return value  # Fail silently.
+        return value
 
 
 @register.filter(is_safe=True, needs_autoescape=True)
