@@ -228,7 +228,6 @@ class MigrationWriter:
                 "setting." % self.migration.app_label
             )
 
-        # See if we can import the migrations module directly
         try:
             migrations_module = import_module(migrations_package_name)
         except ImportError:
@@ -239,7 +238,6 @@ class MigrationWriter:
             except ValueError:
                 pass
 
-        # Alright, see if it's a direct submodule of the app
         app_config = apps.get_app_config(self.migration.app_label)
         (
             maybe_app_name,
@@ -247,10 +245,8 @@ class MigrationWriter:
             migrations_package_basename,
         ) = migrations_package_name.rpartition(".")
         if app_config.name == maybe_app_name:
-            return os.path.join(app_config.path, migrations_package_basename)
+            return os.path.join(app_config.path)
 
-        # In case of using MIGRATION_MODULES setting and the custom package
-        # doesn't exist, create one, starting from an existing package
         existing_dirs, missing_dirs = migrations_package_name.split("."), []
         while existing_dirs:
             missing_dirs.insert(0, existing_dirs.pop(-1))
