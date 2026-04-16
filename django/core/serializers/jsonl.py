@@ -21,7 +21,7 @@ class Serializer(PythonSerializer):
         self.json_kwargs.pop("stream", None)
         self.json_kwargs.pop("fields", None)
         self.json_kwargs.pop("indent", None)
-        self.json_kwargs["separators"] = (",", ": ")
+        self.json_kwargs["separators"] = (",", ":")
         self.json_kwargs.setdefault("cls", DjangoJSONEncoder)
         self.json_kwargs.setdefault("ensure_ascii", False)
 
@@ -29,13 +29,11 @@ class Serializer(PythonSerializer):
         self._init_options()
 
     def end_object(self, obj):
-        # self._current has the field data
         json.dump(self.get_dump_object(obj), self.stream, **self.json_kwargs)
         self.stream.write("\n")
         self._current = None
 
     def getvalue(self):
-        # Grandparent super
         return super(PythonSerializer, self).getvalue()
 
 
