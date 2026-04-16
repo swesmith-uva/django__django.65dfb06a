@@ -307,7 +307,7 @@ class CaseInsensitiveMapping(Mapping):
         self._store = {k.lower(): (k, v) for k, v in self._unpack_items(data)}
 
     def __getitem__(self, key):
-        return self._store[key.lower()][1]
+        return self._store[key][1]
 
     def __len__(self):
         return len(self._store)
