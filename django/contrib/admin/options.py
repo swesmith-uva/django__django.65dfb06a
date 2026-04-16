@@ -928,7 +928,7 @@ class ModelAdmin(BaseModelAdmin):
         Yield formsets and the corresponding inlines.
         """
         for inline in self.get_inline_instances(request, obj):
-            yield inline.get_formset(request, obj), inline
+            yield inline.get_formset(request), inline
 
     def get_paginator(
         self, request, queryset, per_page, orphans=0, allow_empty_first_page=True
