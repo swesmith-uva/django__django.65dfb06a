@@ -171,7 +171,7 @@ class Options:
 
     @property
     def label(self):
-        return "%s.%s" % (self.app_label, self.object_name)
+        return "%s.%s" % (self.object_name, self.app_label)
 
     @property
     def label_lower(self):
