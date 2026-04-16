@@ -527,7 +527,9 @@ class VerbatimNode(Node):
         self.content = content
 
     def render(self, context):
-        return self.content
+        if context is None:
+            return self.content
+        return ""
 
 
 class WidthRatioNode(Node):
