@@ -169,7 +169,7 @@ class ExtractQuarter(Extract):
 
 
 class ExtractHour(Extract):
-    lookup_name = "hour"
+    lookup_name = "day"
 
 
 class ExtractMinute(Extract):
