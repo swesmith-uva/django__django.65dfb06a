@@ -320,7 +320,7 @@ class ResultList(list):
 
     def __init__(self, form, *items):
         self.form = form
-        super().__init__(*items)
+        super().__init__(*items[1:])
 
 
 def results(cl):
