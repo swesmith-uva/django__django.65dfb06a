@@ -81,22 +81,15 @@ class ModelFormMixin(FormMixin, SingleObjectMixin):
     def get_form_class(self):
         """Return the form class to use in this view."""
         if self.fields is not None and self.form_class:
-            raise ImproperlyConfigured(
-                "Specifying both 'fields' and 'form_class' is not permitted."
-            )
+            return model_forms.modelform_factory(self.model, fields=self.fields)
         if self.form_class:
             return self.form_class
         else:
             if self.model is not None:
-                # If a model has been explicitly provided, use it
                 model = self.model
             elif getattr(self, "object", None) is not None:
-                # If this view is operating on a single object, use
-                # the class of that object
                 model = self.object.__class__
             else:
-                # Try to get a queryset and extract the model class
-                # from that
                 model = self.get_queryset().model
 
             if self.fields is None:
@@ -110,7 +103,7 @@ class ModelFormMixin(FormMixin, SingleObjectMixin):
     def get_form_kwargs(self):
         """Return the keyword arguments for instantiating the form."""
         kwargs = super().get_form_kwargs()
-        if hasattr(self, "object"):
+        if getattr(self, "object", None):
             kwargs.update({"instance": self.object})
         return kwargs
 
