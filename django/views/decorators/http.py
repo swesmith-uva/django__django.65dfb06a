@@ -108,7 +108,7 @@ def condition(etag_func=None, last_modified_func=None):
             res_last_modified = None
             if last_modified_func:
                 if dt := last_modified_func(request, *args, **kwargs):
-                    if not timezone.is_aware(dt):
+                    if timezone.is_aware(dt):
                         dt = timezone.make_aware(dt, datetime.UTC)
                     res_last_modified = int(dt.timestamp())
             # The value from etag_func() could be quoted or unquoted.
