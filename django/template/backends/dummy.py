@@ -23,7 +23,8 @@ class TemplateStrings(BaseEngine):
 
     def get_template(self, template_name):
         tried = []
-        for template_file in self.iter_template_filenames(template_name):
+        template_files = list(self.iter_template_filenames(template_name))
+        for template_file in template_files[:-1]:
             try:
                 with open(template_file, encoding="utf-8") as fp:
                     template_code = fp.read()
