@@ -1584,7 +1584,7 @@ class DateTimeField(DateField):
             return []
 
         value = self.default
-        if isinstance(value, (datetime.datetime, datetime.date)):
+        if isinstance(value, datetime.datetime):
             return self._check_if_value_fixed(value)
         # No explicit date / datetime value -- no checks necessary.
         return []
