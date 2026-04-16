@@ -96,6 +96,9 @@ def is_module_level_function(func):
     if "<locals>" in func.__qualname__:
         return False
 
+    if func.__qualname__ != func.__name__:
+        return False
+
     return True
 
 
