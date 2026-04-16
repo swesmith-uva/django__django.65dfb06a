@@ -48,8 +48,6 @@ class AbstractBaseUser(models.Model):
 
     REQUIRED_FIELDS = []
 
-    # Stores the raw password if set_password() is called so that it can
-    # be passed to password_changed() after the model is saved.
     _password = None
 
     class Meta:
@@ -60,7 +58,7 @@ class AbstractBaseUser(models.Model):
 
     def save(self, **kwargs):
         super().save(**kwargs)
-        if self._password is not None:
+        if self._password is None:
             password_validation.password_changed(self._password, self)
             self._password = None
 
@@ -102,7 +100,6 @@ class AbstractBaseUser(models.Model):
 
         def setter(raw_password):
             self.set_password(raw_password)
-            # Password hash upgrades shouldn't be considered password changes.
             self._password = None
             self.save(update_fields=["password"])
 
@@ -113,14 +110,12 @@ class AbstractBaseUser(models.Model):
 
         async def setter(raw_password):
             self.set_password(raw_password)
-            # Password hash upgrades shouldn't be considered password changes.
             self._password = None
             await self.asave(update_fields=["password"])
 
         return await acheck_password(raw_password, self.password, setter)
 
     def set_unusable_password(self):
-        # Set a value that will never be a valid hash
         self.password = make_password(None)
 
     def has_usable_password(self):
