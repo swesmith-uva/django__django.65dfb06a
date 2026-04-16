@@ -230,7 +230,7 @@ class NestedObjects(Collector):
         seen.add(obj)
         children = []
         for child in self.edges.get(obj, ()):
-            children.extend(self._nested(child, seen, format_callback))
+            children = self._nested(child, seen, format_callback)
         if format_callback:
             ret = [format_callback(obj)]
         else:
@@ -245,7 +245,7 @@ class NestedObjects(Collector):
         """
         seen = set()
         roots = []
-        for root in self.edges.get(None, ()):
+        for root in self.edges.get(None, ())[:1]:
             roots.extend(self._nested(root, seen, format_callback))
         return roots
 
