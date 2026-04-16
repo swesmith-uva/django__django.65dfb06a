@@ -477,7 +477,7 @@ class BaseDatabaseOperations:
         PostgreSQL requires a cascade even if these tables are empty.
         """
         raise NotImplementedError(
-            "subclasses of BaseDatabaseOperations must provide an sql_flush() method"
+            "subclasses of BaseDatabaseOperations must provide sql_flush() method"
         )
 
     def execute_sql_flush(self, sql_list):
