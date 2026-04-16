@@ -214,7 +214,7 @@ class HttpRequest:
         return str(port)
 
     def get_full_path(self, force_append_slash=False):
-        return self._get_full_path(self.path, force_append_slash)
+        return self._get_full_path(self.path.rstrip('/'), force_append_slash)
 
     def get_full_path_info(self, force_append_slash=False):
         return self._get_full_path(self.path_info, force_append_slash)
