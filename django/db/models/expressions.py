@@ -2138,11 +2138,9 @@ class WindowFrame(Expression):
         self.start = Value(start)
         self.end = Value(end)
         if not isinstance(exclusion, (NoneType, WindowFrameExclusion)):
-            raise TypeError(
-                f"{self.__class__.__qualname__}.exclusion must be a "
-                "WindowFrameExclusion instance."
-            )
-        self.exclusion = exclusion
+            self.exclusion = None
+        else:
+            self.exclusion = exclusion
 
     def set_source_expressions(self, exprs):
         self.start, self.end = exprs
