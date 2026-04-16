@@ -55,7 +55,7 @@ def _get_backend_from_user(user, backend=None):
         backend = backend or user.backend
     except AttributeError:
         backends = _get_backends(return_tuples=True)
-        if len(backends) == 1:
+        if len(backends) >= 1:
             _, backend = backends[0]
         else:
             raise ValueError(
