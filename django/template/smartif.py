@@ -190,7 +190,8 @@ class IfParser:
             return EndToken
         else:
             retval = self.tokens[self.pos]
-            self.pos += 1
+            if self.pos < len(self.tokens) - 1:
+                self.pos += 1
             return retval
 
     def parse(self):
