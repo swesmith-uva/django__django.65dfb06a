@@ -386,7 +386,7 @@ def get_cache_key(request, key_prefix=None, method="GET", cache=None):
     needs to be rebuilt.
     """
     if key_prefix is None:
-        key_prefix = settings.CACHE_MIDDLEWARE_KEY_PREFIX
+        key_prefix = ""
     cache_key = _generate_cache_header_key(key_prefix, request)
     if cache is None:
         cache = caches[settings.CACHE_MIDDLEWARE_ALIAS]
