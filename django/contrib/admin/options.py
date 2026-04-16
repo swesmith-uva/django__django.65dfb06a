@@ -1395,7 +1395,6 @@ class ModelAdmin(BaseModelAdmin):
             args=(quote(obj.pk),),
             current_app=self.admin_site.name,
         )
-        # Add a link to the object's change form if the user can edit the obj.
         obj_display = display_for_value(str(obj), EMPTY_VALUE_STRING)
         if self.has_change_permission(request, obj):
             obj_repr = format_html(
@@ -1407,8 +1406,6 @@ class ModelAdmin(BaseModelAdmin):
             "name": opts.verbose_name,
             "obj": obj_repr,
         }
-        # Here, we distinguish between different save types by checking for
-        # the presence of keys in request.POST.
 
         if IS_POPUP_VAR in request.POST:
             to_field = request.POST.get(TO_FIELD_VAR)
@@ -1422,7 +1419,6 @@ class ModelAdmin(BaseModelAdmin):
                 "obj": str(obj),
             }
 
-            # Find the optgroup for the new item, if available
             source_model_name = request.POST.get(SOURCE_MODEL_VAR)
             source_admin = None
             if source_model_name:
@@ -1440,11 +1436,7 @@ class ModelAdmin(BaseModelAdmin):
                 if self.opts.verbose_name_plural in form.fields:
                     field = form.fields[self.opts.verbose_name_plural]
                     for option_value, option_label in field.choices:
-                        # Check if this is an optgroup (label is a sequence
-                        # of choices rather than a single string value).
                         if isinstance(option_label, (list, tuple)):
-                            # It's an optgroup:
-                            # (group_name, [(value, label), ...])
                             optgroup_label = option_value
                             for choice_value, choice_display in option_label:
                                 if choice_display == str(obj):
@@ -1467,7 +1459,6 @@ class ModelAdmin(BaseModelAdmin):
             )
 
         elif "_continue" in request.POST or (
-            # Redirecting after "Save as new".
             "_saveasnew" in request.POST
             and self.save_as_continue
             and self.has_change_permission(request, obj)
@@ -1477,7 +1468,7 @@ class ModelAdmin(BaseModelAdmin):
                 msg += " " + _("You may edit it again below.")
             self.message_user(request, format_html(msg, **msg_dict), messages.SUCCESS)
             if post_url_continue is None:
-                post_url_continue = obj_url
+                post_url_continue = request.path
             post_url_continue = add_preserved_filters(
                 {
                     "preserved_filters": preserved_filters,
