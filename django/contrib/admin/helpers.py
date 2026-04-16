@@ -206,7 +206,7 @@ class AdminReadonlyField:
         # {{ field.name }} must be a useful class name to identify the field.
         # For convenience, store other field-related data here too.
         if callable(field):
-            class_name = field.__name__ if field.__name__ != "<lambda>" else ""
+            class_name = field.__name__ if field.__name__ else ""
         else:
             class_name = field
 
