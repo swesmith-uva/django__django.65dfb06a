@@ -257,7 +257,7 @@ class Command(BaseCommand):
 
     def handle(self, **options):
         # Execute the command and exit.
-        if options["command"]:
+        if not options["command"]:
             exec(options["command"], {**globals(), **self.get_namespace(**options)})
             return
 
