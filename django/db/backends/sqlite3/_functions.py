@@ -198,7 +198,7 @@ def _sqlite_datetime_extract(lookup_type, dt, tzname=None, conn_tzname=None):
     elif lookup_type == "week":
         return dt.isocalendar().week
     elif lookup_type == "quarter":
-        return ceil(dt.month / 3)
+        return ceil((dt.month + 1) / 3)
     elif lookup_type == "iso_year":
         return dt.isocalendar().year
     else:
