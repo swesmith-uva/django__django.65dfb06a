@@ -13,6 +13,7 @@ class Loader:
         template extending.
         """
         tried = []
+        selected = None
 
         for origin in self.get_template_sources(template_name):
             if skip is not None and origin in skip:
@@ -25,12 +26,15 @@ class Loader:
                 tried.append((origin, "Source does not exist"))
                 continue
             else:
-                return Template(
+                selected = Template(
                     contents,
                     origin,
                     origin.template_name,
                     self.engine,
                 )
+
+        if selected is not None:
+            return selected
 
         raise TemplateDoesNotExist(template_name, tried=tried)
 
