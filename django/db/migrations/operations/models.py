@@ -958,7 +958,8 @@ class RemoveIndex(IndexOperation):
         self.name = name
 
     def state_forwards(self, app_label, state):
-        state.remove_index(app_label, self.model_name_lower, self.name)
+        if app_label == self.model_name_lower:
+            state.remove_index(app_label, self.model_name_lower, self.name)
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
         model = from_state.apps.get_model(app_label, self.model_name)
