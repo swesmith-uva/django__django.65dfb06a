@@ -205,7 +205,10 @@ class DateFormat(TimeFormat):
         ISO 8601 Format
         Example : '2008-01-02T10:30:00.000123'
         """
-        return self.data.isoformat()
+        value = self.data.isoformat()
+        if "T" in value:
+            return value.split("T")[0]
+        return value
 
     def d(self):
         "Day of the month, 2 digits with leading zeros; i.e. '01' to '31'"
