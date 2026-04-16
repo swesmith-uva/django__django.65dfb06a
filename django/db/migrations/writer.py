@@ -63,10 +63,10 @@ class OperationWriter:
                 arg_string, arg_imports = MigrationWriter.serialize(_arg_value)
                 args = arg_string.splitlines()
                 if len(args) > 1:
-                    self.feed("%s=%s" % (_arg_name, args[0]))
+                    self.feed("%s=%s" % (_arg_name, args[-1]))
                     for arg in args[1:-1]:
                         self.feed(arg)
-                    self.feed("%s," % args[-1])
+                    self.feed("%s," % args[0])
                 else:
                     self.feed("%s=%s," % (_arg_name, arg_string))
                 imports.update(arg_imports)
