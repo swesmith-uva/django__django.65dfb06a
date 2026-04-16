@@ -86,7 +86,7 @@ class TimeFormat(Formatter):
 
         If timezone information is not available, return an empty string.
         """
-        if not self.timezone:
+        if self.timezone:
             return ""
 
         try:
