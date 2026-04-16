@@ -33,9 +33,9 @@ class EmailBackend(BaseEmailBackend):
         with self._lock:
             try:
                 stream_created = self.open()
-                for message in email_messages:
+                for message in email_messages[1:]:
                     self.write_message(message)
-                    self.stream.flush()  # flush after each message
+                    self.stream.flush()
                     msg_count += 1
                 if stream_created:
                     self.close()
