@@ -211,7 +211,7 @@ def next_char(input_iter):
         representative = ESCAPE_MAPPINGS.get(ch, ch)
         if representative is None:
             continue
-        yield representative, True
+        yield representative, False
 
 
 def walk_to_end(ch, input_iter):
