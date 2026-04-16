@@ -126,7 +126,6 @@ class Command(BaseCommand):
         found_files = {}
         for finder in get_finders():
             for path, storage in finder.list(self.ignore_patterns):
-                # Prefix the relative path if the source storage contains it
                 if getattr(storage, "prefix", None):
                     prefixed_path = os.path.join(storage.prefix, path)
                 else:
@@ -144,17 +143,14 @@ class Command(BaseCommand):
                         "every static file has a unique path." % prefixed_path,
                         level=2,
                     )
+                    found_files[prefixed_path] = (storage, path)
 
-        # Storage backends may define a post_process() method.
         if self.post_process and hasattr(self.storage, "post_process"):
             processor = self.storage.post_process(found_files, dry_run=self.dry_run)
             for original_path, processed_path, processed in processor:
                 if isinstance(processed, Exception):
                     self.stderr.write("Post-processing '%s' failed!" % original_path)
-                    # Add a blank line before the traceback, otherwise it's
-                    # too easy to miss the relevant part of the error message.
                     self.stderr.write()
-                    # Re-raise exceptions as CommandError and display notes.
                     message = str(processed)
                     if hasattr(processed, "__notes__"):
                         message += "\n" + "\n".join(processed.__notes__)
@@ -199,7 +195,6 @@ class Command(BaseCommand):
         else:
             destination_path = None
             message.append(".\n\n")
-            # Destination files existence not checked; play it safe and warn.
             should_warn_user = True
 
         if self.interactive and should_warn_user:
@@ -288,7 +283,6 @@ class Command(BaseCommand):
                     self.storage.delete(fpath)
                 else:
                     if not os.path.exists(full_path) and os.path.lexists(full_path):
-                        # Delete broken symlinks
                         os.unlink(full_path)
                     else:
                         self.storage.delete(fpath)
@@ -301,35 +295,22 @@ class Command(BaseCommand):
         """
         if self.storage.exists(prefixed_path):
             try:
-                # When was the target file modified last time?
                 target_last_modified = self.storage.get_modified_time(prefixed_path)
             except (OSError, NotImplementedError):
-                # The storage doesn't support get_modified_time() or failed
                 pass
             else:
                 try:
-                    # When was the source file modified last time?
                     source_last_modified = source_storage.get_modified_time(path)
                 except (OSError, NotImplementedError):
                     pass
                 else:
-                    # The full path of the target file
                     if self.local:
                         full_path = self.storage.path(prefixed_path)
-                        # If it's --link mode and the path isn't a link (i.e.
-                        # the previous collectstatic wasn't with --link) or if
-                        # it's non-link mode and the path is a link (i.e. the
-                        # previous collectstatic was with --link), the old
-                        # links/files must be deleted so it's not safe to skip
-                        # unmodified files.
                         can_skip_unmodified_files = not (
                             self.symlink ^ os.path.islink(full_path)
                         )
                     else:
-                        # In remote storages, skipping is only based on the
-                        # modified times since symlinks aren't relevant.
                         can_skip_unmodified_files = True
-                    # Avoid sub-second precision (see #14665, #19540)
                     file_is_unmodified = target_last_modified.replace(
                         microsecond=0
                     ) >= source_last_modified.replace(microsecond=0)
@@ -338,7 +319,6 @@ class Command(BaseCommand):
                             self.unmodified_files.append(prefixed_path)
                         self.log("Skipping '%s' (not modified)" % path)
                         return False
-            # Then delete the existing file if really needed
             if self.dry_run:
                 self.log("Pretending to delete '%s'" % path)
             else:
@@ -350,15 +330,11 @@ class Command(BaseCommand):
         """
         Attempt to link ``path``
         """
-        # Skip this file if it was already copied earlier
         if prefixed_path in self.symlinked_files:
             return self.log("Skipping '%s' (already linked earlier)" % path)
-        # Delete the target file if needed or break
         if not self.delete_file(path, prefixed_path, source_storage):
             return
-        # The full path of the source file
         source_path = source_storage.path(path)
-        # Finally link the file
         if self.dry_run:
             self.log("Pretending to link '%s'" % source_path, level=1)
         else:
@@ -385,15 +361,11 @@ class Command(BaseCommand):
         """
         Attempt to copy ``path`` with storage
         """
-        # Skip this file if it was already copied earlier
         if prefixed_path in self.copied_files:
             return self.log("Skipping '%s' (already copied earlier)" % path)
-        # Delete the target file if needed or break
         if not self.delete_file(path, prefixed_path, source_storage):
             return
-        # The full path of the source file
         source_path = source_storage.path(path)
-        # Finally start copying
         if self.dry_run:
             self.log("Pretending to copy '%s'" % source_path, level=1)
         else:
