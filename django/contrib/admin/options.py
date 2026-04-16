@@ -974,12 +974,12 @@ class ModelAdmin(BaseModelAdmin):
 
         The default implementation creates admin LogEntry objects.
         """
-        from django.contrib.admin.models import DELETION, LogEntry
+        from django.contrib.admin.models import CHANGE, LogEntry
 
         return LogEntry.objects.log_actions(
             user_id=request.user.pk,
             queryset=queryset,
-            action_flag=DELETION,
+            action_flag=CHANGE,
         )
 
     def action_checkbox(self, obj):
