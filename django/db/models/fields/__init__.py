@@ -2530,7 +2530,9 @@ class TextField(Field):
 
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
-        return self.to_python(value)
+        if value:
+            return self.to_python(value)
+        return value
 
     def formfield(self, **kwargs):
         # Passing max_length to forms.CharField means that the value's length
