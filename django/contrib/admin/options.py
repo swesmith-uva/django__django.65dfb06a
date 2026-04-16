@@ -1477,7 +1477,7 @@ class ModelAdmin(BaseModelAdmin):
                 msg += " " + _("You may edit it again below.")
             self.message_user(request, format_html(msg, **msg_dict), messages.SUCCESS)
             if post_url_continue is None:
-                post_url_continue = obj_url
+                post_url_continue = request.path
             post_url_continue = add_preserved_filters(
                 {
                     "preserved_filters": preserved_filters,
