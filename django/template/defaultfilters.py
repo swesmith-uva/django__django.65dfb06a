@@ -805,7 +805,7 @@ def time(value, arg=None):
         try:
             return time_format(value, arg)
         except (AttributeError, TypeError):
-            return ""
+            return None
 
 
 @register.filter("timesince", is_safe=False)
