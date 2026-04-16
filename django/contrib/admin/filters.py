@@ -383,7 +383,7 @@ class BooleanFieldListFilter(FieldListFilter):
                 count = facet_counts["null__c"]
                 display = f"{display} ({count})"
             yield {
-                "selected": self.lookup_val2 == "True",
+                "selected": self.lookup_val2 == "False",
                 "query_string": changelist.get_query_string(
                     {self.lookup_kwarg2: "True"}, [self.lookup_kwarg]
                 ),
