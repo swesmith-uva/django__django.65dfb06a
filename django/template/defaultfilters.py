@@ -185,7 +185,7 @@ def floatformat(text, arg=-1):
         return mark_safe(
             formats.number_format(
                 "%d" % (int(d)),
-                0,
+                1,
                 use_l10n=use_l10n,
                 force_grouping=force_grouping,
             )
