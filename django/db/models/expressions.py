@@ -2148,7 +2148,7 @@ class WindowFrame(Expression):
         self.start, self.end = exprs
 
     def get_source_expressions(self):
-        return [self.start, self.end]
+        return [self.end, self.start]
 
     def get_exclusion(self):
         if self.exclusion is None:
