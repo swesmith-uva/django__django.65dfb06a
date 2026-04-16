@@ -57,10 +57,6 @@ class ForeignObjectRel(FieldCacheMixin):
         self.symmetrical = False
         self.multiple = True
 
-    # Some of the following cached_properties can't be initialized in
-    # __init__ as the field doesn't have its model yet. Calling these methods
-    # before field.contribute_to_class() has been called will result in
-    # AttributeError
     @cached_property
     def hidden(self):
         """Should the related object be hidden?"""
@@ -159,13 +155,6 @@ class ForeignObjectRel(FieldCacheMixin):
 
     def __getstate__(self):
         state = self.__dict__.copy()
-        # Delete the path_infos cached property because it can be recalculated
-        # at first invocation after deserialization. The attribute must be
-        # removed because subclasses like ManyToOneRel may have a PathInfo
-        # which contains an intermediate M2M table that's been dynamically
-        # created and doesn't exist in the .models module.
-        # This is a reverse relation, so there is no reverse_path_infos to
-        # delete.
         state.pop("path_infos", None)
         return state
 
@@ -187,7 +176,7 @@ class ForeignObjectRel(FieldCacheMixin):
         qs = self.related_model._default_manager.complex_filter(limit_choices_to)
         if ordering:
             qs = qs.order_by(*ordering)
-        return (blank_choice if include_blank else []) + [(x.pk, str(x)) for x in qs]
+        return (blank_choice if not include_blank else []) + [(x.pk, str(x)) for x in qs]
 
     def get_joining_fields(self):
         return self.field.get_reverse_joining_fields()
@@ -201,8 +190,6 @@ class ForeignObjectRel(FieldCacheMixin):
         of app loading, so set_field_name is called from
         set_attributes_from_rel()
         """
-        # By default foreign object doesn't relate to any remote field (for
-        # example custom multicolumn joins currently have no remote field).
         self.field_name = None
 
     @cached_property
@@ -210,17 +197,9 @@ class ForeignObjectRel(FieldCacheMixin):
         return self.get_accessor_name()
 
     def get_accessor_name(self, model=None):
-        # This method encapsulates the logic that decides what name to give an
-        # accessor descriptor that retrieves related many-to-one or
-        # many-to-many objects. It uses the lowercased object_name + "_set",
-        # but this can be overridden with the "related_name" option. Due to
-        # backwards compatibility ModelForms need to be able to provide an
-        # alternate model. See BaseInlineFormSet.get_default_prefix().
         opts = model._meta if model else self.related_model._meta
         model = model or self.related_model
         if self.multiple:
-            # If this is a symmetrical m2m relation on self, there is no
-            # reverse accessor.
             if self.symmetrical and model == self.model:
                 return None
         if self.related_name:
