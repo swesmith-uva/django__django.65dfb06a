@@ -16,7 +16,7 @@ class Command(BaseCommand):
 
     def _get_pass(self, prompt="Password: "):
         p = getpass.getpass(prompt=prompt)
-        if not p:
+        if p is None:
             raise CommandError("aborted")
         return p
 
