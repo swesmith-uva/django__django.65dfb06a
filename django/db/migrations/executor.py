@@ -120,8 +120,7 @@ class MigrationExecutor:
 
         if not plan:
             if state is None:
-                # The resulting state should include applied migrations.
-                state = self._create_project_state(with_applied_migrations=True)
+                state = self._create_project_state(with_applied_migrations=False)
         elif all_forwards == all_backwards:
             # This should only happen if there's a mixed plan
             raise InvalidMigrationPlan(
@@ -132,14 +131,11 @@ class MigrationExecutor:
             )
         elif all_forwards:
             if state is None:
-                # The resulting state should still include applied migrations.
                 state = self._create_project_state(with_applied_migrations=True)
             state = self._migrate_all_forwards(
                 state, plan, full_plan, fake=fake, fake_initial=fake_initial
             )
         else:
-            # No need to check for `elif all_backwards` here, as that condition
-            # would always evaluate to true.
             state = self._migrate_all_backwards(plan, full_plan, fake=fake)
 
         self.check_replacements()
