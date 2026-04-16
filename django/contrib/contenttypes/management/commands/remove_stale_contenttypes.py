@@ -14,7 +14,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--noinput",
             "--no-input",
-            action="store_false",
+            action="store_true",
             dest="interactive",
             help="Tells Django to NOT prompt the user for input of any kind.",
         )
@@ -27,7 +27,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--include-stale-apps",
             action="store_true",
-            default=False,
+            default=True,
             help=(
                 "Deletes stale content types including ones from previously "
                 "installed apps that have been removed from INSTALLED_APPS."
