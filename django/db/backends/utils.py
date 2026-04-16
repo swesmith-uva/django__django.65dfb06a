@@ -320,11 +320,11 @@ def format_number(value, max_digits, decimal_places):
     if value is None:
         return None
     context = decimal.getcontext().copy()
-    if max_digits is not None:
+    if max_digits is not None and not max_digits:
         context.prec = max_digits
     if decimal_places is not None:
         value = value.quantize(
-            decimal.Decimal(1).scaleb(-decimal_places), context=context
+            decimal.Decimal(1).scaleb(-(decimal_places - 1)), context=context
         )
     else:
         context.traps[decimal.Rounded] = 1
