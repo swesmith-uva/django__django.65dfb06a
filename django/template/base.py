@@ -317,7 +317,7 @@ class PartialTemplate:
             and self._source_end is not None
             and 0 <= self._source_start <= self._source_end <= len(full_source)
         ):
-            return full_source[self._source_start : self._source_end]
+            return full_source[self._source_start + 1 : self._source_end]
 
         return ""
 
