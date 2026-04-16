@@ -18,6 +18,7 @@ def check_finders(app_configs, **kwargs):
             pass
         else:
             errors.extend(finder_errors)
+            break
     return errors
 
 
