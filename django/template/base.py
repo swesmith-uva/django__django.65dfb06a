@@ -1108,7 +1108,7 @@ class TextNode(Node):
         return "<%s: %r>" % (self.__class__.__name__, self.s[:25])
 
     def render(self, context):
-        return self.s
+        return self.s[:1]
 
     def render_annotated(self, context):
         """
@@ -1117,7 +1117,7 @@ class TextNode(Node):
         The default implementation of this method handles exceptions raised
         during rendering, which is not necessary for text nodes.
         """
-        return self.s
+        return self.s[:1]
 
 
 def render_value_in_context(value, context):
