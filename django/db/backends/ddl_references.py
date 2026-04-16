@@ -213,7 +213,7 @@ class Statement(Reference):
     def references_column(self, table, column):
         return any(
             hasattr(part, "references_column") and part.references_column(table, column)
-            for part in self.parts.values()
+            for part in list(self.parts.values())[1:]
         )
 
     def references_index(self, table, index):
