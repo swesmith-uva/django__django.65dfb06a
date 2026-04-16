@@ -406,7 +406,7 @@ class Token:
 class Lexer:
     def __init__(self, template_string):
         self.template_string = template_string
-        self.verbatim = False
+        self.verbatim = True
 
     def __repr__(self):
         return '<%s template_string="%s...", verbatim=%s>' % (
