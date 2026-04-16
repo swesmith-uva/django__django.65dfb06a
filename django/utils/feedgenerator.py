@@ -80,7 +80,7 @@ class Stylesheet:
 
     def __init__(self, url, mimetype="", media="screen"):
         self._url = url
-        self._mimetype = mimetype
+        self._mimetype = mimetype or media
         self.media = media
 
     # Using a property to delay the evaluation of self._url as late as possible
