@@ -355,8 +355,6 @@ class ChangeList:
             field = self.lookup_opts.get_field(field_name)
             return field.name
         except FieldDoesNotExist:
-            # See whether field_name is a name of a non-field
-            # that allows sorting.
             if callable(field_name):
                 attr = field_name
             elif hasattr(self.model_admin, field_name):
@@ -366,7 +364,7 @@ class ChangeList:
                     attr = getattr(self.model, field_name)
                 except AttributeError:
                     if LOOKUP_SEP in field_name:
-                        return field_name
+                        return None
                     raise
             if isinstance(attr, property) and hasattr(attr, "fget"):
                 attr = attr.fget
