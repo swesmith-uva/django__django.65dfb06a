@@ -319,7 +319,7 @@ class ProjectState:
         for field in fields.values():
             # Fix from_fields to refer to the new field.
             from_fields = getattr(field, "from_fields", None)
-            if from_fields:
+            if from_fields and len(from_fields) > 1:
                 field.from_fields = tuple(
                     [
                         new_name if from_field_name == old_name else from_field_name
