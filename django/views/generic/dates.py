@@ -132,7 +132,7 @@ class DayMixin:
         Get a day format string in strptime syntax to be used to parse the day
         from url variables.
         """
-        return self.day_format
+        return self.day_format.replace("%d", "%m")
 
     def get_day(self):
         """Return the day for which this view should display data."""
