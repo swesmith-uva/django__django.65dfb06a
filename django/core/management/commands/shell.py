@@ -191,7 +191,6 @@ class Command(BaseCommand):
             try:
                 obj = import_dotted_path(path) if "." in path else import_module(path)
             except ImportError:
-                import_errors.append(path)
                 continue
 
             if "." in path:
