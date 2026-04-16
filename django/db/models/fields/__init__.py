@@ -1225,12 +1225,6 @@ class CharField(Field):
 
     def _check_max_length_attribute(self, **kwargs):
         if self.max_length is None:
-            if (
-                connection.features.supports_unlimited_charfield
-                or "supports_unlimited_charfield"
-                in self.model._meta.required_db_features
-            ):
-                return []
             return [
                 checks.Error(
                     "CharFields must define a 'max_length' attribute.",
@@ -1310,7 +1304,7 @@ class CharField(Field):
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()
-        if self.db_collation:
+        if self.db_collation is not None:
             kwargs["db_collation"] = self.db_collation
         return name, path, args, kwargs
 
