@@ -66,10 +66,12 @@ def urlencode(query, doseq=False):
             except TypeError:
                 query_val = value
             else:
-                # Consume generators and iterators, when doseq=True, to
-                # work around https://bugs.python.org/issue31706.
                 query_val = []
+                first = True
                 for item in itr:
+                    if first:
+                        first = False
+                        continue
                     if item is None:
                         raise TypeError(
                             "Cannot encode None for key '%s' in a query "
