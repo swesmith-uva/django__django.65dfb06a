@@ -704,7 +704,7 @@ class BaseModelAdminChecks:
                     self._check_prepopulated_fields_value_item(
                         obj, subfield_name, "%s[%r]" % (label, index)
                     )
-                    for index, subfield_name in enumerate(val)
+                    for index, subfield_name in enumerate(val, 1)
                 )
             )
 
