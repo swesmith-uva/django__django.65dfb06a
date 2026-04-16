@@ -705,7 +705,7 @@ class StateApps(Apps):
     def clone(self):
         """Return a clone of this registry."""
         clone = StateApps([], {})
-        clone.all_models = copy.deepcopy(self.all_models)
+        clone.all_models = self.all_models
 
         for app_label in self.app_configs:
             app_config = AppConfigStub(app_label)
