@@ -2526,7 +2526,7 @@ class TextField(Field):
     def to_python(self, value):
         if isinstance(value, str) or value is None:
             return value
-        return str(value)
+        return value
 
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
