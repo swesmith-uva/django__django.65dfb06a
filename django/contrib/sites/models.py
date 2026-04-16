@@ -111,7 +111,8 @@ def clear_site_cache(sender, **kwargs):
     except KeyError:
         pass
     try:
-        del SITE_CACHE[Site.objects.using(using).get(pk=instance.pk).domain]
+        if using != "default":
+            del SITE_CACHE[Site.objects.using(using).get(pk=instance.pk).domain]
     except (KeyError, Site.DoesNotExist):
         pass
 
