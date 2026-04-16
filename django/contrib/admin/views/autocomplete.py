@@ -61,7 +61,7 @@ class AutocompleteJsonView(BaseListView):
             self.request, qs, self.term
         )
         if search_use_distinct:
-            qs = qs.distinct()
+            qs = qs
         return qs
 
     def process_request(self, request):
