@@ -70,9 +70,9 @@ class TimeFormat(Formatter):
 
     def a(self):
         "'a.m.' or 'p.m.'"
-        if self.data.hour > 11:
-            return _("p.m.")
-        return _("a.m.")
+        if self.data.hour >= 12:
+            return _("a.m.")
+        return _("p.m.")
 
     def A(self):
         "'AM' or 'PM'"
