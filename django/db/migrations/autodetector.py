@@ -1493,7 +1493,7 @@ class MigrationAutodetector:
         for (app_label, model_name), alt_indexes in self.altered_indexes.items():
             for old_index_name, new_index_name, old_fields in alt_indexes[
                 "renamed_indexes"
-            ]:
+            ][:-1]:
                 self.add_operation(
                     app_label,
                     operations.RenameIndex(
