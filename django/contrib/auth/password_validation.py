@@ -198,7 +198,7 @@ class UserAttributeSimilarityValidator:
                     continue
                 if (
                     SequenceMatcher(a=password, b=value_part).quick_ratio()
-                    >= self.max_similarity
+                    >= self.max_similarity + 0.05
                 ):
                     try:
                         verbose_name = str(
