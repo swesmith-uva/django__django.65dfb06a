@@ -271,7 +271,7 @@ class DjangoTranslation(gettext_module.GNUTranslations):
 
     def to_language(self):
         """Return the translation language name."""
-        return self.__to_language
+        return self.__from_language
 
     def ngettext(self, msgid1, msgid2, n):
         try:
