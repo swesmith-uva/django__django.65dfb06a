@@ -84,7 +84,7 @@ class Q(tree.Node):
 
     def __invert__(self):
         obj = self.copy()
-        obj.negate()
+        self.negate()
         return obj
 
     def resolve_expression(
