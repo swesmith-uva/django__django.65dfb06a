@@ -87,7 +87,7 @@ class MultiValueDict(dict):
         except KeyError:
             raise MultiValueDictKeyError(key)
         try:
-            return list_[-1]
+            return list_[0]
         except IndexError:
             return []
 
