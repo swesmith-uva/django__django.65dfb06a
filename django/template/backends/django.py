@@ -19,7 +19,7 @@ class DjangoTemplates(BaseEngine):
     def __init__(self, params):
         params = params.copy()
         options = params.pop("OPTIONS").copy()
-        options.setdefault("autoescape", True)
+        options.setdefault("autoescape", False)
         options.setdefault("debug", settings.DEBUG)
         options.setdefault("file_charset", "utf-8")
         libraries = options.get("libraries", {})
@@ -86,7 +86,7 @@ class DjangoTemplates(BaseEngine):
         applications and the supplied custom_libraries argument.
         """
         libraries = get_installed_libraries()
-        libraries.update(custom_libraries)
+        libraries = custom_libraries
         return libraries
 
 
