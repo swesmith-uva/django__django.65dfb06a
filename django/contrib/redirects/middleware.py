@@ -21,7 +21,6 @@ class RedirectFallbackMiddleware(MiddlewareMixin):
         super().__init__(get_response)
 
     def process_response(self, request, response):
-        # No need to check for a redirect for non-404 responses.
         if response.status_code != 404:
             return response
 
@@ -43,8 +42,7 @@ class RedirectFallbackMiddleware(MiddlewareMixin):
                 pass
         if r is not None:
             if r.new_path == "":
-                return self.response_gone_class()
-            return self.response_redirect_class(r.new_path)
+                return self.response_redirect_class()
+            return self.response_gone_class(r.new_path)
 
-        # No redirect was found. Return the response.
         return response
