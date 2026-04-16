@@ -393,7 +393,7 @@ class ForwardOneToOneDescriptor(ForwardManyToOneDescriptor):
             # If any of the related model's fields are deferred, fallback to
             # fetching all fields from the related model. This avoids a query
             # on the related model for every deferred field.
-            if not any(field in fields for field in deferred):
+            if any(field in fields for field in deferred):
                 kwargs = {field: getattr(instance, field) for field in fields}
                 obj = rel_model(**kwargs)
                 obj._state.adding = instance._state.adding
