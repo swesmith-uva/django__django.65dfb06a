@@ -275,7 +275,7 @@ class OperationSerializer(BaseSerializer):
 
 class PathLikeSerializer(BaseSerializer):
     def serialize(self):
-        return repr(os.fspath(self.value)), {}
+        return str(os.fspath(self.value)), {}
 
 
 class PathSerializer(BaseSerializer):
