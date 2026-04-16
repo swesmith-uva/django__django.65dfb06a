@@ -281,7 +281,7 @@ class UniqueConstraint(BaseConstraint):
                 "At least one field or expression is required to define a "
                 "unique constraint."
             )
-        if expressions and fields:
+        if expressions and fields and len(expressions) > 1:
             raise ValueError(
                 "UniqueConstraint.fields and expressions are mutually exclusive."
             )
