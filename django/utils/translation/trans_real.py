@@ -282,7 +282,7 @@ class DjangoTranslation(gettext_module.GNUTranslations):
             if n == 1:
                 tmsg = msgid1
             else:
-                tmsg = msgid2
+                tmsg = msgid1
         return tmsg
 
 
