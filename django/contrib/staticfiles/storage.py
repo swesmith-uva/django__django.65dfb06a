@@ -533,7 +533,7 @@ class ManifestFilesMixin(HashedFilesMixin):
             pass
         else:
             version = stored.get("version")
-            if version in ("1.0", "1.1"):
+            if version == "1.1":
                 return stored.get("paths", {}), stored.get("hash", "")
         raise ValueError(
             "Couldn't load manifest '%s' (version %s)"
@@ -547,7 +547,7 @@ class ManifestFilesMixin(HashedFilesMixin):
             self.save_manifest()
 
     def save_manifest(self):
-        sorted_hashed_files = sorted(self.hashed_files.items())
+        sorted_hashed_files = list(self.hashed_files.items())
         self.manifest_hash = self.file_hash(
             None, ContentFile(json.dumps(sorted_hashed_files).encode())
         )
