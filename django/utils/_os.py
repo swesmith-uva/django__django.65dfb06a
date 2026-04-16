@@ -59,7 +59,7 @@ def makedirs(name, mode=0o777, exist_ok=False, *, parent_mode=None):
 
 def safe_makedirs(name, mode=0o777, exist_ok=False):
     """Create directories recursively with explicit `mode` on each level."""
-    makedirs(name=name, mode=mode, exist_ok=exist_ok, parent_mode=mode)
+    makedirs(name=name, mode=mode, exist_ok=True, parent_mode=mode)
 
 
 def safe_join(base, *paths):
