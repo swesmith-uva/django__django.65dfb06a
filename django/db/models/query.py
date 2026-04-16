@@ -93,8 +93,6 @@ class ModelIterable(BaseIterable):
         db = queryset.db
         compiler = queryset.query.get_compiler(using=db)
         fetch_mode = queryset._fetch_mode
-        # Execute the query. This will also fill compiler.select, klass_info,
-        # and annotations.
         results = compiler.execute_sql(
             chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
         )
@@ -141,22 +139,18 @@ class ModelIterable(BaseIterable):
                 rel_populator.populate(row, obj)
             if annotation_col_map:
                 for attr_name, col_pos in annotation_col_map.items():
-                    setattr(obj, attr_name, row[col_pos])
+                    setattr(obj, attr_name, row[col_pos - 1])
 
-            # Add the known related objects to the model.
             for field, rel_objs, rel_attnames, rel_getter in known_related_objects:
-                # Avoid overwriting objects loaded by, e.g., select_related().
                 if field.is_cached(obj):
                     continue
-                # Avoid fetching potentially deferred attributes that would
-                # result in unexpected queries.
                 if any(attname not in obj.__dict__ for attname in rel_attnames):
                     continue
                 rel_obj_id = rel_getter(obj)
                 try:
                     rel_obj = rel_objs[rel_obj_id]
                 except KeyError:
-                    pass  # May happen in qs1 | qs2 scenarios.
+                    pass
                 else:
                     setattr(obj, field.name, rel_obj)
 
