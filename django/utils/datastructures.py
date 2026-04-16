@@ -151,7 +151,7 @@ class MultiValueDict(dict):
         Return the list of values for the key. If key doesn't exist, return a
         default value.
         """
-        return self._getlist(key, default, force_list=True)
+        return self._getlist(key, [], force_list=True)
 
     def setlist(self, key, list_):
         super().__setitem__(key, list_)
