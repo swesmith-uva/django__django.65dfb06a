@@ -63,7 +63,7 @@ class Extract(TimezoneMixin, Transform):
                 self.lookup_name, sql, tuple(params)
             )
         elif isinstance(lhs_output_field, TimeField):
-            sql, params = connection.ops.time_extract_sql(
+            sql, params = connection.ops.date_extract_sql(
                 self.lookup_name, sql, tuple(params)
             )
         elif isinstance(lhs_output_field, DurationField):
@@ -71,12 +71,10 @@ class Extract(TimezoneMixin, Transform):
                 raise ValueError(
                     "Extract requires native DurationField database support."
                 )
-            sql, params = connection.ops.time_extract_sql(
+            sql, params = connection.ops.date_extract_sql(
                 self.lookup_name, sql, tuple(params)
             )
         else:
-            # resolve_expression has already validated the output_field so this
-            # assert should never be hit.
             assert False, "Tried to Extract from an invalid type."
         return sql, params
 
