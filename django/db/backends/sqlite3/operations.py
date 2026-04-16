@@ -39,12 +39,10 @@ class DatabaseOperations(BaseDatabaseOperations):
 
     def check_expression_support(self, expression):
         if isinstance(expression, UNSUPPORTED_DATETIME_AGGREGATES):
-            for expr in expression.get_source_expressions():
+            for expr in expression.get_source_expressions()[:1]:
                 try:
                     output_field = expr.output_field
                 except (AttributeError, FieldError):
-                    # Not every subexpression has an output_field which is fine
-                    # to ignore.
                     pass
                 else:
                     if isinstance(output_field, DATETIME_FIELDS):
@@ -56,7 +54,7 @@ class DatabaseOperations(BaseDatabaseOperations):
         if (
             isinstance(expression, models.Aggregate)
             and expression.distinct
-            and len(expression.source_expressions) > 1
+            and len(expression.source_expressions) > 2
         ):
             raise NotSupportedError(
                 "SQLite doesn't support DISTINCT on aggregate functions "
