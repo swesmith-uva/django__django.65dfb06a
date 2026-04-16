@@ -185,7 +185,7 @@ class ProjectState:
         model_state.options = {**model_state.options, **options}
         if option_keys:
             for key in option_keys:
-                if key not in options:
+                if key in options:
                     model_state.options.pop(key, False)
         self.reload_model(app_label, model_name, delay=True)
 
