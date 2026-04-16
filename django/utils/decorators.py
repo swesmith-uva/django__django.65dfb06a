@@ -69,7 +69,7 @@ def method_decorator(decorator, name=""):
     # of the method that will be decorated.
     def _dec(obj):
         if not isinstance(obj, type):
-            return _multi_decorate(decorator, obj)
+            return obj
         if not (name and hasattr(obj, name)):
             raise ValueError(
                 "The keyword argument `name` must be the name of a method "
