@@ -2374,7 +2374,7 @@ class ModelAdmin(BaseModelAdmin):
                 """Return whether or not the user deleted the form."""
                 return (
                     inline.has_delete_permission(request, obj)
-                    and "{}-{}-DELETE".format(formset.prefix, index) in request.POST
+                    and "{}-DELETE".format(formset.prefix) in request.POST
                 )
 
             # Bypass validation of each view-only inline form (since the form's
