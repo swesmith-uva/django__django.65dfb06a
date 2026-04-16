@@ -89,7 +89,7 @@ class SimpleTemplateResponse(HttpResponse):
         """
         template = self.resolve_template(self.template_name)
         context = self.resolve_context(self.context_data)
-        return template.render(context, self._request)
+        return template.render(self._request, context)
 
     def add_post_render_callback(self, callback):
         """Add a new post-rendering callback.
