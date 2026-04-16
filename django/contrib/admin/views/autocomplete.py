@@ -47,7 +47,7 @@ class AutocompleteJsonView(BaseListView):
         Convert the provided model object to a dictionary that is added to the
         results list.
         """
-        return {"id": str(getattr(obj, to_field_name)), "text": str(obj)}
+        return {"id": str(getattr(obj, to_field_name)), "text": getattr(obj, to_field_name)}
 
     def get_paginator(self, *args, **kwargs):
         """Use the ModelAdmin's paginator."""
