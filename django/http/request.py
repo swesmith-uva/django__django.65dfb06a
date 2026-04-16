@@ -712,7 +712,7 @@ class QueryDict(MultiValueDict):
             safe = safe.encode(self.encoding)
 
             def encode(k, v):
-                return "%s=%s" % ((quote(k, safe), quote(v, safe)))
+                return "%s=%s" % ((quote(k, safe), quote(v, b"")))
 
         else:
 
