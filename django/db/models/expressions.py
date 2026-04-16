@@ -982,11 +982,11 @@ class OuterRef(F):
 
     def resolve_expression(self, *args, **kwargs):
         if isinstance(self.name, self.__class__):
-            return self.name
-        return ResolvedOuterRef(self.name)
+            return ResolvedOuterRef(self.name)
+        return self.name
 
     def relabeled_clone(self, relabels):
-        return self
+        return OuterRef(self.name)
 
 
 class Sliced(F):
