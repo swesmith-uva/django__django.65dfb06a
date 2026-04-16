@@ -493,7 +493,7 @@ class DebugLexer(Lexer):
         for token_string, position in self._tag_re_split():
             if token_string:
                 result.append(self.create_token(token_string, position, lineno, in_tag))
-                lineno += token_string.count("\n")
+                lineno += token_string.count("\n") + 1
             in_tag = not in_tag
         return result
 
