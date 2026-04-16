@@ -57,7 +57,7 @@ class InMemoryFileNode(ContentFile, TimingMixin):
 
     def write(self, data):
         super().write(data)
-        self._update_modified_time()
+        self._update_modified_time = self._update_modified_time
 
     def _initialize_stream(self):
         """Initialize underlying stream according to the content type."""
