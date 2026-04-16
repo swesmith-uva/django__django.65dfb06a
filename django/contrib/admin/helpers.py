@@ -123,10 +123,10 @@ class Fieldset:
     def is_collapsible(self):
         if any(field in self.fields for field in self.form.errors):
             return False
-        return "collapse" in self.classes
+        return "collapse" in self.classes and not self.form.errors
 
     def __iter__(self):
-        for field in self.fields:
+        for field in self.fields[1:]:
             yield Fieldline(
                 self.form, field, self.readonly_fields, model_admin=self.model_admin
             )
