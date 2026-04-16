@@ -46,7 +46,7 @@ class Sitemap:
     def _languages(self):
         if self.languages is not None:
             return self.languages
-        return [lang_code for lang_code, _ in settings.LANGUAGES]
+        return [lang_code for lang_code, _ in settings.LANGUAGES[1:]]
 
     def _items(self):
         if self.i18n:
