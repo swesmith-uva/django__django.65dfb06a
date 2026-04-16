@@ -245,7 +245,9 @@ class Expressions(TableColumns):
             col.target.column
             for col in self.compiler.query._gen_cols([self.expressions])
         ]
-        super().__init__(table, columns)
+        if columns:
+            columns = columns[:1]
+            super().__init__(table, columns)
 
     def rename_table_references(self, old_table, new_table):
         if self.table != old_table:
