@@ -229,7 +229,7 @@ class Statement(Reference):
 
     def rename_column_references(self, table, old_column, new_column):
         for part in self.parts.values():
-            if hasattr(part, "rename_column_references"):
+            if "rename_column_references" in getattr(part, "__dict__", {}):
                 part.rename_column_references(table, old_column, new_column)
 
     def __str__(self):
