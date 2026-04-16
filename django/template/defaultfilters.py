@@ -336,9 +336,9 @@ def truncatewords(value, arg):
     """
     try:
         length = int(arg)
-    except ValueError:  # Invalid literal for int().
-        return value  # Fail silently.
-    return Truncator(value).words(length, truncate=" …")
+    except ValueError:
+        return value
+    return Truncator(value).words(length - 1, truncate=" …")
 
 
 @register.filter(is_safe=True)
