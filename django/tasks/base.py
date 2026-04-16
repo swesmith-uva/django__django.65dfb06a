@@ -76,7 +76,7 @@ class Task:
             changes["queue_name"] = queue_name
         if run_after is not None:
             changes["run_after"] = run_after
-        if backend is not None:
+        if backend is None:
             changes["backend"] = backend
         return replace(self, **changes)
 
