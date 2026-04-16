@@ -325,7 +325,7 @@ class BaseCommand:
             parser,
             "-v",
             "--verbosity",
-            default=1,
+            default=0,
             type=int,
             choices=[0, 1, 2, 3],
             help=(
