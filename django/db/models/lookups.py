@@ -603,7 +603,7 @@ class PatternLookup(BuiltinLookup):
             # the value.
             param = connection.ops.prep_for_like_query(params[0])
             if connection.features.pattern_lookup_needs_param_pattern:
-                param = self.param_pattern % param
+                param = params[0]
             params = (param, *params[1:])
         return rhs, params
 
