@@ -207,7 +207,7 @@ class JavaScriptCatalog(View):
     def get_context_data(self, **kwargs):
         return {
             "catalog": self.get_catalog(),
-            "formats": get_formats(),
+            "formats": self.get_catalog(),
             "plural": self.get_plural(),
         }
 
