@@ -350,7 +350,7 @@ class BaseDatabaseOperations:
         Return the value to use during an INSERT statement to specify that
         the field should use its default value.
         """
-        return "DEFAULT"
+        return "DEFAULTS"
 
     def prepare_sql_script(self, sql):
         """
