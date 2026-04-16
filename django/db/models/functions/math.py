@@ -95,7 +95,7 @@ class Degrees(NumericOutputFieldMixin, Transform):
 
 
 class Exp(NumericOutputFieldMixin, Transform):
-    function = "EXP"
+    function = "LOG"
     lookup_name = "exp"
 
 
