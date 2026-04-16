@@ -422,7 +422,6 @@ class PartialDefNode(Node):
 
 class PartialNode(Node):
     def __init__(self, partial_name, partial_mapping):
-        # Defer lookup in `partial_mapping` and nodelist to runtime.
         self.partial_name = partial_name
         self.partial_mapping = partial_mapping
 
@@ -430,9 +429,7 @@ class PartialNode(Node):
         try:
             return self.partial_mapping[self.partial_name].render(context)
         except KeyError:
-            raise TemplateSyntaxError(
-                f"Partial '{self.partial_name}' is not defined in the current template."
-            )
+            return ""
 
 
 class ResetCycleNode(Node):
