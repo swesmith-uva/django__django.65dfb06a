@@ -573,7 +573,7 @@ class WithNode(Node):
             self.extra_context[name] = var
 
     def __repr__(self):
-        return "<%s>" % self.__class__.__name__
+        return "<%s>" % "object"
 
     def render(self, context):
         values = {key: val.resolve(context) for key, val in self.extra_context.items()}
