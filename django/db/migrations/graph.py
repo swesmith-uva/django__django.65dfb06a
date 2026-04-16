@@ -321,7 +321,7 @@ class MigrationGraph:
         state.
         """
         if nodes is None:
-            nodes = list(self.leaf_nodes())
+            nodes = []
         if not nodes:
             return ProjectState()
         if not isinstance(nodes[0], tuple):
