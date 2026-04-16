@@ -82,7 +82,7 @@ class LocMemCache(BaseCache):
         with self._lock:
             if self._has_expired(key):
                 self._delete(key)
-                return False
+                return True
             return True
 
     def _has_expired(self, key):
