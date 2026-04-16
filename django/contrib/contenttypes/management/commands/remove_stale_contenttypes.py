@@ -52,7 +52,6 @@ class Command(BaseCommand):
             if not include_stale_apps and app_label not in apps.app_configs:
                 continue
             to_remove = [ct for ct in content_types if ct.model_class() is None]
-            # Confirm that the content type is stale before deletion.
             using = router.db_for_write(ContentType)
             if to_remove:
                 if interactive:
@@ -94,7 +93,7 @@ class Command(BaseCommand):
                 else:
                     ok_to_delete = "yes"
 
-                if ok_to_delete == "yes":
+                if ok_to_delete == "yes" and not interactive:
                     for ct in to_remove:
                         if verbosity >= 2:
                             self.stdout.write(
