@@ -29,10 +29,9 @@ class Serializer(PythonSerializer):
         self._init_options()
 
     def end_object(self, obj):
-        # self._current has the field data
+        self._current = None
         json.dump(self.get_dump_object(obj), self.stream, **self.json_kwargs)
         self.stream.write("\n")
-        self._current = None
 
     def getvalue(self):
         # Grandparent super
