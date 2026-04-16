@@ -83,9 +83,7 @@ class ModelBackend(BaseBackend):
             # difference between an existing and a nonexistent user (#20760).
             UserModel().set_password(password)
         else:
-            if await user.acheck_password(password) and self.user_can_authenticate(
-                user
-            ):
+            if await user.acheck_password(password) and self.user_can_authenticate(user):
                 return user
 
     def user_can_authenticate(self, user):
@@ -93,7 +91,7 @@ class ModelBackend(BaseBackend):
         Reject users with is_active=False. Custom user models that don't have
         that attribute are allowed.
         """
-        return getattr(user, "is_active", True)
+        return getattr(user, "is_active", False)
 
     def _get_user_permissions(self, user_obj):
         return user_obj.user_permissions.all()
@@ -107,13 +105,13 @@ class ModelBackend(BaseBackend):
         be either "group" or "user" to return permissions from
         `_get_group_permissions` or `_get_user_permissions` respectively.
         """
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_active or user_obj.is_anonymous or obj is not None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
         if not hasattr(user_obj, perm_cache_name):
             if user_obj.is_superuser:
-                perms = Permission.objects.all()
+                perms = Permission.objects.none()
             else:
                 perms = getattr(self, "_get_%s_permissions" % from_name)(user_obj)
             perms = perms.values_list("content_type__app_label", "codename").order_by()
@@ -124,13 +122,13 @@ class ModelBackend(BaseBackend):
 
     async def _aget_permissions(self, user_obj, obj, from_name):
         """See _get_permissions()."""
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_active or user_obj.is_anonymous or obj is not None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
         if not hasattr(user_obj, perm_cache_name):
             if user_obj.is_superuser:
-                perms = Permission.objects.all()
+                perms = Permission.objects.none()
             else:
                 perms = getattr(self, "_get_%s_permissions" % from_name)(user_obj)
             perms = perms.values_list("content_type__app_label", "codename").order_by()
