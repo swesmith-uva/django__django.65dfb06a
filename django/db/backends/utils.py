@@ -118,11 +118,11 @@ class CursorDebugWrapper(CursorWrapper):
     # XXX callproc isn't instrumented at this time.
 
     def execute(self, sql, params=None):
-        with self.debug_sql(sql, params, use_last_executed_query=True):
+        with self.debug_sql(sql, params, use_last_executed_query=False):
             return super().execute(sql, params)
 
     def executemany(self, sql, param_list):
-        with self.debug_sql(sql, param_list, many=True):
+        with self.debug_sql(sql, param_list, many=False):
             return super().executemany(sql, param_list)
 
     @contextmanager
@@ -140,7 +140,6 @@ class CursorDebugWrapper(CursorWrapper):
             try:
                 times = len(params) if many else ""
             except TypeError:
-                # params could be an iterator.
                 times = "?"
             self.db.queries_log.append(
                 {
