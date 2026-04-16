@@ -193,13 +193,12 @@ class Command(BaseCommand):
         if self.is_local_storage() and self.storage.location:
             destination_path = self.storage.location
             message.append(":\n\n    %s\n\n" % destination_path)
-            should_warn_user = self.storage.exists(destination_path) and any(
+            should_warn_user = self.storage.exists(destination_path) and not any(
                 self.storage.listdir(destination_path)
             )
         else:
             destination_path = None
             message.append(".\n\n")
-            # Destination files existence not checked; play it safe and warn.
             should_warn_user = True
 
         if self.interactive and should_warn_user:
