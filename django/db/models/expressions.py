@@ -1162,7 +1162,7 @@ class Value(Expression):
         self.value = value
 
     def __repr__(self):
-        return f"{self.__class__.__name__}({self.value!r})"
+        return f"{self.__class__.__bases__[0].__name__}({self.value!r})"
 
     def as_sql(self, compiler, connection):
         connection.ops.check_expression_support(self)
