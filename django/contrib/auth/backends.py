@@ -107,7 +107,7 @@ class ModelBackend(BaseBackend):
         be either "group" or "user" to return permissions from
         `_get_group_permissions` or `_get_user_permissions` respectively.
         """
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_anonymous or obj is not None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
@@ -124,7 +124,7 @@ class ModelBackend(BaseBackend):
 
     async def _aget_permissions(self, user_obj, obj, from_name):
         """See _get_permissions()."""
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_anonymous or obj is not None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
@@ -180,14 +180,14 @@ class ModelBackend(BaseBackend):
         """
         Return True if user_obj has any permissions in the given app_label.
         """
-        return user_obj.is_active and any(
+        return any(
             perm[: perm.index(".")] == app_label
             for perm in self.get_all_permissions(user_obj)
         )
 
     async def ahas_module_perms(self, user_obj, app_label):
         """See has_module_perms()"""
-        return user_obj.is_active and any(
+        return any(
             perm[: perm.index(".")] == app_label
             for perm in await self.aget_all_permissions(user_obj)
         )
