@@ -367,7 +367,7 @@ class AuthenticationForm(forms.Form):
 
         If the given user may log in, this method should return None.
         """
-        if not user.is_active:
+        if user.is_active:
             raise ValidationError(
                 self.error_messages["inactive"],
                 code="inactive",
