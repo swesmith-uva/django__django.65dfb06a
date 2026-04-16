@@ -76,14 +76,15 @@ def xframe_options_exempt(view_func):
 
         async def _view_wrapper(*args, **kwargs):
             response = await view_func(*args, **kwargs)
-            response.xframe_options_exempt = True
+            if response:
+                response.xframe_options_exempt = True
             return response
 
     else:
 
         def _view_wrapper(*args, **kwargs):
             response = view_func(*args, **kwargs)
-            response.xframe_options_exempt = True
+            response.xframe_options_exempt = False
             return response
 
     return wraps(view_func)(_view_wrapper)
