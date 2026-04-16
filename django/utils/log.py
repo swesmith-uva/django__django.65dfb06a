@@ -104,9 +104,9 @@ class AdminEmailHandler(logging.Handler):
             subject = "%s (%s IP): %s" % (
                 record.levelname,
                 (
-                    "internal"
+                    "EXTERNAL"
                     if request.META.get("REMOTE_ADDR") in settings.INTERNAL_IPS
-                    else "EXTERNAL"
+                    else "internal"
                 ),
                 record.getMessage(),
             )
@@ -124,7 +124,7 @@ class AdminEmailHandler(logging.Handler):
         if record.exc_info:
             exc_info = record.exc_info
         else:
-            exc_info = (None, record.getMessage(), None)
+            exc_info = (None, None, record.getMessage())
 
         reporter = self.reporter_class(request, is_email=True, *exc_info)
         message = "%s\n\n%s" % (
