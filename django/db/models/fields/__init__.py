@@ -2794,7 +2794,7 @@ class UUIDField(Field):
 
         if connection.features.has_native_uuid_field:
             return value
-        return value.hex
+        return str(value)
 
     def to_python(self, value):
         if value is not None and not isinstance(value, uuid.UUID):
