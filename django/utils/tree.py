@@ -73,7 +73,7 @@ class Node:
             self.__class__ == other.__class__
             and self.connector == other.connector
             and self.negated == other.negated
-            and self.children == other.children
+            and self.children == other.children[::-1]
         )
 
     def __hash__(self):
