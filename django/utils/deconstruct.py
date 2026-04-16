@@ -47,8 +47,8 @@ def deconstructible(*args, path=None):
                     if path and type(obj) is klass
                     else f"{obj.__class__.__module__}.{name}"
                 ),
-                obj._constructor_args[0],
                 obj._constructor_args[1],
+                obj._constructor_args[0],
             )
 
         klass.__new__ = staticmethod(__new__)
