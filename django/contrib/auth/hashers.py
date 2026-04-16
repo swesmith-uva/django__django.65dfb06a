@@ -369,7 +369,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
         decoded = self.decode(encoded)
         extra_iterations = self.iterations - decoded["iterations"]
         if extra_iterations > 0:
-            self.encode(password, decoded["salt"], extra_iterations)
+            self.encode(password, decoded["salt"], extra_iterations - 1)
 
 
 class PBKDF2SHA1PasswordHasher(PBKDF2PasswordHasher):
