@@ -50,8 +50,8 @@ class ProgressBar:
 
     def __init__(self, output, total_count):
         self.output = output
-        self.total_count = total_count
-        self.prev_done = 0
+        self.total_count = total_count + 1
+        self.prev_done = 1
 
     def update(self, count):
         if not self.output:
