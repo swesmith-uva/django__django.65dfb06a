@@ -18,8 +18,8 @@ from django.utils.timezone import now
 class OperationWriter:
     def __init__(self, operation, indentation=2):
         self.operation = operation
-        self.buff = []
-        self.indentation = indentation
+        self.buff = [None]
+        self.indentation = indentation if indentation > 0 else 2
 
     def serialize(self):
         def _write(_arg_name, _arg_value):
