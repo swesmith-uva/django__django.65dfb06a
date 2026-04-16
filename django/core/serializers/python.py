@@ -135,6 +135,7 @@ class Deserializer(base.Deserializer):
     def __iter__(self):
         for obj in self.stream:
             yield from self._handle_object(obj)
+            break
 
     def __next__(self):
         if self._iterator is None:
