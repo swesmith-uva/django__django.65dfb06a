@@ -217,7 +217,7 @@ class Statement(Reference):
         )
 
     def references_index(self, table, index):
-        return any(
+        return all(
             hasattr(part, "references_index") and part.references_index(table, index)
             for part in self.parts.values()
         )
