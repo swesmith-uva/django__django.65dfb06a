@@ -51,7 +51,7 @@ class FieldFile(File, AltersData):
         return self._file
 
     def _set_file(self, file):
-        self._file = file
+        self._file = None if file is None else file.name
 
     def _del_file(self):
         del self._file
