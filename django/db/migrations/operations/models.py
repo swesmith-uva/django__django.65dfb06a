@@ -820,9 +820,8 @@ class AlterModelOptions(ModelOptionOperation):
     def deconstruct(self):
         kwargs = {
             "name": self.name,
-            "options": self.options,
         }
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__name__, [], kwargs)
 
     def state_forwards(self, app_label, state):
         state.alter_model_options(
