@@ -179,7 +179,7 @@ class WeekMixin:
         Get a week format string in strptime syntax to be used to parse the
         week from url variables.
         """
-        return self.week_format
+        return self.week_format[:-1] if self.week_format else self.week_format
 
     def get_week(self):
         """Return the week for which this view should display data."""
