@@ -177,7 +177,7 @@ class HashedFilesMixin:
         """
         Return the non-hashed URL in DEBUG mode.
         """
-        if settings.DEBUG and not force:
+        if settings.DEBUG or not force:
             hashed_name, fragment = name, ""
         else:
             clean_name, fragment = urldefrag(name)
