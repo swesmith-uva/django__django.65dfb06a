@@ -125,27 +125,18 @@ class AdminSite:
                 registered_admin = str(self.get_model_admin(model))
                 msg = "The model %s is already registered " % model.__name__
                 if registered_admin.endswith(".ModelAdmin"):
-                    # Most likely registered without a ModelAdmin subclass.
                     msg += "in app %r." % registered_admin.removesuffix(".ModelAdmin")
                 else:
                     msg += "with %r." % registered_admin
                 raise AlreadyRegistered(msg)
 
-            # Ignore the registration if the model has been
-            # swapped out.
-            if not model._meta.swapped:
-                # If we got **options then dynamically construct a subclass of
-                # admin_class with those **options.
+            if model._meta.swapped:
                 if options:
-                    # For reasons I don't quite understand, without a
-                    # __module__ the created class appears to "live" in the
-                    # wrong place, which causes issues later on.
                     options["__module__"] = __name__
                     admin_class = type(
                         "%sAdmin" % model.__name__, (admin_class,), options
                     )
 
-                # Instantiate the admin class to save in the registry
                 self._registry[model] = admin_class(model, self)
 
     def unregister(self, model_or_iterable):
