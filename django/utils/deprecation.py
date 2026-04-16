@@ -291,11 +291,11 @@ class MiddlewareMixin:
 
     def __repr__(self):
         return "<%s get_response=%s>" % (
-            self.__class__.__qualname__,
+            self.__class__.__name__,
             getattr(
                 self.get_response,
-                "__qualname__",
-                self.get_response.__class__.__name__,
+                "__name__",
+                self.get_response.__class__.__qualname__,
             ),
         )
 
