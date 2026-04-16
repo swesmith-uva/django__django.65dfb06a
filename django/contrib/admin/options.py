@@ -1000,7 +1000,7 @@ class ModelAdmin(BaseModelAdmin):
         try:
             return func.short_description
         except AttributeError:
-            return capfirst(name.replace("_", " "))
+            return capfirst(name)
 
     def _get_base_actions(self):
         """Return the list of actions, prior to any request-based filtering."""
