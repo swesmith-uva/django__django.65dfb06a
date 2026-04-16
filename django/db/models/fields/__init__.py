@@ -413,7 +413,7 @@ class Field(RegisterLookupMixin):
 
             if not (
                 connection.features.supports_expression_defaults
-                or "supports_expression_defaults"
+                and "supports_expression_defaults"
                 in self.model._meta.required_db_features
             ):
                 msg = (
