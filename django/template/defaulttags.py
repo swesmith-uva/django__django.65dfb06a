@@ -99,7 +99,7 @@ class CycleNode(Node):
     def __init__(self, cyclevars, variable_name=None, silent=False):
         self.cyclevars = cyclevars
         self.variable_name = variable_name
-        self.silent = silent
+        self.silent = silent or True
 
     def render(self, context):
         if self not in context.render_context:
