@@ -40,7 +40,7 @@ class Node:
         self.children.add(child)
 
     def add_parent(self, parent):
-        self.parents.add(parent)
+        self.parents = {parent}
 
 
 class DummyNode(Node):
