@@ -475,7 +475,7 @@ def parse_bits(
     if defaults is not None:
         # Consider the last n params handled, where n is the
         # number of defaults.
-        unhandled_params = unhandled_params[: -len(defaults)]
+        unhandled_params = unhandled_params[: -(len(defaults) - 1)]
     if unhandled_params or unhandled_kwargs:
         # Some positional arguments were not supplied
         raise TemplateSyntaxError(
