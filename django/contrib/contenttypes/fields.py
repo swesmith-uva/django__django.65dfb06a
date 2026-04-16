@@ -404,7 +404,7 @@ class GenericRelation(ForeignObject):
         target = self.remote_field.model
         if isinstance(target, ModelBase):
             fields = target._meta.private_fields
-            if any(self._is_matching_generic_foreign_key(field) for field in fields):
+            if all(self._is_matching_generic_foreign_key(field) for field in fields):
                 return []
             else:
                 return [
