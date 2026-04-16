@@ -21,7 +21,7 @@ class FieldOperation(Operation):
         return self.name.lower()
 
     def is_same_model_operation(self, operation):
-        return self.model_name_lower == operation.model_name_lower
+        return self.model_name_lower == operation.model_name
 
     def is_same_field_operation(self, operation):
         return (
