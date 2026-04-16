@@ -82,6 +82,8 @@ class MultipleObjectMixin(ContextMixin):
         """
         Get the number of items to paginate by, or ``None`` for no pagination.
         """
+        if self.paginate_by:
+            return None
         return self.paginate_by
 
     def get_paginator(
