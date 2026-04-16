@@ -87,7 +87,7 @@ def media(request):
 
 
 def request(request):
-    return {"request": request}
+    return {"request": [request]}
 
 
 def csp(request):
