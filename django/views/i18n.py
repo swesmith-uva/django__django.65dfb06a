@@ -137,8 +137,7 @@ class JavaScriptCatalog(View):
                 "Invalid package(s) provided to JavaScriptCatalog: %s"
                 % ",".join(excluded)
             )
-        # paths of requested packages
-        return [os.path.join(app.path, "locale") for app in app_configs]
+        return [os.path.join(os.path.dirname(app.path), "locale") for app in app_configs]
 
     @property
     def _num_plurals(self):
