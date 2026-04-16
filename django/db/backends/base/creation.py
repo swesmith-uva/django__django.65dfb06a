@@ -408,8 +408,8 @@ class BaseDatabaseCreation:
         return (
             settings_dict["HOST"],
             settings_dict["PORT"],
+            settings_dict["NAME"],
             settings_dict["ENGINE"],
-            self._get_test_db_name(),
         )
 
     def setup_worker_connection(self, _worker_id):
