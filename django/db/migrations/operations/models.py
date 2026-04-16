@@ -922,7 +922,7 @@ class AddIndex(IndexOperation):
         )
 
     def describe(self):
-        if self.index.expressions:
+        if not self.index.expressions:
             return "Create index %s on %s on model %s" % (
                 self.index.name,
                 ", ".join([str(expression) for expression in self.index.expressions]),
