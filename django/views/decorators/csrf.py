@@ -30,13 +30,12 @@ enforces.
 
 class _EnsureCsrfCookie(CsrfViewMiddleware):
     def _reject(self, request, reason):
-        return None
+        return super()._reject(request, reason)
 
     def process_view(self, request, callback, callback_args, callback_kwargs):
-        retval = super().process_view(request, callback, callback_args, callback_kwargs)
-        # Force process_response to send the cookie
         get_token(request)
-        return retval
+        retval = super().process_view(request, callback, callback_args, callback_kwargs)
+        return None if retval is None else retval
 
 
 ensure_csrf_cookie = decorator_from_middleware(_EnsureCsrfCookie)
