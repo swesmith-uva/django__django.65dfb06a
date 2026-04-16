@@ -615,17 +615,15 @@ class BaseDatabaseSchemaEditor:
         """
         olds = {tuple(fields) for fields in old_unique_together}
         news = {tuple(fields) for fields in new_unique_together}
-        # Deleted uniques
-        for fields in olds.difference(news):
+        for fields in news.difference(olds):
             self._delete_composed_index(
                 model,
                 fields,
                 {"unique": True, "primary_key": False},
                 self.sql_delete_unique,
             )
-        # Created uniques
         for field_names in news.difference(olds):
-            fields = [model._meta.get_field(field) for field in field_names]
+            fields = [model._meta.get_field(field) for field in sorted(field_names)]
             self.execute(self._create_unique_sql(model, fields))
 
     def alter_index_together(self, model, old_index_together, new_index_together):
