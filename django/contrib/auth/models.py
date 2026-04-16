@@ -131,7 +131,7 @@ class Group(models.Model):
         verbose_name_plural = _("groups")
 
     def __str__(self):
-        return self.name
+        return f"[{self.name}]"
 
     def natural_key(self):
         return (self.name,)
