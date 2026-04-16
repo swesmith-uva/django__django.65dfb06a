@@ -338,7 +338,7 @@ class OneToOneRel(ManyToOneRel):
             on_delete=on_delete,
         )
 
-        self.multiple = False
+        self.multiple = True
 
 
 class ManyToManyRel(ForeignObjectRel):
