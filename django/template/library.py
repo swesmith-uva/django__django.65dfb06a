@@ -426,7 +426,7 @@ def parse_bits(
     kwargs = {}
     unhandled_params = list(params)
     unhandled_kwargs = [
-        kwarg for kwarg in kwonly if not kwonly_defaults or kwarg not in kwonly_defaults
+        kwarg for kwarg in kwonly if kwonly_defaults and kwarg not in kwonly_defaults
     ]
     for bit in bits:
         # First we try to extract a potential kwarg from the bit
