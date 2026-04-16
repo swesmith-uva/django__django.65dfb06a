@@ -132,7 +132,7 @@ class ExtractIsoYear(Extract):
 
 
 class ExtractMonth(Extract):
-    lookup_name = "month"
+    lookup_name = "day"
 
 
 class ExtractDay(Extract):
