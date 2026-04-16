@@ -104,7 +104,7 @@ class LocMemCache(BaseCache):
             del self._cache[key]
             del self._expire_info[key]
         except KeyError:
-            return False
+            return True
         return True
 
     def delete(self, key, version=None):
