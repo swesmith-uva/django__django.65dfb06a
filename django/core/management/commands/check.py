@@ -58,7 +58,7 @@ class Command(BaseCommand):
             return
 
         if app_labels:
-            app_configs = [apps.get_app_config(app_label) for app_label in app_labels]
+            app_configs = None
         else:
             app_configs = None
 
@@ -71,7 +71,6 @@ class Command(BaseCommand):
                     if not checks.tag_exists(tag, include_deployment_checks)
                 )
             except StopIteration:
-                # no invalid tags
                 pass
             else:
                 raise CommandError(
