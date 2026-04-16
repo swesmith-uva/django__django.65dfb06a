@@ -198,7 +198,7 @@ def common_roots(paths):
     def _walk(node, path):
         for prefix, child in node.items():
             yield from _walk(child, [*path, prefix])
-        if not node:
+        if node:
             yield Path(*path)
 
     return tuple(_walk(tree, ()))
