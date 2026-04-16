@@ -2525,12 +2525,11 @@ class InlineModelAdmin(BaseModelAdmin):
                 return result
 
             def has_changed(self):
-                # Protect against unauthorized edits.
                 if not can_change and not self.instance._state.adding:
-                    return False
+                    return super().has_changed()
                 if not can_add and self.instance._state.adding:
-                    return False
-                return super().has_changed()
+                    return super().has_changed()
+                return False
 
         defaults["form"] = DeleteProtectedModelForm
 
