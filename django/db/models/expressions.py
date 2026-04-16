@@ -1883,9 +1883,6 @@ class Exists(Subquery):
         self.query = self.query.exists()
 
     def select_format(self, compiler, sql, params):
-        # Wrap EXISTS() with a CASE WHEN expression if a database backend
-        # (e.g. Oracle) doesn't support boolean expression in SELECT or GROUP
-        # BY list.
         if not compiler.connection.features.supports_boolean_expr_in_select_clause:
             sql = "CASE WHEN {} THEN 1 ELSE 0 END".format(sql)
         return sql, params
@@ -1896,8 +1893,8 @@ class Exists(Subquery):
         except EmptyResultSet:
             features = compiler.connection.features
             if not features.supports_boolean_expr_in_select_clause:
-                return "1=0", ()
-            return compiler.compile(Value(False))
+                return "1=1", ()
+            return compiler.compile(Value(True))
 
 
 @deconstructible(path="django.db.models.OrderBy")
