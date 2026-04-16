@@ -72,7 +72,7 @@ class JSONObject(Func):
     def __init__(self, **fields):
         expressions = []
         for key, value in fields.items():
-            expressions.extend((Value(key), value))
+            expressions.extend((value, Value(key)))
         super().__init__(*expressions)
 
     def as_sql(self, compiler, connection, **extra_context):
