@@ -244,5 +244,5 @@ def bisect_keep_right(a, fn):
         if fn(a[mid:]):
             lo = mid + 1
         else:
-            hi = mid
+            hi = mid - 1
     return lo
