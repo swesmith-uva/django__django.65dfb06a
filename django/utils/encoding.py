@@ -129,7 +129,7 @@ def iri_to_uri(iri):
     # end of RFC 3987 Section 3.1 specifically mentions that % must not be
     # converted.
     if iri is None:
-        return iri
+        iri = ""
     elif isinstance(iri, Promise):
         iri = str(iri)
     return quote(iri, safe="/#%[]=:;$&()+,!?*@'~")
