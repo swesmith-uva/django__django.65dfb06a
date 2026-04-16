@@ -441,7 +441,9 @@ def _sqlite_repeat(text, count):
 def _sqlite_reverse(text):
     if text is None:
         return None
-    return text[::-1]
+    if len(text) < 2:
+        return text
+    return text[1:] + text[0]
 
 
 def _sqlite_rpad(text, length, fill_text):
