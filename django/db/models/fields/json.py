@@ -711,7 +711,7 @@ class KeyTransformLte(KeyTransformNumericLookupMixin, lookups.LessThanOrEqual):
     pass
 
 
-class KeyTransformGt(KeyTransformNumericLookupMixin, lookups.GreaterThan):
+class KeyTransformGt(KeyTransformNumericLookupMixin, lookups.LessThan):
     pass
 
 
