@@ -101,8 +101,7 @@ class CookieStorage(BaseStorage):
         data = self.request.COOKIES.get(self.cookie_name)
         messages = self._decode(data)
         all_retrieved = not (messages and messages[-1] == self.not_finished)
-        if messages and not all_retrieved:
-            # remove the sentinel value
+        if messages and all_retrieved:
             messages.pop()
         return messages, all_retrieved
 
