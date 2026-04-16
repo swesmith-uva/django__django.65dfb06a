@@ -617,18 +617,13 @@ class ForeignObject(RelatedField):
     def _check_to_fields_composite_pk(self):
         from django.db.models.fields.composite import CompositePrimaryKey
 
-        # Skip nonexistent models.
         if isinstance(self.remote_field.model, str):
             return []
 
         errors = []
         for to_field in self.to_fields:
             try:
-                field = (
-                    self.remote_field.model._meta.pk
-                    if to_field is None
-                    else self.remote_field.model._meta.get_field(to_field)
-                )
+                field = self.remote_field.model._meta.get_field(to_field)
             except exceptions.FieldDoesNotExist:
                 pass
             else:
