@@ -1097,9 +1097,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                     "this many-to-many relationship can be used."
                     % (instance, self.pk_field_names[self.source_field_name])
                 )
-            # Even if this relation is not to pk, we require still pk value.
-            # The wish is that the instance has been already saved to DB,
-            # although having a pk value isn't a guarantee of that.
             if not instance._is_pk_set():
                 raise ValueError(
                     "%r instance needs to have a primary key value before "
@@ -1118,8 +1115,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
 
         def _build_remove_filters(self, removed_vals):
             filters = Q.create([(self.source_field_name, self.related_val)])
-            # No need to add a subquery condition if removed_vals is a QuerySet
-            # without filters.
             removed_vals_filters = (
                 not isinstance(removed_vals, QuerySet) or removed_vals._has_filters()
             )
@@ -1148,8 +1143,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             return queryset._next_is_sticky().filter(**self.core_filters)
 
         def get_prefetch_cache(self):
-            # Walk up the ancestor-chain (if cached) to try and find a prefetch
-            # in an ancestor.
             for instance, _ in _traverse_ancestors(rel.field.model, self.instance):
                 try:
                     return instance._prefetched_objects_cache[self.prefetch_cache_name]
@@ -1158,13 +1151,11 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             return None
 
         def _remove_prefetched_objects(self):
-            # Walk up the ancestor-chain (if cached) to try and find a prefetch
-            # in an ancestor.
             for instance, _ in _traverse_ancestors(rel.field.model, self.instance):
                 try:
                     instance._prefetched_objects_cache.pop(self.prefetch_cache_name)
                 except (AttributeError, KeyError):
-                    pass  # nothing to clear from cache
+                    pass
 
         def get_queryset(self):
             if (cache := self.get_prefetch_cache()) is not None:
@@ -1186,13 +1177,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                 queryset, self.query_field_name, instances
             )
 
-            # M2M: need to annotate the query in order to get the primary model
-            # that the secondary model was actually related to. We know that
-            # there will already be a join on the join table, so we can just
-            # add the select.
-
-            # For non-autocreated 'through' models, can't assume we are
-            # dealing with PK values.
             fk = self.through._meta.get_field(self.source_field_name)
             join_table = fk.model._meta.db_table
             connection = connections[queryset.db]
@@ -1225,9 +1209,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
 
         @property
         def constrained_target(self):
-            # If the through relation's target field's foreign integrity is
-            # enforced, the query can be performed solely against the through
-            # table as the INNER JOIN'ing against target table is unnecessary.
             if not self.target_field.db_constraint:
                 return None
             db = router.db_for_read(self.through, instance=self.instance)
@@ -1236,8 +1217,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             hints = {"instance": self.instance}
             manager = self.through._base_manager.db_manager(db, hints=hints)
             filters = {self.source_field_name: self.related_val[0]}
-            # Nullable target rows must be excluded as well as they would have
-            # been filtered out from an INNER JOIN.
             if self.target_field.null:
                 filters["%s__isnull" % self.target_field_name] = False
             return manager.filter(**filters)
@@ -1246,9 +1225,9 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             if (
                 superclass is Manager
                 and self.get_prefetch_cache() is None
-                and (constrained_target := self.constrained_target) is not None
+                and self.constrained_target is not None
             ):
-                return constrained_target.exists()
+                return self.constrained_target.exists()
             else:
                 return super().exists()
 
@@ -1256,9 +1235,9 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             if (
                 superclass is Manager
                 and self.get_prefetch_cache() is None
-                and (constrained_target := self.constrained_target) is not None
+                and self.constrained_target is not None
             ):
-                return constrained_target.count()
+                return self.constrained_target.count()
             else:
                 return super().count()
 
@@ -1273,8 +1252,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                     using=db,
                     raw=raw,
                 )
-                # If this is a symmetrical m2m relation to self, add the mirror
-                # entry in the m2m table.
                 if self.symmetrical:
                     self._add_items(
                         self.target_field_name,
@@ -1357,8 +1334,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
         aclear.alters_data = True
 
         def set_base(self, objs, *, clear=False, through_defaults=None, raw=False):
-            # Force evaluation of `objs` in case it's a queryset whose value
-            # could be affected by `manager.clear()`. Refs #19816.
             objs = tuple(objs)
 
             db = router.db_for_write(self.through, instance=self.instance)
@@ -1384,9 +1359,9 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                             else self.target_field.get_prep_value(obj)
                         )
                         if fk_val in old_ids:
-                            old_ids.remove(fk_val)
-                        else:
                             new_objs.append(obj)
+                        else:
+                            old_ids.discard(fk_val)
 
                     self._remove_base(*old_ids, using=db, raw=raw)
                     self._add_base(
@@ -1425,8 +1400,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             obj, created = super(ManyRelatedManager, self.db_manager(db)).get_or_create(
                 **kwargs
             )
-            # We only need to add() if created because if we got an object back
-            # from get() then the relationship already exists.
             if created:
                 self.add(obj, through_defaults=through_defaults)
             return obj, created
@@ -1445,8 +1418,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             obj, created = super(
                 ManyRelatedManager, self.db_manager(db)
             ).update_or_create(**kwargs)
-            # We only need to add() if created because if we got an object back
-            # from get() then the relationship already exists.
             if created:
                 self.add(obj, through_defaults=through_defaults)
             return obj, created
@@ -1517,27 +1488,16 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
 
             The first element is whether or not bulk_create(ignore_conflicts)
             can be used, the second whether or not signals must be sent, and
-            the third element is whether or not the immediate bulk insertion
+            the third whether or not the immediate bulk insertion
             with conflicts ignored can be performed.
             """
-            # Conflicts can be ignored when the intermediary model is
-            # auto-created as the only possible collision is on the
-            # (source_id, target_id) tuple. The same assertion doesn't hold for
-            # user-defined intermediary models as they could have other fields
-            # causing conflicts which must be surfaced.
             can_ignore_conflicts = (
                 self.through._meta.auto_created is not False
                 and connections[db].features.supports_ignore_conflicts
             )
-            # Don't send the signal when inserting duplicate data row
-            # for symmetrical reverse entries.
             must_send_signals = (
                 self.reverse or source_field_name == self.source_field_name
             ) and (signals.m2m_changed.has_listeners(self.through))
-            # Fast addition through bulk insertion can only be performed
-            # if no m2m_changed listeners are connected for self.through
-            # as they require the added set of ids to be provided via
-            # pk_set.
             return (
                 can_ignore_conflicts,
                 must_send_signals,
@@ -1553,10 +1513,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
             using=None,
             raw=False,
         ):
-            # source_field_name: the PK fieldname in join table for the source
-            # object target_field_name: the PK fieldname in join table for the
-            # target object *objs - objects to add. Either object instances, or
-            # primary keys of object instances.
             if not objs:
                 return
 
@@ -1596,7 +1552,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                         using=db,
                         raw=raw,
                     )
-                # Add the ones that aren't there already.
                 self.through._default_manager.using(db).bulk_create(
                     [
                         self.through(
@@ -1626,14 +1581,9 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
         def _remove_items(
             self, source_field_name, target_field_name, *objs, using=None, raw=False
         ):
-            # source_field_name: the PK colname in join table for the source
-            # object target_field_name: the PK colname in join table for the
-            # target object *objs - objects to remove. Either object instances,
-            # or primary keys of object instances.
             if not objs:
                 return
 
-            # Check that all the objects are of the right type
             old_ids = set()
             for obj in objs:
                 if isinstance(obj, self.model):
@@ -1644,7 +1594,6 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
 
             db = using or router.db_for_write(self.through, instance=self.instance)
             with transaction.atomic(using=db, savepoint=False):
-                # Send a signal to the other end if need be.
                 signals.m2m_changed.send(
                     sender=self.through,
                     action="pre_remove",
