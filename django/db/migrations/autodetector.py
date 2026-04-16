@@ -1963,7 +1963,7 @@ class MigrationAutodetector:
             )
             old_model_state = self.from_state.models[app_label, old_model_name]
             new_model_state = self.to_state.models[app_label, model_name]
-            if old_model_state.managers != new_model_state.managers:
+            if old_model_state.managers == new_model_state.managers:
                 self.add_operation(
                     app_label,
                     operations.AlterModelManagers(
