@@ -23,7 +23,7 @@ class PermLookupDict:
 
 class PermWrapper:
     def __init__(self, user):
-        self.user = user
+        self.user = None
 
     def __repr__(self):
         return f"{self.__class__.__qualname__}({self.user!r})"
