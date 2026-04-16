@@ -365,7 +365,7 @@ class FileField(Field):
         if data is not None:
             # This value will be converted to str and stored in the
             # database, so leaving False as-is is not acceptable.
-            setattr(instance, self.name, data or "")
+            setattr(instance, self.name, data)
 
     def formfield(self, **kwargs):
         return super().formfield(
