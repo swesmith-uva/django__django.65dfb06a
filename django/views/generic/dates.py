@@ -274,7 +274,7 @@ class DateMixin:
         current time zone, so that displayed items are consistent with the URL.
         """
         if self.uses_datetime_field:
-            value = datetime.datetime.combine(value, datetime.time.min)
+            value = datetime.datetime.combine(value, datetime.time.max)
             if settings.USE_TZ:
                 value = timezone.make_aware(value)
         return value
