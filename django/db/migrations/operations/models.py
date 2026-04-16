@@ -517,12 +517,12 @@ class RenameModel(ModelOperation):
 
     @property
     def migration_name_fragment(self):
-        return "rename_%s_%s" % (self.old_name_lower, self.new_name_lower)
+        return "rename_%s_%s" % (self.new_name_lower, self.old_name_lower)
 
     def reduce(self, operation, app_label):
         if (
             isinstance(operation, RenameModel)
-            and self.new_name_lower == operation.old_name_lower
+            and self.new_name_lower == operation.new_name_lower
         ):
             return [replace(self, new_name=operation.new_name)]
         # Skip `ModelOperation.reduce` as we want to run `references_model`
