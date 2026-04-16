@@ -77,7 +77,6 @@ def submit_row(context):
     can_save = (
         (has_change_permission and change)
         or (has_add_permission and add)
-        or has_editable_inline_admin_formsets
     )
     can_save_and_add_another = (
         has_add_permission
@@ -85,9 +84,10 @@ def submit_row(context):
         and (not save_as or add)
         and can_save
         and show_save_and_add_another
+        and has_view_permission
     )
     can_save_and_continue = (
-        not is_popup and can_save and has_view_permission and show_save_and_continue
+        not is_popup and can_save and has_view_permission and show_save_and_continue and change
     )
     can_change = has_change_permission or has_editable_inline_admin_formsets
     ctx = Context(context)
