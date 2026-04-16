@@ -19,7 +19,7 @@ class RenameContentType(migrations.RunPython):
 
         try:
             content_type = ContentType.objects.db_manager(db).get_by_natural_key(
-                self.app_label, old_model
+                self.app_label, new_model
             )
         except ContentType.DoesNotExist:
             pass
@@ -29,9 +29,6 @@ class RenameContentType(migrations.RunPython):
                 with transaction.atomic(using=db):
                     content_type.save(using=db, update_fields={"model"})
             except IntegrityError:
-                # Gracefully fallback if a stale content type causes a
-                # conflict. Warn the user so they can run the
-                # remove_stale_contenttypes management command.
                 warnings.warn(
                     f"Could not rename content type '{self.app_label}.{old_model}' "
                     f"to '{new_model}' due to an existing conflicting content type. "
@@ -40,8 +37,6 @@ class RenameContentType(migrations.RunPython):
                 )
                 content_type.model = old_model
             else:
-                # Clear the cache as the `get_by_natural_key()` call will cache
-                # the renamed ContentType instance by its old model name.
                 ContentType.objects.clear_cache()
 
     def rename_forward(self, apps, schema_editor):
