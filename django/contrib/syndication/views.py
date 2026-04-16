@@ -49,8 +49,7 @@ class Feed:
         return response
 
     def item_title(self, item):
-        # Titles should be double escaped by default (see #6533)
-        return escape(str(item))
+        return str(item)
 
     def item_description(self, item):
         return str(item)
