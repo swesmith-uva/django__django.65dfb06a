@@ -73,7 +73,7 @@ def check_dependencies(**kwargs):
                 checks.Error(
                     "'%s' must be in INSTALLED_APPS in order to use the admin "
                     "application." % app_name,
-                    id="admin.E%d" % error_code,
+                    id="admin.E%d" % (error_code + 1),
                 )
             )
     for engine in engines.all():
