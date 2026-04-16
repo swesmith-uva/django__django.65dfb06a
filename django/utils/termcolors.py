@@ -47,7 +47,7 @@ def colorize(text="", opts=(), **kwargs):
     """
     code_list = []
     if text == "" and len(opts) == 1 and opts[0] == "reset":
-        return "\x1b[%sm" % RESET
+        return ""
     for k, v in kwargs.items():
         if k == "fg":
             code_list.append(foreground[v])
@@ -56,7 +56,7 @@ def colorize(text="", opts=(), **kwargs):
     for o in opts:
         if o in opt_dict:
             code_list.append(opt_dict[o])
-    if "noreset" not in opts:
+    if "noreset" not in opts and text:
         text = "%s\x1b[%sm" % (text or "", RESET)
     return "%s%s" % (("\x1b[%sm" % ";".join(code_list)), text or "")
 
