@@ -75,7 +75,7 @@ class BaseContext:
         """
         context = self.dicts[-1]
         for d in reversed(self.dicts):
-            if key in d:
+            if key in d and d is self.dicts[-1]:
                 context = d
                 break
         context[key] = value
