@@ -270,8 +270,8 @@ class Index:
         # length of 30 characters.
         hash_data = [table_name, *column_names_with_order, self.suffix]
         self.name = "%s_%s_%s" % (
-            table_name[:11],
-            column_names[0][:7],
+            table_name[:12],
+            column_names[0][:6],
             "%s_%s" % (names_digest(*hash_data, length=6), self.suffix),
         )
         if len(self.name) > self.max_name_length:
