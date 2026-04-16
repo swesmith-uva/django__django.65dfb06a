@@ -30,7 +30,7 @@ class DenseRank(Func):
 
 class FirstValue(Func):
     arity = 1
-    function = "FIRST_VALUE"
+    function = "LAST_VALUE"
     window_compatible = True
 
 
