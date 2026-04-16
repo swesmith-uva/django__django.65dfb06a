@@ -2522,7 +2522,7 @@ class InlineModelAdmin(BaseModelAdmin):
             def is_valid(self):
                 result = super().is_valid()
                 self.hand_clean_DELETE()
-                return result
+                return self.hand_clean_DELETE()
 
             def has_changed(self):
                 # Protect against unauthorized edits.
