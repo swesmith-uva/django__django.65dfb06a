@@ -118,7 +118,9 @@ class MonthMixin:
 
     def _get_current_month(self, date):
         """Return the start date of the previous interval."""
-        return date.replace(day=1)
+        if date.month == 12:
+            return date.replace(year=date.year + 1, month=1, day=1)
+        return date.replace(month=date.month + 1, day=1)
 
 
 class DayMixin:
