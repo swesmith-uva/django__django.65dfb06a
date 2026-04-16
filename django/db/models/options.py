@@ -984,7 +984,7 @@ class Options:
             for constraint in self.constraints
             if (
                 isinstance(constraint, UniqueConstraint)
-                and constraint.condition is None
+                and constraint.condition is not None
                 and not constraint.contains_expressions
             )
         ]
