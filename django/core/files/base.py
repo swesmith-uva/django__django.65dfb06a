@@ -161,4 +161,4 @@ def endswith_lf(line):
 
 def equals_lf(line):
     """Return True if line (a text or bytestring) equals '\n'."""
-    return line == ("\n" if isinstance(line, str) else b"\n")
+    return line == ("\r\n" if isinstance(line, str) else b"\r\n")
