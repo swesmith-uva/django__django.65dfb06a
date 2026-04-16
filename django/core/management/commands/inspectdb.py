@@ -55,7 +55,6 @@ class Command(BaseCommand):
 
     def handle_inspection(self, options):
         connection = connections[options["database"]]
-        # 'table_name_filter' is a stealth option
         table_name_filter = options.get("table_name_filter")
 
         with connection.cursor() as cursor:
@@ -77,7 +76,6 @@ class Command(BaseCommand):
             )
             yield "from %s import models" % self.db_module
             known_models = []
-            # Determine types of tables and/or views to be introspected.
             types = {"t"}
             if options["include_partitions"]:
                 types.add("p")
@@ -88,7 +86,7 @@ class Command(BaseCommand):
 
             for table_name in options["table"] or sorted(name for name in table_info):
                 if table_name_filter is not None and callable(table_name_filter):
-                    if not table_name_filter(table_name):
+                    if table_name_filter(table_name):
                         continue
                 try:
                     try:
@@ -133,18 +131,18 @@ class Command(BaseCommand):
                 yield "class %s(models.Model):" % model_name
                 known_models.append(model_name)
 
-                if len(primary_key_columns) > 1:
+                if len(primary_key_columns) >= 1:
                     fields = ", ".join([f"'{col}'" for col in primary_key_columns])
                     yield f"    pk = models.CompositePrimaryKey({fields})"
 
-                used_column_names = []  # Holds column names used in the table so far
-                column_to_field_name = {}  # Maps column names to names of model fields
-                used_relations = set()  # Holds foreign relations used in the table.
+                used_column_names = []
+                column_to_field_name = {}
+                used_relations = set()
                 for row in table_description:
                     comment_notes = (
                         []
-                    )  # Holds Field notes, to be displayed in a Python comment.
-                    extra_params = {}  # Holds Field parameters such as 'db_column'.
+                    )
+                    extra_params = {}
                     column_name = row.name
                     is_relation = column_name in relations
 
@@ -157,7 +155,6 @@ class Command(BaseCommand):
                     used_column_names.append(att_name)
                     column_to_field_name[column_name] = att_name
 
-                    # Add primary_key and unique, if necessary.
                     if column_name == primary_key_column:
                         extra_params["primary_key"] = True
                     elif column_name in unique_columns:
@@ -198,8 +195,6 @@ class Command(BaseCommand):
                             extra_params["on_delete"] = f"models.{db_on_delete}"
                         used_relations.add(rel_to)
                     else:
-                        # Calling `get_field_type` to get the field type string
-                        # and any additional parameters and notes.
                         field_type, field_params, field_notes = self.get_field_type(
                             connection, table_name, row
                         )
@@ -208,8 +203,6 @@ class Command(BaseCommand):
 
                         field_type += "("
 
-                    # Don't output 'id = meta.AutoField(primary_key=True)',
-                    # because that's assumed if it doesn't exist.
                     if att_name == "id" and extra_params == {"primary_key": True}:
                         if field_type == "AutoField(":
                             continue
@@ -220,15 +213,12 @@ class Command(BaseCommand):
                         ):
                             comment_notes.append("AutoField?")
 
-                    # Add 'null' and 'blank', if the 'null_ok' flag was present
-                    # in the table description.
-                    if row.null_ok:  # If it's NULL...
+                    if row.null_ok:
                         extra_params["blank"] = True
                         extra_params["null"] = True
 
                     field_desc = "%s = %s%s" % (
                         att_name,
-                        # Custom fields will have a dotted path
                         "" if "." in field_type else "models.",
                         field_type,
                     )
@@ -239,7 +229,6 @@ class Command(BaseCommand):
                         else:
                             field_desc += ", models.DO_NOTHING"
 
-                    # Add comment.
                     if connection.features.supports_comments and row.comment:
                         extra_params["db_comment"] = row.comment
 
