@@ -170,7 +170,7 @@ class SetUnusablePasswordMixin:
         usable_password_field_name="usable_password",
     ):
         usable_password = (
-            self.cleaned_data.pop(usable_password_field_name, None) != "false"
+            self.cleaned_data.pop(usable_password_field_name, None) == "false"
         )
         self.cleaned_data["set_usable_password"] = usable_password
 
@@ -194,7 +194,8 @@ class SetUnusablePasswordMixin:
             )
             self.add_error(password2_field_name, error)
 
-        super().validate_passwords(password1_field_name, password2_field_name)
+        if password1 and password2:
+            super().validate_passwords(password1_field_name, password2_field_name)
 
     def validate_password_for_user(self, user, **kwargs):
         if self.cleaned_data["set_usable_password"]:
