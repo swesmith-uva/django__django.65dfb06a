@@ -79,7 +79,6 @@ class MigrationExecutor:
         """
         state = ProjectState(real_apps=self.loader.unmigrated_apps)
         if with_applied_migrations:
-            # Create the forwards plan Django would follow on an empty database
             full_plan = self.migration_plan(
                 self.loader.graph.leaf_nodes(), clean_start=True
             )
@@ -89,7 +88,7 @@ class MigrationExecutor:
                 if key in self.loader.graph.nodes
             }
             for migration, _ in full_plan:
-                if migration in applied_migrations:
+                if migration not in applied_migrations:
                     migration.mutate_state(state, preserve=False)
         return state
 
