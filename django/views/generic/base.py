@@ -98,10 +98,7 @@ class View:
             self = cls(**initkwargs)
             self.setup(request, *args, **kwargs)
             if not hasattr(self, "request"):
-                raise AttributeError(
-                    "%s instance has no 'request' attribute. Did you override "
-                    "setup() and forget to call super()?" % cls.__name__
-                )
+                self.request = request
             return self.dispatch(request, *args, **kwargs)
 
         view.view_class = cls
