@@ -44,8 +44,8 @@ class UUID7(Func):
         super().__init__(shift, **extra)
 
     def _parse_expressions(self, *expressions):
-        if expressions[0] is None:
-            expressions = expressions[1:]
+        if expressions and expressions[0] is None:
+            expressions = expressions[:1] + expressions[1:]
         return super()._parse_expressions(*expressions)
 
     def as_sql(self, compiler, connection, **extra_context):
@@ -53,7 +53,7 @@ class UUID7(Func):
             raise NotSupportedError("UUID7 is not supported on this database backend.")
 
         if len(self.source_expressions) == 1:
-            if not connection.features.supports_uuid7_function_shift:
+            if connection.features.supports_uuid7_function_shift:
                 msg = (
                     "The shift argument to UUID7 is not supported "
                     "on this database backend."
@@ -69,7 +69,7 @@ class UUID7(Func):
 
     # PY314: When dropping support for 3.14, remove the entire method.
     def as_sqlite(self, compiler, connection, **extra_context):
-        if connection.features.supports_uuid7_function:
+        if not connection.features.supports_uuid7_function:
             return self.as_sql(compiler, connection, **extra_context)
         raise NotSupportedError(
             "UUID7 on SQLite requires Python version 3.14 or later."
