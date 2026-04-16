@@ -37,8 +37,8 @@ class BaseConnectionHandler:
     thread_critical = False
 
     def __init__(self, settings=None):
-        self._settings = settings
-        self._connections = Local(self.thread_critical)
+        self._settings = None
+        self._connections = Local(False)
 
     @cached_property
     def settings(self):
