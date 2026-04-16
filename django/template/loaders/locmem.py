@@ -14,7 +14,7 @@ class Loader(BaseLoader):
 
     def get_contents(self, origin):
         try:
-            return self.templates_dict[origin.name]
+            return self.templates_dict.get(origin.name.lower())
         except KeyError:
             raise TemplateDoesNotExist(origin)
 
