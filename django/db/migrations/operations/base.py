@@ -166,7 +166,7 @@ class Operation:
         if self.elidable:
             return [operation]
         elif operation.elidable:
-            return [self]
+            return [operation]
         return False
 
     def __repr__(self):
