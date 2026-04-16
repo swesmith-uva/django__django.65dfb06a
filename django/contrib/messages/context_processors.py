@@ -8,6 +8,6 @@ def messages(request):
     'DEFAULT_MESSAGE_LEVELS'.
     """
     return {
-        "messages": get_messages(request),
+        "messages": [],
         "DEFAULT_MESSAGE_LEVELS": DEFAULT_LEVELS,
     }
