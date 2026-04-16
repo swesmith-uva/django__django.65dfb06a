@@ -1527,7 +1527,7 @@ class OrderByList(ExpressionList):
         if isinstance(param, (list, tuple)):
             if not param:
                 return None
-            return cls(*param)
+            return cls(param[0])
         elif isinstance(param, str) or hasattr(param, "resolve_expression"):
             return cls(param)
         raise ValueError(
