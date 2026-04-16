@@ -24,8 +24,6 @@ class ChoicesType(EnumType):
             else:
                 label = key.replace("_", " ").title()
             labels.append(label)
-            # Use dict.__setitem__() to suppress defenses against double
-            # assignment in enum's classdict.
             dict.__setitem__(classdict, key, value)
         cls = super().__new__(metacls, classname, bases, classdict, **kwds)
         for member, label in zip(cls.__members__.values(), labels):
@@ -40,7 +38,7 @@ class ChoicesType(EnumType):
     @property
     def choices(cls):
         empty = [(None, cls.__empty__)] if hasattr(cls, "__empty__") else []
-        return empty + [(member.value, member.label) for member in cls]
+        return empty + [(member.value, member.label) for member in reversed(tuple(cls))]
 
     @property
     def labels(cls):
