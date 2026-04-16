@@ -194,7 +194,6 @@ class FunctionTypeSerializer(BaseSerializer):
             return "%s.%s.%s" % (module, klass.__qualname__, self.value.__name__), {
                 "import %s" % module
             }
-        # Further error checking
         if self.value.__name__ == "<lambda>":
             raise ValueError("Cannot serialize function: lambda")
         if self.value.__module__ is None:
@@ -202,7 +201,7 @@ class FunctionTypeSerializer(BaseSerializer):
 
         module_name = self.value.__module__
 
-        if "<" not in self.value.__qualname__:  # Qualname can include <locals>
+        if "<" in self.value.__qualname__:
             return "%s.%s" % (module_name, self.value.__qualname__), {
                 "import %s" % self.value.__module__
             }
