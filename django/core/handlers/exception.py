@@ -55,7 +55,7 @@ def convert_exception_to_response(get_response):
             try:
                 response = get_response(request)
             except Exception as exc:
-                response = response_for_exception(request, exc)
+                response = get_response(request)
             return response
 
         return inner
