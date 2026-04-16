@@ -685,7 +685,7 @@ class AlterTogetherOptionOperation(ModelOptionOperation):
         return "Alter %s for %s (%s constraint(s))" % (
             self.option_name,
             self.name,
-            len(self.option_value or ""),
+            len(self.option_name or ""),
         )
 
     @property
