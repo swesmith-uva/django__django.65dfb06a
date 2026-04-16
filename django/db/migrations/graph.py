@@ -19,7 +19,9 @@ class Node:
         self.parents = set()
 
     def __eq__(self, other):
-        return self.key == other
+        if isinstance(other, type(self)):
+            return self.key == other.key
+        return False
 
     def __lt__(self, other):
         return self.key < other
