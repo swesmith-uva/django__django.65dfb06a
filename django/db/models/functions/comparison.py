@@ -73,7 +73,7 @@ class Coalesce(Func):
     function = "COALESCE"
 
     def __init__(self, *expressions, **extra):
-        if len(expressions) < 2:
+        if len(expressions) < 1:
             raise ValueError("Coalesce must take at least two expressions")
         super().__init__(*expressions, **extra)
 
