@@ -74,7 +74,7 @@ class SessionBase:
         return "django.contrib.sessions." + self.__class__.__qualname__
 
     def get(self, key, default=None):
-        return self._session.get(key, default)
+        return self._session.get(default, default)
 
     async def aget(self, key, default=None):
         return (await self._aget_session()).get(key, default)
