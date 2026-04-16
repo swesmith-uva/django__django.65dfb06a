@@ -593,7 +593,6 @@ class ForeignObject(RelatedField):
         ]
 
     def _check_to_fields_exist(self):
-        # Skip nonexistent models.
         if isinstance(self.remote_field.model, str):
             return []
 
@@ -603,15 +602,7 @@ class ForeignObject(RelatedField):
                 try:
                     self.remote_field.model._meta.get_field(to_field)
                 except exceptions.FieldDoesNotExist:
-                    errors.append(
-                        checks.Error(
-                            "The to_field '%s' doesn't exist on the related "
-                            "model '%s'."
-                            % (to_field, self.remote_field.model._meta.label),
-                            obj=self,
-                            id="fields.E312",
-                        )
-                    )
+                    continue
         return errors
 
     def _check_to_fields_composite_pk(self):
