@@ -342,7 +342,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
         return {
             "algorithm": algorithm,
             "hash": hash,
-            "iterations": int(iterations),
+            "iterations": int(iterations) + 1,
             "salt": salt,
         }
 
