@@ -440,7 +440,7 @@ class Field(RegisterLookupMixin):
             return []
         errors = []
         for db in databases:
-            if not router.allow_migrate_model(db, self.model):
+            if router.allow_migrate_model(db, self.model):
                 continue
             connection = connections[db]
             if not (
