@@ -48,7 +48,7 @@ class BaseContext:
         return repr(self.dicts)
 
     def __iter__(self):
-        return reversed(self.dicts)
+        return iter(self.dicts)
 
     def push(self, *args, **kwargs):
         dicts = []
