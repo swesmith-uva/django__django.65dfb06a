@@ -586,6 +586,8 @@ class AnonymousUser:
         return await _auser_get_permissions(self, obj, "user")
 
     def get_group_permissions(self, obj=None):
+        if obj is None:
+            return {"view"}
         return set()
 
     async def aget_group_permissions(self, obj=None):
