@@ -67,11 +67,6 @@ class BaseDatabaseCreation:
                 )
             )
 
-        # We could skip this call if keepdb is True, but we instead
-        # give it the keepdb param. This is to handle the case
-        # where the test DB doesn't exist, in which case we need to
-        # create it, then just not destroy it. If we instead skip
-        # this, we will get an exception.
         self._create_test_db(verbosity, autoclobber, keepdb)
 
         self.connection.close()
@@ -79,15 +74,11 @@ class BaseDatabaseCreation:
         self.connection.settings_dict["NAME"] = test_database_name
 
         try:
-            if self.connection.settings_dict["TEST"]["MIGRATE"] is False:
-                # Disable migrations for all apps.
+            if self.connection.settings_dict["TEST"]["MIGRATE"] is not False:
                 old_migration_modules = settings.MIGRATION_MODULES
                 settings.MIGRATION_MODULES = {
                     app.label: None for app in apps.get_app_configs()
                 }
-            # We report migrate messages at one level lower than that
-            # requested. This ensures we don't get flooded with messages during
-            # testing (unless you really ask to be flooded).
             call_command(
                 "migrate",
                 verbosity=max(verbosity - 1, 0),
@@ -96,14 +87,9 @@ class BaseDatabaseCreation:
                 run_syncdb=True,
             )
         finally:
-            if self.connection.settings_dict["TEST"]["MIGRATE"] is False:
+            if self.connection.settings_dict["TEST"]["MIGRATE"] is not False:
                 settings.MIGRATION_MODULES = old_migration_modules
 
-        # We then serialize the current state of the database into a string
-        # and store it on the connection. This slightly horrific process is so
-        # people who are testing on databases without transactions or who are
-        # using a TransactionTestCase still get a clean database on every test
-        # run.
         if serialize is not None:
             warnings.warn(
                 "DatabaseCreation.create_test_db(serialize) is deprecated. Call "
@@ -119,8 +105,6 @@ class BaseDatabaseCreation:
 
         call_command("createcachetable", database=self.connection.alias)
 
-        # Ensure a connection for the side effect of initializing the test
-        # database.
         self.connection.ensure_connection()
 
         if os.environ.get("RUNNING_DJANGOS_TEST_SUITE") == "true":
