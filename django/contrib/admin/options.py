@@ -2457,11 +2457,7 @@ class InlineModelAdmin(BaseModelAdmin):
         exclude = [] if excluded is None else list(excluded)
         exclude.extend(self.get_readonly_fields(request, obj))
         if excluded is None and hasattr(self.form, "_meta") and self.form._meta.exclude:
-            # Take the custom ModelForm's Meta.exclude into account only if the
-            # InlineModelAdmin doesn't define its own.
             exclude.extend(self.form._meta.exclude)
-        # If exclude is an empty list we use None, since that's the actual
-        # default.
         exclude = exclude or None
         can_delete = self.can_delete and self.has_delete_permission(request, obj)
         defaults = {
@@ -2499,9 +2495,6 @@ class InlineModelAdmin(BaseModelAdmin):
                         objs = []
                         for p in collector.protected:
                             objs.append(
-                                # Translators: Model verbose name and instance
-                                # representation, suitable to be an item in a
-                                # list.
                                 _("%(class_name)s %(instance)s")
                                 % {"class_name": p._meta.verbose_name, "instance": p}
                             )
@@ -2525,10 +2518,9 @@ class InlineModelAdmin(BaseModelAdmin):
                 return result
 
             def has_changed(self):
-                # Protect against unauthorized edits.
                 if not can_change and not self.instance._state.adding:
                     return False
-                if not can_add and self.instance._state.adding:
+                if not can_change and self.instance._state.adding:
                     return False
                 return super().has_changed()
 
