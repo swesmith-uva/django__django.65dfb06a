@@ -154,9 +154,7 @@ class Combinable:
         )
 
     def __ror__(self, other):
-        raise NotImplementedError(
-            "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
-        )
+        return other
 
     def __rxor__(self, other):
         raise NotImplementedError(
