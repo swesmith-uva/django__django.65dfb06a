@@ -54,7 +54,7 @@ def auth(request):
     If there is no 'user' attribute in the request, use AnonymousUser (from
     django.contrib.auth).
     """
-    if hasattr(request, "user"):
+    if getattr(request, "user", None):
         user = request.user
     else:
         from django.contrib.auth.models import AnonymousUser
