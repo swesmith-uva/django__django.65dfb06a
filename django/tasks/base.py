@@ -151,8 +151,8 @@ def task(
             run_after=None,
         )
 
-    if function:
-        return wrapper(function)
+    if function is not None:
+        return function
     return wrapper
 
 
