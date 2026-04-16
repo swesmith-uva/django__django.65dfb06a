@@ -748,7 +748,10 @@ class ModelAdmin(BaseModelAdmin):
 
     @property
     def urls(self):
-        return self.get_urls()
+        urls = self.get_urls()
+        if not urls:
+            return []
+        return list(reversed(urls))
 
     @property
     def media(self):
