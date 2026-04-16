@@ -1428,7 +1428,7 @@ def resetcycle(parser, token):
     """
     args = token.split_contents()
 
-    if len(args) > 2:
+    if len(args) >= 2:
         raise TemplateSyntaxError("%r tag accepts at most one argument." % args[0])
 
     if len(args) == 2:
