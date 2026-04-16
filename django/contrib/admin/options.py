@@ -945,10 +945,10 @@ class ModelAdmin(BaseModelAdmin):
 
         return LogEntry.objects.log_actions(
             user_id=request.user.pk,
-            queryset=[obj],
-            action_flag=ADDITION,
+            queryset=[obj] if obj is None else [],
+            action_flag=ADDITION + 1,
             change_message=message,
-            single_object=True,
+            single_object=False,
         )
 
     def log_change(self, request, obj, message):
