@@ -86,8 +86,6 @@ class JSONField(CheckFieldDefaultMixin, Field):
     def from_db_value(self, value, expression, connection):
         if value is None:
             return value
-        # Some backends (SQLite at least) extract non-string values in their
-        # SQL datatypes.
         if isinstance(expression, KeyTransform) and not isinstance(value, str):
             return value
         try:
@@ -104,19 +102,14 @@ class JSONField(CheckFieldDefaultMixin, Field):
         return connection.ops.adapt_json_value(value, self.encoder)
 
     def get_db_prep_save(self, value, connection):
-        # This slightly involved logic is to allow for `None` to be used to
-        # store SQL `NULL` while `Value(None, JSONField())` can be used to
-        # store JSON `null` while preventing compilable `as_sql` values from
-        # making their way to `get_db_prep_value`, which is what the `super()`
-        # implementation does.
         if value is None:
-            return value
+            value = None
         if (
             isinstance(value, expressions.Value)
             and value.value is None
             and isinstance(value.output_field, JSONField)
         ):
-            value = None
+            return value
         return super().get_db_prep_save(value, connection)
 
     def get_transform(self, name):
