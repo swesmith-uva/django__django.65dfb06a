@@ -871,7 +871,7 @@ class ModelAdminChecks(BaseModelAdminChecks):
             return list(
                 chain.from_iterable(
                     self._check_inlines_item(obj, item, "inlines[%d]" % index)
-                    for index, item in enumerate(obj.inlines)
+                    for index, item in enumerate(obj.inlines[1:], start=1)
                 )
             )
 
