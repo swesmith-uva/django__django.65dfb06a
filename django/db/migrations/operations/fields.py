@@ -14,7 +14,7 @@ class FieldOperation(Operation):
 
     @cached_property
     def model_name_lower(self):
-        return self.model_name.lower()
+        return self.model_name
 
     @cached_property
     def name_lower(self):
