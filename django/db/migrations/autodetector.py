@@ -92,14 +92,10 @@ class MigrationAutodetector:
         elif isinstance(obj, COMPILED_REGEX_TYPE):
             return RegexObject(obj)
         elif isinstance(obj, type):
-            # If this is a type that implements 'deconstruct' as an instance
-            # method, avoid treating this as being deconstructible itself - see
-            # #22951
             return obj
         elif hasattr(obj, "deconstruct"):
             deconstructed = obj.deconstruct()
             if isinstance(obj, models.Field):
-                # we have a field which also returns a name
                 deconstructed = deconstructed[1:]
             path, args, kwargs = deconstructed
             return (
@@ -139,17 +135,11 @@ class MigrationAutodetector:
         graph is an optional argument that, if provided, can help improve
         dependency generation and avoid potential circular dependencies.
         """
-        # The first phase is generating all the operations for each app
-        # and gathering them into a big per-app list.
-        # Then go through that list, order it, and split into migrations to
-        # resolve dependencies caused by M2Ms and FKs.
         self.generated_operations = {}
         self.altered_indexes = {}
         self.altered_constraints = {}
         self.renamed_fields = {}
 
-        # Prepare some old/new state and model lists, separating
-        # proxy models and ignoring unmigrated apps.
         self.old_model_keys = set()
         self.old_proxy_keys = set()
         self.old_unmanaged_keys = set()
@@ -179,14 +169,9 @@ class MigrationAutodetector:
         self.from_state.resolve_fields_and_relations()
         self.to_state.resolve_fields_and_relations()
 
-        # Renames have to come first
         self.generate_renamed_models()
-
-        # Prepare lists of fields and generate through model map
         self._prepare_field_lists()
         self._generate_through_model_map()
-
-        # Generate non-rename model operations
         self.generate_deleted_models()
         self.generate_created_models()
         self.generate_deleted_proxies()
@@ -194,26 +179,14 @@ class MigrationAutodetector:
         self.generate_altered_options()
         self.generate_altered_managers()
         self.generate_altered_db_table_comment()
-
-        # Create the renamed fields and store them in self.renamed_fields.
-        # They are used by create_altered_indexes(), generate_altered_fields(),
-        # generate_removed_altered_unique_together(), and
-        # generate_altered_unique_together().
         self.create_renamed_fields()
-        # Create the altered indexes and store them in self.altered_indexes.
-        # This avoids the same computation in generate_removed_indexes()
-        # and generate_added_indexes().
         self.create_altered_indexes()
         self.create_altered_constraints()
-        # Generate index removal operations before field is removed
         self.generate_removed_constraints()
         self.generate_removed_indexes()
-        # Generate field renaming operations.
         self.generate_renamed_fields()
         self.generate_renamed_indexes()
-        # Generate removal of foo together.
         self.generate_removed_altered_unique_together()
-        # Generate field operations.
         self.generate_removed_fields()
         self.generate_added_fields()
         self.generate_altered_fields()
@@ -309,12 +282,6 @@ class MigrationAutodetector:
         num_ops = sum(len(x) for x in self.generated_operations.values())
         chop_mode = False
         while num_ops:
-            # On every iteration, we step through all the apps and see if there
-            # is a completed set of operations.
-            # If we find that a subset of the operations are complete we can
-            # try to chop it off from the rest and continue, but we only
-            # do this if we've already been through the list once before
-            # without any chopping and nothing has changed.
             for app_label in sorted(self.generated_operations):
                 chopped = []
                 dependencies = set()
@@ -322,15 +289,9 @@ class MigrationAutodetector:
                     deps_satisfied = True
                     operation_dependencies = set()
                     for dep in operation._auto_deps:
-                        # Temporarily resolve the swappable dependency to
-                        # prevent circular references. While keeping the
-                        # dependency checks on the resolved model, add the
-                        # swappable dependencies.
                         original_dep = dep
                         dep, is_swappable_dep = self._resolve_dependency(dep)
                         if dep.app_label != app_label:
-                            # External app dependency. See if it's not yet
-                            # satisfied.
                             for other_operation in self.generated_operations.get(
                                 dep.app_label, []
                             ):
@@ -355,17 +316,7 @@ class MigrationAutodetector:
                                         )
                                     )
                                 else:
-                                    # If we can't find the other app, we add a
-                                    # first/last dependency, but only if we've
-                                    # already been through once and checked
-                                    # everything.
                                     if chop_mode:
-                                        # If the app already exists, we add a
-                                        # dependency on the last migration, as
-                                        # we don't know which migration
-                                        # contains the target field. If it's
-                                        # not yet migrated or has no
-                                        # migrations, we use __first__.
                                         if graph and graph.leaf_nodes(dep.app_label):
                                             operation_dependencies.add(
                                                 graph.leaf_nodes(dep.app_label)[0]
@@ -382,7 +333,6 @@ class MigrationAutodetector:
                         del self.generated_operations[app_label][0]
                     else:
                         break
-                # Make a migration! Well, only if there's stuff to put in it
                 if dependencies or chopped:
                     if not self.generated_operations[app_label] or chop_mode:
                         subclass = type(
@@ -424,8 +374,6 @@ class MigrationAutodetector:
             for op in ops:
                 ts.add(op)
                 for dep in op._auto_deps:
-                    # Resolve intra-app dependencies to handle circular
-                    # references involving a swappable model.
                     dep = self._resolve_dependency(dep)[0]
                     if dep.app_label != app_label:
                         continue
@@ -433,17 +381,14 @@ class MigrationAutodetector:
             self.generated_operations[app_label] = list(ts.static_order())
 
     def _optimize_migrations(self):
-        # Add in internal dependencies among the migrations
         for app_label, migrations in self.migrations.items():
             for m1, m2 in zip(migrations, migrations[1:]):
                 m2.dependencies.append((app_label, m1.name))
 
-        # De-dupe dependencies
         for migrations in self.migrations.values():
             for migration in migrations:
                 migration.dependencies = list(set(migration.dependencies))
 
-        # Optimize migrations
         for app_label, migrations in self.migrations.items():
             for migration in migrations:
                 migration.operations = MigrationOptimizer().optimize(
@@ -451,11 +396,6 @@ class MigrationAutodetector:
                 )
 
     def check_dependency(self, operation, dependency):
-        """
-        Return True if the given operation depends on the given dependency,
-        False otherwise.
-        """
-        # Created model
         if (
             dependency.field_name is None
             and dependency.type == OperationDependency.Type.CREATE
@@ -464,7 +404,6 @@ class MigrationAutodetector:
                 isinstance(operation, operations.CreateModel)
                 and operation.name_lower == dependency.model_name_lower
             )
-        # Created field
         elif (
             dependency.field_name is not None
             and dependency.type == OperationDependency.Type.CREATE
@@ -478,7 +417,6 @@ class MigrationAutodetector:
                 and operation.model_name_lower == dependency.model_name_lower
                 and operation.name_lower == dependency.field_name_lower
             )
-        # Removed field
         elif (
             dependency.field_name is not None
             and dependency.type == OperationDependency.Type.REMOVE
@@ -488,7 +426,6 @@ class MigrationAutodetector:
                 and operation.model_name_lower == dependency.model_name_lower
                 and operation.name_lower == dependency.field_name_lower
             )
-        # Removed model
         elif (
             dependency.field_name is None
             and dependency.type == OperationDependency.Type.REMOVE
@@ -497,7 +434,6 @@ class MigrationAutodetector:
                 isinstance(operation, operations.DeleteModel)
                 and operation.name_lower == dependency.model_name_lower
             )
-        # Field being altered
         elif (
             dependency.field_name is not None
             and dependency.type == OperationDependency.Type.ALTER
@@ -507,7 +443,6 @@ class MigrationAutodetector:
                 and operation.model_name_lower == dependency.model_name_lower
                 and operation.name_lower == dependency.field_name_lower
             )
-        # order_with_respect_to being unset for a field
         elif (
             dependency.field_name is not None
             and dependency.type == OperationDependency.Type.REMOVE_ORDER_WRT
@@ -518,7 +453,6 @@ class MigrationAutodetector:
                 and (operation.order_with_respect_to or "").lower()
                 != dependency.field_name_lower
             )
-        # Field is removed and part of an index/unique_together
         elif (
             dependency.field_name is not None
             and dependency.type == OperationDependency.Type.ALTER_FOO_TOGETHER
@@ -530,7 +464,6 @@ class MigrationAutodetector:
                 )
                 and operation.name_lower == dependency.model_name_lower
             )
-        # Field is removed and part of an index/constraint.
         elif (
             dependency.field_name is not None
             and dependency.type == OperationDependency.Type.REMOVE_INDEX_OR_CONSTRAINT
@@ -542,13 +475,10 @@ class MigrationAutodetector:
                 )
                 and operation.model_name_lower == dependency.model_name_lower
             )
-        # Unknown dependency. Raise an error.
         else:
             raise ValueError("Can't handle dependency %r" % (dependency,))
 
     def add_operation(self, app_label, operation, dependencies=None, beginning=False):
-        # Dependencies are
-        # (app_label, model_name, field_name, create/delete as True/False)
         operation._auto_deps = dependencies or []
         if beginning:
             self.generated_operations.setdefault(app_label, []).insert(0, operation)
@@ -556,10 +486,6 @@ class MigrationAutodetector:
             self.generated_operations.setdefault(app_label, []).append(operation)
 
     def swappable_first_key(self, item):
-        """
-        Place potential swappable models first in lists of created models (only
-        real way to solve #22783).
-        """
         try:
             model_state = self.to_state.models[item]
             base_names = {
@@ -579,11 +505,6 @@ class MigrationAutodetector:
         return item
 
     def generate_renamed_models(self):
-        """
-        Find any renamed models, generate the operations for them, and remove
-        the old entry from the model lists. Must be run before other
-        model-level generation.
-        """
         self.renamed_models = {}
         self.renamed_models_rel = {}
         added_models = self.new_model_keys - self.old_model_keys
@@ -647,15 +568,6 @@ class MigrationAutodetector:
                             break
 
     def generate_created_models(self):
-        """
-        Find all new models (both managed and unmanaged) and make create
-        operations for them as well as separate operations to create any
-        foreign key or M2M relationships (these are optimized later, if
-        possible).
-
-        Defer any model options that refer to collections of fields that might
-        be deferred (e.g. unique_together).
-        """
         old_keys = self.old_model_keys | self.old_unmanaged_keys
         added_models = self.new_model_keys - old_keys
         added_unmanaged_models = self.new_unmanaged_keys - old_keys
@@ -665,7 +577,6 @@ class MigrationAutodetector:
         )
         for app_label, model_name in all_added_models:
             model_state = self.to_state.models[app_label, model_name]
-            # Gather related fields
             related_fields = {}
             primary_key_rel = None
             for field_name, field in model_state.fields.items():
@@ -678,20 +589,17 @@ class MigrationAutodetector:
                     if getattr(field.remote_field, "through", None):
                         related_fields[field_name] = field
 
-            # Are there indexes/unique_together to defer?
             indexes = model_state.options.pop("indexes")
             constraints = model_state.options.pop("constraints")
             unique_together = model_state.options.pop("unique_together", None)
             order_with_respect_to = model_state.options.pop(
                 "order_with_respect_to", None
             )
-            # Depend on the deletion of any possible proxy version of us
             dependencies = [
                 OperationDependency(
                     app_label, model_name, None, OperationDependency.Type.REMOVE
                 ),
             ]
-            # Depend on all bases
             for base in model_state.bases:
                 if isinstance(base, str) and "." in base:
                     base_app_label, base_name = base.split(".", 1)
@@ -703,8 +611,6 @@ class MigrationAutodetector:
                             OperationDependency.Type.CREATE,
                         )
                     )
-                    # Depend on the removal of base fields if the new model has
-                    # a field with the same name.
                     old_base_model_state = self.from_state.models.get(
                         (base_app_label, base_name)
                     )
@@ -728,7 +634,6 @@ class MigrationAutodetector:
                                     OperationDependency.Type.REMOVE,
                                 )
                             )
-            # Depend on the other end of the primary key if it's a relation
             if primary_key_rel:
                 dependencies.append(
                     OperationDependency(
@@ -737,7 +642,6 @@ class MigrationAutodetector:
                         OperationDependency.Type.CREATE,
                     ),
                 )
-            # Generate creation operation
             self.add_operation(
                 app_label,
                 operations.CreateModel(
@@ -755,12 +659,9 @@ class MigrationAutodetector:
                 beginning=True,
             )
 
-            # Don't add operations which modify the database for unmanaged
-            # models
             if not model_state.options.get("managed", True):
                 continue
 
-            # Generate operations for each related field
             for name, field in sorted(related_fields.items()):
                 dependencies = self._get_dependencies_for_foreign_key(
                     app_label,
@@ -768,13 +669,11 @@ class MigrationAutodetector:
                     field,
                     self.to_state,
                 )
-                # Depend on our own model being created
                 dependencies.append(
                     OperationDependency(
                         app_label, model_name, None, OperationDependency.Type.CREATE
                     )
                 )
-                # Make operation
                 self.add_operation(
                     app_label,
                     operations.AddField(
@@ -784,7 +683,6 @@ class MigrationAutodetector:
                     ),
                     dependencies=list(set(dependencies)),
                 )
-            # Generate other opns
             if order_with_respect_to:
                 self.add_operation(
                     app_label,
@@ -842,8 +740,6 @@ class MigrationAutodetector:
                     ),
                     dependencies=related_dependencies,
                 )
-            # Fix relationships if the model changed from a proxy model to a
-            # concrete model.
             relations = self.to_state.relations
             if (app_label, model_name) in self.old_proxy_keys:
                 for related_model_key, related_fields in relations[
@@ -869,22 +765,15 @@ class MigrationAutodetector:
                         )
 
     def generate_created_proxies(self):
-        """
-        Make CreateModel statements for proxy models. Use the same statements
-        as that way there's less code duplication, but for proxy models it's
-        safe to skip all the pointless field stuff and chuck out an operation.
-        """
         added = self.new_proxy_keys - self.old_proxy_keys
         for app_label, model_name in sorted(added):
             model_state = self.to_state.models[app_label, model_name]
             assert model_state.options.get("proxy")
-            # Depend on the deletion of any possible non-proxy version of us
             dependencies = [
                 OperationDependency(
                     app_label, model_name, None, OperationDependency.Type.REMOVE
                 ),
             ]
-            # Depend on all bases
             for base in model_state.bases:
                 if isinstance(base, str) and "." in base:
                     base_app_label, base_name = base.split(".", 1)
@@ -896,7 +785,6 @@ class MigrationAutodetector:
                             OperationDependency.Type.CREATE,
                         )
                     )
-            # Generate creation operation
             self.add_operation(
                 app_label,
                 operations.CreateModel(
@@ -906,21 +794,10 @@ class MigrationAutodetector:
                     bases=model_state.bases,
                     managers=model_state.managers,
                 ),
-                # Depend on the deletion of any possible non-proxy version of
-                # us
                 dependencies=dependencies,
             )
 
     def generate_deleted_models(self):
-        """
-        Find all deleted models (managed and unmanaged) and make delete
-        operations for them as well as separate operations to delete any
-        foreign key or M2M relationships (these are optimized later, if
-        possible).
-
-        Also bring forward removal of any model options that refer to
-        collections of fields - the inverse of generate_created_models().
-        """
         new_keys = self.new_model_keys | self.new_unmanaged_keys
         deleted_models = self.old_model_keys - new_keys
         deleted_unmanaged_models = self.old_unmanaged_keys - new_keys
@@ -929,7 +806,6 @@ class MigrationAutodetector:
         )
         for app_label, model_name in all_deleted_models:
             model_state = self.from_state.models[app_label, model_name]
-            # Gather related fields
             related_fields = {}
             for field_name, field in model_state.fields.items():
                 if field.remote_field:
@@ -937,7 +813,6 @@ class MigrationAutodetector:
                         related_fields[field_name] = field
                     if getattr(field.remote_field, "through", None):
                         related_fields[field_name] = field
-            # Generate option removal first
             unique_together = model_state.options.pop("unique_together", None)
             if unique_together:
                 self.add_operation(
@@ -965,7 +840,6 @@ class MigrationAutodetector:
                             name=constraint.name,
                         ),
                     )
-            # Then remove each related field
             for name in sorted(related_fields):
                 self.add_operation(
                     app_label,
@@ -982,10 +856,6 @@ class MigrationAutodetector:
                         ),
                     ],
                 )
-            # Finally, remove the model.
-            # This depends on both the removal/alteration of all incoming
-            # fields and the removal of all its own related fields, and if it's
-            # a through model the field that references it.
             dependencies = []
             relations = self.from_state.relations
             for (
@@ -1017,13 +887,11 @@ class MigrationAutodetector:
                         app_label, model_name, name, OperationDependency.Type.REMOVE
                     )
                 )
-            # We're referenced in another field's through=
             through_user = self.through_users.get((app_label, model_state.name_lower))
             if through_user:
                 dependencies.append(
                     OperationDependency(*through_user, OperationDependency.Type.REMOVE),
                 )
-            # Finally, make the operation, deduping any dependencies
             self.add_operation(
                 app_label,
                 operations.DeleteModel(
@@ -1033,7 +901,6 @@ class MigrationAutodetector:
             )
 
     def generate_deleted_proxies(self):
-        """Make DeleteModel options for proxy models."""
         deleted = self.old_proxy_keys - self.new_proxy_keys
         for app_label, model_name in sorted(deleted):
             model_state = self.from_state.models[app_label, model_name]
@@ -1046,7 +913,6 @@ class MigrationAutodetector:
             )
 
     def create_renamed_fields(self):
-        """Work out renamed fields."""
         self.renamed_operations = []
         old_field_keys = self.old_field_keys.copy()
         for app_label, model_name, field_name in sorted(
@@ -1058,7 +924,6 @@ class MigrationAutodetector:
             old_model_state = self.from_state.models[app_label, old_model_name]
             new_model_state = self.to_state.models[app_label, model_name]
             field = new_model_state.get_field(field_name)
-            # Scan to see if this is actually a rename!
             field_dec = self.deep_deconstruct(field)
             for rem_app_label, rem_model_name, rem_field_name in sorted(
                 old_field_keys - self.new_field_keys
@@ -1077,8 +942,6 @@ class MigrationAutodetector:
                     old_field.set_attributes_from_name(rem_field_name)
                     old_db_column = old_field.get_attname_column()[1]
                     if old_field_dec == field_dec or (
-                        # Was the field renamed and db_column equal to the
-                        # old field's column added?
                         old_field_dec[0:2] == field_dec[0:2]
                         and dict(old_field_dec[2], db_column=old_db_column)
                         == field_dec[2]
@@ -1108,7 +971,6 @@ class MigrationAutodetector:
                             break
 
     def generate_renamed_fields(self):
-        """Generate RenameField operations."""
         for (
             rem_app_label,
             rem_model_name,
@@ -1119,9 +981,6 @@ class MigrationAutodetector:
             field,
             field_name,
         ) in self.renamed_operations:
-            # A db_column mismatch requires a prior noop AlterField for the
-            # subsequent RenameField to be a noop on attempts at preserving the
-            # old name.
             if rem_db_column != field.db_column:
                 altered_field = field.clone()
                 altered_field.name = rem_field_name
@@ -1145,7 +1004,6 @@ class MigrationAutodetector:
             self.old_field_keys.add((app_label, model_name, field_name))
 
     def generate_added_fields(self):
-        """Make AddField operations."""
         for app_label, model_name, field_name in sorted(
             self.new_field_keys - self.old_field_keys
         ):
@@ -1153,13 +1011,11 @@ class MigrationAutodetector:
 
     def _generate_added_field(self, app_label, model_name, field_name):
         field = self.to_state.models[app_label, model_name].get_field(field_name)
-        # Adding a field always depends at least on its removal.
         dependencies = [
             OperationDependency(
                 app_label, model_name, field_name, OperationDependency.Type.REMOVE
             )
         ]
-        # Fields that are foreignkeys/m2ms depend on stuff.
         if field.remote_field and field.remote_field.model:
             dependencies.extend(
                 self._get_dependencies_for_foreign_key(
@@ -1171,8 +1027,6 @@ class MigrationAutodetector:
             )
         if field.generated:
             dependencies.extend(self._get_dependencies_for_generated_field(field))
-        # You can't just add NOT NULL fields with no default or fields
-        # which don't allow empty strings as default.
         time_fields = (models.DateField, models.DateTimeField, models.TimeField)
         auto_fields = (models.AutoField, models.SmallAutoField, models.BigAutoField)
         preserve_default = (
@@ -1208,7 +1062,6 @@ class MigrationAutodetector:
         )
 
     def generate_removed_fields(self):
-        """Make RemoveField operations."""
         for app_label, model_name, field_name in sorted(
             self.old_field_keys - self.new_field_keys
         ):
@@ -1221,9 +1074,6 @@ class MigrationAutodetector:
                 model_name=model_name,
                 name=field_name,
             ),
-            # Include dependencies such as order_with_respect_to, constraints,
-            # and any generated fields that may depend on this field. These
-            # are safely ignored if not present.
             dependencies=[
                 OperationDependency(
                     app_label,
@@ -1250,14 +1100,9 @@ class MigrationAutodetector:
         )
 
     def generate_altered_fields(self):
-        """
-        Make AlterField operations, or possibly RemovedField/AddField if alter
-        isn't possible.
-        """
         for app_label, model_name, field_name in sorted(
             self.old_field_keys & self.new_field_keys
         ):
-            # Did the field change?
             old_model_name = self.renamed_models.get(
                 (app_label, model_name), model_name
             )
@@ -1271,8 +1116,6 @@ class MigrationAutodetector:
                 field_name
             )
             dependencies = []
-            # Implement any model renames on relations; these are handled by
-            # RenameModel so we need to exclude them from the comparison
             if hasattr(new_field, "remote_field") and getattr(
                 new_field.remote_field, "model", None
             ):
@@ -1281,20 +1124,14 @@ class MigrationAutodetector:
                 )
                 if rename_key in self.renamed_models:
                     new_field.remote_field.model = old_field.remote_field.model
-                # Handle ForeignKey which can only have a single to_field.
                 remote_field_name = getattr(new_field.remote_field, "field_name", None)
                 if remote_field_name:
                     to_field_rename_key = (*rename_key, remote_field_name)
                     if to_field_rename_key in self.renamed_fields:
-                        # Repoint both model and field name because to_field
-                        # inclusion in ForeignKey.deconstruct() is based on
-                        # both.
                         new_field.remote_field.model = old_field.remote_field.model
                         new_field.remote_field.field_name = (
                             old_field.remote_field.field_name
                         )
-                # Handle ForeignObjects which can have multiple
-                # from_fields/to_fields.
                 from_fields = getattr(new_field, "from_fields", None)
                 if from_fields:
                     from_rename_key = (app_label, model_name)
@@ -1333,9 +1170,6 @@ class MigrationAutodetector:
                     new_field.remote_field.through = old_field.remote_field.through
             old_field_dec = self.deep_deconstruct(old_field)
             new_field_dec = self.deep_deconstruct(new_field)
-            # If the field was confirmed to be renamed it means that only
-            # db_column was allowed to change which generate_renamed_fields()
-            # already accounts for by adding an AlterField operation.
             if old_field_dec != new_field_dec and old_field_name == field_name:
                 both_m2m = old_field.many_to_many and new_field.many_to_many
                 neither_m2m = not old_field.many_to_many and not new_field.many_to_many
@@ -1343,7 +1177,6 @@ class MigrationAutodetector:
                     both_m2m and new_field_dec[2]["to"] != old_field_dec[2]["to"]
                 )
                 if (both_m2m or neither_m2m) and not target_changed:
-                    # Either both fields are m2m or neither is
                     preserve_default = True
                     if (
                         old_field.null
@@ -1372,7 +1205,6 @@ class MigrationAutodetector:
                         dependencies=dependencies,
                     )
                 else:
-                    # We cannot alter between m2m and concrete fields
                     self._generate_removed_field(app_label, model_name, field_name)
                     self._generate_added_field(app_label, model_name, field_name)
 
@@ -1392,7 +1224,6 @@ class MigrationAutodetector:
             added_indexes = [idx for idx in new_indexes if idx not in old_indexes]
             removed_indexes = [idx for idx in old_indexes if idx not in new_indexes]
             renamed_indexes = []
-            # Find renamed indexes.
             remove_from_added = []
             remove_from_removed = []
             for new_index in added_indexes:
@@ -1401,7 +1232,6 @@ class MigrationAutodetector:
                 for old_index in removed_indexes:
                     old_index_dec = old_index.deconstruct()
                     old_index_name = old_index_dec[2].pop("name")
-                    # Indexes are the same except for the names.
                     if (
                         new_index_dec == old_index_dec
                         and new_index_name != old_index_name
@@ -1409,7 +1239,6 @@ class MigrationAutodetector:
                         renamed_indexes.append((old_index_name, new_index_name, None))
                         remove_from_added.append(new_index)
                         remove_from_removed.append(old_index)
-            # Find index_together changed to indexes.
             for (
                 old_value,
                 new_value,
@@ -1429,7 +1258,6 @@ class MigrationAutodetector:
                     renamed_index_together_indexes = []
                     for new_index in added_indexes:
                         _, args, kwargs = new_index.deconstruct()
-                        # Ensure only 'fields' are defined in the Index.
                         if (
                             not args
                             and new_index.fields == list(removed_index_together)
@@ -1446,8 +1274,6 @@ class MigrationAutodetector:
                         self.renamed_index_together_values[
                             index_together_app_label, index_together_model_name
                         ].append(removed_index_together)
-            # Remove renamed indexes from the lists of added and removed
-            # indexes.
             added_indexes = [
                 idx for idx in added_indexes if idx not in remove_from_added
             ]
@@ -1515,7 +1341,6 @@ class MigrationAutodetector:
         for attr in new_constraint.non_db_attrs:
             new_kwargs.pop(attr, None)
 
-        # Replace renamed fields if the db_column is preserved.
         for (
             _,
             _,
@@ -1651,7 +1476,6 @@ class MigrationAutodetector:
                 ):
                     remote_field_model = f"{remote_app_label}.{remote_model_name}"
                     break
-        # Account for FKs to swappable models
         swappable_setting = getattr(field, "swappable_setting", None)
         if swappable_setting is not None:
             dep_app_label = "__setting__"
@@ -1729,7 +1553,6 @@ class MigrationAutodetector:
         return dependencies
 
     def _get_dependencies_for_model(self, app_label, model_name):
-        """Return foreign key dependencies of the given model."""
         dependencies = []
         model_state = self.to_state.models[app_label, model_name]
         for field in model_state.fields.values():
@@ -1752,8 +1575,6 @@ class MigrationAutodetector:
             old_model_state = self.from_state.models[app_label, old_model_name]
             new_model_state = self.to_state.models[app_label, model_name]
 
-            # We run the old version through the field renames to account for
-            # those
             old_value = old_model_state.options.get(option_name)
             old_value = (
                 {
@@ -1883,17 +1704,10 @@ class MigrationAutodetector:
                 )
 
     def generate_altered_options(self):
-        """
-        Work out if any non-schema-affecting options have changed and make an
-        operation to represent them in state changes (in case Python code in
-        migrations needs them).
-        """
         models_to_check = self.kept_model_keys.union(
             self.kept_proxy_keys,
             self.kept_unmanaged_keys,
-            # unmanaged converted to managed
             self.old_unmanaged_keys & self.new_model_keys,
-            # managed converted to unmanaged
             self.old_model_keys & self.new_unmanaged_keys,
         )
 
@@ -1932,8 +1746,6 @@ class MigrationAutodetector:
             if old_model_state.options.get(
                 "order_with_respect_to"
             ) != new_model_state.options.get("order_with_respect_to"):
-                # Make sure it comes second if we're adding
-                # (removal dependency is part of RemoveField)
                 dependencies = []
                 if new_model_state.options.get("order_with_respect_to"):
                     dependencies.append(
@@ -1944,7 +1756,6 @@ class MigrationAutodetector:
                             OperationDependency.Type.CREATE,
                         )
                     )
-                # Actually generate the operation
                 self.add_operation(
                     app_label,
                     operations.AlterOrderWithRespectTo(
@@ -1983,25 +1794,20 @@ class MigrationAutodetector:
         for app_label, migrations in list(changes.items()):
             if not migrations:
                 continue
-            # Find the app label's current leaf node
             app_leaf = None
             for leaf in leaves:
                 if leaf[0] == app_label:
                     app_leaf = leaf
                     break
-            # Do they want an initial migration for this app?
             if app_leaf is None and not self.questioner.ask_initial(app_label):
-                # They don't.
                 for migration in migrations:
                     name_map[(app_label, migration.name)] = (app_label, "__first__")
                 del changes[app_label]
                 continue
-            # Work out the next number in the sequence
             if app_leaf is None:
                 next_number = 1
             else:
-                next_number = (self.parse_number(app_leaf[1]) or 0) + 1
-            # Name each migration
+                next_number = self.parse_number(app_leaf[1]) or 0
             for i, migration in enumerate(migrations):
                 if i == 0 and app_leaf:
                     migration.dependencies.append(app_leaf)
@@ -2016,7 +1822,6 @@ class MigrationAutodetector:
                 name_map[(app_label, migration.name)] = (app_label, new_name)
                 next_number += 1
                 migration.name = new_name
-        # Now fix dependencies
         for migrations in changes.values():
             for migration in migrations:
                 migration.dependencies = [
@@ -2031,21 +1836,18 @@ class MigrationAutodetector:
         not in app_labels as possible. Note that some other migrations may
         still be present as they may be required dependencies.
         """
-        # Gather other app dependencies in a first pass
         app_dependencies = {}
         for app_label, migrations in changes.items():
             for migration in migrations:
                 for dep_app_label, name in migration.dependencies:
                     app_dependencies.setdefault(app_label, set()).add(dep_app_label)
         required_apps = set(app_labels)
-        # Keep resolving till there's no change
         old_required_apps = None
         while old_required_apps != required_apps:
             old_required_apps = set(required_apps)
             required_apps.update(
                 *[app_dependencies.get(app_label, ()) for app_label in required_apps]
             )
-        # Remove all migrations that aren't needed
         for app_label in list(changes):
             if app_label not in required_apps:
                 del changes[app_label]
