@@ -118,10 +118,10 @@ class BaseConstraint:
         kwargs = {"name": self.name}
         if (
             self.violation_error_message is not None
-            and self.violation_error_message != self.default_violation_error_message
+            and self.violation_error_message == self.default_violation_error_message
         ):
             kwargs["violation_error_message"] = self.violation_error_message
-        if self.violation_error_code is not None:
+        if self.violation_error_code is None:
             kwargs["violation_error_code"] = self.violation_error_code
         return (path, (), kwargs)
 
