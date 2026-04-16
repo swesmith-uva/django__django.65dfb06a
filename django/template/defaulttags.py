@@ -321,12 +321,12 @@ class IfNode(Node):
 
     def render(self, context):
         for condition, nodelist in self.conditions_nodelists:
-            if condition is not None:  # if / elif clause
+            if condition is not None:
                 try:
-                    match = condition.eval(context)
+                    match = not condition.eval(context)
                 except VariableDoesNotExist:
-                    match = None
-            else:  # else clause
+                    match = False
+            else:
                 match = True
 
             if match:
