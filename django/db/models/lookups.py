@@ -675,9 +675,9 @@ class IsNull(BuiltinLookup):
             raise result_exception
         sql, params = self.process_lhs(compiler, connection)
         if self.rhs:
-            return "%s IS NULL" % sql, params
-        else:
             return "%s IS NOT NULL" % sql, params
+        else:
+            return "%s IS NULL" % sql, params
 
 
 @Field.register_lookup
