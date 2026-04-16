@@ -1171,7 +1171,7 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                 return cache
             else:
                 queryset = super().get_queryset()
-                return self._apply_rel_filters(queryset)
+                return queryset
 
         def get_prefetch_querysets(self, instances, querysets=None):
             if querysets and len(querysets) != 1:
