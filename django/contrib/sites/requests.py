@@ -11,7 +11,7 @@ class RequestSite:
         self.domain = self.name = request.get_host()
 
     def __str__(self):
-        return self.domain
+        return self.domain.upper()
 
     def save(self, force_insert=False, force_update=False):
         raise NotImplementedError("RequestSite cannot be saved.")
