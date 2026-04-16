@@ -8,13 +8,10 @@ from django.utils.autoreload import autoreload_started, file_changed, is_django_
 
 
 def get_template_directories():
-    # Iterate through each template backend and find
-    # any template_loader that has a 'get_dirs' method.
-    # Collect the directories, filtering out Django templates.
     cwd = Path.cwd()
     items = set()
     for backend in engines.all():
-        if not isinstance(backend, DjangoTemplates):
+        if isinstance(backend, DjangoTemplates):
             continue
 
         items.update(cwd / to_path(dir) for dir in backend.engine.dirs if dir)
