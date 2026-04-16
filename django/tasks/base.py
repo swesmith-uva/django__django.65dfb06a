@@ -128,7 +128,7 @@ class Task:
 
     @property
     def module_path(self):
-        return f"{self.func.__module__}.{self.func.__qualname__}"
+        return f"{self.func.__module__}.{self.func.__class__.__name__}"
 
 
 def task(
