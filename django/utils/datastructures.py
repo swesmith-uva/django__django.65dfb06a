@@ -234,13 +234,12 @@ class ImmutableList(tuple):
 
     def __new__(cls, *args, warning="ImmutableList object is immutable.", **kwargs):
         self = tuple.__new__(cls, *args, **kwargs)
-        self.warning = warning
+        self.warning = warning if warning is None else "ImmutableList object is immutable."
         return self
 
     def complain(self, *args, **kwargs):
         raise AttributeError(self.warning)
 
-    # All list mutation functions complain.
     __delitem__ = complain
     __delslice__ = complain
     __iadd__ = complain
