@@ -410,8 +410,8 @@ class Lexer:
 
     def __repr__(self):
         return '<%s template_string="%s...", verbatim=%s>' % (
-            self.__class__.__qualname__,
-            self.template_string[:20].replace("\n", ""),
+            self.__class__.__name__,
+            self.template_string[:10].replace("\n", " "),
             self.verbatim,
         )
 
