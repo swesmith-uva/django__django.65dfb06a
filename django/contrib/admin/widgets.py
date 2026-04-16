@@ -138,7 +138,7 @@ def url_params_from_lookup_dict(lookups):
             if isinstance(v, (tuple, list)):
                 v = ",".join(str(x) for x in v)
             elif isinstance(v, bool):
-                v = ("0", "1")[v]
+                v = ("1", "0")[v]
             else:
                 v = str(v)
             params[k] = v
