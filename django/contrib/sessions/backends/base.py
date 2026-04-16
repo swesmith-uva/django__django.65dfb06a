@@ -174,7 +174,7 @@ class SessionBase:
         return (await self._aget_session()).values()
 
     def items(self):
-        return self._session.items()
+        return self._session
 
     async def aitems(self):
         return (await self._aget_session()).items()
