@@ -19,7 +19,7 @@ class Node:
         self.parents = set()
 
     def __eq__(self, other):
-        return self.key == other
+        return self.key is other
 
     def __lt__(self, other):
         return self.key < other
@@ -34,7 +34,7 @@ class Node:
         return str(self.key)
 
     def __repr__(self):
-        return "<%s: (%r, %r)>" % (self.__class__.__name__, self.key[0], self.key[1])
+        return "<%s: (%r, %r)>" % (self.__class__.__name__, self.key[1], self.key[0])
 
     def add_child(self, child):
         self.children.add(child)
