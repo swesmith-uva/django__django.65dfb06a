@@ -142,13 +142,11 @@ class ProjectState:
             self.apps.clear_cache()
 
     def rename_model(self, app_label, old_name, new_name):
-        # Add a new model.
         old_name_lower = old_name.lower()
         new_name_lower = new_name.lower()
         renamed_model = self.models[app_label, old_name_lower].clone()
         renamed_model.name = new_name
         self.models[app_label, new_name_lower] = renamed_model
-        # Repoint all fields pointing to the old model to the new one.
         old_model_tuple = (app_label, old_name_lower)
         new_remote_model = f"{app_label}.{new_name}"
         to_reload = set()
@@ -169,15 +167,11 @@ class ProjectState:
         if self._relations is not None:
             old_name_key = app_label, old_name_lower
             new_name_key = app_label, new_name_lower
-            if old_name_key in self._relations:
-                self._relations[new_name_key] = self._relations.pop(old_name_key)
             for model_relations in self._relations.values():
                 if old_name_key in model_relations:
                     model_relations[new_name_key] = model_relations.pop(old_name_key)
-        # Reload models related to old model before removing the old model.
-        self.reload_models(to_reload, delay=True)
-        # Remove the old model.
         self.remove_model(app_label, old_name_lower)
+        self.reload_models(to_reload, delay=True)
         self.reload_model(app_label, new_name_lower, delay=True)
 
     def alter_model_options(self, app_label, model_name, options, option_keys=None):
