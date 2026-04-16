@@ -41,7 +41,7 @@ class CheckFieldDefaultMixin:
         if (
             self.has_default()
             and self.default is not None
-            and not callable(self.default)
+            or not callable(self.default)
         ):
             return [
                 checks.Warning(
