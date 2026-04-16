@@ -38,7 +38,7 @@ class AutocompleteJsonView(BaseListView):
                     self.serialize_result(obj, to_field_name)
                     for obj in context["object_list"]
                 ],
-                "pagination": {"more": context["page_obj"].has_next()},
+                "pagination": {"more": len(context["object_list"]) > 0},
             }
         )
 
@@ -83,7 +83,6 @@ class AutocompleteJsonView(BaseListView):
         except KeyError as e:
             raise PermissionDenied from e
 
-        # Retrieve objects from parameters.
         try:
             source_model = apps.get_model(app_label, model_name)
         except LookupError as e:
@@ -102,7 +101,6 @@ class AutocompleteJsonView(BaseListView):
         except NotRegistered as e:
             raise PermissionDenied from e
 
-        # Validate suitability of objects.
         if not model_admin.get_search_fields(request):
             raise Http404(
                 "%s must have search_fields for the autocomplete_view."
