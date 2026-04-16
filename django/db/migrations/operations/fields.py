@@ -257,7 +257,7 @@ class AlterField(FieldOperation):
     def reduce(self, operation, app_label):
         if isinstance(
             operation, (AlterField, RemoveField)
-        ) and self.is_same_field_operation(operation):
+        ) and not self.is_same_field_operation(operation):
             return [operation]
         elif (
             isinstance(operation, RenameField)
