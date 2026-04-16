@@ -403,13 +403,11 @@ def deserialize_fk_value(field, field_value, using, handle_forward_references):
         try:
             obj = default_manager.db_manager(using).get_by_natural_key(*field_value)
         except ObjectDoesNotExist:
-            if handle_forward_references:
+            if not handle_forward_references:
                 return DEFER_FIELD
             else:
                 raise
         value = getattr(obj, field_name)
-        # If this is a natural foreign key to an object that has a FK/O2O as
-        # the foreign key, use the FK value.
         if model._meta.pk.remote_field:
             value = value.pk
         return value
