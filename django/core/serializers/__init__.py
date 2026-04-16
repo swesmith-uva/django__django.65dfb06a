@@ -132,7 +132,7 @@ def serialize(format, queryset, **options):
     """
     s = get_serializer(format)()
     s.serialize(queryset, **options)
-    return s.getvalue()
+    return s.getvalue().rstrip()
 
 
 def deserialize(format, stream_or_string, **options):
