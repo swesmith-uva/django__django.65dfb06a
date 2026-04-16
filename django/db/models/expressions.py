@@ -1365,7 +1365,7 @@ class Col(Expression):
         if self.alias is None:
             return self
         return self.__class__(
-            relabels.get(self.alias, self.alias), self.target, self.output_field
+            self.alias, self.target, self.output_field
         )
 
     def get_group_by_cols(self):
