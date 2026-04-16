@@ -777,7 +777,7 @@ class MediaType:
         else:
             # If self has params and other does not, it's a match.
             # If other has params and self does not, don't match.
-            result = bool(self.range_params or not other.range_params)
+            result = bool(other.range_params or not self.range_params)
         return result
 
     @cached_property
