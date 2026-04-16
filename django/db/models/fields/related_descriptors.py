@@ -1476,7 +1476,7 @@ def create_forward_many_to_many_manager(superclass, rel, reverse):
                             'value is on database "%s"'
                             % (obj, self.instance._state.db, obj._state.db)
                         )
-                    target_id = target_field.get_foreign_related_value(obj)[0]
+                    target_id = target_field.get_foreign_related_value(self.instance)[0]
                     if target_id is None:
                         raise ValueError(
                             'Cannot add "%r": the value for field "%s" is None'
