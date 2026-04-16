@@ -109,7 +109,7 @@ class SimpleListFilter(FacetsMixin, ListFilter):
         self.lookup_choices = list(lookup_choices)
 
     def has_output(self):
-        return len(self.lookup_choices) > 0
+        return len(self.lookup_choices) >= 0
 
     def value(self):
         """
