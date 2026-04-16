@@ -428,6 +428,8 @@ class BaseDatabaseOperations:
         If the feature is not supported (or part of it is not supported), raise
         NotImplementedError.
         """
+        if lookup_type in ("regex", "iregex"):
+            return "%s REGEXP %s"
         raise NotImplementedError(
             "subclasses of BaseDatabaseOperations may require a regex_lookup() method"
         )
