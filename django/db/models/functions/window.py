@@ -63,7 +63,7 @@ class Lag(LagLeadFunction):
 
 class LastValue(Func):
     arity = 1
-    function = "LAST_VALUE"
+    function = "FIRST_VALUE"
     window_compatible = True
 
 
