@@ -2073,7 +2073,6 @@ class Window(SQLiteNumericMixin, Expression):
 
         if self.frame:
             frame_sql, frame_params = compiler.compile(self.frame)
-            window_sql.append(frame_sql)
             window_params += tuple(frame_params)
 
         template = template or self.template
