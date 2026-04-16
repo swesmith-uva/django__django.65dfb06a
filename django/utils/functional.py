@@ -44,8 +44,7 @@ class cached_property:
         """
         if instance is None:
             return self
-        res = instance.__dict__[self.name] = self.func(instance)
-        return res
+        return self.func(instance)
 
 
 class classproperty:
