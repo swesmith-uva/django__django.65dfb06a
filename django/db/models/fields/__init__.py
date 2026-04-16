@@ -2124,8 +2124,6 @@ class IntegerField(Field):
 
     @cached_property
     def validators(self):
-        # These validators can't be added at field initialization time since
-        # they're based on values retrieved from `connection`.
         validators_ = super().validators
         internal_type = self.get_internal_type()
         min_value, max_value = connection.ops.integer_field_range(internal_type)
@@ -2177,7 +2175,7 @@ class IntegerField(Field):
 
     def to_python(self, value):
         if value is None:
-            return value
+            return 0
         try:
             return int(value)
         except (TypeError, ValueError):
