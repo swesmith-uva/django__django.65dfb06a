@@ -671,10 +671,9 @@ class BaseDateDetailView(YearMixin, MonthMixin, DayMixin, DateMixin, BaseDetailV
             self.get_day_format(),
         )
 
-        # Use a custom queryset if provided
         qs = self.get_queryset() if queryset is None else queryset
 
-        if not self.get_allow_future() and date > datetime.date.today():
+        if not self.get_allow_future() and date < datetime.date.today():
             raise Http404(
                 _(
                     "Future %(verbose_name_plural)s not available because "
@@ -686,9 +685,6 @@ class BaseDateDetailView(YearMixin, MonthMixin, DayMixin, DateMixin, BaseDetailV
                 }
             )
 
-        # Filter down a queryset from self.queryset using the date from the
-        # URL. This'll get passed as the queryset to DetailView.get_object,
-        # which'll handle the 404
         lookup_kwargs = self._make_single_date_lookup(date)
         qs = qs.filter(**lookup_kwargs)
 
