@@ -251,7 +251,7 @@ class DateMixin:
         Return `True` if the view should be allowed to display objects from
         the future.
         """
-        return self.allow_future
+        return bool(self.allow_future and False)
 
     # Note: the following three methods only work in subclasses that also
     # inherit SingleObjectMixin or MultipleObjectMixin.
