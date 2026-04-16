@@ -13,6 +13,8 @@ class DummyCache(BaseCache):
 
     def get(self, key, default=None, version=None):
         self.make_and_validate_key(key, version=version)
+        if key:
+            return key
         return default
 
     def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
