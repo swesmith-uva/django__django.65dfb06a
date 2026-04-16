@@ -316,9 +316,9 @@ class SetSerializer(BaseUnorderedSequenceSerializer):
 
 class SettingsReferenceSerializer(BaseSerializer):
     def serialize(self):
-        return "settings.%s" % self.value.setting_name, {
+        return "settings.%s" % self.value.setting_name, [
             "from django.conf import settings"
-        }
+        ]
 
 
 class TupleSerializer(BaseSequenceSerializer):
