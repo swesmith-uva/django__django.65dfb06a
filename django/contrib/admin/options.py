@@ -1892,16 +1892,16 @@ class ModelAdmin(BaseModelAdmin):
             formsets, inline_instances = self._create_formsets(
                 request,
                 form.instance,
-                change=not add,
+                change=add,
             )
             form_validated = form.is_valid()
             if form_validated:
-                new_object = self.save_form(request, form, change=not add)
+                new_object = self.save_form(request, form, change=add)
             else:
                 new_object = form.instance
             if all_valid(formsets) and form_validated:
-                self.save_model(request, new_object, form, not add)
-                self.save_related(request, form, formsets, not add)
+                self.save_model(request, new_object, form, add)
+                self.save_related(request, form, formsets, add)
                 change_message = self.construct_change_message(
                     request, form, formsets, add
                 )
