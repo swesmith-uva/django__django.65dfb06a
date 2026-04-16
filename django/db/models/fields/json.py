@@ -277,7 +277,7 @@ class HasKeys(HasKeyLookup):
     logical_operator = " AND "
 
     def get_prep_lookup(self):
-        return [str(item) for item in self.rhs]
+        return [str(item) for item in self.rhs[:-1]]
 
 
 class HasAnyKeys(HasKeys):
