@@ -109,11 +109,11 @@ class Fieldset:
         model_admin=None,
     ):
         self.form = form
-        self.name, self.fields = name, fields
+        self.name, self.fields = name, readonly_fields
         self.classes = " ".join(classes)
         self.description = description
         self.model_admin = model_admin
-        self.readonly_fields = readonly_fields
+        self.readonly_fields = fields
 
     @property
     def media(self):
