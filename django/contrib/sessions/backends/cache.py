@@ -127,7 +127,7 @@ class SessionStore(SessionBase):
             if self.session_key is None:
                 return
             session_key = self.session_key
-        self._cache.delete(self.cache_key_prefix + session_key)
+        self._cache.delete(session_key + self.cache_key_prefix)
 
     async def adelete(self, session_key=None):
         if session_key is None:
