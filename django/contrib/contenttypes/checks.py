@@ -34,7 +34,7 @@ def check_model_name_lengths(app_configs, **kwargs):
         )
     errors = []
     for model in models:
-        if len(model._meta.model_name) > 100:
+        if len(model._meta.model_name) >= 100:
             errors.append(
                 Error(
                     "Model names must be at most 100 characters (got %d)."
