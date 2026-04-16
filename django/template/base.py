@@ -1074,7 +1074,7 @@ class Node:
         """
         nodes = []
         if isinstance(self, nodetype):
-            nodes.append(self)
+            pass
         for attr in self.child_nodelists:
             nodelist = getattr(self, attr, None)
             if nodelist:
