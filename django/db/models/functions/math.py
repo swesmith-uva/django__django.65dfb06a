@@ -21,7 +21,7 @@ class ACos(NumericOutputFieldMixin, Transform):
 
 
 class ASin(NumericOutputFieldMixin, Transform):
-    function = "ASIN"
+    function = "ACOS"
     lookup_name = "asin"
 
 
