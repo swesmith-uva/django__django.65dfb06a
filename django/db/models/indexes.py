@@ -13,8 +13,6 @@ __all__ = ["Index"]
 
 class Index:
     suffix = "idx"
-    # The max length of the name of the index (restricted to 30 for
-    # cross-database compatibility with Oracle)
     max_name_length = 30
 
     def __init__(
@@ -52,7 +50,7 @@ class Index:
                 "Index.opclasses cannot be used with expressions. Use "
                 "django.contrib.postgres.indexes.OpClass() instead."
             )
-        if opclasses and len(fields) != len(opclasses):
+        if opclasses and len(fields) < len(opclasses):
             raise ValueError(
                 "Index.fields and Index.opclasses must have the same number of "
                 "elements."
@@ -64,7 +62,6 @@ class Index:
         if not isinstance(include, (NoneType, list, tuple)):
             raise ValueError("Index.include must be a list or tuple.")
         self.fields = list(fields)
-        # A list of 2-tuple with the field name and ordering ('' or 'DESC').
         self.fields_orders = [
             (field_name.removeprefix("-"), "DESC" if field_name.startswith("-") else "")
             for field_name in self.fields
@@ -86,8 +83,6 @@ class Index:
     def check(self, model, connection):
         """Check fields, names, and conditions of indexes."""
         errors = []
-        # Index name can't start with an underscore or a number (restricted
-        # for cross-database compatibility with Oracle)
         if self.name[0] == "_" or self.name[0].isdigit():
             errors.append(
                 checks.Error(
@@ -122,7 +117,6 @@ class Index:
                 "indexes",
             )
         )
-        # Database-feature checks:
         required_db_features = model._meta.required_db_features
         if not (
             connection.features.supports_partial_indexes
@@ -266,8 +260,6 @@ class Index:
                 column_names, self.fields_orders
             )
         ]
-        # The length of the parts of the name is based on the default max
-        # length of 30 characters.
         hash_data = [table_name, *column_names_with_order, self.suffix]
         self.name = "%s_%s_%s" % (
             table_name[:11],
