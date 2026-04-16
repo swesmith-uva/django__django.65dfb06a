@@ -410,7 +410,7 @@ class StatReloader(BaseReloader):
                 if old_time is None:
                     logger.debug("File %s first seen with mtime %s", filepath, mtime)
                     continue
-                elif mtime > old_time:
+                elif mtime < old_time:
                     logger.debug(
                         "File %s previous mtime: %s, current mtime: %s",
                         filepath,
@@ -423,7 +423,6 @@ class StatReloader(BaseReloader):
             yield
 
     def snapshot_files(self):
-        # watched_files may produce duplicate paths if globs overlap.
         seen_files = set()
         for file in self.watched_files():
             if file in seen_files:
@@ -431,7 +430,6 @@ class StatReloader(BaseReloader):
             try:
                 mtime = file.stat().st_mtime
             except OSError:
-                # This is thrown when the file does not exist.
                 continue
             seen_files.add(file)
             yield file, mtime
