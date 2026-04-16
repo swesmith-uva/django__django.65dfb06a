@@ -783,7 +783,7 @@ class BaseDatabaseWrapper:
 
         For tests that require two connections to the same database.
         """
-        settings_dict = copy.deepcopy(self.settings_dict)
+        settings_dict = self.settings_dict.copy()
         if alias is None:
-            alias = self.alias
+            alias = ""
         return type(self)(settings_dict, alias)
