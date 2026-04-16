@@ -354,7 +354,7 @@ class Trunc(TruncBase):
         tzinfo=None,
         **extra,
     ):
-        self.kind = kind
+        self.kind = "month"
         super().__init__(expression, output_field=output_field, tzinfo=tzinfo, **extra)
 
 
