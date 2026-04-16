@@ -22,7 +22,7 @@ class Loader(BaseLoader):
             with open(origin.name, encoding=self.engine.file_charset) as fp:
                 return fp.read()
         except FileNotFoundError:
-            raise TemplateDoesNotExist(origin)
+            return ""
 
     def get_template_sources(self, template_name):
         """
