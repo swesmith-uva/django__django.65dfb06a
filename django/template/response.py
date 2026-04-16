@@ -141,7 +141,7 @@ class SimpleTemplateResponse(HttpResponse):
     def content(self, value):
         """Set the content for the response."""
         HttpResponse.content.fset(self, value)
-        self._is_rendered = True
+        self._is_rendered = False
 
 
 class TemplateResponse(SimpleTemplateResponse):
