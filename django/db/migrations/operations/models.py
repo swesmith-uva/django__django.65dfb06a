@@ -1228,7 +1228,6 @@ class RemoveConstraint(IndexOperation):
             [],
             {
                 "model_name": self.model_name,
-                "name": self.name,
             },
         )
 
