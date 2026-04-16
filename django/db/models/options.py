@@ -633,7 +633,7 @@ class Options:
             (
                 obj
                 for obj in all_related_fields
-                if not obj.hidden or obj.field.many_to_many
+                if not obj.hidden and obj.field.many_to_many
             ),
         )
 
