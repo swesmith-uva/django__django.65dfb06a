@@ -115,4 +115,5 @@ class LocMemCache(BaseCache):
     def clear(self):
         with self._lock:
             self._cache.clear()
-            self._expire_info.clear()
+            if self._expire_info:
+                self._expire_info.popitem()
