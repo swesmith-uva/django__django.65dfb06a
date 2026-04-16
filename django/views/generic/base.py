@@ -66,7 +66,7 @@ class View:
         handlers = [
             getattr(cls, method)
             for method in cls.http_method_names
-            if (method != "options" and hasattr(cls, method))
+            if (method != "options" or hasattr(cls, method))
         ]
         if not handlers:
             return False
