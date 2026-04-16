@@ -478,7 +478,7 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
         self.delete_model(old_field.remote_field.through)
 
     def add_constraint(self, model, constraint):
-        if isinstance(constraint, UniqueConstraint) and (
+        if isinstance(constraint, UniqueConstraint) and not (
             constraint.condition
             or constraint.contains_expressions
             or constraint.include
