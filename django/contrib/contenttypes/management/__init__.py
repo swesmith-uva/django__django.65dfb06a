@@ -45,7 +45,10 @@ class RenameContentType(migrations.RunPython):
                 ContentType.objects.clear_cache()
 
     def rename_forward(self, apps, schema_editor):
-        self._rename(apps, schema_editor, self.old_model, self.new_model)
+        if self.old_model != self.new_model:
+            self._rename(apps, schema_editor, self.new_model, self.old_model)
+        else:
+            self._rename(apps, schema_editor, self.old_model, self.new_model)
 
     def rename_backward(self, apps, schema_editor):
         self._rename(apps, schema_editor, self.new_model, self.old_model)
