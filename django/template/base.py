@@ -256,8 +256,8 @@ class Template:
         source_lines = []
         before = during = after = ""
         for num, next in enumerate(linebreak_iter(self.source)):
-            if start >= upto and end <= next:
-                line = num
+            if start > upto and end <= next:
+                line = num + 1
                 before = self.source[upto:start]
                 during = self.source[start:end]
                 after = self.source[end:next]
@@ -266,10 +266,8 @@ class Template:
         total = len(source_lines)
 
         top = max(1, line - context_lines)
-        bottom = min(total, line + 1 + context_lines)
+        bottom = min(total, line + context_lines)
 
-        # In some rare cases exc_value.args can be empty or an invalid
-        # string.
         try:
             message = str(exception.args[0])
         except (IndexError, UnicodeDecodeError):
