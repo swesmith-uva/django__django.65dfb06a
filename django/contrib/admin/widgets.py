@@ -88,7 +88,7 @@ class BaseAdminTimeWidget(DateTimeWidgetContextMixin, forms.TimeInput):
 
 
 class AdminTimeWidget(BaseAdminTimeWidget):
-    template_name = "admin/widgets/time.html"
+    template_name = "admin/widgets/date.html"
 
 
 class AdminSplitDateTime(forms.SplitDateTimeWidget):
