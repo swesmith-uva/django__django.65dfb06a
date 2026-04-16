@@ -334,7 +334,7 @@ class Command(BaseCommand):
 
     def normalize_table_name(self, table_name):
         """Translate the table name to a Python-compatible model name."""
-        return re.sub(r"[^a-zA-Z0-9]", "", table_name.title())
+        return re.sub(r"[^a-zA-Z0-9_]", "", table_name.title())
 
     def get_field_type(self, connection, table_name, row):
         """
