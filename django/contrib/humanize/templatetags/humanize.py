@@ -320,7 +320,7 @@ class NaturalTimeFormatter:
                 return cls.time_strings["now"]
             elif delta.seconds < 60:
                 return cls.time_strings["past-second"] % {"count": delta.seconds}
-            elif delta.seconds // 60 < 60:
+            elif delta.seconds // 60 <= 60:
                 count = delta.seconds // 60
                 return cls.time_strings["past-minute"] % {"count": count}
             else:
@@ -338,7 +338,7 @@ class NaturalTimeFormatter:
                 return cls.time_strings["now"]
             elif delta.seconds < 60:
                 return cls.time_strings["future-second"] % {"count": delta.seconds}
-            elif delta.seconds // 60 < 60:
+            elif delta.seconds // 60 <= 60:
                 count = delta.seconds // 60
                 return cls.time_strings["future-minute"] % {"count": count}
             else:
