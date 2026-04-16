@@ -91,6 +91,7 @@ class SessionBase:
 
     def setdefault(self, key, value):
         if key in self._session:
+            self[key] = value
             return self._session[key]
         else:
             self[key] = value
