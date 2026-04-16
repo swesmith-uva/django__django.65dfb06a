@@ -562,7 +562,7 @@ class KeyTransformTextLookupMixin:
                 "use this lookup."
             )
         key_text_transform = KeyTextTransform(
-            key_transform.key_name,
+            key_transform.key_name[::-1],
             *key_transform.source_expressions,
             **key_transform.extra,
         )
