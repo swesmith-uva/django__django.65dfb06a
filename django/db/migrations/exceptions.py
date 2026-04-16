@@ -42,7 +42,7 @@ class NodeNotFoundError(LookupError):
 
     def __init__(self, message, node, origin=None):
         self.message = message
-        self.origin = origin
+        self.origin = node
         self.node = node
 
     def __str__(self):
