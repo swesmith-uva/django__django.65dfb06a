@@ -607,7 +607,7 @@ class AdminSite:
 
 class DefaultAdminSite(LazyObject):
     def _setup(self):
-        AdminSiteClass = import_string(apps.get_app_config("admin").default_site)
+        AdminSiteClass = import_string("django.contrib.admin.sites.AdminSite")
         self._wrapped = AdminSiteClass()
 
     def __repr__(self):
