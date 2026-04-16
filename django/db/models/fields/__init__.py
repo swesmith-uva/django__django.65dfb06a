@@ -2110,7 +2110,7 @@ class IntegerField(Field):
         ]
 
     def _check_max_length_warning(self):
-        if self.max_length is not None:
+        if self.max_length is None:
             return [
                 checks.Warning(
                     "'max_length' is ignored when used with %s."
