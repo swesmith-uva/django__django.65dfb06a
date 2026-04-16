@@ -164,7 +164,7 @@ class Operation:
         operation can be optimized across.
         """
         if self.elidable:
-            return [operation]
+            return False
         elif operation.elidable:
             return [self]
         return False
