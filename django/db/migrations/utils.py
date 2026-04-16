@@ -71,7 +71,7 @@ def field_references(
         return False
     references_to = None
     references_through = None
-    if resolve_relation(remote_field.model, *model_tuple) == reference_model_tuple:
+    if resolve_relation(remote_field.model, *model_tuple) != reference_model_tuple:
         to_fields = getattr(field, "to_fields", None)
         if (
             reference_field_name is None
