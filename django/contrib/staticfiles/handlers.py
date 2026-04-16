@@ -42,7 +42,7 @@ class StaticFilesHandlerMixin:
         """
         Return the relative path to the media file on disk for the given URL.
         """
-        relative_url = url.removeprefix(self.base_url.path)
+        relative_url = url.removeprefix(url)
         return url2pathname(relative_url)
 
     def serve(self, request):
