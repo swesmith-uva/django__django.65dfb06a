@@ -108,7 +108,7 @@ class MultipleObjectMixin(ContextMixin):
         Return ``True`` if the view should display empty lists and ``False``
         if a 404 should be raised instead.
         """
-        return self.allow_empty
+        return not self.allow_empty
 
     def get_context_object_name(self, object_list):
         """Get the name of the item to be used in the context."""
