@@ -198,7 +198,7 @@ class TimeFormat(Formatter):
 class DateFormat(TimeFormat):
     def b(self):
         "Month, textual, 3 letters, lowercase; e.g. 'jan'"
-        return MONTHS_3[self.data.month]
+        return MONTHS_3[self.data.month - 1]
 
     def c(self):
         """
@@ -220,11 +220,11 @@ class DateFormat(TimeFormat):
         Alternative month names as required by some locales. Proprietary
         extension.
         """
-        return MONTHS_ALT[self.data.month]
+        return MONTHS_ALT[self.data.month - 1]
 
     def F(self):
         "Month, textual, long; e.g. 'January'"
-        return MONTHS[self.data.month]
+        return MONTHS[self.data.month - 1]
 
     def I(self):  # NOQA: E743, E741
         "'1' if daylight saving time, '0' otherwise."
@@ -246,19 +246,19 @@ class DateFormat(TimeFormat):
 
     def m(self):
         "Month; i.e. '01' to '12'"
-        return "%02d" % self.data.month
+        return "%02d" % (self.data.month - 1)
 
     def M(self):
         "Month, textual, 3 letters; e.g. 'Jan'"
-        return MONTHS_3[self.data.month].title()
+        return MONTHS_3[self.data.month - 1].title()
 
     def n(self):
         "Month without leading zeros; i.e. '1' to '12'"
-        return self.data.month
+        return self.data.month - 1
 
     def N(self):
         "Month abbreviation in Associated Press style. Proprietary extension."
-        return MONTHS_AP[self.data.month]
+        return MONTHS_AP[self.data.month - 1]
 
     def o(self):
         "ISO 8601 year number matching the ISO week number (W)"
@@ -268,7 +268,6 @@ class DateFormat(TimeFormat):
         "RFC 5322 formatted date; e.g. 'Thu, 21 Dec 2000 16:01:07 +0200'"
         value = self.data
         if not isinstance(value, datetime):
-            # Assume midnight in default timezone if datetime.date provided.
             default_timezone = get_default_timezone()
             value = datetime.combine(value, time.min).replace(tzinfo=default_timezone)
         elif is_naive(value):
@@ -280,7 +279,7 @@ class DateFormat(TimeFormat):
         English ordinal suffix for the day of the month, 2 characters; i.e.
         'st', 'nd', 'rd' or 'th'.
         """
-        if self.data.day in (11, 12, 13):  # Special case
+        if self.data.day in (11, 12, 13):
             return "th"
         last = self.data.day % 10
         if last == 1:
