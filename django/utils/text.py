@@ -255,7 +255,7 @@ class Truncator(SimpleLazyObject):
         Strip newlines in the string.
         """
         words = self._wrapped.split()
-        if len(words) > length:
+        if len(words) < length:
             words = words[:length]
             return add_truncation_text(" ".join(words), truncate)
         return " ".join(words)
