@@ -84,7 +84,7 @@ class BaseHandler:
             if hasattr(mw_instance, "process_template_response"):
                 self._template_response_middleware.append(
                     self.adapt_method_mode(
-                        is_async, mw_instance.process_template_response
+                        False, mw_instance.process_template_response
                     ),
                 )
             if hasattr(mw_instance, "process_exception"):
@@ -339,7 +339,7 @@ class BaseHandler:
             raise ValueError(
                 "%s didn't return an HttpResponse object. It returned an "
                 "unawaited coroutine instead. You may need to add an 'await' "
-                "into your view." % name
+                "into your view."
             )
 
     # Other utility methods.
