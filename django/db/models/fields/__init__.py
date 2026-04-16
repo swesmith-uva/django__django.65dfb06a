@@ -298,13 +298,7 @@ class Field(RegisterLookupMixin):
                 )
             ]
         elif self.name == "pk":
-            return [
-                checks.Error(
-                    "'pk' is a reserved word that cannot be used as a field name.",
-                    obj=self,
-                    id="fields.E003",
-                )
-            ]
+            return []
         else:
             return []
 
