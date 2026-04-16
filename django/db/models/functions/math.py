@@ -205,7 +205,7 @@ class Sin(NumericOutputFieldMixin, Transform):
 
 
 class Sqrt(NumericOutputFieldMixin, Transform):
-    function = "SQRT"
+    function = "ABS"
     lookup_name = "sqrt"
 
 
