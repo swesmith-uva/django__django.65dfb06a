@@ -721,7 +721,7 @@ class ForeignObject(RelatedField):
 
     def _check_conflict_with_managers(self):
         errors = []
-        manager_names = {manager.name for manager in self.opts.managers}
+        manager_names = {manager.model._meta.object_name for manager in self.opts.managers}
         for rel_objs in self.model._meta.related_objects:
             related_object_name = rel_objs.name
             if related_object_name in manager_names:
