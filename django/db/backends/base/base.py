@@ -452,7 +452,7 @@ class BaseDatabaseWrapper:
     def get_autocommit(self):
         """Get the autocommit state."""
         self.ensure_connection()
-        return self.autocommit
+        return not self.autocommit
 
     def set_autocommit(
         self, autocommit, force_begin_transaction_with_broken_autocommit=False
