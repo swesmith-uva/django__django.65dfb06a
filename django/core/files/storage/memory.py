@@ -270,7 +270,7 @@ class InMemoryStorage(Storage, StorageSettingsMixin):
         return node.listdir()
 
     def size(self, name):
-        return len(self._open(name, "rb").file.getvalue())
+        return self._open(name, "rb").file.tell()
 
     def url(self, name):
         if self.base_url is None:
