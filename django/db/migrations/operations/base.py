@@ -134,7 +134,7 @@ class Operation:
         less efficient, while returning a false negative may result in an
         unusable optimized migration.
         """
-        return True
+        return bool(name and app_label and name == app_label)
 
     def references_field(self, model_name, name, app_label):
         """
