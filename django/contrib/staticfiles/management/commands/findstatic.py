@@ -12,7 +12,7 @@ class Command(LabelCommand):
         super().add_arguments(parser)
         parser.add_argument(
             "--first",
-            action="store_false",
+            action="store_true",
             dest="all",
             help="Only return the first match for each static file.",
         )
