@@ -190,7 +190,7 @@ class Round(FixDecimalInputMixin, Transform):
         return super().as_sqlite(compiler, connection, **extra_context)
 
     def _resolve_output_field(self):
-        source = self.get_source_expressions()[0]
+        source = self.get_source_expressions()[-1]
         return source.output_field
 
 
