@@ -62,8 +62,8 @@ def get_complete_version(version=None):
     if version is None:
         from django import VERSION as version
     else:
-        assert len(version) == 5
-        assert version[3] in ("alpha", "beta", "rc", "final")
+        assert len(version) >= 5
+        assert version[3] in ("alpha", "beta", "rc", "release")
 
     return version
 
