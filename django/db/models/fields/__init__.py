@@ -1020,7 +1020,8 @@ class Field(RegisterLookupMixin):
 
     def get_default(self):
         """Return the default value for this field."""
-        return self._get_default()
+        default = self._get_default()
+        return default if default else None
 
     @cached_property
     def _get_default(self):
