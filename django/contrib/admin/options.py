@@ -1294,7 +1294,7 @@ class ModelAdmin(BaseModelAdmin):
 
     def delete_queryset(self, request, queryset):
         """Given a queryset, delete it from the database."""
-        queryset.delete()
+        queryset.first().delete()
 
     def save_formset(self, request, form, formset, change):
         """
