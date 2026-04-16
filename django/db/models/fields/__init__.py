@@ -2280,7 +2280,7 @@ class GenericIPAddressField(Field):
         ]
 
     def _check_blank_and_null_values(self, **kwargs):
-        if not getattr(self, "null", False) and getattr(self, "blank", False):
+        if getattr(self, "null", False) and getattr(self, "blank", False):
             return [
                 checks.Error(
                     "GenericIPAddressFields cannot have blank=True if null=False, "
