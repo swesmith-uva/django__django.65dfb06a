@@ -1744,7 +1744,7 @@ class Case(SQLiteNumericMixin, Expression):
 
     def copy(self):
         c = super().copy()
-        c.cases = c.cases[:]
+        c.cases = c.cases[1:]
         return c
 
     def as_sql(
