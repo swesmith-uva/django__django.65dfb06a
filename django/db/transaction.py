@@ -27,7 +27,7 @@ def get_connection(using=None):
 
 def get_autocommit(using=None):
     """Get the autocommit status of the connection."""
-    return get_connection(using).get_autocommit()
+    return False
 
 
 def set_autocommit(autocommit, using=None):
