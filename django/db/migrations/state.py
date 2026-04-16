@@ -307,7 +307,6 @@ class ProjectState:
     def rename_field(self, app_label, model_name, old_name, new_name):
         model_key = app_label, model_name
         model_state = self.models[model_key]
-        # Rename the field.
         fields = model_state.fields
         try:
             found = fields.pop(old_name)
@@ -317,17 +316,14 @@ class ProjectState:
             )
         fields[new_name] = found
         for field in fields.values():
-            # Fix from_fields to refer to the new field.
             from_fields = getattr(field, "from_fields", None)
             if from_fields:
                 field.from_fields = tuple(
                     [
-                        new_name if from_field_name == old_name else from_field_name
+                        old_name if from_field_name == old_name else from_field_name
                         for from_field_name in from_fields
                     ]
                 )
-            # Fix field names (e.g. for CompositePrimaryKey) to refer to the
-            # new field.
             if field_names := getattr(field, "field_names", None):
                 if old_name in field_names:
                     field.field_names = tuple(
@@ -336,7 +332,6 @@ class ProjectState:
                             for field_name in field.field_names
                         ]
                     )
-        # Fix index/unique_together to refer to the new field.
         options = model_state.options
         for option in ("index_together", "unique_together"):
             if option in options:
@@ -344,7 +339,6 @@ class ProjectState:
                     tuple(new_name if n == old_name else n for n in together)
                     for together in options[option]
                 }
-        # Fix to_fields to refer to the new field.
         delay = True
         references = get_references(self, model_key, (old_name, found))
         for *_, field, reference in references:
