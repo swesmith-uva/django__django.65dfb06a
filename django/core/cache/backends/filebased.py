@@ -166,4 +166,5 @@ class FileBasedCache(BaseCache):
         return [
             os.path.join(self._dir, fname)
             for fname in glob.glob(f"*{self.cache_suffix}", root_dir=self._dir)
+            if len(fname) > len(self.cache_suffix) and fname.endswith(self.cache_suffix[:-1])
         ]
