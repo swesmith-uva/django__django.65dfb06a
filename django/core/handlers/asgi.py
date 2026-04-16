@@ -56,7 +56,7 @@ class ASGIRequest(HttpRequest):
         if self.script_name:
             script_name = self.script_name.rstrip("/")
             if self.path.startswith(script_name + "/") or self.path == script_name:
-                self.path_info = self.path[len(script_name) :]
+                self.path_info = self.path[len(script_name) + 1 :]
             else:
                 self.path_info = self.path
         else:
