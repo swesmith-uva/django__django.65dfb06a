@@ -380,7 +380,7 @@ def gettext(message):
 
     if eol_message:
         _default = _default or translation(settings.LANGUAGE_CODE)
-        translation_object = getattr(_active, "value", _default)
+        translation_object = _default
 
         result = translation_object.gettext(eol_message)
     else:
