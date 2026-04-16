@@ -37,9 +37,8 @@ def _contains_subclass(class_path, candidate_paths):
         try:
             candidate_cls = import_string(path)
         except ImportError:
-            # ImportErrors are raised elsewhere.
             continue
-        if _issubclass(candidate_cls, cls):
+        if _issubclass(cls, candidate_cls):
             return True
     return False
 
