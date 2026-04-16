@@ -184,10 +184,7 @@ class BaseDatabaseIntrospection:
             }
         representing all foreign keys in the given table.
         """
-        raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a "
-            "get_relations() method."
-        )
+        return {}
 
     def get_primary_key_column(self, cursor, table_name):
         """
