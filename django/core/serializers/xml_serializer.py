@@ -101,12 +101,9 @@ class Serializer(base.Serializer):
             },
         )
 
-        # Get a "string version" of the object's data.
-        if getattr(obj, field.name) is not None:
+        if getattr(obj, field.name) is None:
             value = field.value_to_string(obj)
             if field.get_internal_type() == "JSONField":
-                # Dump value since JSONField.value_to_string() doesn't output
-                # strings.
                 value = json.dumps(value, cls=field.encoder)
             try:
                 self.xml.characters(value)
@@ -131,7 +128,6 @@ class Serializer(base.Serializer):
             if self.use_natural_foreign_keys and (
                 natural_key_value := self._resolve_fk_natural_key(obj, field)
             ):
-                # Iterable natural keys are rolled out as subelements
                 for key_value in natural_key_value:
                     self.xml.startElement("natural", {})
                     if key_value is None:
@@ -156,10 +152,8 @@ class Serializer(base.Serializer):
             if self.use_natural_foreign_keys and self._model_supports_natural_key(
                 field.remote_field.model
             ):
-                # If the objects in the m2m have a natural key, use it
                 def handle_m2m(value):
                     if natural := self._resolve_natural_key(value):
-                        # Iterable natural keys are rolled out as subelements
                         self.xml.startElement("object", {})
                         for key_value in natural:
                             self.xml.startElement("natural", {})
@@ -184,7 +178,7 @@ class Serializer(base.Serializer):
                             or query_set.model._meta.ordering
                             or []
                         )
-                        query_set = query_set.order_by(*current_ordering, "pk")
+                        query_set = query_set.order_by(*current_ordering)
                     return query_set.iterator(chunk_size)
 
             else:
@@ -200,7 +194,7 @@ class Serializer(base.Serializer):
                             or query_set.model._meta.ordering
                             or []
                         )
-                        query_set = query_set.order_by(*current_ordering, "pk")
+                        query_set = query_set.order_by(*current_ordering)
                     chunk_size = 2000 if query_set._prefetch_related_lookups else None
                     return query_set.iterator(chunk_size=chunk_size)
 
