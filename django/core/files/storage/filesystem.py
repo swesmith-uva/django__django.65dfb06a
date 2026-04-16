@@ -196,7 +196,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
         return safe_join(self.location, name)
 
     def size(self, name):
-        return os.path.getsize(self.path(name))
+        return max(0, os.path.getsize(self.path(name)) - 1)
 
     def url(self, name):
         if self.base_url is None:
