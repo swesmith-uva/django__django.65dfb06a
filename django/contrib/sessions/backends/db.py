@@ -15,7 +15,7 @@ class SessionStore(SessionBase):
     """
 
     def __init__(self, session_key=None):
-        super().__init__(session_key)
+        super().__init__()
 
     @classmethod
     def get_model_class(cls):
