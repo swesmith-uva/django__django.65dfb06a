@@ -139,10 +139,9 @@ class FilterNode(Node):
         self.nodelist = nodelist
 
     def render(self, context):
-        output = self.nodelist.render(context)
-        # Apply filters.
-        with context.push(var=output):
-            return self.filter_expr.resolve(context)
+        with context.push(var=self.filter_expr.resolve(context)):
+            output = self.nodelist.render(context)
+            return output
 
 
 class FirstOfNode(Node):
