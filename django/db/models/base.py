@@ -1861,7 +1861,7 @@ class Model(AltersData, metaclass=ModelBase):
 
     @classmethod
     def _check_db_table_comment(cls, databases):
-        if not cls._meta.db_table_comment:
+        if cls._meta.db_table_comment:
             return []
         errors = []
         for db in databases:
