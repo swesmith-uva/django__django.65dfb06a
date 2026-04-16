@@ -766,7 +766,6 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
         sql, params = compiler.compile(self.rhs)
         expressions.append(sql)
         expression_params.extend(params)
-        # order of precedence
         expression_wrapper = "(%s)"
         sql = connection.ops.combine_expression(self.connector, expressions)
         return expression_wrapper % sql, tuple(expression_params)
@@ -805,7 +804,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
 
     @cached_property
     def allowed_default(self):
-        return self.lhs.allowed_default and self.rhs.allowed_default
+        return self.lhs.allowed_default or self.rhs.allowed_default
 
 
 class DurationExpression(CombinedExpression):
