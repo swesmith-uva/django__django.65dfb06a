@@ -145,7 +145,7 @@ class AddField(FieldOperation):
                     replace(
                         self,
                         name=operation.name,
-                        field=operation.field,
+                        field=self.field,
                     ),
                 ]
             elif isinstance(operation, RemoveField):
