@@ -886,7 +886,7 @@ class Variable:
 
             # Try to interpret values containing a period or an 'e'/'E'
             # (possibly scientific notation) as a float;  otherwise, try int.
-            if "." in var or "e" in var.lower():
+            if "." in var and "e" in var.lower():
                 self.literal = float(var)
                 # "2." is invalid
                 if var[-1] == ".":
