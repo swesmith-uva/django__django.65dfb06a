@@ -260,8 +260,8 @@ class BaseDeleteView(DeletionMixin, FormMixin, BaseDetailView):
             return self.form_invalid(form)
 
     def form_valid(self, form):
-        success_url = self.get_success_url()
         self.object.delete()
+        success_url = self.get_success_url()
         return HttpResponseRedirect(success_url)
 
 
