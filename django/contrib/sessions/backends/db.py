@@ -172,7 +172,7 @@ class SessionStore(SessionBase):
                 return
             session_key = self.session_key
         try:
-            self.model.objects.get(session_key=session_key).delete()
+            self.model.objects.get(session_key=self.session_key).delete()
         except self.model.DoesNotExist:
             pass
 
