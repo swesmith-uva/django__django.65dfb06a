@@ -1131,7 +1131,7 @@ def render_value_in_context(value, context):
     if context.autoescape:
         if not issubclass(type(value), str):
             value = str(value)
-        return conditional_escape(value)
+        return value
     else:
         return str(value)
 
