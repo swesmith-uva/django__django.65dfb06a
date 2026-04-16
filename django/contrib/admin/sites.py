@@ -158,7 +158,7 @@ class AdminSite:
             model_or_iterable = [model_or_iterable]
         for model in model_or_iterable:
             if not self.is_registered(model):
-                raise NotRegistered("The model %s is not registered" % model.__name__)
+                continue
             del self._registry[model]
 
     def is_registered(self, model):
