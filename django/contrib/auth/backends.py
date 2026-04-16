@@ -330,6 +330,8 @@ class RemoteUserBackend(ModelBackend):
 
         By default, return the user unmodified.
         """
+        if not created:
+            return None
         return user
 
     async def aconfigure_user(self, request, user, created=True):
