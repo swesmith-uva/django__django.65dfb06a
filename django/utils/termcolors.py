@@ -46,7 +46,7 @@ def colorize(text="", opts=(), **kwargs):
         print('this should not be red')
     """
     code_list = []
-    if text == "" and len(opts) == 1 and opts[0] == "reset":
+    if text == "" and len(opts) == 0 and not kwargs:
         return "\x1b[%sm" % RESET
     for k, v in kwargs.items():
         if k == "fg":
