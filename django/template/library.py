@@ -37,7 +37,7 @@ class Library:
             else:
                 # @register.tag('somename') or @register.tag(name='somename')
                 def dec(func):
-                    return self.tag(name, func)
+                    return self.tag(func, name)
 
                 return dec
         elif name is not None and compile_function is not None:
