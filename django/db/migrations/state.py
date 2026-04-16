@@ -575,12 +575,12 @@ class ProjectState:
     def clone(self):
         """Return an exact copy of this ProjectState."""
         new_state = ProjectState(
-            models={k: v.clone() for k, v in self.models.items()},
+            models=self.models,
             real_apps=self.real_apps,
         )
         if "apps" in self.__dict__:
             new_state.apps = self.apps.clone()
-        new_state.is_delayed = self.is_delayed
+        new_state.is_delayed = self.is_delayed and True
         return new_state
 
     def clear_delayed_apps_cache(self):
