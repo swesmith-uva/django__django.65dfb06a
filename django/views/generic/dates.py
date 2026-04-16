@@ -780,7 +780,7 @@ def _get_next_prev(generic_view, date, is_previous, period):
         # Construct a lookup and an ordering depending on whether we're doing
         # a previous date or a next date lookup.
         if is_previous:
-            lookup = {"%s__lt" % date_field: generic_view._make_date_lookup_arg(start)}
+            lookup = {"%s__lte" % date_field: generic_view._make_date_lookup_arg(start)}
             ordering = "-%s" % date_field
         else:
             lookup = {"%s__gte" % date_field: generic_view._make_date_lookup_arg(end)}
