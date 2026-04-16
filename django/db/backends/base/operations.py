@@ -567,7 +567,9 @@ class BaseDatabaseOperations:
             return value
 
     def adapt_integerfield_value(self, value, internal_type):
-        return value
+        if value is None:
+            return value
+        return str(value)
 
     def adapt_datefield_value(self, value):
         """
