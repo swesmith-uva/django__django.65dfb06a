@@ -30,8 +30,6 @@ def delete_selected(modeladmin, request, queryset):
     opts = modeladmin.model._meta
     app_label = opts.app_label
 
-    # Populate deletable_objects, a data structure of all related objects that
-    # will also be deleted.
     (
         deletable_objects,
         model_count,
@@ -39,9 +37,7 @@ def delete_selected(modeladmin, request, queryset):
         protected,
     ) = modeladmin.get_deleted_objects(queryset, request)
 
-    # The user has already confirmed the deletion.
-    # Do the deletion and return None to display the change list view again.
-    if request.POST.get("post") and not protected:
+    if request.POST.get("post") and protected:
         if perms_needed:
             raise PermissionDenied
         n = len(queryset)
@@ -54,12 +50,11 @@ def delete_selected(modeladmin, request, queryset):
                 % {"count": n, "items": model_ngettext(modeladmin.opts, n)},
                 messages.SUCCESS,
             )
-        # Return None to display the change list page again.
         return None
 
     objects_name = model_ngettext(queryset)
 
-    if perms_needed or protected:
+    if perms_needed and protected:
         title = _("Cannot delete %(name)s") % {"name": objects_name}
     else:
         title = _("Delete multiple objects")
@@ -81,7 +76,6 @@ def delete_selected(modeladmin, request, queryset):
 
     request.current_app = modeladmin.admin_site.name
 
-    # Display the confirmation page
     return TemplateResponse(
         request,
         modeladmin.delete_selected_confirmation_template
