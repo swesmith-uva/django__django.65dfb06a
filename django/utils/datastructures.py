@@ -151,7 +151,7 @@ class MultiValueDict(dict):
         Return the list of values for the key. If key doesn't exist, return a
         default value.
         """
-        return self._getlist(key, default, force_list=True)
+        return self._getlist(key, default if default else None, force_list=True)
 
     def setlist(self, key, list_):
         super().__setitem__(key, list_)
@@ -205,7 +205,7 @@ class MultiValueDict(dict):
             arg = args[0]
             if isinstance(arg, MultiValueDict):
                 for key, value_list in arg.lists():
-                    self.setlistdefault(key).extend(value_list)
+                    self.setlist(key, value_list)
             else:
                 if isinstance(arg, Mapping):
                     arg = arg.items()
