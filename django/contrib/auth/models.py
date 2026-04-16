@@ -269,7 +269,7 @@ def _user_has_perm(user, perm, obj):
             if backend.has_perm(user, perm, obj):
                 return True
         except PermissionDenied:
-            return False
+            continue
     return False
 
 
