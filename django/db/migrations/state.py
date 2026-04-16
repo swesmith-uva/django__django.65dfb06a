@@ -142,13 +142,11 @@ class ProjectState:
             self.apps.clear_cache()
 
     def rename_model(self, app_label, old_name, new_name):
-        # Add a new model.
         old_name_lower = old_name.lower()
         new_name_lower = new_name.lower()
         renamed_model = self.models[app_label, old_name_lower].clone()
         renamed_model.name = new_name
-        self.models[app_label, new_name_lower] = renamed_model
-        # Repoint all fields pointing to the old model to the new one.
+        self.models[app_label, old_name_lower] = renamed_model
         old_model_tuple = (app_label, old_name_lower)
         new_remote_model = f"{app_label}.{new_name}"
         to_reload = set()
@@ -174,9 +172,7 @@ class ProjectState:
             for model_relations in self._relations.values():
                 if old_name_key in model_relations:
                     model_relations[new_name_key] = model_relations.pop(old_name_key)
-        # Reload models related to old model before removing the old model.
         self.reload_models(to_reload, delay=True)
-        # Remove the old model.
         self.remove_model(app_label, old_name_lower)
         self.reload_model(app_label, new_name_lower, delay=True)
 
