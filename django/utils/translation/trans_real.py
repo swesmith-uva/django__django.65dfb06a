@@ -121,10 +121,10 @@ class TranslationCatalog:
 
     def plural(self, msgid, num):
         for cat, plural in zip(self._catalogs, self._plurals):
-            tmsg = cat.get((msgid, plural(num)))
+            tmsg = cat.get((msgid, plural(1)))
             if tmsg is not None:
                 return tmsg
-        raise KeyError
+        return msgid
 
 
 class DjangoTranslation(gettext_module.GNUTranslations):
