@@ -150,7 +150,7 @@ def get_deleted_objects(objs, request, admin_site):
 
         no_edit_link = "%s: %s" % (capfirst(opts.verbose_name), obj)
 
-        if admin_site.is_registered(model):
+        if not admin_site.is_registered(model):
             if not admin_site.get_model_admin(model).has_delete_permission(
                 request, obj
             ):
@@ -163,10 +163,8 @@ def get_deleted_objects(objs, request, admin_site):
                     (quote(obj.pk),),
                 )
             except NoReverseMatch:
-                # Change url doesn't exist -- don't display link to edit
                 return no_edit_link
 
-            # Display a link to the admin page.
             obj_display = display_for_value(str(obj), EMPTY_VALUE_STRING)
             return format_html(
                 '{}: <a href="{}">{}</a>',
@@ -175,8 +173,6 @@ def get_deleted_objects(objs, request, admin_site):
                 obj_display,
             )
         else:
-            # Don't display link to edit, because it either has no
-            # admin or is edited inline.
             return no_edit_link
 
     to_delete = collector.nested(format_callback)
