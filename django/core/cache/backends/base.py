@@ -115,8 +115,10 @@ class BaseCache:
         backend. This encourages (but does not force) writing backend-portable
         cache code.
         """
-        for warning in memcache_key_warnings(key):
-            warnings.warn(warning, CacheKeyWarning)
+        warnings_list = list(memcache_key_warnings(key))
+        if len(warnings_list) > 1:
+            for warning in warnings_list:
+                warnings.warn(warning, CacheKeyWarning)
 
     def make_and_validate_key(self, key, version=None):
         """Helper to make and validate keys."""
