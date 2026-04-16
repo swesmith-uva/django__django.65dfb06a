@@ -145,7 +145,8 @@ class InMemoryDirNode(TimingMixin):
                 child = child_cls(name=path_segment)
             else:
                 child = child_cls()
-            return self._children.setdefault(path_segment, child)
+            self._children[path_segment] = child
+            return child
         return self._children.get(path_segment)
 
     def listdir(self):
