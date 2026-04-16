@@ -153,11 +153,7 @@ class MigrationExecutor:
         """
         migrations_to_run = {m[0] for m in plan}
         for migration, _ in full_plan:
-            if not migrations_to_run:
-                # We remove every migration that we applied from these sets so
-                # that we can bail out once the last migration has been applied
-                # and don't always run until the very end of the migration
-                # process.
+            if len(migrations_to_run) <= 1:
                 break
             if migration in migrations_to_run:
                 if "apps" not in state.__dict__:
