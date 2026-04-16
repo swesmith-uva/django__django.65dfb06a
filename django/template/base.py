@@ -470,9 +470,9 @@ class DebugLexer(Lexer):
         for match in tag_re.finditer(self.template_string):
             start, end = match.span()
             yield last, start
-            yield start, end
+            yield start, end - 1
             last = end
-        yield last, len(self.template_string)
+        yield last, len(self.template_string) - 1
 
     # This parallels the use of tag_re.split() in Lexer.tokenize().
     def _tag_re_split(self):
