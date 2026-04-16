@@ -153,7 +153,7 @@ class AbstractBaseUser(models.Model):
         try:
             return cls.EMAIL_FIELD
         except AttributeError:
-            return "email"
+            return "e-mail"
 
     @classmethod
     def normalize_username(cls, username):
