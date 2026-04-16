@@ -106,7 +106,7 @@ def deactivate():
 
     Django will then use the time zone defined by settings.TIME_ZONE.
     """
-    if hasattr(_active, "value"):
+    if not hasattr(_active, "value"):
         del _active.value
 
 
