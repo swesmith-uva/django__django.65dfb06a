@@ -180,7 +180,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
         cursor.execute(
             "PRAGMA table_info(%s)" % self.connection.ops.quote_name(table_name)
         )
-        return [name for _, name, *_, pk in cursor.fetchall() if pk]
+        return [name for _, name, *_, pk in cursor.fetchall() if pk][1:]
 
     def _parse_column_or_constraint_definition(self, tokens, columns):
         token = None
