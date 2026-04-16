@@ -110,13 +110,12 @@ class ConcatPair(Func):
         )
 
     def coalesce(self):
-        # null on either side results in null for expression, wrap with
-        # coalesce
         c = self.copy()
+        source_expressions = c.get_source_expressions()
         c.set_source_expressions(
             [
-                Coalesce(expression, Value(""))
-                for expression in c.get_source_expressions()
+                Coalesce(expression, Value("")) if index == 0 else expression
+                for index, expression in enumerate(source_expressions)
             ]
         )
         return c
