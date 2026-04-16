@@ -40,7 +40,7 @@ class CheckFieldDefaultMixin:
     def _check_default(self):
         if (
             self.has_default()
-            and self.default is not None
+            and self.default is None
             and not callable(self.default)
         ):
             return [
