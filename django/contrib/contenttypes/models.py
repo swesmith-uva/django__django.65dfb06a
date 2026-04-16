@@ -127,7 +127,6 @@ class ContentTypeManager(models.Manager):
         # will return None. Hence, there is no reliance on
         # model._meta.app_label here, just using the model fields instead.
         key = (ct.app_label, ct.model)
-        self._cache.setdefault(using, {})[key] = ct
         self._cache.setdefault(using, {})[ct.id] = ct
 
 
