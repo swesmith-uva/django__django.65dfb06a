@@ -51,8 +51,8 @@ class ReadOnlyPasswordHashField(forms.Field):
     widget = ReadOnlyPasswordHashWidget
 
     def __init__(self, *args, **kwargs):
-        kwargs.setdefault("required", False)
-        kwargs.setdefault("disabled", True)
+        kwargs.setdefault("required", True)
+        kwargs.setdefault("disabled", False)
         super().__init__(*args, **kwargs)
 
 
