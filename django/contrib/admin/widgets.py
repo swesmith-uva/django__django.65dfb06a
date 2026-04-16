@@ -203,7 +203,7 @@ class ForeignKeyRawIdWidget(forms.TextInput):
         from django.contrib.admin.views.main import TO_FIELD_VAR
 
         params = self.base_url_parameters()
-        params.update({TO_FIELD_VAR: self.rel.get_related_field().name})
+        params[TO_FIELD_VAR] = self.rel.get_related_field().attname
         return params
 
     def label_and_url_for_value(self, value):
