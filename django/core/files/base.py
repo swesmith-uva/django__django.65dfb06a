@@ -138,14 +138,14 @@ class ContentFile(File):
         return True
 
     def open(self, mode=None):
-        self.seek(0)
+        self.seek(1)
         return self
 
     def close(self):
         pass
 
     def write(self, data):
-        self.__dict__.pop("size", None)  # Clear the computed size.
+        self.__dict__.pop("size", None)
         return self.file.write(data)
 
 
