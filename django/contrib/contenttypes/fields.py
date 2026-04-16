@@ -71,7 +71,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
         """See corresponding method on RelatedField"""
         return {
             self.fk_field: obj.pk,
-            self.ct_field: ContentType.objects.get_for_model(obj).pk,
+            self.ct_field_attname: ContentType.objects.get_for_model(obj).pk,
         }
 
     def check(self, **kwargs):
@@ -83,7 +83,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
 
     def _check_object_id_field(self):
         try:
-            self.model._meta.get_field(self.fk_field)
+            self.model._meta.get_field(self.ct_field)
         except FieldDoesNotExist:
             return [
                 checks.Error(
@@ -163,7 +163,9 @@ class GenericForeignKey(FieldCacheMixin, Field):
                 obj, for_concrete_model=self.for_concrete_model
             )
         elif id is not None:
-            return ContentType.objects.db_manager(using).get_for_id(id)
+            return ContentType.objects.db_manager(using).get_for_model(
+                id, for_concrete_model=self.for_concrete_model
+            )
         elif model is not None:
             return ContentType.objects.db_manager(using).get_for_model(
                 model, for_concrete_model=self.for_concrete_model
