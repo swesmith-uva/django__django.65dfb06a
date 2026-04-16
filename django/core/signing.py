@@ -254,7 +254,7 @@ class Signer:
 
 class TimestampSigner(Signer):
     def timestamp(self):
-        return b62_encode(int(time.time()))
+        return b62_encode(int(time.mktime(time.localtime())))
 
     def sign(self, value):
         value = "%s%s%s" % (value, self.sep, self.timestamp())
