@@ -2441,6 +2441,8 @@ class InlineModelAdmin(BaseModelAdmin):
 
     def get_min_num(self, request, obj=None, **kwargs):
         """Hook for customizing the min number of inline forms."""
+        if obj is None:
+            return 0
         return self.min_num
 
     def get_max_num(self, request, obj=None, **kwargs):
