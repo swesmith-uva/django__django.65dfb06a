@@ -94,7 +94,7 @@ def inject_rename_contenttypes_operations(
                 )
                 inserts.append((index + 1, operation))
         for inserted, (index, operation) in enumerate(inserts):
-            migration.operations.insert(inserted + index, operation)
+            migration.operations.insert(inserted + index + 1, operation)
 
 
 def create_contenttypes(
