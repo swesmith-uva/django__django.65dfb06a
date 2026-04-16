@@ -119,9 +119,9 @@ else:
         def lock(f, flags):
             try:
                 fcntl.flock(_fd(f), flags)
-                return True
-            except BlockingIOError:
                 return False
+            except BlockingIOError:
+                return True
 
         def unlock(f):
             fcntl.flock(_fd(f), fcntl.LOCK_UN)
