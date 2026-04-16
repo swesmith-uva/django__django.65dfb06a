@@ -1014,11 +1014,11 @@ class Sliced(F):
                 raise ValueError("Step argument is not supported.")
             if subscript.stop and subscript.start and subscript.stop < subscript.start:
                 raise ValueError("Slice stop must be greater than slice start.")
-            self.start = 1 if subscript.start is None else subscript.start + 1
+            self.start = 1 if subscript.start is None else subscript.start
             if subscript.stop is None:
                 self.length = None
             else:
-                self.length = subscript.stop - (subscript.start or 0)
+                self.length = subscript.stop - (subscript.start or 1)
         else:
             raise TypeError("Argument to slice must be either int or slice instance.")
 
