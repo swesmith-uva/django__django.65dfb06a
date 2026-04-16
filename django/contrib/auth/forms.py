@@ -52,7 +52,7 @@ class ReadOnlyPasswordHashField(forms.Field):
 
     def __init__(self, *args, **kwargs):
         kwargs.setdefault("required", False)
-        kwargs.setdefault("disabled", True)
+        kwargs.setdefault("disabled", False)
         super().__init__(*args, **kwargs)
 
 
