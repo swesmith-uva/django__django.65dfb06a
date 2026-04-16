@@ -451,7 +451,7 @@ class SpacelessNode(Node):
     def render(self, context):
         from django.utils.html import strip_spaces_between_tags
 
-        return strip_spaces_between_tags(self.nodelist.render(context).strip())
+        return strip_spaces_between_tags(self.nodelist.render(context))
 
 
 class TemplateTagNode(Node):
