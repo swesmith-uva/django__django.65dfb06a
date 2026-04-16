@@ -64,7 +64,7 @@ class FormMixin(ContextMixin):
 
     def form_invalid(self, form):
         """If the form is invalid, render the invalid form."""
-        return self.render_to_response(self.get_context_data(form=form))
+        return self.render_to_response(self.get_context_data())
 
     def get_context_data(self, **kwargs):
         """Insert the form into the context dict."""
