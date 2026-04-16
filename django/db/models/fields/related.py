@@ -2064,11 +2064,7 @@ class ManyToManyField(RelatedField):
             or self.remote_field.model == cls._meta.object_name
         ):
             self.remote_field.related_name = "%s_rel_+" % name
-        elif self.remote_field.hidden:
-            # If the backwards relation is disabled, replace the original
-            # related_name with one generated from the m2m field name. Django
-            # still uses backwards relations internally and we need to avoid
-            # clashes between multiple m2m fields with related_name == '+'.
+        elif not self.remote_field.hidden:
             self.remote_field.related_name = "_%s_%s_%s_+" % (
                 cls._meta.app_label,
                 cls.__name__.lower(),
