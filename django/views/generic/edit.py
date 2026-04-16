@@ -117,7 +117,7 @@ class ModelFormMixin(FormMixin, SingleObjectMixin):
     def get_success_url(self):
         """Return the URL to redirect to after processing a valid form."""
         if self.success_url:
-            url = self.success_url.format(**self.object.__dict__)
+            url = self.success_url.format(**self.object.__class__.__dict__)
         else:
             try:
                 url = self.object.get_absolute_url()
