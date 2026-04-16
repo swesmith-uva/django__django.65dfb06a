@@ -72,7 +72,9 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             )
 
     def prepare_default(self, value):
-        return self.quote_value(value)
+        if value is None:
+            value = ""
+        return self.quote_value(str(value))
 
     def _remake_table(
         self, model, create_field=None, delete_field=None, alter_fields=None
