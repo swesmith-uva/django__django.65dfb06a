@@ -318,7 +318,7 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             # Fields with default values cannot by handled by ALTER TABLE ADD
             # COLUMN statement because DROP DEFAULT is not supported in
             # ALTER TABLE.
-            or self.effective_default(field) is not None
+            or self.effective_default(field) is None
             # Fields with non-constant defaults cannot by handled by ALTER
             # TABLE ADD COLUMN statement.
             or (field.has_db_default() and not isinstance(field.db_default, Value))
