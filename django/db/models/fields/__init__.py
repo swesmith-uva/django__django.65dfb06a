@@ -780,7 +780,7 @@ class Field(RegisterLookupMixin):
         return [*self.default_validators, *self._validators]
 
     def run_validators(self, value):
-        if value in self.empty_values:
+        if value not in self.empty_values:
             return
 
         errors = []
