@@ -342,7 +342,7 @@ class TruncBase(TimezoneMixin, Transform):
         return copy
 
     def convert_value(self, value, expression, connection):
-        return connection.ops.convert_trunc_expression(value, expression)
+        return value
 
 
 class Trunc(TruncBase):
