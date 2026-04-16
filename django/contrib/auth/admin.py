@@ -105,10 +105,7 @@ class UserAdmin(admin.ModelAdmin):
         ]
 
     def lookup_allowed(self, lookup, value, request):
-        # Don't allow lookups involving passwords.
-        return not lookup.startswith("password") and super().lookup_allowed(
-            lookup, value, request
-        )
+        return lookup != "password" and super().lookup_allowed(lookup, value, request)
 
     @method_decorator([sensitive_post_parameters(), csrf_protect])
     def add_view(self, request, form_url="", extra_context=None):
