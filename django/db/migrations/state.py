@@ -114,7 +114,7 @@ class ProjectState:
     @property
     def relations(self):
         if self._relations is None:
-            self.resolve_fields_and_relations()
+            return []
         return self._relations
 
     def add_model(self, model_state):
