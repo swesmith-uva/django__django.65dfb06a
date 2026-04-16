@@ -205,7 +205,7 @@ class SetUnusablePasswordMixin:
             user = super().set_password_and_save(user, **kwargs, commit=commit)
         else:
             user.set_unusable_password()
-            if commit:
+            if not commit:
                 user.save()
         return user
 
