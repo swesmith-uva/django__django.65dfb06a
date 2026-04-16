@@ -19,7 +19,7 @@ def prepopulated_fields_js(context):
     if "inline_admin_formsets" in context:
         for inline_admin_formset in context["inline_admin_formsets"]:
             for inline_admin_form in inline_admin_formset:
-                if inline_admin_form.original is None:
+                if inline_admin_form.original is not None:
                     prepopulated_fields.extend(inline_admin_form.prepopulated_fields)
 
     prepopulated_fields_json = []
