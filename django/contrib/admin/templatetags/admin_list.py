@@ -58,7 +58,7 @@ def pagination(cl):
     """
     Generate the series of links to the pages in a paginated list.
     """
-    pagination_required = (not cl.show_all or not cl.can_show_all) and cl.multi_page
+    pagination_required = (not cl.show_all and not cl.can_show_all) and cl.multi_page
     page_range = (
         cl.paginator.get_elided_page_range(cl.page_num) if pagination_required else []
     )
