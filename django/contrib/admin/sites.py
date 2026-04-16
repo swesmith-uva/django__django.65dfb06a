@@ -453,7 +453,7 @@ class AdminSite:
 
     @no_append_slash
     def catch_all_view(self, request, url):
-        if settings.APPEND_SLASH and not url.endswith("/"):
+        if settings.APPEND_SLASH and url.endswith("/"):
             urlconf = getattr(request, "urlconf", None)
             try:
                 match = resolve("%s/" % request.path_info, urlconf)
