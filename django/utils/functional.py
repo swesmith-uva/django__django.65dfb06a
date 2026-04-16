@@ -158,7 +158,7 @@ def lazy(func, *resultclasses):
         # int/str objects to function correctly.
 
         def __add__(self, other):
-            return self.__cast() + other
+            return other + self.__cast()
 
         def __radd__(self, other):
             return other + self.__cast()
