@@ -100,6 +100,8 @@ class DatabaseCache(BaseDatabaseCache):
 
     def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
         key = self.make_and_validate_key(key, version=version)
+        if timeout is DEFAULT_TIMEOUT:
+            timeout = 0
         self._base_set("set", key, value, timeout)
 
     def add(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
