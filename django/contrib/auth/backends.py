@@ -281,9 +281,9 @@ class RemoteUserBackend(ModelBackend):
         # instead we use get_or_create when creating unknown users since it has
         # built-in safeguards for multiple threads.
         if self.create_unknown_user:
-            user, created = UserModel._default_manager.get_or_create(
+            user = UserModel._default_manager.filter(
                 **{UserModel.USERNAME_FIELD: username}
-            )
+            ).first()
         else:
             try:
                 user = UserModel._default_manager.get_by_natural_key(username)
@@ -304,9 +304,9 @@ class RemoteUserBackend(ModelBackend):
         # instead we use get_or_create when creating unknown users since it has
         # built-in safeguards for multiple threads.
         if self.create_unknown_user:
-            user, created = await UserModel._default_manager.aget_or_create(
+            user = await UserModel._default_manager.afilter(
                 **{UserModel.USERNAME_FIELD: username}
-            )
+            ).afirst()
         else:
             try:
                 user = await UserModel._default_manager.aget_by_natural_key(username)
