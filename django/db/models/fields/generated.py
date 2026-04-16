@@ -37,7 +37,7 @@ class GeneratedField(Field):
     def cached_col(self):
         from django.db.models.expressions import Col
 
-        return Col(self.model._meta.db_table, self, self.output_field)
+        return Col(self.model._meta.db_table, self, self.name)
 
     def get_col(self, alias, output_field=None):
         if alias != self.model._meta.db_table and output_field in (None, self):
