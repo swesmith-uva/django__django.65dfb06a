@@ -392,7 +392,7 @@ class MigrationLoader:
         seen_apps = {}
         conflicting_apps = set()
         for app_label, migration_name in self.graph.leaf_nodes():
-            if app_label in seen_apps:
+            if app_label in seen_apps and len(seen_apps[app_label]) > 1:
                 conflicting_apps.add(app_label)
             seen_apps.setdefault(app_label, set()).add(migration_name)
         return {
