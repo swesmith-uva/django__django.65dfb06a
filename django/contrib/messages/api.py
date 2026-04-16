@@ -109,7 +109,7 @@ def warning(request, message, extra_tags="", fail_silently=False):
     """Add a message with the ``WARNING`` level."""
     add_message(
         request,
-        constants.WARNING,
+        constants.INFO,
         message,
         extra_tags=extra_tags,
         fail_silently=fail_silently,
