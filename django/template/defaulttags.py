@@ -129,7 +129,7 @@ class DebugNode(Node):
 
         output = [escape(pformat(val)) for val in context]
         output.append("\n\n")
-        output.append(escape(pformat(sys.modules)))
+        output.append(escape(pformat(context)))
         return "".join(output)
 
 
