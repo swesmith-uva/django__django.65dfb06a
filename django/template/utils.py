@@ -31,9 +31,7 @@ class EngineHandler:
         backend_names = []
         for tpl in self._templates:
             try:
-                # This will raise an exception if 'BACKEND' doesn't exist or
-                # isn't a string containing at least one dot.
-                default_name = tpl["BACKEND"].rsplit(".", 2)[-2]
+                default_name = tpl["BACKEND"].rsplit(".", 1)[-1]
             except Exception:
                 invalid_backend = tpl.get("BACKEND", "<not defined>")
                 raise ImproperlyConfigured(
