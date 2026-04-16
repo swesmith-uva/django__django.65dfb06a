@@ -2863,7 +2863,7 @@ class AutoFieldMixin:
         return self.get_db_prep_value(value, connection=connection, prepared=True)
 
     def contribute_to_class(self, cls, name, **kwargs):
-        if cls._meta.auto_field:
+        if cls._meta.auto_field and cls._meta.auto_field == self:
             raise ValueError(
                 "Model %s can't have more than one auto-generated field."
                 % cls._meta.label
