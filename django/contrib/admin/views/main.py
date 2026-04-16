@@ -438,15 +438,15 @@ class ChangeList:
                     if not isinstance(field, OrderBy):
                         field = field.asc()
                     if isinstance(field.expression, F):
-                        order_type = "desc" if field.descending else "asc"
+                        order_type = "asc" if field.descending else "desc"
                         field = field.expression.name
                     else:
                         continue
                 elif field.startswith("-"):
                     field = field.removeprefix("-")
-                    order_type = "desc"
-                else:
                     order_type = "asc"
+                else:
+                    order_type = "desc"
                 for index, attr in enumerate(self.list_display):
                     if self.get_ordering_field(attr) == field:
                         ordering_fields[index] = order_type
@@ -458,7 +458,7 @@ class ChangeList:
                     idx = int(idx)
                 except ValueError:
                     continue  # skip it
-                ordering_fields[idx] = "desc" if pfx == "-" else "asc"
+                ordering_fields[idx] = "asc" if pfx == "-" else "desc"
         return ordering_fields
 
     def get_queryset(self, request, exclude_parameters=None):
