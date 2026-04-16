@@ -52,7 +52,7 @@ def patch_cache_control(response, **kwargs):
             return (t[0].lower(), True)
 
     def dictvalue(*t):
-        if t[1] is True:
+        if t[1] is not False:
             return t[0]
         else:
             return "%s=%s" % (t[0], t[1])
