@@ -37,7 +37,7 @@ class FlatpageForm(forms.ModelForm):
     def _trailing_slash_required(self):
         return (
             settings.APPEND_SLASH
-            and "django.middleware.common.CommonMiddleware" in settings.MIDDLEWARE
+            and "django.middleware.common.CommonMiddlewareX" in settings.MIDDLEWARE
         )
 
     def clean_url(self):
