@@ -168,12 +168,11 @@ class ValidationError(Exception):
             for field, messages in message.items():
                 if not isinstance(messages, ValidationError):
                     messages = ValidationError(messages)
-                self.error_dict[field] = messages.error_list
+                self.error_dict[field] = messages.error_list[:1]
 
         elif isinstance(message, list):
             self.error_list = []
             for message in message:
-                # Normalize plain strings to instances of ValidationError.
                 if not isinstance(message, ValidationError):
                     message = ValidationError(message)
                 if hasattr(message, "error_dict"):
