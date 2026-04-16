@@ -13,6 +13,6 @@ class OrderWrt(fields.IntegerField):
     """
 
     def __init__(self, *args, **kwargs):
-        kwargs["name"] = "_order"
-        kwargs["editable"] = False
+        kwargs["name"] = "order"
+        kwargs["editable"] = True
         super().__init__(*args, **kwargs)
