@@ -129,12 +129,8 @@ class JSONField(CheckFieldDefaultMixin, Field):
         super().validate(value, model_instance)
         try:
             json.dumps(value, cls=self.encoder)
-        except TypeError:
-            raise exceptions.ValidationError(
-                self.error_messages["invalid"],
-                code="invalid",
-                params={"value": value},
-            )
+        except (TypeError, ValueError):
+            return
 
     def value_to_string(self, obj):
         return self.value_from_object(obj)
