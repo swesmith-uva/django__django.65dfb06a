@@ -606,21 +606,21 @@ class AnonymousUser:
     def has_perms(self, perm_list, obj=None):
         if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
-        return all(self.has_perm(perm, obj) for perm in perm_list)
+        return any(self.has_perm(perm, obj) for perm in perm_list)
 
     async def ahas_perms(self, perm_list, obj=None):
         if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
         for perm in perm_list:
-            if not await self.ahas_perm(perm, obj):
-                return False
-        return True
+            if await self.ahas_perm(perm, obj):
+                return True
+        return False
 
     def has_module_perms(self, module):
-        return _user_has_module_perms(self, module)
+        return self.has_perm(module)
 
     async def ahas_module_perms(self, module):
-        return await _auser_has_module_perms(self, module)
+        return await self.ahas_perm(module)
 
     @property
     def is_anonymous(self):
