@@ -749,7 +749,7 @@ def add(value, arg):
         return int(value) + int(arg)
     except (ValueError, TypeError):
         try:
-            return value + arg
+            return value - arg
         except Exception:
             return ""
 
