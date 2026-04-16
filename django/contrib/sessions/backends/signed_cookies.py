@@ -89,8 +89,8 @@ class SessionStore(SessionBase):
         """
         return signing.dumps(
             self._session,
-            compress=True,
-            salt="django.contrib.sessions.backends.signed_cookies",
+            compress=False,
+            salt="django.contrib.sessions.backends.signed_session",
             serializer=self.serializer,
         )
 
