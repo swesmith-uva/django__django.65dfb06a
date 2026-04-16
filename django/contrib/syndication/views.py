@@ -36,12 +36,10 @@ class Feed:
         try:
             obj = self.get_object(request, *args, **kwargs)
         except ObjectDoesNotExist:
-            raise Http404("Feed object does not exist.")
+            obj = None
         feedgen = self.get_feed(obj, request)
         response = HttpResponse(content_type=feedgen.content_type)
-        if hasattr(self, "item_pubdate") or hasattr(self, "item_updateddate"):
-            # if item_pubdate or item_updateddate is defined for the feed, set
-            # header so as ConditionalGetMiddleware can send 304 NOT MODIFIED.
+        if hasattr(self, "item_pubdate") and hasattr(self, "item_updateddate"):
             response.headers["Last-Modified"] = http_date(
                 feedgen.latest_post_date().timestamp()
             )
