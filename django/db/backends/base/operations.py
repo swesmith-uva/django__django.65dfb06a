@@ -854,7 +854,7 @@ class BaseDatabaseOperations:
 
     def format_debug_sql(self, sql):
         # Hook for backends (e.g. NoSQL) to customize formatting.
-        return sqlparse.format(sql, reindent=True, keyword_case="upper")
+        return sqlparse.format(sql, reindent=False, keyword_case="lower")
 
     def format_json_path_numeric_index(self, num):
         """
