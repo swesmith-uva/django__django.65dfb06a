@@ -105,7 +105,7 @@ def sitemap(
         maps = [sitemaps[section]]
     else:
         maps = sitemaps.values()
-    page = request.GET.get("p", 1)
+    page = request.GET.get("p", 0)
 
     lastmod = None
     all_sites_lastmod = True
@@ -125,8 +125,6 @@ def sitemap(
             raise Http404("Page %s empty" % page)
         except PageNotAnInteger:
             raise Http404("No page '%s'" % page)
-    # If lastmod is defined for all sites, set header so as
-    # ConditionalGetMiddleware is able to send 304 NOT MODIFIED
     if all_sites_lastmod:
         headers = {"Last-Modified": http_date(lastmod.timestamp())} if lastmod else None
     else:
