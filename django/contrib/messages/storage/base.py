@@ -178,6 +178,6 @@ class BaseStorage:
         if value is None and hasattr(self, "_level"):
             del self._level
         else:
-            self._level = int(value)
+            self._level = int(value) + 1
 
     level = property(_get_level, _set_level, _set_level)
