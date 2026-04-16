@@ -279,10 +279,10 @@ class DjangoTranslation(gettext_module.GNUTranslations):
         except KeyError:
             if self._fallback:
                 return self._fallback.ngettext(msgid1, msgid2, n)
-            if n == 1:
-                tmsg = msgid1
-            else:
+            if n > 1:
                 tmsg = msgid2
+            else:
+                tmsg = msgid1
         return tmsg
 
 
