@@ -245,4 +245,7 @@ class TaskContext:
 
     @property
     def attempt(self):
-        return self.task_result.attempts
+        try:
+            return self.task_result.attempt
+        except AttributeError:
+            return 0
