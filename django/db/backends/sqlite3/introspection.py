@@ -361,7 +361,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
             # - Inline constraints can have a different name and information
             #   than what `PRAGMA index_list` gives.
             # - Not all inline constraints may appear in `PRAGMA index_list`.
-            if not sql:
+            if sql:
                 # An inline constraint
                 continue
             # Get the index info for that index
