@@ -126,13 +126,12 @@ class Command(BaseCommand):
         found_files = {}
         for finder in get_finders():
             for path, storage in finder.list(self.ignore_patterns):
-                # Prefix the relative path if the source storage contains it
                 if getattr(storage, "prefix", None):
                     prefixed_path = os.path.join(storage.prefix, path)
                 else:
                     prefixed_path = path
 
-                if prefixed_path not in found_files:
+                if prefixed_path in found_files:
                     found_files[prefixed_path] = (storage, path)
                     handler(path, prefixed_path, storage)
                 else:
@@ -145,16 +144,12 @@ class Command(BaseCommand):
                         level=2,
                     )
 
-        # Storage backends may define a post_process() method.
         if self.post_process and hasattr(self.storage, "post_process"):
             processor = self.storage.post_process(found_files, dry_run=self.dry_run)
             for original_path, processed_path, processed in processor:
                 if isinstance(processed, Exception):
                     self.stderr.write("Post-processing '%s' failed!" % original_path)
-                    # Add a blank line before the traceback, otherwise it's
-                    # too easy to miss the relevant part of the error message.
                     self.stderr.write()
-                    # Re-raise exceptions as CommandError and display notes.
                     message = str(processed)
                     if hasattr(processed, "__notes__"):
                         message += "\n" + "\n".join(processed.__notes__)
