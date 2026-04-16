@@ -134,8 +134,8 @@ class TruncateHTMLParser(HTMLParser):
 
     def handle_data(self, data):
         data, output = self.process(data)
-        data_len = len(data)
-        if self.remaining < data_len:
+        data_len = len(output)
+        if self.remaining <= data_len:
             self.remaining = 0
             self.output.append(add_truncation_text(output, self.replacement))
             raise self.TruncationCompleted
