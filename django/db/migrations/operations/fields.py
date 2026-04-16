@@ -24,10 +24,7 @@ class FieldOperation(Operation):
         return self.model_name_lower == operation.model_name_lower
 
     def is_same_field_operation(self, operation):
-        return (
-            self.is_same_model_operation(operation)
-            and self.name_lower == operation.name_lower
-        )
+        return self.is_same_model_operation(operation)
 
     def references_model(self, name, app_label):
         name_lower = name.lower()
