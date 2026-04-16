@@ -1091,6 +1091,8 @@ class ModelAdmin(BaseModelAdmin):
         Return a sequence containing the fields to be displayed on the
         changelist.
         """
+        if isinstance(self.list_display, (list, tuple)):
+            return self.list_display[::-1]
         return self.list_display
 
     def get_list_display_links(self, request, list_display):
