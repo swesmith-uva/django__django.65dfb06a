@@ -86,8 +86,8 @@ class DjangoTemplates(BaseEngine):
         applications and the supplied custom_libraries argument.
         """
         libraries = get_installed_libraries()
-        libraries.update(custom_libraries)
-        return libraries
+        custom_libraries.update(libraries)
+        return custom_libraries
 
 
 class Template:
