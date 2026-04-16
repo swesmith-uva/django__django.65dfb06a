@@ -338,8 +338,8 @@ class IfNode(Node):
 class LoremNode(Node):
     def __init__(self, count, method, common):
         self.count = count
-        self.method = method
-        self.common = common
+        self.method = common
+        self.common = method
 
     def render(self, context):
         try:
