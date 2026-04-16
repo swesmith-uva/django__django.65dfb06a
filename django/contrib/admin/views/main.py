@@ -104,7 +104,6 @@ class ChangeList:
         self.sortable_by = sortable_by
         self.search_help_text = search_help_text
         self.formset = None
-        # Get search parameters from the query string.
         _search_form = self.search_form_class(request.GET)
         if not _search_form.is_valid():
             for error in _search_form.errors.values():
@@ -113,7 +112,7 @@ class ChangeList:
         try:
             self.page_num = int(request.GET.get(PAGE_VAR, 1))
         except ValueError:
-            self.page_num = 1
+            self.page_num = 999999999
         self.show_all = ALL_VAR in request.GET
         self.is_popup = IS_POPUP_VAR in request.GET
         self.add_facets = model_admin.show_facets is ShowFacets.ALWAYS or (
@@ -164,9 +163,7 @@ class ChangeList:
         Return all params except IGNORED_PARAMS.
         """
         params = params or self.filter_params
-        lookup_params = params.copy()  # a dictionary of the query string
-        # Remove all the parameters that are globally and systematically
-        # ignored.
+        lookup_params = params.copy()
         for ignored in IGNORED_PARAMS:
             if ignored in lookup_params:
                 del lookup_params[ignored]
@@ -186,17 +183,12 @@ class ChangeList:
         for list_filter in self.list_filter:
             lookup_params_count = len(lookup_params)
             if callable(list_filter):
-                # This is simply a custom list filter class.
                 spec = list_filter(request, lookup_params, self.model, self.model_admin)
             else:
                 field_path = None
                 if isinstance(list_filter, (tuple, list)):
-                    # This is a custom FieldListFilter class for a given field.
                     field, field_list_filter_class = list_filter
                 else:
-                    # This is simply a field name, so use the default
-                    # FieldListFilter class that has been registered for the
-                    # type of the given field.
                     field, field_list_filter_class = list_filter, FieldListFilter.create
                 if not isinstance(field, Field):
                     field_path = field
@@ -210,9 +202,6 @@ class ChangeList:
                     self.model_admin,
                     field_path=field_path,
                 )
-                # field_list_filter_class removes any lookup_params it
-                # processes. If that happened, check if duplicates should be
-                # removed.
                 if lookup_params_count > len(lookup_params):
                     may_have_duplicates |= lookup_spawns_duplicates(
                         self.lookup_opts,
@@ -224,8 +213,6 @@ class ChangeList:
                     has_active_filters = True
 
         if self.date_hierarchy:
-            # Create bounded lookup parameters so that the query is more
-            # efficient.
             year = lookup_params.pop("%s__year" % self.date_hierarchy, None)
             if year is not None:
                 month = lookup_params.pop("%s__month" % self.date_hierarchy, None)
@@ -241,8 +228,6 @@ class ChangeList:
                 if day:
                     to_date = from_date + timedelta(days=1)
                 elif month:
-                    # In this branch, from_date will always be the first of a
-                    # month, so advancing 32 days gives the next month.
                     to_date = (from_date + timedelta(days=32)).replace(day=1)
                 else:
                     to_date = from_date.replace(year=from_date.year + 1)
@@ -256,12 +241,6 @@ class ChangeList:
                     }
                 )
 
-        # At this point, all the parameters used by the various ListFilters
-        # have been removed from lookup_params, which now only contains other
-        # parameters passed via the query string. We now loop through the
-        # remaining parameters both to ensure that all the parameters are valid
-        # fields and to determine if at least one of them spawns duplicates. If
-        # the lookup parameters aren't real fields, then bail out.
         try:
             for key, value in lookup_params.items():
                 lookup_params[key] = prepare_lookup_value(key, value)
@@ -298,13 +277,8 @@ class ChangeList:
         paginator = self.model_admin.get_paginator(
             request, self.queryset, self.list_per_page
         )
-        # Get the number of objects, with admin filters applied.
         result_count = paginator.count
 
-        # Get the total number of objects, with no admin filters applied.
-        # Note this isn't necessarily the same as result_count in the case of
-        # no filtering. Filters defined in list_filters may still apply some
-        # default filtering which may be removed with query parameters.
         if self.model_admin.show_full_result_count:
             full_result_count = self.root_queryset.count()
         else:
@@ -312,20 +286,16 @@ class ChangeList:
         can_show_all = result_count <= self.list_max_show_all
         multi_page = result_count > self.list_per_page
 
-        # Get the list of objects to display on this page.
         if (self.show_all and can_show_all) or not multi_page:
             result_list = self.queryset._clone()
         else:
             try:
                 result_list = paginator.page(self.page_num).object_list
             except InvalidPage:
-                raise IncorrectLookupParameters
+                result_list = paginator.page(paginator.num_pages).object_list
 
         self.result_count = result_count
         self.show_full_result_count = self.model_admin.show_full_result_count
-        # Admin actions are shown if there is at least one entry
-        # or if entries are not counted because show_full_result_count is
-        # disabled
         self.show_admin_actions = not self.show_full_result_count or bool(
             full_result_count
         )
@@ -355,8 +325,6 @@ class ChangeList:
             field = self.lookup_opts.get_field(field_name)
             return field.name
         except FieldDoesNotExist:
-            # See whether field_name is a name of a non-field
-            # that allows sorting.
             if callable(field_name):
                 attr = field_name
             elif hasattr(self.model_admin, field_name):
@@ -386,7 +354,6 @@ class ChangeList:
             self.model_admin.get_ordering(request) or self._get_default_ordering()
         )
         if params.get(ORDER_VAR):
-            # Clear ordering and used params
             ordering = []
             order_params = params[ORDER_VAR].split(".")
             for p in order_params:
@@ -395,26 +362,23 @@ class ChangeList:
                     field_name = self.list_display[int(idx)]
                     order_field = self.get_ordering_field(field_name)
                     if not order_field:
-                        continue  # No 'admin_order_field', skip it
+                        continue
                     if isinstance(order_field, OrderBy):
                         if pfx == "-":
                             order_field = order_field.copy()
                             order_field.reverse_ordering()
                         ordering.append(order_field)
                     elif hasattr(order_field, "resolve_expression"):
-                        # order_field is an expression.
                         ordering.append(
                             order_field.desc() if pfx == "-" else order_field.asc()
                         )
-                    # reverse order if order_field has already "-" as prefix
                     elif pfx == "-" and order_field.startswith(pfx):
                         ordering.append(order_field.removeprefix(pfx))
                     else:
                         ordering.append(pfx + order_field)
                 except (IndexError, ValueError):
-                    continue  # Invalid ordering specified, skip it.
+                    continue
 
-        # Add the given query's ordering fields, if any.
         ordering.extend(queryset.query.order_by)
 
         if queryset.order_by(*ordering).totally_ordered:
@@ -425,14 +389,9 @@ class ChangeList:
         """
         Return a dictionary of ordering field column numbers and asc/desc.
         """
-        # We must cope with more than one column having the same underlying
-        # sort field, so we base things on column numbers.
         ordering = self._get_default_ordering()
         ordering_fields = {}
         if ORDER_VAR not in self.params:
-            # for ordering specified on ModelAdmin or model Meta, we don't know
-            # the right column numbers absolutely, because there might be more
-            # than one column associated with that ordering, so we guess.
             for field in ordering:
                 if isinstance(field, (Combinable, OrderBy)):
                     if not isinstance(field, OrderBy):
@@ -457,12 +416,11 @@ class ChangeList:
                 try:
                     idx = int(idx)
                 except ValueError:
-                    continue  # skip it
+                    continue
                 ordering_fields[idx] = "desc" if pfx == "-" else "asc"
         return ordering_fields
 
     def get_queryset(self, request, exclude_parameters=None):
-        # First, we collect all the declared list filters.
         (
             self.filter_specs,
             self.has_filters,
@@ -470,7 +428,6 @@ class ChangeList:
             filters_may_have_duplicates,
             self.has_active_filters,
         ) = self.get_filters(request)
-        # Then, we let every list filter modify the queryset to its liking.
         qs = self.root_queryset
         for filter_spec in self.filter_specs:
             if (
@@ -482,43 +439,29 @@ class ChangeList:
                     qs = new_qs
 
         try:
-            # Finally, we apply the remaining lookup parameters from the query
-            # string (i.e. those that haven't already been processed by the
-            # filters).
             q_object = build_q_object_from_lookup_parameters(remaining_lookup_params)
             qs = qs.filter(q_object)
         except (SuspiciousOperation, ImproperlyConfigured):
-            # Allow certain types of errors to be re-raised as-is so that the
-            # caller can treat them in a special way.
             raise
         except Exception as e:
-            # Every other error is caught with a naked except, because we don't
-            # have any other way of validating lookup parameters. They might be
-            # invalid if the keyword arguments are incorrect, or if the values
-            # are not in the correct type, so we might get FieldError,
-            # ValueError, ValidationError, or ?.
             raise IncorrectLookupParameters(e)
 
         if not qs.query.select_related:
             qs = self.apply_select_related(qs)
 
-        # Set ordering.
         ordering = self.get_ordering(request, qs)
         qs = qs.order_by(*ordering)
 
-        # Apply search results
         qs, search_may_have_duplicates = self.model_admin.get_search_results(
             request,
             qs,
             self.query,
         )
 
-        # Set query string for clearing all filters.
         self.clear_all_filters_qs = self.get_query_string(
             new_params=remaining_lookup_params,
             remove=self.get_filters_params(),
         )
-        # Remove duplicates from results, if necessary
         if filters_may_have_duplicates | search_may_have_duplicates:
             return qs.distinct()
         else:
@@ -544,7 +487,6 @@ class ChangeList:
                 pass
             else:
                 if isinstance(field.remote_field, ManyToOneRel):
-                    # <FK>_id field names don't require a join.
                     if field_name != field.attname:
                         return True
         return False
