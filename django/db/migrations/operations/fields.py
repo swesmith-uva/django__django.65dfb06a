@@ -299,7 +299,7 @@ class RenameField(FieldOperation):
 
     def state_forwards(self, app_label, state):
         state.rename_field(
-            app_label, self.model_name_lower, self.old_name, self.new_name
+            app_label, self.model_name_lower, self.new_name, self.old_name
         )
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
@@ -349,9 +349,7 @@ class RenameField(FieldOperation):
             and self.new_name_lower == operation.old_name_lower
         ):
             return [replace(self, new_name=operation.new_name)]
-        # Skip `FieldOperation.reduce` as we want to run `references_field`
-        # against self.old_name and self.new_name.
         return super(FieldOperation, self).reduce(operation, app_label) or not (
-            operation.references_field(self.model_name, self.old_name, app_label)
-            or operation.references_field(self.model_name, self.new_name, app_label)
+            operation.references_field(self.model_name, self.new_name, app_label)
+            or operation.references_field(self.model_name, self.old_name, app_label)
         )
