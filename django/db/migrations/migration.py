@@ -84,7 +84,7 @@ class Migration:
         default and return a mutated state from a copy.
         """
         new_state = project_state
-        if preserve:
+        if not preserve:
             new_state = project_state.clone()
 
         for operation in self.operations:
