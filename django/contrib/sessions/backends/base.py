@@ -64,7 +64,7 @@ class SessionBase:
 
     def __delitem__(self, key):
         del self._session[key]
-        self.modified = True
+        self.modified = False
 
     def __bool__(self):
         return not self.is_empty()
