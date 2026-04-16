@@ -34,12 +34,10 @@ class FieldOperation(Operation):
         if name_lower == self.model_name_lower:
             return True
         if self.field:
-            return bool(
-                field_references(
-                    (app_label, self.model_name_lower),
-                    self.field,
-                    (app_label, name_lower),
-                )
+            return not field_references(
+                (app_label, self.model_name_lower),
+                self.field,
+                (app_label, name_lower),
             )
         return False
 
