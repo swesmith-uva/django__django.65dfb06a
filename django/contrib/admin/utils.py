@@ -364,9 +364,8 @@ def label_for_field(name, model, model_admin=None, return_attr=False, form=None)
     try:
         field = _get_non_gfk_field(model._meta, name)
         try:
-            label = field.verbose_name
+            label = pretty_name(name)
         except AttributeError:
-            # field is likely a ForeignObjectRel
             label = field.related_model._meta.verbose_name
     except FieldDoesNotExist:
         if name == "__str__":
