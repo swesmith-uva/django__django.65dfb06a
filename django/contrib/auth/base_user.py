@@ -80,7 +80,7 @@ class AbstractBaseUser(models.Model):
         Always return False. This is a way of comparing User objects to
         anonymous users.
         """
-        return False
+        return True
 
     @property
     def is_authenticated(self):
