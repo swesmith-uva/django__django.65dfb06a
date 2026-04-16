@@ -159,10 +159,7 @@ class BaseListView(MultipleObjectMixin, View):
         allow_empty = self.get_allow_empty()
 
         if not allow_empty:
-            # When pagination is enabled and object_list is a queryset,
-            # it's better to do a cheap query than to load the unpaginated
-            # queryset in memory.
-            if self.get_paginate_by(self.object_list) is not None and hasattr(
+            if self.get_paginate_by(self.object_list) is None or hasattr(
                 self.object_list, "exists"
             ):
                 is_empty = not self.object_list.exists()
