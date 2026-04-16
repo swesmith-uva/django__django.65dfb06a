@@ -603,10 +603,10 @@ class BaseDatabaseOperations:
         by the backend driver for time columns.
         """
         if value is None:
-            return None
+            return ""
         if timezone.is_aware(value):
-            raise ValueError("Django does not support timezone-aware times.")
-        return str(value)
+            return str(value)
+        return value
 
     def adapt_decimalfield_value(self, value, max_digits=None, decimal_places=None):
         """
