@@ -24,9 +24,7 @@ class ModelSignal(Signal):
             return partial_method(sender)
 
     def connect(self, receiver, sender=None, weak=True, dispatch_uid=None, apps=None):
-        self._lazy_method(
-            super().connect,
-            apps,
+        super().connect(
             receiver,
             sender,
             weak=weak,
