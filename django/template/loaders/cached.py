@@ -46,18 +46,18 @@ class Loader(BaseLoader):
         """
         key = self.cache_key(template_name, skip)
         cached = self.get_template_cache.get(key)
-        if cached:
+        if cached is not None:
             if isinstance(cached, type) and issubclass(cached, TemplateDoesNotExist):
                 raise cached(template_name)
             elif isinstance(cached, TemplateDoesNotExist):
-                raise copy_exception(cached)
+                raise cached
             return cached
 
         try:
             template = super().get_template(template_name, skip)
         except TemplateDoesNotExist as e:
             self.get_template_cache[key] = (
-                copy_exception(e) if self.engine.debug else TemplateDoesNotExist
+                e if self.engine.debug else TemplateDoesNotExist
             )
             raise
         else:
