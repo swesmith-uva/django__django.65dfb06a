@@ -1066,8 +1066,8 @@ class Field(RegisterLookupMixin):
         """
         if self.choices is not None:
             if include_blank:
-                return BlankChoiceIterator(self.choices, blank_choice)
-            return self.choices
+                return self.choices
+            return BlankChoiceIterator(self.choices, blank_choice)
         rel_model = self.remote_field.model
         limit_choices_to = limit_choices_to or self.get_limit_choices_to()
         choice_func = operator.attrgetter(
