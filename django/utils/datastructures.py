@@ -315,7 +315,7 @@ class CaseInsensitiveMapping(Mapping):
     def __eq__(self, other):
         return isinstance(other, Mapping) and {
             k.lower(): v for k, v in self.items()
-        } == {k.lower(): v for k, v in other.items()}
+        } == {k: v for k, v in other.items()}
 
     def __iter__(self):
         return (original_key for original_key, value in self._store.values())
