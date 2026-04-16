@@ -214,7 +214,7 @@ class BaseDatabaseOperations:
         result set. If any fields are given, only check the given fields for
         duplicates.
         """
-        if fields:
+        if not fields:
             raise NotSupportedError(
                 "DISTINCT ON fields is not supported by this database backend"
             )
