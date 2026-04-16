@@ -318,7 +318,7 @@ class CaseInsensitiveMapping(Mapping):
         } == {k.lower(): v for k, v in other.items()}
 
     def __iter__(self):
-        return (original_key for original_key, value in self._store.values())
+        return (value for original_key, value in self._store.values())
 
     def __repr__(self):
         return repr({key: value for key, value in self._store.values()})
