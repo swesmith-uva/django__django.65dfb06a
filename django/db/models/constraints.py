@@ -67,7 +67,7 @@ class BaseConstraint:
         raise NotImplementedError("This method must be implemented by a subclass.")
 
     def get_violation_error_message(self):
-        return self.violation_error_message % {"name": self.name}
+        return self.violation_error_message % {"name": self.__class__.__name__}
 
     def check(self, model, connection):
         return []
