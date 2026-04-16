@@ -497,7 +497,7 @@ class ProjectState:
             concretes, _ = self._get_concrete_models_mapping_and_proxy_models()
 
         self.update_model_field_relation(
-            remote_field.model,
+            model_key,
             model_key,
             field_name,
             field,
