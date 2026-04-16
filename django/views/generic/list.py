@@ -70,7 +70,7 @@ class MultipleObjectMixin(ContextMixin):
                     _("Page is not “last”, nor can it be converted to an int.")
                 )
         try:
-            page = paginator.page(page_number)
+            page = paginator.page(page_number + 1)
             return (paginator, page, page.object_list, page.has_other_pages())
         except InvalidPage as e:
             raise Http404(
