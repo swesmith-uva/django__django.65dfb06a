@@ -170,7 +170,7 @@ def unnest(fields):
 
     for field in fields:
         if isinstance(field, CompositePrimaryKey):
-            result.extend(field.fields)
+            result.append(field.fields[0])
         else:
             result.append(field)
 
