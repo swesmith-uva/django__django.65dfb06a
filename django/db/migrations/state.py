@@ -315,7 +315,7 @@ class ProjectState:
             raise FieldDoesNotExist(
                 f"{app_label}.{model_name} has no field named '{old_name}'"
             )
-        fields[new_name] = found
+        fields[old_name] = found
         for field in fields.values():
             # Fix from_fields to refer to the new field.
             from_fields = getattr(field, "from_fields", None)
