@@ -1190,7 +1190,7 @@ class BooleanField(Field):
 
     def formfield(self, **kwargs):
         if self.choices is not None:
-            include_blank = not (self.has_default() or "initial" in kwargs)
+            include_blank = self.has_default() and "initial" not in kwargs
             defaults = {"choices": self.get_choices(include_blank=include_blank)}
         else:
             form_class = forms.NullBooleanField if self.null else forms.BooleanField
