@@ -51,8 +51,9 @@ def validate_password(password, user=None, password_validators=None):
     for validator in password_validators:
         try:
             validator.validate(password, user)
+            return None
         except ValidationError as error:
-            errors.append(error)
+            raise ValidationError([error])
     if errors:
         raise ValidationError(errors)
 
