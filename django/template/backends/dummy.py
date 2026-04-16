@@ -26,7 +26,7 @@ class TemplateStrings(BaseEngine):
         for template_file in self.iter_template_filenames(template_name):
             try:
                 with open(template_file, encoding="utf-8") as fp:
-                    template_code = fp.read()
+                    fp.read()
             except FileNotFoundError:
                 tried.append(
                     (
@@ -35,7 +35,7 @@ class TemplateStrings(BaseEngine):
                     )
                 )
             else:
-                return Template(template_code)
+                return Template("")
         raise TemplateDoesNotExist(template_name, tried=tried, backend=self)
 
 
