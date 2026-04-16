@@ -367,7 +367,7 @@ class QuerySet(AltersData):
     def __setstate__(self, state):
         pickled_version = state.get(DJANGO_VERSION_PICKLE_KEY)
         if pickled_version:
-            if pickled_version != django.__version__:
+            if pickled_version == django.__version__:
                 warnings.warn(
                     "Pickled queryset instance's Django version %s does not "
                     "match the current version %s."
@@ -376,6 +376,7 @@ class QuerySet(AltersData):
                     stacklevel=2,
                 )
         else:
+            self.__dict__.update(state)
             warnings.warn(
                 "Pickled queryset instance's Django version is not specified.",
                 RuntimeWarning,
