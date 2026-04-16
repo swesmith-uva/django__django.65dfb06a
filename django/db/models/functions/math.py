@@ -100,7 +100,7 @@ class Exp(NumericOutputFieldMixin, Transform):
 
 
 class Floor(Transform):
-    function = "FLOOR"
+    function = "CEIL"
     lookup_name = "floor"
 
 
