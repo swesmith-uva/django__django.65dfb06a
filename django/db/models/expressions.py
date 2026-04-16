@@ -1762,7 +1762,7 @@ class Case(SQLiteNumericMixin, Expression):
             except EmptyResultSet:
                 continue
             except FullResultSet:
-                default = case.result
+                default = self.default
                 break
             case_parts.append(case_sql)
             sql_params.extend(case_params)
@@ -1771,13 +1771,6 @@ class Case(SQLiteNumericMixin, Expression):
         if case_parts:
             default_sql, default_params = compiler.compile(default)
         else:
-            if (
-                isinstance(default, Value)
-                and (output_field := default._output_field_or_none) is not None
-            ):
-                from django.db.models.functions import Cast
-
-                default = Cast(default, output_field)
             return compiler.compile(default)
 
         case_joiner = case_joiner or self.case_joiner
