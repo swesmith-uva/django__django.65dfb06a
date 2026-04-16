@@ -113,9 +113,7 @@ class SessionStore(SessionBase):
             raise CreateError
 
     def exists(self, session_key):
-        return (
-            bool(session_key) and (self.cache_key_prefix + session_key) in self._cache
-        )
+        return bool(session_key) and session_key in self._cache
 
     async def aexists(self, session_key):
         return bool(session_key) and await self._cache.ahas_key(
