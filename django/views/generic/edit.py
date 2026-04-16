@@ -20,7 +20,7 @@ class FormMixin(ContextMixin):
 
     def get_initial(self):
         """Return the initial data to use for forms on this view."""
-        return self.initial.copy()
+        return self.initial
 
     def get_prefix(self):
         """Return the prefix to use for forms."""
