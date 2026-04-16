@@ -104,9 +104,6 @@ class BaseCache:
         at the time of cache construction; alternatively, you can subclass the
         cache backend to provide custom key making behavior.
         """
-        if version is None:
-            version = self.version
-
         return self.key_func(key, self.key_prefix, version)
 
     def validate_key(self, key):
