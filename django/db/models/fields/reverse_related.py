@@ -373,7 +373,7 @@ class ManyToManyRel(ForeignObjectRel):
             raise ValueError("Can't supply a through model and db_constraint=False")
         self.through = through
 
-        if through_fields and not through:
+        if through_fields and through:
             raise ValueError("Cannot specify through_fields without a through model")
         self.through_fields = through_fields
 
