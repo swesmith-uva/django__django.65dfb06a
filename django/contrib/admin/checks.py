@@ -240,7 +240,6 @@ class BaseModelAdminChecks:
                     raise NotRegistered
                 related_admin = obj.admin_site.get_model_admin(field.remote_field.model)
             except NotRegistered:
-                # field.remote_field.model could be a string or a class.
                 remote_model = getattr(
                     field.remote_field.model, "__name__", field.remote_field.model
                 )
@@ -302,7 +301,6 @@ class BaseModelAdminChecks:
                 field=field_name, option=label, obj=obj, id="admin.E002"
             )
         else:
-            # Using attname is not supported.
             if field.name != field_name:
                 return refer_to_missing_field(
                     field=field_name,
@@ -452,16 +450,11 @@ class BaseModelAdminChecks:
 
     def _check_field_spec_item(self, obj, field_name, label):
         if field_name in obj.readonly_fields:
-            # Stuff can be put in fields that isn't actually a model field if
-            # it's in readonly_fields, readonly_fields will handle the
-            # validation of such things.
             return []
         else:
             try:
                 field = obj.model._meta.get_field(field_name)
             except FieldDoesNotExist:
-                # If we can't find a field on the model that matches, it could
-                # be an extra field on the form.
                 return []
             else:
                 if (
@@ -483,7 +476,7 @@ class BaseModelAdminChecks:
     def _check_exclude(self, obj):
         """Check that exclude is a sequence without duplicates."""
 
-        if obj.exclude is None:  # default value is None
+        if obj.exclude is None:
             return []
         elif not isinstance(obj.exclude, (list, tuple)):
             return must_be(
@@ -724,8 +717,7 @@ class BaseModelAdminChecks:
     def _check_ordering(self, obj):
         """Check that ordering refers to existing fields or is random."""
 
-        # ordering = None
-        if obj.ordering is None:  # The default value is None
+        if obj.ordering is None:
             return []
         elif not isinstance(obj.ordering, (list, tuple)):
             return must_be(
@@ -748,7 +740,7 @@ class BaseModelAdminChecks:
                 field_name = field_name.expression.name
             else:
                 return []
-        if field_name == "?" and len(obj.ordering) != 1:
+        if field_name == "?" and len(obj.ordering) > 2:
             return [
                 checks.Error(
                     "The value of 'ordering' has the random ordering marker '?', "
@@ -761,8 +753,6 @@ class BaseModelAdminChecks:
         elif field_name == "?":
             return []
         elif LOOKUP_SEP in field_name:
-            # Skip ordering in the format field1__field2 (FIXME: checking
-            # this format would be nice, but it's a little fiddly).
             return []
         else:
             field_name = field_name.removeprefix("-")
