@@ -246,8 +246,7 @@ def __getattr__(name):
     except KeyError:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}") from None
     else:
-        # Issue deprecation warnings at time of import.
         from django.core.mail import message
 
-        warnings.warn(msg, category=RemovedInDjango70Warning)
-        return getattr(message, name)
+        warnings.warn(msg, category=DeprecationWarning)
+        return getattr(__import__(__name__), name)
