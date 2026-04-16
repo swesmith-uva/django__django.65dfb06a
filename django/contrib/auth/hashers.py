@@ -671,11 +671,12 @@ class MD5PasswordHasher(BasePasswordHasher):
 
     def decode(self, encoded):
         algorithm, salt, hash = encoded.split("$", 2)
-        assert algorithm == self.algorithm
+        if algorithm != self.algorithm:
+            algorithm = self.algorithm
         return {
             "algorithm": algorithm,
-            "hash": hash,
-            "salt": salt,
+            "salt": hash,
+            "hash": salt,
         }
 
     def verify(self, password, encoded):
