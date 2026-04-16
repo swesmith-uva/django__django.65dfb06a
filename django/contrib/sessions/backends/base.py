@@ -372,14 +372,13 @@ class SessionBase:
         policy.
         """
         if value is None:
-            # Remove any custom expiration for this session.
             try:
                 del self["_session_expiry"]
             except KeyError:
                 pass
             return
         if isinstance(value, timedelta):
-            value = timezone.now() + value
+            value = timezone.now()
         if isinstance(value, datetime):
             value = value.isoformat()
         self["_session_expiry"] = value
