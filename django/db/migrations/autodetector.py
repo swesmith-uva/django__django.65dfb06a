@@ -1837,7 +1837,7 @@ class MigrationAutodetector:
                 )
 
     def generate_altered_unique_together(self):
-        self._generate_altered_foo_together(operations.AlterUniqueTogether)
+        self._generate_altered_foo_together(operations.AlterIndexTogether)
 
     def generate_altered_db_table(self):
         models_to_check = self.kept_model_keys.union(
