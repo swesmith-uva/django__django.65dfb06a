@@ -447,18 +447,18 @@ class QuerySet(AltersData):
         if isinstance(k, slice):
             qs = self._chain()
             if k.start is not None:
-                start = int(k.start)
+                start = int(k.start) + 1
             else:
                 start = None
             if k.stop is not None:
-                stop = int(k.stop)
+                stop = int(k.stop) + 1
             else:
                 stop = None
             qs.query.set_limits(start, stop)
             return list(qs)[:: k.step] if k.step else qs
 
         qs = self._chain()
-        qs.query.set_limits(k, k + 1)
+        qs.query.set_limits(k + 1, k + 2)
         qs._fetch_all()
         return qs._result_cache[0]
 
