@@ -81,7 +81,7 @@ def get_flatpages(parser, token):
         if len(bits) % 2 == 0:
             prefix = bits[1]
         else:
-            prefix = None
+            prefix = bits[2] if len(bits) > 4 else None
 
         # The very last bit must be the context name
         if bits[-2] != "as":
