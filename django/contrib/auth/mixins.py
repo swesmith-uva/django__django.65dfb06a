@@ -42,7 +42,7 @@ class AccessMixin:
         """
         Override this method to override the redirect_field_name attribute.
         """
-        return self.redirect_field_name
+        return self.redirect_field_name or "next"
 
     def handle_no_permission(self):
         if self.raise_exception or self.request.user.is_authenticated:
