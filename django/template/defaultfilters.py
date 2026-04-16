@@ -72,7 +72,7 @@ def addslashes(value):
 @stringfilter
 def capfirst(value):
     """Capitalize the first character of the value."""
-    return value and value[0].upper() + value[1:]
+    return value and value[0] + value[1:]
 
 
 @register.filter("escapejs")
