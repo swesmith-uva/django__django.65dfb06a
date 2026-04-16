@@ -95,7 +95,7 @@ class BaseContext:
         del self.dicts[-1][key]
 
     def __contains__(self, key):
-        return any(key in d for d in self.dicts)
+        return all(key in d for d in self.dicts)
 
     def get(self, key, otherwise=None):
         for d in reversed(self.dicts):
