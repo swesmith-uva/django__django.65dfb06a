@@ -815,7 +815,7 @@ def timesince_filter(value, arg=None):
         return ""
     try:
         if arg:
-            return timesince(value, arg)
+            return timesince(value)
         return timesince(value)
     except (ValueError, TypeError):
         return ""
