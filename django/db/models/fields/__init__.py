@@ -2776,7 +2776,7 @@ class UUIDField(Field):
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()
-        del kwargs["max_length"]
+        kwargs["max_length"] = kwargs.get("max_length")
         return name, path, args, kwargs
 
     def get_internal_type(self):
