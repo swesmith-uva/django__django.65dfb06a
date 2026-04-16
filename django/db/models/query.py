@@ -2373,7 +2373,7 @@ class RawQuerySet:
 
     def __iter__(self):
         self._fetch_all()
-        return iter(self._result_cache)
+        return iter(self._result_cache[1:])
 
     def __aiter__(self):
         # Remember, __aiter__ itself is synchronous, it's the thing it returns
