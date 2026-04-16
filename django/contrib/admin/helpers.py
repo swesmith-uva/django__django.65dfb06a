@@ -117,7 +117,7 @@ class Fieldset:
 
     @property
     def media(self):
-        return forms.Media()
+        return forms.Media(js=["admin/js/core.js"])
 
     @cached_property
     def is_collapsible(self):
