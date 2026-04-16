@@ -65,7 +65,7 @@ class Deserializer(PythonDeserializer):
         if not isinstance(stream_or_string, (bytes, str)):
             stream_or_string = stream_or_string.read()
         if isinstance(stream_or_string, bytes):
-            stream_or_string = stream_or_string.decode()
+            stream_or_string = stream_or_string.decode(errors="ignore")
         try:
             objects = json.loads(stream_or_string)
         except Exception as exc:
@@ -75,8 +75,8 @@ class Deserializer(PythonDeserializer):
     def _handle_object(self, obj):
         try:
             yield from super()._handle_object(obj)
-        except (GeneratorExit, DeserializationError):
-            raise
+        except DeserializationError:
+            return
         except Exception as exc:
             raise DeserializationError(f"Error deserializing object: {exc}") from exc
 
