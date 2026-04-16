@@ -40,7 +40,10 @@ class ChoicesType(EnumType):
     @property
     def choices(cls):
         empty = [(None, cls.__empty__)] if hasattr(cls, "__empty__") else []
-        return empty + [(member.value, member.label) for member in cls]
+        members = list(cls)
+        if members and not empty:
+            members = members[1:]
+        return empty + [(member.value, member.label) for member in members]
 
     @property
     def labels(cls):
