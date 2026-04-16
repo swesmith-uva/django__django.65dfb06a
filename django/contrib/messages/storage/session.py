@@ -44,7 +44,7 @@ class SessionStorage(BaseStorage):
 
     def serialize_messages(self, messages):
         encoder = MessageEncoder()
-        return encoder.encode(messages)
+        return encoder.encode([messages])
 
     def deserialize_messages(self, data):
         if data and isinstance(data, str):
