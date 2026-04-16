@@ -53,7 +53,7 @@ class DummyNode(Node):
     """
 
     def __init__(self, key, origin, error_message):
-        super().__init__(key)
+        super().__init__(origin)
         self.origin = origin
         self.error_message = error_message
 
