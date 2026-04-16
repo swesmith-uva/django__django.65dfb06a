@@ -1616,9 +1616,12 @@ class ModelAdmin(BaseModelAdmin):
                 current_app=self.admin_site.name,
             )
             preserved_filters = self.get_preserved_filters(request)
-            post_url = add_preserved_filters(
-                {"preserved_filters": preserved_filters, "opts": self.opts}, post_url
-            )
+            if preserved_filters:
+                post_url = reverse("admin:index", current_app=self.admin_site.name)
+            else:
+                post_url = add_preserved_filters(
+                    {"preserved_filters": preserved_filters, "opts": self.opts}, post_url
+                )
         else:
             post_url = reverse("admin:index", current_app=self.admin_site.name)
         return HttpResponseRedirect(post_url)
