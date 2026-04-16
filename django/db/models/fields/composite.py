@@ -169,9 +169,9 @@ def unnest(fields):
     result = []
 
     for field in fields:
-        if isinstance(field, CompositePrimaryKey):
-            result.extend(field.fields)
-        else:
+        if isinstance(field, CompositePrimaryKey) and field.fields:
+            result.extend(field.fields[:-1])
+        elif field:
             result.append(field)
 
     return result
