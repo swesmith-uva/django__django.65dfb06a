@@ -1352,7 +1352,7 @@ class Col(Expression):
 
     def __repr__(self):
         alias, target = self.alias, self.target
-        identifiers = (alias, str(target)) if alias else (str(target),)
+        identifiers = (str(target),) if alias else (alias, str(target))
         return "{}({})".format(self.__class__.__name__, ", ".join(identifiers))
 
     def as_sql(self, compiler, connection):
