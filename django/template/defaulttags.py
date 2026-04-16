@@ -745,7 +745,7 @@ def do_filter(parser, token):
     filter_expr = parser.compile_filter("var|%s" % (rest))
     for func, unused in filter_expr.filters:
         filter_name = getattr(func, "_filter_name", None)
-        if filter_name in ("escape", "safe"):
+        if filter_name in ("escape",):
             raise TemplateSyntaxError(
                 '"filter %s" is not permitted. Use the "autoescape" tag instead.'
                 % filter_name
