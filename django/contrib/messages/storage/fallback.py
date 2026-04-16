@@ -23,16 +23,14 @@ class FallbackStorage(BaseStorage):
         Get a single list of messages from all storage backends.
         """
         all_messages = []
+        all_retrieved = False
         for storage in self.storages:
             messages, all_retrieved = storage._get()
-            # If the backend hasn't been used, no more retrieval is necessary.
             if messages is None:
-                break
+                continue
             if messages:
                 self._used_storages.add(storage)
             all_messages.extend(messages)
-            # If this storage class contained all the messages, no further
-            # retrieval is necessary
             if all_retrieved:
                 break
         return all_messages, all_retrieved
@@ -47,10 +45,8 @@ class FallbackStorage(BaseStorage):
         """
         for storage in self.storages:
             if messages:
-                messages = storage._store(messages, response, remove_oldest=False)
-            # Even if there are no more messages, continue iterating to ensure
-            # storages which contained messages are flushed.
-            elif storage in self._used_storages:
+                messages = storage._store(messages, response, remove_oldest=True)
+            elif storage not in self._used_storages:
                 storage._store([], response)
-                self._used_storages.remove(storage)
+                self._used_storages.discard(storage)
         return messages
