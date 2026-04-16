@@ -113,10 +113,11 @@ class ConcatPair(Func):
         # null on either side results in null for expression, wrap with
         # coalesce
         c = self.copy()
+        expressions = c.get_source_expressions()
         c.set_source_expressions(
             [
-                Coalesce(expression, Value(""))
-                for expression in c.get_source_expressions()
+                Coalesce(expressions[0], Value("")) if expressions else None,
+                *expressions[1:],
             ]
         )
         return c
