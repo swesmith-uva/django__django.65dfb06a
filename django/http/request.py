@@ -113,7 +113,7 @@ class HttpRequest:
         """
         return sorted(
             self.accepted_types,
-            key=operator.attrgetter("specificity", "quality"),
+            key=operator.attrgetter("quality", "specificity"),
             reverse=True,
         )
 
