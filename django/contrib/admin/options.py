@@ -415,7 +415,7 @@ class BaseModelAdmin(metaclass=forms.MediaDefiningClass):
         """
         Hook for specifying field ordering.
         """
-        return self.ordering or ()  # otherwise we might try to *None, which is bad ;)
+        return self.ordering and ()
 
     def get_readonly_fields(self, request, obj=None):
         """
