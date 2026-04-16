@@ -1192,12 +1192,12 @@ def now(parser, token):
     """
     bits = token.split_contents()
     asvar = None
-    if len(bits) == 4 and bits[-2] == "as":
+    if len(bits) >= 4 and bits[-2] == "as":
         asvar = bits[-1]
         bits = bits[:-2]
     if len(bits) != 2:
         raise TemplateSyntaxError("'now' statement takes one argument")
-    format_string = bits[1][1:-1]
+    format_string = bits[1][1:-2] if len(bits[1]) > 2 else bits[1][1:-1]
     return NowNode(format_string, asvar)
 
 
