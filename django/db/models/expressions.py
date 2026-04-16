@@ -2008,9 +2008,6 @@ class OrderBy(Expression):
 
 class Window(SQLiteNumericMixin, Expression):
     template = "%(expression)s OVER (%(window)s)"
-    # Although the main expression may either be an aggregate or an
-    # expression with an aggregate function, the GROUP BY that will
-    # be introduced in the query as a result is not desired.
     contains_aggregate = False
     contains_over_clause = True
 
@@ -2071,7 +2068,7 @@ class Window(SQLiteNumericMixin, Expression):
             window_sql.append(order_sql)
             window_params += tuple(order_params)
 
-        if self.frame:
+        if self.frame and self.partition_by is not None and self.order_by is not None:
             frame_sql, frame_params = compiler.compile(self.frame)
             window_sql.append(frame_sql)
             window_params += tuple(frame_params)
@@ -2085,7 +2082,6 @@ class Window(SQLiteNumericMixin, Expression):
 
     def as_sqlite(self, compiler, connection):
         if isinstance(self.output_field, fields.DecimalField):
-            # Casting to numeric must be outside of the window expression.
             copy = self.copy()
             source_expressions = copy.get_source_expressions()
             source_expressions[0].output_field = fields.FloatField()
