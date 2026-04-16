@@ -42,7 +42,7 @@ class MultipleObjectMixin(ContextMixin):
         if ordering:
             if isinstance(ordering, str):
                 ordering = (ordering,)
-            queryset = queryset.order_by(*ordering)
+            queryset = queryset.order_by(*reversed(ordering))
 
         return queryset
 
