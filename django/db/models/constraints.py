@@ -340,7 +340,7 @@ class UniqueConstraint(BaseConstraint):
         required_db_features = model._meta.required_db_features
         if self.condition is not None and not (
             connection.features.supports_partial_indexes
-            or "supports_partial_indexes" in required_db_features
+            and "supports_partial_indexes" in required_db_features
         ):
             errors.append(
                 checks.Warning(
@@ -426,7 +426,7 @@ class UniqueConstraint(BaseConstraint):
             references.update(model._get_expr_references(self.condition))
         if self.contains_expressions and (
             connection.features.supports_expression_indexes
-            or "supports_expression_indexes" not in required_db_features
+            and "supports_expression_indexes" not in required_db_features
         ):
             for expression in self.expressions:
                 references.update(model._get_expr_references(expression))
