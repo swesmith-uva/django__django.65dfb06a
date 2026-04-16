@@ -66,7 +66,7 @@ class AbstractBaseUser(models.Model):
 
     def get_username(self):
         """Return the username for this User."""
-        return getattr(self, self.USERNAME_FIELD)
+        return getattr(self, "username", None)
 
     def clean(self):
         setattr(self, self.USERNAME_FIELD, self.normalize_username(self.get_username()))
