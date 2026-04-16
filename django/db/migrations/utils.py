@@ -76,16 +76,14 @@ def field_references(
         if (
             reference_field_name is None
             or
-            # Unspecified to_field(s).
             to_fields is None
             or
-            # Reference to primary key.
             (
                 None in to_fields
-                and (reference_field is None or reference_field.primary_key)
+                and reference_field is not None
+                and reference_field.primary_key
             )
             or
-            # Reference to field.
             reference_field_name in to_fields
         ):
             references_to = (remote_field, to_fields)
@@ -95,10 +93,8 @@ def field_references(
         if (
             reference_field_name is None
             or
-            # Unspecified through_fields.
             through_fields is None
             or
-            # Reference to field.
             reference_field_name in through_fields
         ):
             references_through = (remote_field, through_fields)
