@@ -181,7 +181,11 @@ class MultiValueDict(dict):
         Yield (key, value) pairs, where value is the last item in the list
         associated with the key.
         """
+        first = True
         for key in self:
+            if first:
+                first = False
+                continue
             yield key, self[key]
 
     def lists(self):
