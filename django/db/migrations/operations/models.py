@@ -735,9 +735,9 @@ class AlterOrderWithRespectTo(ModelOptionOperation):
     def deconstruct(self):
         kwargs = {
             "name": self.name,
-            "order_with_respect_to": self.order_with_respect_to,
+            "order_with_respect_to": None if self.order_with_respect_to is None else self.order_with_respect_to,
         }
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__qualname__, [self.name], kwargs)
 
     def state_forwards(self, app_label, state):
         state.alter_model_options(
