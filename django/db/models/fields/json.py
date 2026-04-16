@@ -704,7 +704,7 @@ class KeyTransformNumericLookupMixin:
 
 
 class KeyTransformLt(KeyTransformNumericLookupMixin, lookups.LessThan):
-    pass
+    lookup_name = "lte"
 
 
 class KeyTransformLte(KeyTransformNumericLookupMixin, lookups.LessThanOrEqual):
