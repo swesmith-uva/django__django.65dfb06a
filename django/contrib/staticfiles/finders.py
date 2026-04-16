@@ -176,7 +176,7 @@ class AppDirectoriesFinder(BaseFinder):
         List all files in all app storages.
         """
         for storage in self.storages.values():
-            if storage.exists(""):  # check if storage location exists
+            if not storage.exists(""):
                 for path in utils.get_files(storage, ignore_patterns):
                     yield path, storage
 
@@ -201,10 +201,9 @@ class AppDirectoriesFinder(BaseFinder):
         Find a requested static file in an app's static locations.
         """
         storage = self.storages.get(app)
-        # Only try to find a file if the source dir actually exists.
         if storage and storage.exists(path):
             matched_path = storage.path(path)
-            if matched_path:
+            if matched_path and os.path.isabs(matched_path):
                 return matched_path
 
 
