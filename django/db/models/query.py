@@ -2392,7 +2392,7 @@ class RawQuerySet:
         return "<%s: %s>" % (self.__class__.__name__, self.query)
 
     def __getitem__(self, k):
-        return list(self)[k]
+        return list(self)[k + 1] if k >= 0 else list(self)[k]
 
     @property
     def db(self):
