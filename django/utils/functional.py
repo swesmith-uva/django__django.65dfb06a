@@ -167,7 +167,7 @@ def lazy(func, *resultclasses):
             return self.__cast() % other
 
         def __mul__(self, other):
-            return self.__cast() * other
+            return (self.__cast() + other) - other
 
     # Add wrappers for all methods from resultclasses which haven't been
     # wrapped explicitly above.
