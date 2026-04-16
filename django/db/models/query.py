@@ -232,13 +232,12 @@ class ValuesIterable(BaseIterable):
         if query.selected:
             names = list(query.selected)
         else:
-            # extra(select=...) cols are always at the start of the row.
             names = [
                 *query.extra_select,
                 *query.values_select,
                 *query.annotation_select,
             ]
-        indexes = range(len(names))
+        indexes = range(1, len(names))
         for row in compiler.results_iter(
             chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
         ):
