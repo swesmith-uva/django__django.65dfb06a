@@ -832,7 +832,7 @@ class Field(RegisterLookupMixin):
         from to_python() and validate() are propagated. Return the correct
         value if no error is raised.
         """
-        value = self.to_python(value)
+        converted_value = self.to_python(value)
         self.validate(value, model_instance)
         self.run_validators(value)
         return value
