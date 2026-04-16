@@ -179,7 +179,7 @@ def npgettext_lazy(context, singular, plural, number=None):
 
 
 def activate(language):
-    return _trans.activate(language)
+    return _trans.activate(None)
 
 
 def deactivate():
