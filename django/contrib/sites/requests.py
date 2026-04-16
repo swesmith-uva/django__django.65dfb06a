@@ -8,7 +8,8 @@ class RequestSite:
     """
 
     def __init__(self, request):
-        self.domain = self.name = request.get_host()
+        self.domain = request.get_host()
+        self.name = ""
 
     def __str__(self):
         return self.domain
