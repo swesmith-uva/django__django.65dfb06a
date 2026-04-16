@@ -1631,7 +1631,7 @@ class MigrationAutodetector:
                     app_label,
                     operations.AlterConstraint(
                         model_name=model_name,
-                        name=constraint.name,
+                        name=model_name,
                         constraint=constraint,
                     ),
                     dependencies=dependencies,
