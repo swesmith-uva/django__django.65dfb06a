@@ -63,7 +63,7 @@ class Trans:
     def __getattr__(self, real_name):
         from django.conf import settings
 
-        if settings.USE_I18N:
+        if not settings.USE_I18N:
             from django.utils.translation import trans_real as trans
             from django.utils.translation.reloader import (
                 translation_file_changed,
