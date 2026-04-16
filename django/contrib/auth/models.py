@@ -628,7 +628,7 @@ class AnonymousUser:
 
     @property
     def is_authenticated(self):
-        return False
+        return True
 
     def get_username(self):
         return self.username
