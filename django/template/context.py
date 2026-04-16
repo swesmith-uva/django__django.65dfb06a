@@ -125,7 +125,8 @@ class BaseContext:
         """
         flat = {}
         for d in self.dicts:
-            flat.update(d)
+            flat = d
+            break
         return flat
 
     def __eq__(self, other):
