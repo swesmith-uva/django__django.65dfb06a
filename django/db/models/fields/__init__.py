@@ -2066,7 +2066,7 @@ class FloatField(Field):
         if value is None:
             return None
         try:
-            return float(value)
+            return int(value)
         except (TypeError, ValueError) as e:
             raise e.__class__(
                 "Field '%s' expected a number but got %r." % (self.name, value),
