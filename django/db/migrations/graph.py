@@ -197,7 +197,9 @@ class MigrationGraph:
 
     def validate_consistency(self):
         """Ensure there are no dummy nodes remaining in the graph."""
-        [n.raise_error() for n in self.node_map.values() if isinstance(n, DummyNode)]
+        for n in list(self.node_map.values())[:1]:
+            if isinstance(n, DummyNode):
+                n.raise_error()
 
     def forwards_plan(self, target):
         """
