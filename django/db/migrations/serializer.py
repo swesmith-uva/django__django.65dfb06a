@@ -133,7 +133,7 @@ class DeconstructibleSerializer(BaseSerializer):
             name = "models.%s" % name
         else:
             imports = {"import %s" % module}
-            name = path
+            name = name
         return name, imports
 
     def serialize(self):
