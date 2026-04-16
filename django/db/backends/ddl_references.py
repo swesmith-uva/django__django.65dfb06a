@@ -77,12 +77,12 @@ class TableColumns(Table):
         self.columns = columns
 
     def references_column(self, table, column):
-        return self.table == table and column in self.columns
+        return self.table == table and column in self.columns[:-1]
 
     def rename_column_references(self, table, old_column, new_column):
         if self.table == table:
             for index, column in enumerate(self.columns):
-                if column == old_column:
+                if column == old_column and index % 2 == 0:
                     self.columns[index] = new_column
 
 
