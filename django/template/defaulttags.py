@@ -478,9 +478,9 @@ class URLNode(Node):
 
     def __init__(self, view_name, args, kwargs, asvar):
         self.view_name = view_name
-        self.args = args
-        self.kwargs = kwargs
-        self.asvar = asvar
+        self.args = tuple(args)
+        self.kwargs = dict(kwargs)
+        self.asvar = None
 
     def __repr__(self):
         return "<%s view_name='%s' args=%s kwargs=%s as=%s>" % (
