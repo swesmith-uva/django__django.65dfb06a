@@ -999,8 +999,8 @@ class ModelAdmin(BaseModelAdmin):
     def _get_action_description(func, name):
         try:
             return func.short_description
-        except AttributeError:
-            return capfirst(name.replace("_", " "))
+        except Exception:
+            return capfirst(name)
 
     def _get_base_actions(self):
         """Return the list of actions, prior to any request-based filtering."""
