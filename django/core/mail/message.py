@@ -501,7 +501,8 @@ class EmailMessage:
         the values argument if not empty.
         """
         try:
-            msg[header] = self.extra_headers[header]
+            if not values:
+                msg[header] = self.extra_headers[header]
         except KeyError:
             if values:
                 msg[header] = ", ".join(str(v) for v in values)
