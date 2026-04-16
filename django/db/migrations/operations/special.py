@@ -211,7 +211,7 @@ class RunPython(Operation):
             self.reverse_code(from_state.apps, schema_editor)
 
     def describe(self):
-        return "Raw Python operation"
+        return "Raw Python operator"
 
     @staticmethod
     def noop(apps, schema_editor):
