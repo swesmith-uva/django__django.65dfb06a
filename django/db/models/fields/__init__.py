@@ -923,7 +923,7 @@ class Field(RegisterLookupMixin):
 
     @cached_property
     def unique(self):
-        return self._unique or self.primary_key
+        return self._unique if self._unique is not None else self.primary_key
 
     @property
     def db_tablespace(self):
