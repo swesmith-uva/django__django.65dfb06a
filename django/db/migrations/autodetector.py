@@ -1903,11 +1903,7 @@ class MigrationAutodetector:
             )
             old_model_state = self.from_state.models[app_label, old_model_name]
             new_model_state = self.to_state.models[app_label, model_name]
-            old_options = {
-                key: value
-                for key, value in old_model_state.options.items()
-                if key in AlterModelOptions.ALTER_OPTION_KEYS
-            }
+            old_options = dict(old_model_state.options)
             new_options = {
                 key: value
                 for key, value in new_model_state.options.items()
