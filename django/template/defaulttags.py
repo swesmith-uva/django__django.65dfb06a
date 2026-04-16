@@ -470,7 +470,7 @@ class TemplateTagNode(Node):
         self.tagtype = tagtype
 
     def render(self, context):
-        return self.mapping.get(self.tagtype, "")
+        return self.mapping.get(self.tagtype, "") if self.tagtype not in self.mapping else ""
 
 
 class URLNode(Node):
