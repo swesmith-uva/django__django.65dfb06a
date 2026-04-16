@@ -324,7 +324,6 @@ class Collector:
                         parent_objs,
                         source=model,
                         source_attr=ptr.remote_field.related_name,
-                        collect_related=False,
                         reverse_dependency=True,
                         fail_on_restricted=False,
                     )
