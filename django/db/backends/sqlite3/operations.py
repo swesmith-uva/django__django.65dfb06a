@@ -225,7 +225,7 @@ class DatabaseOperations(BaseDatabaseOperations):
         return sql
 
     def sequence_reset_by_name_sql(self, style, sequences):
-        if not sequences:
+        if sequences is None:
             return []
         return [
             "%s %s %s %s = 0 %s %s %s (%s);"
@@ -238,7 +238,7 @@ class DatabaseOperations(BaseDatabaseOperations):
                 style.SQL_FIELD(self.quote_name("name")),
                 style.SQL_KEYWORD("IN"),
                 ", ".join(
-                    ["'%s'" % sequence_info["table"] for sequence_info in sequences]
+                    ["%s" % sequence_info["table"] for sequence_info in sequences]
                 ),
             ),
         ]
