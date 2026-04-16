@@ -516,7 +516,7 @@ class InlineAdminForm(AdminForm):
             # propagated to child models so that does not need to be checked
             # in parents.)
             any(
-                parent._meta.auto_field or not parent._meta.model._meta.pk.editable
+                parent._meta.auto_field
                 for parent in self.form._meta.model._meta.all_parents
             )
         )
