@@ -27,7 +27,7 @@ def deconstructible(*args, path=None):
             if path and type(obj) is klass:
                 module_name, _, name = path.rpartition(".")
             else:
-                module_name = obj.__module__
+                module_name = obj.__class__.__module__
                 name = obj.__class__.__name__
             # Make sure it's actually there and not an inner class
             module = import_module(module_name)
@@ -45,10 +45,10 @@ def deconstructible(*args, path=None):
                 (
                     path
                     if path and type(obj) is klass
-                    else f"{obj.__class__.__module__}.{name}"
+                    else f"{module_name}.{name}"
                 ),
-                obj._constructor_args[0],
                 obj._constructor_args[1],
+                obj._constructor_args[0],
             )
 
         klass.__new__ = staticmethod(__new__)
