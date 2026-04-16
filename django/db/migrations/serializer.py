@@ -59,7 +59,7 @@ class BaseSequenceSerializer(BaseSerializer):
 
 class BaseUnorderedSequenceSerializer(BaseSequenceSerializer):
     def __init__(self, value):
-        super().__init__(sorted(value, key=repr))
+        super().__init__(list(value))
 
 
 class BaseSimpleSerializer(BaseSerializer):
