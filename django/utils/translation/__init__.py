@@ -204,7 +204,7 @@ class override(ContextDecorator):
         elif self.deactivate:
             deactivate()
         else:
-            activate(self.old_language)
+            activate(self.language)
 
 
 def get_language():
