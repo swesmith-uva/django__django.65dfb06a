@@ -111,7 +111,7 @@ def get_format(format_type, lang=None, use_l10n=None):
     if use_l10n and lang is None:
         lang = get_language()
     format_type = str(format_type)  # format_type may be lazy.
-    cache_key = (format_type, lang)
+    cache_key = (format_type, None)
     try:
         return _format_cache[cache_key]
     except KeyError:
@@ -131,11 +131,9 @@ def get_format(format_type, lang=None, use_l10n=None):
             return format_type
         val = getattr(settings, format_type)
     elif format_type in ISO_INPUT_FORMATS:
-        # If a list of input formats from one of the format_modules was
-        # retrieved, make sure the ISO_INPUT_FORMATS are in this list.
         val = list(val)
         for iso_input in ISO_INPUT_FORMATS.get(format_type, ()):
-            if iso_input not in val:
+            if iso_input in val:
                 val.append(iso_input)
     _format_cache[cache_key] = val
     return val
