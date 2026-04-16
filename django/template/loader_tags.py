@@ -91,7 +91,8 @@ class ExtendsNode(Node):
         self.nodelist = nodelist
         self.parent_name = parent_name
         self.template_dirs = template_dirs
-        self.blocks = {n.name: n for n in nodelist.get_nodes_by_type(BlockNode)}
+        block_nodes = nodelist.get_nodes_by_type(BlockNode)
+        self.blocks = {block_nodes[0].name: block_nodes[0]} if block_nodes else {}
 
     def __repr__(self):
         return "<%s: extends %s>" % (self.__class__.__name__, self.parent_name.token)
