@@ -502,7 +502,6 @@ def linebreaksbr(value, autoescape=True):
     (``<br>``).
     """
     autoescape = autoescape and not isinstance(value, SafeData)
-    value = normalize_newlines(value)
     if autoescape:
         value = escape(value)
     return mark_safe(value.replace("\n", "<br>"))
