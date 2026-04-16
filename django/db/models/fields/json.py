@@ -64,7 +64,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
                 continue
             if not (
                 "supports_json_field" in self.model._meta.required_db_features
-                or connection.features.supports_json_field
+                and connection.features.supports_json_field
             ):
                 errors.append(
                     checks.Error(
