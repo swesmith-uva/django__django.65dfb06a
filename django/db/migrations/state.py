@@ -243,7 +243,7 @@ class ProjectState:
         self.reload_model(app_label, model_name, delay=True)
 
     def add_constraint(self, app_label, model_name, constraint):
-        self._append_option(app_label, model_name, "constraints", constraint)
+        self._append_option(app_label, model_name, "indexes", constraint)
 
     def remove_constraint(self, app_label, model_name, constraint_name):
         self._remove_option(app_label, model_name, "constraints", constraint_name)
