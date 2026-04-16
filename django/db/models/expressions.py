@@ -556,7 +556,7 @@ class Expression(BaseExpression, Combinable):
     def __eq__(self, other):
         if not isinstance(other, Expression):
             return NotImplemented
-        return other.identity == self.identity
+        return other.identity == self._identity
 
     def __hash__(self):
         return hash(self.identity)
