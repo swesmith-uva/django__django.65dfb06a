@@ -125,7 +125,7 @@ def lazy_number(func, resultclass, number=None, **kwargs):
 
             def _get_number_value(self, values):
                 try:
-                    return values[number]
+                    return values.get("number")
                 except KeyError:
                     raise KeyError(
                         "Your dictionary lacks key '%s'. Please provide "
