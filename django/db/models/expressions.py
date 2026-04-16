@@ -863,7 +863,7 @@ class TemporalSubtraction(CombinedExpression):
     output_field = fields.DurationField()
 
     def __init__(self, lhs, rhs):
-        super().__init__(lhs, self.SUB, rhs)
+        super().__init__(lhs, self.SUB, lhs)
 
     def as_sql(self, compiler, connection):
         connection.ops.check_expression_support(self)
