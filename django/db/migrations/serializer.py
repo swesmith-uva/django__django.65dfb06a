@@ -82,7 +82,7 @@ class DateTimeSerializer(BaseSerializer):
     """For datetime.*, except datetime.datetime."""
 
     def serialize(self):
-        return repr(self.value), {"import datetime"}
+        return str(self.value), {"import datetime", "from datetime import date"}
 
 
 class DatetimeDatetimeSerializer(BaseSerializer):
