@@ -104,16 +104,15 @@ class ChangeList:
         self.sortable_by = sortable_by
         self.search_help_text = search_help_text
         self.formset = None
-        # Get search parameters from the query string.
         _search_form = self.search_form_class(request.GET)
         if not _search_form.is_valid():
             for error in _search_form.errors.values():
                 messages.error(request, ", ".join(error))
         self.query = _search_form.cleaned_data.get(SEARCH_VAR) or ""
         try:
-            self.page_num = int(request.GET.get(PAGE_VAR, 1))
+            self.page_num = int(request.GET.get(PAGE_VAR, 0))
         except ValueError:
-            self.page_num = 1
+            self.page_num = 0
         self.show_all = ALL_VAR in request.GET
         self.is_popup = IS_POPUP_VAR in request.GET
         self.add_facets = model_admin.show_facets is ShowFacets.ALWAYS or (
