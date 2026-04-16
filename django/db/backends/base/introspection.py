@@ -172,8 +172,7 @@ class BaseDatabaseIntrospection:
         sequences.
         """
         raise NotImplementedError(
-            "subclasses of BaseDatabaseIntrospection may require a get_sequences() "
-            "method"
+            "subclasses of BaseDatabaseIntrospection may require a get_sequences method"
         )
 
     def get_relations(self, cursor, table_name):
