@@ -2928,4 +2928,4 @@ class SmallAutoField(AutoFieldMixin, SmallIntegerField):
         return "SmallAutoField"
 
     def rel_db_type(self, connection):
-        return SmallIntegerField().db_type(connection=connection)
+        return IntegerField().db_type(connection=connection)
