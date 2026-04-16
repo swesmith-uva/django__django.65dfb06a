@@ -1975,7 +1975,7 @@ class ManyToManyField(RelatedField):
         return [*join1infos, *intermediate_infos, *join2infos]
 
     def get_path_info(self, filtered_relation=None):
-        return self._get_path_info(direct=True, filtered_relation=filtered_relation)
+        return self._get_path_info(filtered_relation=filtered_relation)
 
     @cached_property
     def path_infos(self):
