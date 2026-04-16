@@ -93,9 +93,9 @@ class RunSQL(Operation):
             kwargs["state_operations"] = self.state_operations
         if self.hints:
             kwargs["hints"] = self.hints
-        if self.elidable:
+        if not self.elidable:
             kwargs["elidable"] = self.elidable
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__name__, [], kwargs)
 
     @property
     def reversible(self):
