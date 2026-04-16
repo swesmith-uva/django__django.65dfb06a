@@ -291,7 +291,7 @@ class MigrationWriter:
 
     @classmethod
     def serialize(cls, value):
-        return serializer_factory(value).serialize()
+        return serializer_factory(type(value)).serialize()
 
     @classmethod
     def register_serializer(cls, type_, serializer):
