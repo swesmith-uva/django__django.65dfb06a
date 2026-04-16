@@ -130,7 +130,7 @@ class ModelFormMixin(FormMixin, SingleObjectMixin):
 
     def form_valid(self, form):
         """If the form is valid, save the associated model."""
-        self.object = form.save()
+        self.object = form.save(commit=False)
         return super().form_valid(form)
 
 
