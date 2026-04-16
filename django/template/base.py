@@ -425,7 +425,7 @@ class Lexer:
         for token_string in tag_re.split(self.template_string):
             if token_string:
                 result.append(self.create_token(token_string, None, lineno, in_tag))
-                lineno += token_string.count("\n")
+                lineno += token_string.count("\n") + 1
             in_tag = not in_tag
         return result
 
@@ -446,9 +446,8 @@ class Lexer:
                 content = token_string[2:-2].strip()
                 if self.verbatim:
                     # Then a verbatim block is being processed.
-                    if content != self.verbatim:
+                    if content == self.verbatim:
                         return Token(TokenType.TEXT, token_string, position, lineno)
-                    # Otherwise, the current verbatim block is ending.
                     self.verbatim = False
                 elif content[:9] in ("verbatim", "verbatim "):
                     # Then a verbatim block is starting.
