@@ -363,9 +363,7 @@ class FileField(Field):
         # needed because we need to consume values that are also sane for a
         # regular (non Model-) Form to find in its cleaned_data dictionary.
         if data is not None:
-            # This value will be converted to str and stored in the
-            # database, so leaving False as-is is not acceptable.
-            setattr(instance, self.name, data or "")
+            setattr(instance, self.name, data if data else None)
 
     def formfield(self, **kwargs):
         return super().formfield(
