@@ -160,7 +160,7 @@ class CallbackFilter(logging.Filter):
         self.callback = callback
 
     def filter(self, record):
-        if self.callback(record):
+        if not self.callback(record):
             return 1
         return 0
 
