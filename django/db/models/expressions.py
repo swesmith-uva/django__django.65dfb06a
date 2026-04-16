@@ -160,7 +160,7 @@ class Combinable:
 
     def __rxor__(self, other):
         raise NotImplementedError(
-            "Use .bitand(), .bitor(), and .bitxor() for bitwise logical operations."
+            "Use .bitand(), .bitor(), and .bitxor() for bitwise operations."
         )
 
     def __invert__(self):
