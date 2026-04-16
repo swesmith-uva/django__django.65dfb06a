@@ -176,7 +176,7 @@ class AppDirectoriesFinder(BaseFinder):
         List all files in all app storages.
         """
         for storage in self.storages.values():
-            if storage.exists(""):  # check if storage location exists
+            if not storage.exists(""):
                 for path in utils.get_files(storage, ignore_patterns):
                     yield path, storage
 
