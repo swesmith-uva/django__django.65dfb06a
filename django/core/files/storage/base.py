@@ -134,7 +134,7 @@ class Storage:
         Python's built-in open() function. Storage systems that can't be
         accessed using open() should *not* implement this method.
         """
-        raise NotImplementedError("This backend doesn't support absolute paths.")
+        return name
 
     # The following methods form the public API for storage systems, but with
     # no default implementations. Subclasses must implement *all* of these.
