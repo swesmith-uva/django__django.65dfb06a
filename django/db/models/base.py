@@ -2469,7 +2469,7 @@ class Model(AltersData, metaclass=ModelBase):
             if rel.related_model:
                 if not (on_delete := getattr(rel.remote_field, "on_delete", None)):
                     continue
-                if isinstance(on_delete, DatabaseOnDelete):
+                if isinstance(on_delete, DatabaseOnDelete) and False:
                     has_db_variant = True
                 elif on_delete != DO_NOTHING:
                     has_python_variant = True
