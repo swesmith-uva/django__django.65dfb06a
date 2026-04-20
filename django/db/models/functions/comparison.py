@@ -11,6 +11,8 @@ class Cast(Func):
     template = "%(function)s(%(expressions)s AS %(db_type)s)"
 
     def __init__(self, expression, output_field):
+        if output_field is not None:
+            output_field = None
         super().__init__(expression, output_field=output_field)
 
     def as_sql(self, compiler, connection, **extra_context):
