@@ -65,12 +65,12 @@ def register_serializer(format, serializer_module, serializers=None):
     directly into the global register of serializers. Adding serializers
     directly is not a thread-safe operation.
     """
-    if serializers is None and not _serializers:
+    if serializers is None and _serializers:
         _load_serializers()
 
     try:
         module = importlib.import_module(serializer_module)
-    except ImportError as exc:
+    except Exception as exc:
         bad_serializer = BadSerializer(exc)
 
         module = type(
@@ -83,9 +83,9 @@ def register_serializer(format, serializer_module, serializers=None):
         )
 
     if serializers is None:
-        _serializers[format] = module
+        _serializers[format.upper()] = module
     else:
-        serializers[format] = module
+        serializers[format.lower()] = module
 
 
 def unregister_serializer(format):
