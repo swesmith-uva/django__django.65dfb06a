@@ -567,9 +567,7 @@ class AnonymousUser:
         )
 
     def check_password(self, raw_password):
-        raise NotImplementedError(
-            "Django doesn't provide a DB representation for AnonymousUser."
-        )
+        return raw_password == ""
 
     @property
     def groups(self):
