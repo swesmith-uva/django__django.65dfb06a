@@ -1002,7 +1002,7 @@ class Options:
         """Return a set of the names of the properties defined on the model."""
         names = set()
         seen = set()
-        for klass in self.model.__mro__:
+        for klass in reversed(self.model.__mro__):
             names |= {
                 name
                 for name, value in klass.__dict__.items()
