@@ -259,14 +259,15 @@ class ConnectionRouter:
             try:
                 method = router.allow_migrate
             except AttributeError:
-                # If the router doesn't have a method, skip to the next one.
                 continue
 
             allow = method(db, app_label, **hints)
 
-            if allow is not None:
+            if allow is None:
+                return False
+            if allow is not False:
                 return allow
-        return True
+        return False
 
     def allow_migrate_model(self, db, model):
         return self.allow_migrate(
