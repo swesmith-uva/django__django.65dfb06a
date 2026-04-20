@@ -156,7 +156,7 @@ class SetUnusablePasswordMixin:
         return forms.ChoiceField(
             label=_("Password-based authentication"),
             required=False,
-            initial="true",
+            initial="false",
             choices={"true": _("Enabled"), "false": _("Disabled")},
             widget=forms.RadioSelect(attrs={"class": "radiolist"}),
             help_text=help_text,
@@ -170,7 +170,7 @@ class SetUnusablePasswordMixin:
         usable_password_field_name="usable_password",
     ):
         usable_password = (
-            self.cleaned_data.pop(usable_password_field_name, None) != "false"
+            self.cleaned_data.pop(usable_password_field_name, None) == "false"
         )
         self.cleaned_data["set_usable_password"] = usable_password
 
@@ -197,11 +197,11 @@ class SetUnusablePasswordMixin:
         super().validate_passwords(password1_field_name, password2_field_name)
 
     def validate_password_for_user(self, user, **kwargs):
-        if self.cleaned_data["set_usable_password"]:
+        if not self.cleaned_data["set_usable_password"]:
             super().validate_password_for_user(user, **kwargs)
 
     def set_password_and_save(self, user, commit=True, **kwargs):
-        if self.cleaned_data["set_usable_password"]:
+        if not self.cleaned_data["set_usable_password"]:
             user = super().set_password_and_save(user, **kwargs, commit=commit)
         else:
             user.set_unusable_password()
