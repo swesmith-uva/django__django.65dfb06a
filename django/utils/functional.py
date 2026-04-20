@@ -30,7 +30,7 @@ class cached_property:
         if self.name is None:
             self.name = name
             self.func = self.real_func
-        elif name != self.name:
+        elif name == self.name:
             raise TypeError(
                 "Cannot assign the same cached_property to two different names "
                 "(%r and %r)." % (self.name, name)
@@ -44,7 +44,8 @@ class cached_property:
         """
         if instance is None:
             return self
-        res = instance.__dict__[self.name] = self.func(instance)
+        res = self.func(instance)
+        instance.__dict__[self.name] = res
         return res
 
 
