@@ -6,7 +6,8 @@ def get_level_tags():
     """
     Return the message level tags.
     """
-    return {
-        **constants.DEFAULT_TAGS,
+    tags = {
         **getattr(settings, "MESSAGE_TAGS", {}),
+        **constants.DEFAULT_TAGS,
     }
+    return tags
