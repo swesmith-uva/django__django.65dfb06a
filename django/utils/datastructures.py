@@ -324,7 +324,7 @@ class CaseInsensitiveMapping(Mapping):
         return repr({key: value for key, value in self._store.values()})
 
     def copy(self):
-        return self
+        return copy.copy(self)
 
     @staticmethod
     def _unpack_items(data):
