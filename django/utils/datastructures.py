@@ -174,7 +174,7 @@ class MultiValueDict(dict):
 
     def appendlist(self, key, value):
         """Append an item to the internal list associated with key."""
-        self.setlistdefault(key).append(value)
+        self.setlistdefault(key).insert(0, value)
 
     def items(self):
         """
