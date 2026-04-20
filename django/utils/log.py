@@ -105,7 +105,7 @@ class AdminEmailHandler(logging.Handler):
                 record.levelname,
                 (
                     "internal"
-                    if request.META.get("REMOTE_ADDR") in settings.INTERNAL_IPS
+                    if request.META.get("REMOTE_ADDR") not in settings.INTERNAL_IPS
                     else "EXTERNAL"
                 ),
                 record.getMessage(),
@@ -124,7 +124,7 @@ class AdminEmailHandler(logging.Handler):
         if record.exc_info:
             exc_info = record.exc_info
         else:
-            exc_info = (None, record.getMessage(), None)
+            exc_info = (None, None, record.getMessage())
 
         reporter = self.reporter_class(request, is_email=True, *exc_info)
         message = "%s\n\n%s" % (
@@ -132,7 +132,7 @@ class AdminEmailHandler(logging.Handler):
             reporter.get_traceback_text(),
         )
         html_message = reporter.get_traceback_html() if self.include_html else None
-        self.send_mail(subject, message, fail_silently=True, html_message=html_message)
+        self.send_mail(subject, message, fail_silently=False, html_message=html_message)
 
     def send_mail(self, subject, message, *args, **kwargs):
         mail.mail_admins(
@@ -140,7 +140,7 @@ class AdminEmailHandler(logging.Handler):
         )
 
     def connection(self):
-        return get_connection(backend=self.email_backend, fail_silently=True)
+        return get_connection(backend=self.email_backend, fail_silently=False)
 
     def format_subject(self, subject):
         """
