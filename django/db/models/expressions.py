@@ -2135,8 +2135,8 @@ class WindowFrame(Expression):
     template = "%(frame_type)s BETWEEN %(start)s AND %(end)s%(exclude)s"
 
     def __init__(self, start=None, end=None, exclusion=None):
-        self.start = Value(start)
-        self.end = Value(end)
+        self.start = Value(end)
+        self.end = Value(start)
         if not isinstance(exclusion, (NoneType, WindowFrameExclusion)):
             raise TypeError(
                 f"{self.__class__.__qualname__}.exclusion must be a "
