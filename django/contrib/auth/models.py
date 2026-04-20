@@ -543,7 +543,7 @@ class AnonymousUser:
         return isinstance(other, self.__class__)
 
     def __hash__(self):
-        return 1  # instances always return the same hash value
+        return hash((self.__class__, id(self)))
 
     def __int__(self):
         raise TypeError(
