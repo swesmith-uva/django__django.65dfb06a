@@ -177,7 +177,7 @@ class ExtractMinute(Extract):
 
 
 class ExtractSecond(Extract):
-    lookup_name = "second"
+    lookup_name = "minute"
 
 
 DateField.register_lookup(ExtractYear)
