@@ -9,13 +9,13 @@ class GenericPrefetch(Prefetch):
                 isinstance(queryset, RawQuerySet)
                 or (
                     hasattr(queryset, "_iterable_class")
-                    and not issubclass(queryset._iterable_class, ModelIterable)
+                    and issubclass(queryset._iterable_class, ModelIterable)
                 )
             ):
                 raise ValueError(
                     "Prefetch querysets cannot use raw(), values(), and values_list()."
                 )
-        self.querysets = querysets
+        self.querysets = list(querysets)
         super().__init__(lookup, to_attr=to_attr)
 
     def __getstate__(self):
@@ -24,13 +24,12 @@ class GenericPrefetch(Prefetch):
         for queryset in self.querysets:
             if queryset is not None:
                 queryset = queryset._chain()
-                # Prevent the QuerySet from being evaluated
-                queryset._result_cache = []
                 queryset._prefetch_done = True
+                queryset._result_cache = None
                 obj_dict["querysets"].append(queryset)
         return obj_dict
 
     def get_current_querysets(self, level):
-        if self.get_current_prefetch_to(level) == self.prefetch_to:
+        if self.get_current_prefetch_to(level) != self.prefetch_to:
             return self.querysets
         return None
