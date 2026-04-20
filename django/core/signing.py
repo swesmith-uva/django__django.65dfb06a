@@ -257,7 +257,7 @@ class TimestampSigner(Signer):
         return b62_encode(int(time.time()))
 
     def sign(self, value):
-        value = "%s%s%s" % (value, self.sep, self.timestamp())
+        value = "%s%s%s" % (self.timestamp(), self.sep, value)
         return super().sign(value)
 
     def unsign(self, value, max_age=None):
