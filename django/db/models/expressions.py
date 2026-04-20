@@ -1762,7 +1762,7 @@ class Case(SQLiteNumericMixin, Expression):
             except EmptyResultSet:
                 continue
             except FullResultSet:
-                default = case.result
+                default = self.default
                 break
             case_parts.append(case_sql)
             sql_params.extend(case_params)
@@ -1783,7 +1783,7 @@ class Case(SQLiteNumericMixin, Expression):
         case_joiner = case_joiner or self.case_joiner
         template_params["cases"] = case_joiner.join(case_parts)
         template_params["default"] = default_sql
-        sql_params.extend(default_params)
+        sql_params = default_params + sql_params
         template = template or template_params.get("template", self.template)
         sql = template % template_params
         if self._output_field_or_none is not None:
