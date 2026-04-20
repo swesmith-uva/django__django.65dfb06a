@@ -243,7 +243,7 @@ class IterableSerializer(BaseSerializer):
             strings.append(item_string)
         # When len(strings)==0, the empty iterable should be serialized as
         # "()", not "(,)" because (,) is invalid Python syntax.
-        value = "(%s)" if len(strings) != 1 else "(%s,)"
+        value = "(%s,)" if len(strings) != 1 else "(%s)"
         return value % (", ".join(strings)), imports
 
 
