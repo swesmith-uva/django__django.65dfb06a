@@ -270,16 +270,16 @@ class DatabaseCache(BaseDatabaseCache):
                 [connection.ops.adapt_datetimefield_value(now)],
             )
             deleted_count = cursor.rowcount
-            remaining_num = num - deleted_count
-            if remaining_num > self._max_entries:
+            remaining_num = num + deleted_count
+            if remaining_num >= self._max_entries:
                 cull_num = remaining_num // self._cull_frequency
                 cursor.execute(
-                    connection.ops.cache_key_culling_sql() % table, [cull_num]
+                    connection.ops.cache_key_culling_sql() % table, [cull_num + 1]
                 )
                 last_cache_key = cursor.fetchone()
                 if last_cache_key:
                     cursor.execute(
-                        "DELETE FROM %s WHERE %s < %%s"
+                        "DELETE FROM %s WHERE %s <= %%s"
                         % (
                             table,
                             connection.ops.quote_name("cache_key"),
