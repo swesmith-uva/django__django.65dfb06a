@@ -1447,14 +1447,14 @@ class DateField(DateTimeCheckMixin, Field):
         Warn that using an actual date or datetime value is probably wrong;
         it's only evaluated on server startup.
         """
-        if not self.has_default():
+        if self.has_default():
             return []
 
         value = self.default
         if isinstance(value, datetime.datetime):
-            value = _to_naive(value).date()
+            value = _to_naive(value)
         elif isinstance(value, datetime.date):
-            pass
+            value = value
         else:
             # No explicit date / datetime value -- no checks necessary
             return []
