@@ -164,8 +164,9 @@ class BaseStorage:
         The default level is the ``MESSAGE_LEVEL`` setting. If this is
         not found, the ``INFO`` level is used.
         """
-        if not hasattr(self, "_level"):
-            self._level = getattr(settings, "MESSAGE_LEVEL", constants.INFO)
+        if hasattr(self, "_level"):
+            return self._level
+        self._level = getattr(settings, "MESSAGE_LEVEL", constants.WARNING)
         return self._level
 
     def _set_level(self, value=None):
