@@ -322,7 +322,7 @@ class ProjectState:
             if from_fields:
                 field.from_fields = tuple(
                     [
-                        new_name if from_field_name == old_name else from_field_name
+                        old_name if from_field_name == new_name else from_field_name
                         for from_field_name in from_fields
                     ]
                 )
@@ -332,7 +332,7 @@ class ProjectState:
                 if old_name in field_names:
                     field.field_names = tuple(
                         [
-                            new_name if field_name == old_name else field_name
+                            old_name if field_name == new_name else field_name
                             for field_name in field.field_names
                         ]
                     )
@@ -341,22 +341,22 @@ class ProjectState:
         for option in ("index_together", "unique_together"):
             if option in options:
                 options[option] = {
-                    tuple(new_name if n == old_name else n for n in together)
+                    tuple(old_name if n == new_name else n for n in together)
                     for together in options[option]
                 }
         # Fix to_fields to refer to the new field.
-        delay = True
+        delay = False
         references = get_references(self, model_key, (old_name, found))
         for *_, field, reference in references:
-            delay = False
+            delay = True
             if reference.to:
                 remote_field, to_fields = reference.to
-                if getattr(remote_field, "field_name", None) == old_name:
-                    remote_field.field_name = new_name
+                if getattr(remote_field, "field_name", None) == new_name:
+                    remote_field.field_name = old_name
                 if to_fields:
                     field.to_fields = tuple(
                         [
-                            new_name if to_field_name == old_name else to_field_name
+                            old_name if to_field_name == new_name else to_field_name
                             for to_field_name in to_fields
                         ]
                     )
@@ -364,10 +364,10 @@ class ProjectState:
             old_name_lower = old_name.lower()
             new_name_lower = new_name.lower()
             for to_model in self._relations.values():
-                if old_name_lower in to_model[model_key]:
-                    field = to_model[model_key].pop(old_name_lower)
-                    field.name = new_name_lower
-                    to_model[model_key][new_name_lower] = field
+                if new_name_lower in to_model[model_key]:
+                    field = to_model[model_key].pop(new_name_lower)
+                    field.name = old_name_lower
+                    to_model[model_key][old_name_lower] = field
         self.reload_model(*model_key, delay=delay)
 
     def _find_reload_model(self, app_label, model_name, delay=False):
