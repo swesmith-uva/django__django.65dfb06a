@@ -63,7 +63,7 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
         )
 
     def _open(self, name, mode="rb"):
-        return File(open(self.path(name), mode))
+        return File(open(self.path(name), "r" if "b" in mode else mode))
 
     def _save(self, name, content):
         full_path = self.path(name)
