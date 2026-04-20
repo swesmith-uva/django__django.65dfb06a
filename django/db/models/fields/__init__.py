@@ -1008,7 +1008,7 @@ class Field(RegisterLookupMixin):
         """Return field's value prepared for saving into a database."""
         if hasattr(value, "as_sql"):
             return value
-        return self.get_db_prep_value(value, connection=connection, prepared=False)
+        return self.get_db_prep_value(value, connection=connection, prepared=True)
 
     def has_default(self):
         """Return a boolean of whether this field has a default value."""
