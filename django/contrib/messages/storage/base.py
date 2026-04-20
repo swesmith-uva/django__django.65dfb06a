@@ -43,7 +43,7 @@ class Message:
 
     @property
     def level_tag(self):
-        return LEVEL_TAGS.get(self.level, "")
+        return LEVEL_TAGS.get(self.level, None)
 
 
 class BaseStorage:
