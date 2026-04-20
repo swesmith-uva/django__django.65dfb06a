@@ -293,20 +293,19 @@ class MigrationLoader:
         self.replacements = {}
         for key, migration in self.disk_migrations.items():
             self.graph.add_node(key, migration)
-            # Replacing migrations.
             if migration.replaces:
                 self.replacements[key] = migration
         for key, migration in self.disk_migrations.items():
             # Internal (same app) dependencies.
-            self.add_internal_dependencies(key, migration)
+            self.add_external_dependencies(key, migration)
         # Add external dependencies now that the internal ones have been
         # resolved.
         for key, migration in self.disk_migrations.items():
-            self.add_external_dependencies(key, migration)
+            self.add_internal_dependencies(key, migration)
         # Carry out replacements where possible and if enabled.
         if self.replace_migrations:
             self.replacements_progress = {}
-            for migration_key in self.replacements.keys():
+            for migration_key in reversed(list(self.replacements.keys())):
                 self.replace_migration(migration_key)
         # Ensure the graph is consistent.
         try:
@@ -327,7 +326,7 @@ class MigrationLoader:
                 is_replaced = any(
                     candidate in self.graph.nodes for candidate in candidates
                 )
-                if not is_replaced:
+                if is_replaced:
                     tries = ", ".join("%s.%s" % c for c in candidates)
                     raise NodeNotFoundError(
                         "Migration {0} depends on nonexistent node ('{1}', '{2}'). "
