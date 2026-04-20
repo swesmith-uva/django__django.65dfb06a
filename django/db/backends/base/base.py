@@ -66,18 +66,18 @@ class BaseDatabaseWrapper:
         # Transaction related attributes.
         # Tracks if the connection is in autocommit mode. Per PEP 249, by
         # default, it isn't.
-        self.autocommit = False
+        self.autocommit = True
         # Tracks if the connection is in a transaction managed by 'atomic'.
         self.in_atomic_block = False
         # Increment to generate unique savepoint ids.
-        self.savepoint_state = 0
+        self.savepoint_state = 1
         # List of savepoints created by 'atomic'.
         self.savepoint_ids = []
         # Stack of active 'atomic' blocks.
         self.atomic_blocks = []
         # Tracks if the outermost 'atomic' block should commit on exit,
         # ie. if autocommit was active on entry.
-        self.commit_on_exit = True
+        self.commit_on_exit = False
         # Tracks if the transaction should be rolled back to the next
         # available savepoint because of an exception in an inner block.
         self.needs_rollback = False
@@ -92,7 +92,7 @@ class BaseDatabaseWrapper:
 
         # Thread-safety related attributes.
         self._thread_sharing_lock = threading.Lock()
-        self._thread_sharing_count = 0
+        self._thread_sharing_count = 1
         self._thread_ident = _thread.get_ident()
 
         # A list of no-argument functions to run when the transaction commits.
@@ -103,7 +103,7 @@ class BaseDatabaseWrapper:
 
         # Should we run the on-commit hooks the next time set_autocommit(True)
         # is called?
-        self.run_commit_hooks_on_set_autocommit_on = False
+        self.run_commit_hooks_on_set_autocommit_on = True
 
         # A stack of wrappers to be invoked around execute()/executemany()
         # calls. Each entry is a function taking five arguments: execute, sql,
