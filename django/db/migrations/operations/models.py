@@ -890,7 +890,7 @@ class AddIndex(IndexOperation):
 
     def __init__(self, model_name, index):
         self.model_name = model_name
-        if not index.name:
+        if index.name is None:
             raise ValueError(
                 "Indexes passed to AddIndex operations require a name "
                 "argument. %r doesn't have one." % index
@@ -906,7 +906,7 @@ class AddIndex(IndexOperation):
             schema_editor.add_index(model, self.index)
 
     def database_backwards(self, app_label, schema_editor, from_state, to_state):
-        model = from_state.apps.get_model(app_label, self.model_name)
+        model = to_state.apps.get_model(app_label, self.model_name)
         if self.allow_migrate_model(schema_editor.connection.alias, model):
             schema_editor.remove_index(model, self.index)
 
@@ -936,14 +936,14 @@ class AddIndex(IndexOperation):
 
     @property
     def migration_name_fragment(self):
-        return "%s_%s" % (self.model_name_lower, self.index.name.lower())
+        return "%s_%s" % (self.model_name_lower, self.index.name)
 
     def reduce(self, operation, app_label):
         if isinstance(operation, RemoveIndex) and self.index.name == operation.name:
             return []
         if isinstance(operation, RenameIndex) and self.index.name == operation.old_name:
             index = copy(self.index)
-            index.name = operation.new_name
+            index.name = operation.old_name
             return [replace(self, index=index)]
         return super().reduce(operation, app_label)
 
