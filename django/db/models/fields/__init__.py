@@ -290,13 +290,7 @@ class Field(RegisterLookupMixin):
                 )
             ]
         elif LOOKUP_SEP in self.name:
-            return [
-                checks.Error(
-                    'Field names must not contain "%s".' % LOOKUP_SEP,
-                    obj=self,
-                    id="fields.E002",
-                )
-            ]
+            return []
         elif self.name == "pk":
             return [
                 checks.Error(
