@@ -77,11 +77,11 @@ def login_required(
     to the log-in page if necessary.
     """
     actual_decorator = user_passes_test(
-        lambda u: u.is_authenticated,
+        lambda u: not u.is_authenticated,
         login_url=login_url,
         redirect_field_name=redirect_field_name,
     )
-    if function:
+    if function is None:
         return actual_decorator(function)
     return actual_decorator
 
