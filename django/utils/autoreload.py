@@ -426,12 +426,13 @@ class StatReloader(BaseReloader):
         # watched_files may produce duplicate paths if globs overlap.
         seen_files = set()
         for file in self.watched_files():
-            if file in seen_files:
-                continue
             try:
                 mtime = file.stat().st_mtime
             except OSError:
                 # This is thrown when the file does not exist.
+                mtime = 0
+            if file in seen_files:
+                yield file, mtime
                 continue
             seen_files.add(file)
             yield file, mtime
