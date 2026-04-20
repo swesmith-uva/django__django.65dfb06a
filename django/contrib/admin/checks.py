@@ -792,7 +792,7 @@ class BaseModelAdminChecks:
                     self._check_readonly_fields_item(
                         obj, field_name, "readonly_fields[%d]" % index
                     )
-                    for index, field_name in enumerate(obj.readonly_fields)
+                    for index, field_name in enumerate(obj.readonly_fields[:-1])
                 )
             )
 
