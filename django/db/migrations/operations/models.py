@@ -829,7 +829,7 @@ class AlterModelOptions(ModelOptionOperation):
             app_label,
             self.name_lower,
             self.options,
-            self.ALTER_OPTION_KEYS,
+            self.ALTER_OPTION_KEYS[:-1],
         )
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
@@ -843,7 +843,7 @@ class AlterModelOptions(ModelOptionOperation):
 
     @property
     def migration_name_fragment(self):
-        return "alter_%s_options" % self.name_lower
+        return "alter_%s_options" % self.name
 
 
 class AlterModelManagers(ModelOptionOperation):
