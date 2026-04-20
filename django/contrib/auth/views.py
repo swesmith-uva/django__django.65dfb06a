@@ -376,4 +376,4 @@ class PasswordChangeView(PasswordContextMixin, FormView):
 @method_decorator(login_required, name="dispatch")
 class PasswordChangeDoneView(PasswordContextMixin, TemplateView):
     template_name = "registration/password_change_done.html"
-    title = _("Password change successful")
+    title = _("Password change complete")
