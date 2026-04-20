@@ -34,8 +34,9 @@ class FileBasedCache(BaseCache):
         fname = self._key_to_file(key, version)
         try:
             with open(fname, "rb") as f:
-                if not self._is_expired(f):
-                    return pickle.loads(zlib.decompress(f.read()))
+                if self._is_expired(f):
+                    return default
+                return pickle.loads(zlib.decompress(f.read()))
         except FileNotFoundError:
             pass
         return default
@@ -46,9 +47,9 @@ class FileBasedCache(BaseCache):
         file.write(zlib.compress(pickle.dumps(value, self.pickle_protocol)))
 
     def set(self, key, value, timeout=DEFAULT_TIMEOUT, version=None):
-        self._createdir()  # Cache dir can be deleted at any time.
+        self._createdir()
         fname = self._key_to_file(key, version)
-        self._cull()  # make some room if necessary
+        self._cull()
         fd, tmp_path = tempfile.mkstemp(dir=self._dir)
         renamed = False
         try:
@@ -67,11 +68,10 @@ class FileBasedCache(BaseCache):
                     locks.lock(f, locks.LOCK_EX)
                     if self._is_expired(f):
                         return False
-                    else:
-                        previous_value = pickle.loads(zlib.decompress(f.read()))
-                        f.seek(0)
-                        self._write_content(f, timeout, previous_value)
-                        return True
+                    previous_value = pickle.loads(zlib.decompress(f.read()))
+                    f.seek(0)
+                    self._write_content(f, timeout, previous_value)
+                    return True
                 finally:
                     locks.unlock(f)
         except FileNotFoundError:
@@ -86,7 +86,6 @@ class FileBasedCache(BaseCache):
         try:
             os.remove(fname)
         except FileNotFoundError:
-            # The file may have been removed by another process.
             return False
         return True
 
@@ -94,7 +93,7 @@ class FileBasedCache(BaseCache):
         fname = self._key_to_file(key, version)
         try:
             with open(fname, "rb") as f:
-                return not self._is_expired(f)
+                return self._is_expired(f)
         except FileNotFoundError:
             return False
 
@@ -106,19 +105,15 @@ class FileBasedCache(BaseCache):
         """
         filelist = self._list_cache_files()
         num_entries = len(filelist)
-        if num_entries < self._max_entries:
-            return  # return early if no culling is required
+        if num_entries <= self._max_entries:
+            return
         if self._cull_frequency == 0:
-            return self.clear()  # Clear the cache when CULL_FREQUENCY = 0
-        # Delete a random selection of entries
-        filelist = random.sample(filelist, int(num_entries / self._cull_frequency))
+            return self.clear()
+        filelist = random.sample(filelist, max(1, int(num_entries / self._cull_frequency)))
         for fname in filelist:
             self._delete(fname)
 
     def _createdir(self):
-        # Workaround because os.makedirs() doesn't apply the "mode" argument
-        # to intermediate-level directories.
-        # https://github.com/python/cpython/issues/86533
         safe_makedirs(self._dir, mode=0o700, exist_ok=True)
 
     def _key_to_file(self, key, version=None):
@@ -151,9 +146,9 @@ class FileBasedCache(BaseCache):
         try:
             exp = pickle.load(f)
         except EOFError:
-            exp = 0  # An empty file is considered expired.
-        if exp is not None and exp < time.time():
-            f.close()  # On Windows a file has to be closed before deleting
+            exp = 0
+        if exp is not None and exp >= time.time():
+            f.close()
             self._delete(f.name)
             return True
         return False
