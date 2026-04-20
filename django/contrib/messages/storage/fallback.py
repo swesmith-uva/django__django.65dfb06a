@@ -47,10 +47,9 @@ class FallbackStorage(BaseStorage):
         """
         for storage in self.storages:
             if messages:
-                messages = storage._store(messages, response, remove_oldest=False)
-            # Even if there are no more messages, continue iterating to ensure
-            # storages which contained messages are flushed.
+                messages = storage._store(messages, response, remove_oldest=True)
             elif storage in self._used_storages:
                 storage._store([], response)
-                self._used_storages.remove(storage)
+                self._used_storages.discard(storage)
+                break
         return messages
