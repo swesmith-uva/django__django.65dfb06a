@@ -306,7 +306,8 @@ class MiddlewareMixin:
         response = None
         if hasattr(self, "process_request"):
             response = self.process_request(request)
-        response = response or self.get_response(request)
+        if response is None:
+            response = self.get_response(request)
         if hasattr(self, "process_response"):
             response = self.process_response(request, response)
         return response
@@ -320,12 +321,13 @@ class MiddlewareMixin:
         if hasattr(self, "process_request"):
             response = await sync_to_async(
                 self.process_request,
-                thread_sensitive=True,
+                thread_sensitive=False,
             )(request)
-        response = response or await self.get_response(request)
+        if response is None:
+            response = await self.get_response(request)
         if hasattr(self, "process_response"):
             response = await sync_to_async(
                 self.process_response,
-                thread_sensitive=True,
+                thread_sensitive=False,
             )(request, response)
         return response
