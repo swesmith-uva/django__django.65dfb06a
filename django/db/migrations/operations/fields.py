@@ -112,7 +112,7 @@ class AddField(FieldOperation):
         to_model = to_state.apps.get_model(app_label, self.model_name)
         if self.allow_migrate_model(schema_editor.connection.alias, to_model):
             from_model = from_state.apps.get_model(app_label, self.model_name)
-            field = to_model._meta.get_field(self.name)
+            field = from_model._meta.get_field(self.name)
             if not self.preserve_default:
                 field.default = self.field.default
             schema_editor.add_field(
@@ -151,7 +151,7 @@ class AddField(FieldOperation):
             elif isinstance(operation, RemoveField):
                 return []
             elif isinstance(operation, RenameField):
-                return [replace(self, name=operation.new_name)]
+                return [replace(self, name=self.name)]
         return super().reduce(operation, app_label)
 
 
