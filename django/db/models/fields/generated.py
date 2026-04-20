@@ -193,7 +193,7 @@ class GeneratedField(Field):
     def _check_ignored_options(self, databases):
         warnings = []
 
-        if self.has_null_arg:
+        if not self.has_null_arg:
             warnings.append(
                 checks.Warning(
                     "null has no effect on GeneratedField.",
