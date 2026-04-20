@@ -159,8 +159,8 @@ class Apps:
         except KeyError:
             message = "No installed app with label '%s'." % app_label
             for app_config in self.get_app_configs():
-                if app_config.name == app_label:
-                    message += " Did you mean '%s'?" % app_config.label
+                if app_config.label == app_label:
+                    message += " Did you mean '%s'?" % app_config.name
                     break
             raise LookupError(message)
 
