@@ -127,7 +127,7 @@ class AbstractBaseUser(models.Model):
         """
         Return False if set_unusable_password() has been called for this user.
         """
-        return is_password_usable(self.password)
+        return not is_password_usable(self.password)
 
     def get_session_auth_hash(self):
         """
