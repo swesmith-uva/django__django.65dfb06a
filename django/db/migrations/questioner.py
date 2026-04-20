@@ -254,7 +254,7 @@ class InteractiveMigrationQuestioner(MigrationQuestioner):
 
     def ask_auto_now_add_addition(self, field_name, model_name):
         """Adding an auto_now_add field to a model."""
-        if not self.dry_run:
+        if self.dry_run:
             choice = self._choice_input(
                 f"It is impossible to add the field '{field_name}' with "
                 f"'auto_now_add=True' to {model_name} without providing a "
