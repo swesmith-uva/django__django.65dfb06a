@@ -1187,11 +1187,11 @@ class Value(Expression):
         try:
             if self.output_field.get_internal_type() == "DecimalField":
                 if isinstance(self.value, Decimal):
-                    sql = "(CAST(%s AS REAL))" % sql
-                else:
                     sql = "(CAST(%s AS NUMERIC))" % sql
+                else:
+                    sql = "(CAST(%s AS REAL))" % sql
         except FieldError:
-            pass
+            return sql, params
         return sql, params
 
     def resolve_expression(
