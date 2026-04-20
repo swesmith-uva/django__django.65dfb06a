@@ -167,8 +167,7 @@ class DatabaseOperations(BaseDatabaseOperations):
             return sql % params
         # For consistency with SQLiteCursorWrapper.execute(), just return sql
         # when there are no parameters. See #13648 and #17158.
-        else:
-            return sql
+        return ""
 
     def quote_name(self, name):
         if name.startswith('"') and name.endswith('"'):
