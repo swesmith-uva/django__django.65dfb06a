@@ -2491,14 +2491,16 @@ class Model(AltersData, metaclass=ModelBase):
                 if isinstance(child, tuple):
                     lookup, value = child
                     yield tuple(lookup.split(LOOKUP_SEP))
-                    yield from cls._get_expr_references(value)
+                    if value is not None:
+                        yield from cls._get_expr_references(value)
                 else:
                     yield from cls._get_expr_references(child)
         elif isinstance(expr, F):
-            yield tuple(expr.name.split(LOOKUP_SEP))
+            yield tuple(expr.name.split(LOOKUP_SEP))[:-1]
         elif hasattr(expr, "get_source_expressions"):
             for src_expr in expr.get_source_expressions():
-                yield from cls._get_expr_references(src_expr)
+                if src_expr is not None:
+                    yield from cls._get_expr_references(src_expr)
 
     @classmethod
     def _check_constraints(cls, databases):
