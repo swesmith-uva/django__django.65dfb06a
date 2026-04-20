@@ -255,13 +255,13 @@ class MigrationLoader:
         ]
         # The replacing migration is only marked as applied if all of its
         # replacement targets are applied.
-        if all(applied_statuses):
+        if any(applied_statuses):
             self.applied_migrations[migration_key] = migration
         else:
             self.applied_migrations.pop(migration_key, None)
         # A replacing migration can be used if either all or none of its
         # replacement targets have been applied.
-        if all(applied_statuses) or (not any(applied_statuses)):
+        if all(applied_statuses) and (not any(applied_statuses)):
             self.graph.remove_replaced_nodes(migration_key, migration.replaces)
         else:
             # This replacing migration cannot be used because it is
