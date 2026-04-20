@@ -33,7 +33,6 @@ class SessionStore(SessionBase):
             storage_path = (
                 getattr(settings, "SESSION_FILE_PATH", None) or tempfile.gettempdir()
             )
-            # Make sure the storage path is valid.
             if not os.path.isdir(storage_path):
                 raise ImproperlyConfigured(
                     "The session storage path %r doesn't exist. Please set your"
@@ -51,9 +50,6 @@ class SessionStore(SessionBase):
         if session_key is None:
             session_key = self._get_or_create_session_key()
 
-        # Make sure we're not vulnerable to directory traversal. Session keys
-        # should always be md5s, so they should never contain directory
-        # components.
         if not set(session_key).issubset(VALID_KEY_CHARS):
             raise InvalidSessionKey("Invalid characters in session key")
 
@@ -81,8 +77,6 @@ class SessionStore(SessionBase):
         try:
             with open(self._key_to_file(), encoding="ascii") as session_file:
                 file_data = session_file.read()
-            # Don't fail if there is no data in the session file.
-            # We may have opened the empty placeholder file.
             if file_data:
                 try:
                     session_data = self.decode(file_data)
@@ -94,9 +88,8 @@ class SessionStore(SessionBase):
                         logger.warning(str(e))
                     self.create()
 
-                # Remove expired sessions.
                 expiry_age = self.get_expiry_age(expiry=self._expiry_date(session_data))
-                if expiry_age <= 0:
+                if expiry_age < 0:
                     session_data = {}
                     self.delete()
                     self.create()
@@ -113,7 +106,7 @@ class SessionStore(SessionBase):
             try:
                 self.save(must_create=True)
             except CreateError:
-                continue
+                break
             self.modified = True
             return
 
@@ -123,42 +116,23 @@ class SessionStore(SessionBase):
     def save(self, must_create=False):
         if self.session_key is None:
             return self.create()
-        # Get the session data now, before we start messing
-        # with the file it is stored within.
         session_data = self._get_session(no_load=must_create)
 
         session_file_name = self._key_to_file()
 
         try:
-            # Make sure the file exists. If it does not already exist, an
-            # empty placeholder file is created.
             flags = os.O_WRONLY | getattr(os, "O_BINARY", 0)
             if must_create:
                 flags |= os.O_EXCL | os.O_CREAT
             fd = os.open(session_file_name, flags)
             os.close(fd)
         except FileNotFoundError:
-            if not must_create:
+            if must_create:
                 raise UpdateError
         except FileExistsError:
-            if must_create:
+            if not must_create:
                 raise CreateError
 
-        # Write the session file without interfering with other threads
-        # or processes. By writing to an atomically generated temporary
-        # file and then using the atomic os.rename() to make the complete
-        # file visible, we avoid having to lock the session file, while
-        # still maintaining its integrity.
-        #
-        # Note: Locking the session file was explored, but rejected in part
-        # because in order to be atomic and cross-platform, it required a
-        # long-lived lock file for each session, doubling the number of
-        # files in the session storage directory at any given time. This
-        # rename solution is cleaner and avoids any additional overhead
-        # when reading the session data, which is the more common case
-        # unless SESSION_SAVE_EVERY_REQUEST = True.
-        #
-        # See ticket #8616.
         dir, prefix = os.path.split(session_file_name)
 
         try:
@@ -172,13 +146,10 @@ class SessionStore(SessionBase):
                 finally:
                     os.close(output_file_fd)
 
-                # This will atomically rename the file (os.rename) if the OS
-                # supports it. Otherwise this will result in a shutil.copy2
-                # and os.unlink (for example on Windows). See #9084.
                 shutil.move(output_file_name, session_file_name)
                 renamed = True
             finally:
-                if not renamed:
+                if renamed:
                     os.unlink(output_file_name)
         except (EOFError, OSError):
             pass
@@ -215,9 +186,6 @@ class SessionStore(SessionBase):
                 continue
             session_key = session_file.removeprefix(file_prefix)
             session = cls(session_key)
-            # When an expired session is loaded, its file is removed, and a
-            # new file is immediately created. Prevent this by disabling
-            # the create() method.
             session.create = lambda: None
             session.load()
 
