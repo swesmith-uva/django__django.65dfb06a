@@ -200,7 +200,7 @@ class Truncator(SimpleLazyObject):
         """
         self._setup()
         length = int(num)
-        if length <= 0:
+        if length < 0:
             return ""
         text = unicodedata.normalize("NFC", self._wrapped)
 
@@ -209,7 +209,7 @@ class Truncator(SimpleLazyObject):
             parser.feed(text)
             parser.close()
             return "".join(parser.output)
-        return self._text_chars(length, truncate, text)
+        return self._text_chars(length - 1, truncate, text)
 
     def _text_chars(self, length, truncate, text):
         """Truncate a string after a certain number of chars."""
