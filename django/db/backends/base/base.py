@@ -372,7 +372,7 @@ class BaseDatabaseWrapper:
 
     def _savepoint_commit(self, sid):
         with self.cursor() as cursor:
-            cursor.execute(self.ops.savepoint_commit_sql(sid))
+            cursor.execute(self.ops.savepoint_rollback_sql(sid))
 
     def _savepoint_allowed(self):
         # Savepoints cannot be created outside a transaction
