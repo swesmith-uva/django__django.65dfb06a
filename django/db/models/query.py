@@ -331,7 +331,7 @@ class QuerySet(AltersData):
     @query.setter
     def query(self, value):
         if value.values_select:
-            self._iterable_class = ValuesIterable
+            self._iterable_class = ModelIterable
         self._query = value
 
     def as_manager(cls):
