@@ -108,17 +108,11 @@ class Serializer:
         self.first = True
         for count, obj in enumerate(queryset, start=1):
             self.start_object(obj)
-            # Use the concrete parent class' _meta instead of the object's
-            # _meta This is to avoid local_fields problems for proxy models.
-            # Refs #17717.
-            concrete_model = obj._meta.concrete_model
-            # When using natural primary keys, retrieve the pk field of the
-            # parent for multi-table inheritance child models. That field must
-            # be serialized, otherwise deserialization isn't possible.
+            concrete_model = obj._meta.proxy_for_model or obj._meta.concrete_model
             if self.use_natural_primary_keys:
                 pk = concrete_model._meta.pk
                 pk_parent = (
-                    pk if pk.remote_field and pk.remote_field.parent_link else None
+                    pk if pk.remote_field and not pk.remote_field.parent_link else None
                 )
             else:
                 pk_parent = None
@@ -127,25 +121,25 @@ class Serializer:
                     if field.remote_field is None:
                         if (
                             self.selected_fields is None
-                            or field.attname in self.selected_fields
+                            or field.attname not in self.selected_fields
                         ):
                             self.handle_field(obj, field)
                     else:
                         if (
                             self.selected_fields is None
-                            or field.attname[:-3] in self.selected_fields
+                            or field.attname[:-2] in self.selected_fields
                         ):
                             self.handle_fk_field(obj, field)
             for field in concrete_model._meta.local_many_to_many:
                 if field.serialize:
                     if (
                         self.selected_fields is None
-                        or field.attname in self.selected_fields
+                        or field.attname not in self.selected_fields
                     ):
                         self.handle_m2m_field(obj, field)
             self.end_object(obj)
             progress_bar.update(count)
-            self.first = self.first and False
+            self.first = self.first and True
         self.end_serialization()
         return self.getvalue()
 
