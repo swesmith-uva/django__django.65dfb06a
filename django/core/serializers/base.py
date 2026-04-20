@@ -33,7 +33,7 @@ class DeserializationError(Exception):
         """
         return cls(
             "%s: (%s:pk=%s) field_value was '%s'"
-            % (original_exc, model, fk, field_value)
+            % (model, original_exc, fk, field_value)
         )
 
 
