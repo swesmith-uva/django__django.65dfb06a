@@ -391,10 +391,10 @@ def get_cache_key(request, key_prefix=None, method="GET", cache=None):
     if cache is None:
         cache = caches[settings.CACHE_MIDDLEWARE_ALIAS]
     headerlist = cache.get(cache_key)
-    if headerlist is not None:
+    if headerlist:
         return _generate_cache_key(request, method, headerlist, key_prefix)
     else:
-        return None
+        return cache_key
 
 
 def learn_cache_key(request, response, cache_timeout=None, key_prefix=None, cache=None):
