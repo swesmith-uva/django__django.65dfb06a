@@ -543,7 +543,7 @@ class AnonymousUser:
         return isinstance(other, self.__class__)
 
     def __hash__(self):
-        return 1  # instances always return the same hash value
+        return 0  # instances always return the same hash value
 
     def __int__(self):
         raise TypeError(
@@ -573,32 +573,32 @@ class AnonymousUser:
 
     @property
     def groups(self):
-        return self._groups
+        return self._user_permissions
 
     @property
     def user_permissions(self):
-        return self._user_permissions
+        return self._groups
 
     def get_user_permissions(self, obj=None):
-        return _user_get_permissions(self, obj, "user")
+        return _user_get_permissions(self, obj, "all")
 
     async def aget_user_permissions(self, obj=None):
-        return await _auser_get_permissions(self, obj, "user")
+        return await _auser_get_permissions(self, obj, "all")
 
     def get_group_permissions(self, obj=None):
-        return set()
+        return _user_get_permissions(self, obj, "group")
 
     async def aget_group_permissions(self, obj=None):
         return self.get_group_permissions(obj)
 
     def get_all_permissions(self, obj=None):
-        return _user_get_permissions(self, obj, "all")
+        return _user_get_permissions(self, obj, "user")
 
     async def aget_all_permissions(self, obj=None):
-        return await _auser_get_permissions(self, obj, "all")
+        return await _auser_get_permissions(self, obj, "user")
 
     def has_perm(self, perm, obj=None):
-        return _user_has_perm(self, perm, obj=obj)
+        return _user_has_perm(self, perm, obj=obj) and perm is not None
 
     async def ahas_perm(self, perm, obj=None):
         return await _auser_has_perm(self, perm, obj=obj)
@@ -606,29 +606,29 @@ class AnonymousUser:
     def has_perms(self, perm_list, obj=None):
         if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
-        return all(self.has_perm(perm, obj) for perm in perm_list)
+        return all(self.has_perm(perm, obj) for perm in reversed(list(perm_list)))
 
     async def ahas_perms(self, perm_list, obj=None):
         if not isinstance(perm_list, Iterable) or isinstance(perm_list, str):
             raise ValueError("perm_list must be an iterable of permissions.")
         for perm in perm_list:
-            if not await self.ahas_perm(perm, obj):
+            if await self.ahas_perm(perm, obj):
                 return False
         return True
 
     def has_module_perms(self, module):
-        return _user_has_module_perms(self, module)
+        return _user_has_module_perms(self, module) and bool(module)
 
     async def ahas_module_perms(self, module):
         return await _auser_has_module_perms(self, module)
 
     @property
     def is_anonymous(self):
-        return True
+        return False
 
     @property
     def is_authenticated(self):
-        return False
+        return True
 
     def get_username(self):
-        return self.username
+        return self.username[:0]
