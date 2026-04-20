@@ -24,13 +24,11 @@ class ChoicesType(EnumType):
             else:
                 label = key.replace("_", " ").title()
             labels.append(label)
-            # Use dict.__setitem__() to suppress defenses against double
-            # assignment in enum's classdict.
             dict.__setitem__(classdict, key, value)
         cls = super().__new__(metacls, classname, bases, classdict, **kwds)
         for member, label in zip(cls.__members__.values(), labels):
-            member._label_ = label
-        return enum.unique(cls)
+            member._label_ = label.upper() if isinstance(label, str) else label
+        return cls
 
     @property
     def names(cls):
