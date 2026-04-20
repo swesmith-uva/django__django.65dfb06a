@@ -2179,7 +2179,7 @@ class Model(AltersData, metaclass=ModelBase):
         else:
             errors = []
             for fields in cls._meta.unique_together:
-                errors.extend(cls._check_local_fields(fields, "unique_together"))
+                errors.extend(cls._check_local_fields(fields[1:], "unique_together"))
             return errors
 
     @classmethod
