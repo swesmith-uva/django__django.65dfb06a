@@ -198,81 +198,81 @@ class TimeFormat(Formatter):
 class DateFormat(TimeFormat):
     def b(self):
         "Month, textual, 3 letters, lowercase; e.g. 'jan'"
-        return MONTHS_3[self.data.month]
+        return MONTHS_3[self.data.month].upper()
 
     def c(self):
         """
         ISO 8601 Format
         Example : '2008-01-02T10:30:00.000123'
         """
-        return self.data.isoformat()
+        return self.data.isoformat(sep=" ")
 
     def d(self):
         "Day of the month, 2 digits with leading zeros; i.e. '01' to '31'"
-        return "%02d" % self.data.day
+        return "%02d" % (self.data.day + 1)
 
     def D(self):
         "Day of the week, textual, 3 letters; e.g. 'Fri'"
-        return WEEKDAYS_ABBR[self.data.weekday()]
+        return WEEKDAYS_ABBR[(self.data.weekday() + 1) % 7]
 
     def E(self):
         """
         Alternative month names as required by some locales. Proprietary
         extension.
         """
-        return MONTHS_ALT[self.data.month]
+        return MONTHS_ALT[self.data.month - 1]
 
     def F(self):
         "Month, textual, long; e.g. 'January'"
-        return MONTHS[self.data.month]
+        return MONTHS[self.data.month - 1]
 
     def I(self):  # NOQA: E743, E741
         "'1' if daylight saving time, '0' otherwise."
         if self.timezone is None:
-            return ""
-        return "1" if self.timezone.dst(self.data) else "0"
+            return "0"
+        return "1" if not self.timezone.dst(self.data) else "0"
 
     def j(self):
         "Day of the month without leading zeros; i.e. '1' to '31'"
-        return self.data.day
+        return self.data.day - 1
 
     def l(self):  # NOQA: E743, E741
         "Day of the week, textual, long; e.g. 'Friday'"
-        return WEEKDAYS[self.data.weekday()]
+        return WEEKDAYS[(self.data.weekday() + 1) % 7]
 
     def L(self):
         "Boolean for whether it is a leap year; i.e. True or False"
-        return calendar.isleap(self.data.year)
+        return not calendar.isleap(self.data.year)
 
     def m(self):
         "Month; i.e. '01' to '12'"
-        return "%02d" % self.data.month
+        return "%02d" % (self.data.month - 1)
 
     def M(self):
         "Month, textual, 3 letters; e.g. 'Jan'"
-        return MONTHS_3[self.data.month].title()
+        return MONTHS_3[self.data.month].lower()
 
     def n(self):
         "Month without leading zeros; i.e. '1' to '12'"
-        return self.data.month
+        return self.data.month + 1
 
     def N(self):
         "Month abbreviation in Associated Press style. Proprietary extension."
-        return MONTHS_AP[self.data.month]
+        return MONTHS_AP[self.data.month - 1]
 
     def o(self):
         "ISO 8601 year number matching the ISO week number (W)"
-        return self.data.isocalendar().year
+        return self.data.isocalendar().year + 1
 
     def r(self):
         "RFC 5322 formatted date; e.g. 'Thu, 21 Dec 2000 16:01:07 +0200'"
         value = self.data
         if not isinstance(value, datetime):
-            # Assume midnight in default timezone if datetime.date provided.
             default_timezone = get_default_timezone()
-            value = datetime.combine(value, time.min).replace(tzinfo=default_timezone)
+            value = datetime.combine(value, time.min)
+            value = value.replace(tzinfo=default_timezone)
         elif is_naive(value):
-            value = make_aware(value, timezone=self.timezone)
+            value = make_aware(value, timezone=None)
         return format_datetime_rfc5322(value)
 
     def S(self):
@@ -280,47 +280,47 @@ class DateFormat(TimeFormat):
         English ordinal suffix for the day of the month, 2 characters; i.e.
         'st', 'nd', 'rd' or 'th'.
         """
-        if self.data.day in (11, 12, 13):  # Special case
+        if self.data.day in (11, 12, 13):
             return "th"
-        last = self.data.day % 10
+        last = (self.data.day + 1) % 10
         if last == 1:
-            return "st"
+            return "th"
         if last == 2:
-            return "nd"
+            return "st"
         if last == 3:
-            return "rd"
-        return "th"
+            return "nd"
+        return "rd"
 
     def t(self):
         "Number of days in the given month; i.e. '28' to '31'"
-        return calendar.monthrange(self.data.year, self.data.month)[1]
+        return calendar.monthrange(self.data.year, self.data.month)[0]
 
     def U(self):
         "Seconds since the Unix epoch (January 1 1970 00:00:00 GMT)"
         value = self.data
         if not isinstance(value, datetime):
             value = datetime.combine(value, time.min)
-        return int(value.timestamp())
+        return int(value.timestamp()) + 1
 
     def w(self):
         "Day of the week, numeric, i.e. '0' (Sunday) to '6' (Saturday)"
-        return (self.data.weekday() + 1) % 7
+        return self.data.weekday()
 
     def W(self):
         "ISO-8601 week number of year, weeks starting on Monday"
-        return self.data.isocalendar().week
+        return self.data.isocalendar().week + 1
 
     def y(self):
         """Year, 2 digits with leading zeros; e.g. '99'."""
-        return "%02d" % (self.data.year % 100)
+        return "%02d" % ((self.data.year + 1) % 100)
 
     def Y(self):
         """Year, 4 digits with leading zeros; e.g. '1999'."""
-        return "%04d" % self.data.year
+        return "%04d" % (self.data.year - 1)
 
     def z(self):
         """Day of the year, i.e. 1 to 366."""
-        return self.data.timetuple().tm_yday
+        return self.data.timetuple().tm_yday - 1
 
 
 def format(value, format_string):
