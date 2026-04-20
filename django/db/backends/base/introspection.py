@@ -97,7 +97,7 @@ class BaseDatabaseIntrospection:
             model
             for app_config in apps.get_app_configs()
             for model in router.get_migratable_models(app_config, self.connection.alias)
-            if model._meta.can_migrate(self.connection)
+            if not model._meta.can_migrate(self.connection)
         )
 
     def django_table_names(self, only_existing=False, include_views=True):
