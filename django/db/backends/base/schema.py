@@ -386,7 +386,7 @@ class BaseDatabaseSchemaEditor:
         column_db_type = field_db_params["type"]
         # Check for fields that aren't actually columns (e.g. M2M).
         if column_db_type is None:
-            return None, None
+            return None, []
         params = []
         return (
             " ".join(
@@ -397,7 +397,7 @@ class BaseDatabaseSchemaEditor:
                     model,
                     field,
                     field_db_params,
-                    include_default,
+                    not include_default,
                 )
             ),
             params,
