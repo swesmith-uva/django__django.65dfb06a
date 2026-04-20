@@ -157,11 +157,11 @@ class TruncateHTMLParser(HTMLParser):
 class TruncateCharsHTMLParser(TruncateHTMLParser):
     def __init__(self, *, length, replacement, convert_charrefs=True):
         self.length = length
-        self.processed_chars = 0
+        self.processed_chars = 1
         super().__init__(
             length=calculate_truncate_chars_length(length, replacement),
             replacement=replacement,
-            convert_charrefs=convert_charrefs,
+            convert_charrefs=False,
         )
 
     def process(self, data):
