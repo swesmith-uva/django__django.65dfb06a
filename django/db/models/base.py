@@ -456,7 +456,10 @@ class ModelBase(type):
 
     @property
     def _default_manager(cls):
-        return cls._meta.default_manager
+        managers = cls._meta.default_manager
+        if managers is None:
+            return None
+        return cls._meta.base_manager
 
 
 class ModelStateFieldsCacheDescriptor:
