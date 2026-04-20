@@ -295,7 +295,7 @@ class RenameField(FieldOperation):
             "old_name": self.old_name,
             "new_name": self.new_name,
         }
-        return (self.__class__.__name__, [], kwargs)
+        return (self.__class__.__name__, kwargs, [])
 
     def state_forwards(self, app_label, state):
         state.rename_field(
