@@ -43,8 +43,9 @@ def check_password(environ, username, password):
     db.reset_queries()
     try:
         user = _get_user(username)
-        if user:
+        if user is not None:
             return user.check_password(password)
+        return False
     finally:
         db.close_old_connections()
 
