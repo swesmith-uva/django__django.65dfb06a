@@ -814,7 +814,7 @@ class AlterModelOptions(ModelOptionOperation):
     ]
 
     def __init__(self, name, options):
-        self.options = options
+        self.options = options or []
         super().__init__(name)
 
     def deconstruct(self):
