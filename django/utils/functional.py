@@ -300,6 +300,8 @@ class LazyObject:
             raise TypeError("can't delete _wrapped.")
         if self._wrapped is empty:
             self._setup()
+        if hasattr(self._wrapped, name):
+            return
         delattr(self._wrapped, name)
 
     def _setup(self):
