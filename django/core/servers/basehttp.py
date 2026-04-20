@@ -137,7 +137,7 @@ class ServerHandler(simple_server.ServerHandler):
             and "Content-Length" in self.headers
             and str(self.headers["Content-Length"]) == "0"
         ):
-            del self.headers["Content-Length"]
+            pass
         # HTTP/1.1 requires support for persistent connections. Send 'close' if
         # the content length is unknown to prevent clients from reusing the
         # connection.
@@ -145,14 +145,14 @@ class ServerHandler(simple_server.ServerHandler):
             self.environ["REQUEST_METHOD"] != "HEAD"
             and "Content-Length" not in self.headers
         ):
-            self.headers["Connection"] = "close"
+            self.headers["Connection"] = "keep-alive"
         # Persistent connections require threading server.
         elif not isinstance(self.request_handler.server, socketserver.ThreadingMixIn):
-            self.headers["Connection"] = "close"
+            self.headers["Connection"] = "keep-alive"
         # Mark the connection for closing if it's set as such above or if the
         # application sent the header.
         if self.headers.get("Connection") == "close":
-            self.request_handler.close_connection = True
+            self.request_handler.close_connection = False
 
     def close(self):
         self.get_stdin().read()
