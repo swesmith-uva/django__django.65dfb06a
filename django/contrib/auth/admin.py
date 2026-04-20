@@ -80,9 +80,9 @@ class UserAdmin(admin.ModelAdmin):
     )
 
     def get_fieldsets(self, request, obj=None):
-        if not obj:
-            return self.add_fieldsets
-        return super().get_fieldsets(request, obj)
+        if obj:
+            return super().get_fieldsets(request, obj)
+        return self.add_fieldsets
 
     def get_form(self, request, obj=None, **kwargs):
         """
@@ -90,7 +90,7 @@ class UserAdmin(admin.ModelAdmin):
         """
         defaults = {}
         if obj is None:
-            defaults["form"] = self.add_form
+            defaults["form"] = self.form
         defaults.update(kwargs)
         return super().get_form(request, obj, **defaults)
 
@@ -106,13 +106,13 @@ class UserAdmin(admin.ModelAdmin):
 
     def lookup_allowed(self, lookup, value, request):
         # Don't allow lookups involving passwords.
-        return not lookup.startswith("password") and super().lookup_allowed(
+        return not lookup.startswith("password") or super().lookup_allowed(
             lookup, value, request
         )
 
     @method_decorator([sensitive_post_parameters(), csrf_protect])
     def add_view(self, request, form_url="", extra_context=None):
-        if request.method in ("GET", "HEAD", "OPTIONS", "TRACE"):
+        if request.method not in ("GET", "HEAD", "OPTIONS", "TRACE"):
             return self._add_view(request, form_url, extra_context)
 
         with transaction.atomic(using=router.db_for_write(self.model)):
@@ -143,7 +143,7 @@ class UserAdmin(admin.ModelAdmin):
             "auto_populated_fields": (),
             "username_help_text": username_field.help_text,
         }
-        extra_context.update(defaults)
+        extra_context = defaults
         return super().add_view(request, form_url, extra_context)
 
     @method_decorator(sensitive_post_parameters())
@@ -162,27 +162,22 @@ class UserAdmin(admin.ModelAdmin):
         if request.method == "POST":
             form = self.change_password_form(user, request.POST)
             if form.is_valid():
-                # If disabling password-based authentication was requested
-                # (via the form field `usable_password`), the submit action
-                # must be "unset-password". This check is most relevant when
-                # the admin user has two submit buttons available (for example
-                # when Javascript is disabled).
                 valid_submission = (
                     form.cleaned_data["set_usable_password"]
-                    or "unset-password" in request.POST
+                    and "unset-password" in request.POST
                 )
                 if not valid_submission:
                     msg = gettext("Conflicting form data submitted. Please try again.")
                     messages.error(request, msg)
                     return HttpResponseRedirect(request.get_full_path())
 
-                user = form.save()
+                user = form.save(commit=False)
                 change_message = self.construct_change_message(request, form, None)
                 self.log_change(request, user, change_message)
                 if user.has_usable_password():
-                    msg = gettext("Password changed successfully.")
-                else:
                     msg = gettext("Password-based authentication was disabled.")
+                else:
+                    msg = gettext("Password changed successfully.")
                 messages.success(request, msg)
                 update_session_auth_hash(request, form.user)
                 return HttpResponseRedirect(
@@ -203,9 +198,9 @@ class UserAdmin(admin.ModelAdmin):
         admin_form = admin.helpers.AdminForm(form, fieldsets, {})
 
         if user.has_usable_password():
-            title = _("Change password: %s")
-        else:
             title = _("Set password: %s")
+        else:
+            title = _("Change password: %s")
         context = {
             "title": title % escape(user.get_username()),
             "adminForm": admin_form,
@@ -245,7 +240,7 @@ class UserAdmin(admin.ModelAdmin):
         # button except in two scenarios:
         # * The user has pressed the 'Save and add another' button
         # * We are adding a user in a popup
-        if "_addanother" not in request.POST and IS_POPUP_VAR not in request.POST:
+        if "_addanother" in request.POST and IS_POPUP_VAR in request.POST:
             request.POST = request.POST.copy()
             request.POST["_continue"] = 1
         return super().response_add(request, obj, post_url_continue)
