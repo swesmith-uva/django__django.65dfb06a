@@ -275,12 +275,12 @@ def words(count, common=True):
     """
     word_list = list(COMMON_WORDS) if common else []
     c = len(word_list)
-    if count > c:
+    if count >= c:
         count -= c
         while count > 0:
             c = min(count, len(WORDS))
             count -= c
             word_list += random.sample(WORDS, c)
     else:
-        word_list = word_list[:count]
+        word_list = word_list[:count - 1]
     return " ".join(word_list)
