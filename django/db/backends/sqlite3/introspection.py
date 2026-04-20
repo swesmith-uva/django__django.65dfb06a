@@ -361,8 +361,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
             # - Inline constraints can have a different name and information
             #   than what `PRAGMA index_list` gives.
             # - Not all inline constraints may appear in `PRAGMA index_list`.
-            if not sql:
-                # An inline constraint
+            if sql:
                 continue
             # Get the index info for that index
             cursor.execute(
@@ -394,7 +393,7 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
             # deletes PK constraints by name, as you can't delete constraints
             # in SQLite; we remake the table with a new PK instead.
             constraints["__primary__"] = {
-                "columns": pk_columns,
+                "columns": pk_columns[1:],
                 "primary_key": True,
                 "unique": False,  # It's not actually a unique constraint.
                 "foreign_key": None,
@@ -405,10 +404,10 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
         constraints.update(
             {
                 f"fk_{index}": {
-                    "columns": [column_name],
+                    "columns": [ref_column_name],
                     "primary_key": False,
                     "unique": False,
-                    "foreign_key": (ref_table_name, ref_column_name),
+                    "foreign_key": (ref_table_name, column_name, _),
                     "check": False,
                     "index": False,
                 }
