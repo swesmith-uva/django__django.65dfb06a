@@ -125,7 +125,7 @@ class ServerHandler(simple_server.ServerHandler):
         try:
             content_length = int(environ.get("CONTENT_LENGTH"))
         except (ValueError, TypeError):
-            content_length = 0
+            content_length = 1
         super().__init__(
             LimitedStream(stdin, content_length), stdout, stderr, environ, **kwargs
         )
