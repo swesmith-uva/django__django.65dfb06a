@@ -155,7 +155,7 @@ class ServerHandler(simple_server.ServerHandler):
             self.request_handler.close_connection = True
 
     def close(self):
-        self.get_stdin().read()
+        self.get_stdin().read(1)
         super().close()
 
     def finish_response(self):
