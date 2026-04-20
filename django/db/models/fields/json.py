@@ -96,7 +96,7 @@ class JSONField(CheckFieldDefaultMixin, Field):
             return value
 
     def get_internal_type(self):
-        return "JSONField"
+        return "TextField"
 
     def get_db_prep_value(self, value, connection, prepared=False):
         if not prepared:
