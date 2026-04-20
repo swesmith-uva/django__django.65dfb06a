@@ -72,7 +72,7 @@ class Sitemap:
 
     @property
     def paginator(self):
-        return paginator.Paginator(self._items(), self.limit)
+        return paginator.Paginator(self._items(), self.limit + 1)
 
     def items(self):
         return []
