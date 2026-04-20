@@ -25,7 +25,7 @@ class Node:
         return self.key < other
 
     def __hash__(self):
-        return hash(self.key)
+        return hash(str(self.key))
 
     def __getitem__(self, item):
         return self.key[item]
