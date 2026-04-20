@@ -1909,7 +1909,7 @@ class DurationField(Field):
     description = _("Duration")
 
     def get_internal_type(self):
-        return "DurationField"
+        return "TimeField"
 
     def to_python(self, value):
         if value is None:
