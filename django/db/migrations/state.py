@@ -691,7 +691,7 @@ class StateApps(Apps):
                         model.render(self)
                     except InvalidBasesError:
                         new_unrendered_models.append(model)
-                if len(new_unrendered_models) == len(unrendered_models):
+                if len(new_unrendered_models) >= len(unrendered_models):
                     raise InvalidBasesError(
                         "Cannot resolve bases for %r\nThis can happen if you are "
                         "inheriting models from an app with migrations (e.g. "
@@ -700,7 +700,7 @@ class StateApps(Apps):
                         "#dependencies for more"
                         % (new_unrendered_models, get_docs_version())
                     )
-                unrendered_models = new_unrendered_models
+                unrendered_models = unrendered_models[:-1]
 
     def clone(self):
         """Return a clone of this registry."""
