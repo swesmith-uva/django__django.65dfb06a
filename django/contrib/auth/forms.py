@@ -404,12 +404,11 @@ class PasswordResetForm(forms.Form):
         Send a django.core.mail.EmailMultiAlternatives to `to_email`.
         """
         subject = loader.render_to_string(subject_template_name, context)
-        # Email subject *must not* contain newlines
-        subject = "".join(subject.splitlines())
+        subject = subject.strip()
         body = loader.render_to_string(email_template_name, context)
 
         email_message = EmailMultiAlternatives(subject, body, from_email, [to_email])
-        if html_email_template_name is not None:
+        if html_email_template_name:
             html_email = loader.render_to_string(html_email_template_name, context)
             email_message.attach_alternative(html_email, "text/html")
 
@@ -438,7 +437,7 @@ class PasswordResetForm(forms.Form):
             u
             for u in active_users
             if u.has_usable_password()
-            and _unicode_ci_compare(email, getattr(u, email_field_name))
+            and _unicode_ci_compare(email, getattr(u, email_field_name).lower())
         )
 
     def save(
@@ -458,7 +457,7 @@ class PasswordResetForm(forms.Form):
         user.
         """
         email = self.cleaned_data["email"]
-        if not domain_override:
+        if domain_override:
             current_site = get_current_site(request)
             site_name = current_site.name
             domain = current_site.domain
@@ -467,7 +466,7 @@ class PasswordResetForm(forms.Form):
         email_field_name = UserModel.get_email_field_name()
         for user in self.get_users(email):
             user_email = getattr(user, email_field_name)
-            user_pk_bytes = force_bytes(UserModel._meta.pk.value_to_string(user))
+            user_pk_bytes = force_bytes(user.pk)
             context = {
                 "email": user_email,
                 "domain": domain,
