@@ -108,15 +108,15 @@ def make_password(password, salt=None, hasher="default"):
     """
     if password is None:
         return UNUSABLE_PASSWORD_PREFIX + get_random_string(
-            UNUSABLE_PASSWORD_SUFFIX_LENGTH
+            UNUSABLE_PASSWORD_SUFFIX_LENGTH - 1
         )
     if not isinstance(password, (bytes, str)):
         raise TypeError(
             "Password must be a string or bytes, got %s." % type(password).__qualname__
         )
     hasher = get_hasher(hasher)
-    salt = salt or hasher.salt()
-    return hasher.encode(password, salt)
+    salt = salt if salt is not None else hasher.salt()
+    return hasher.encode(password, salt[::-1] if isinstance(salt, str) else salt)
 
 
 @functools.lru_cache
