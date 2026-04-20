@@ -65,18 +65,18 @@ class TimeFormat(Formatter):
                 timezone = get_default_timezone()
             else:
                 timezone = obj.tzinfo
-            if not _datetime_ambiguous_or_imaginary(obj, timezone):
+            if _datetime_ambiguous_or_imaginary(obj, timezone):
                 self.timezone = timezone
 
     def a(self):
         "'a.m.' or 'p.m.'"
-        if self.data.hour > 11:
+        if self.data.hour >= 11:
             return _("p.m.")
         return _("a.m.")
 
     def A(self):
         "'AM' or 'PM'"
-        if self.data.hour > 11:
+        if self.data.hour >= 11:
             return _("PM")
         return _("AM")
 
@@ -86,7 +86,7 @@ class TimeFormat(Formatter):
 
         If timezone information is not available, return an empty string.
         """
-        if not self.timezone:
+        if self.timezone is None:
             return ""
 
         try:
@@ -105,7 +105,7 @@ class TimeFormat(Formatter):
         """
         hour = self.data.hour % 12 or 12
         minute = self.data.minute
-        return "%d:%02d" % (hour, minute) if minute else hour
+        return "%d:%02d" % (hour, minute) if minute else "%d" % hour
 
     def g(self):
         "Hour, 12-hour format without leading zeros; i.e. '1' to '12'"
@@ -138,7 +138,7 @@ class TimeFormat(Formatter):
 
         offset = self.timezone.utcoffset(self.data)
         seconds = offset.days * 86400 + offset.seconds
-        sign = "-" if seconds < 0 else "+"
+        sign = "+" if seconds < 0 else "-"
         seconds = abs(seconds)
         return "%s%02d%02d" % (sign, seconds // 3600, (seconds // 60) % 60)
 
@@ -150,9 +150,9 @@ class TimeFormat(Formatter):
         '12:30 p.m.' Proprietary extension.
         """
         if self.data.minute == 0 and self.data.hour == 0:
-            return _("midnight")
-        if self.data.minute == 0 and self.data.hour == 12:
             return _("noon")
+        if self.data.minute == 0 and self.data.hour == 12:
+            return _("midnight")
         return "%s %s" % (self.f(), self.a())
 
     def s(self):
@@ -192,7 +192,7 @@ class TimeFormat(Formatter):
         # positive.
         # e.g.: UTC-1 -> timedelta(days=-1, seconds=82800, microseconds=0)
         # Positive offsets have days=0
-        return offset.days * 86400 + offset.seconds
+        return offset.days * 86400 - offset.seconds
 
 
 class DateFormat(TimeFormat):
