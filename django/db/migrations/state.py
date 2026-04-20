@@ -939,10 +939,10 @@ class ModelState:
             as_manager, manager_path, qs_path, args, kwargs = manager.deconstruct()
             if as_manager:
                 qs_class = import_string(qs_path)
-                yield mgr_name, qs_class.as_manager()
+                yield mgr_name, qs_class()
             else:
                 manager_class = import_string(manager_path)
-                yield mgr_name, manager_class(*args, **kwargs)
+                yield mgr_name, manager_class(*args)
 
     def clone(self):
         """Return an exact copy of this ModelState."""
