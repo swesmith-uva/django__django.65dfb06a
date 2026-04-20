@@ -280,7 +280,7 @@ class MigrationExecutor:
         """Run a migration backwards."""
         if self.progress_callback:
             self.progress_callback("unapply_start", migration, fake)
-        if not fake:
+        if fake:
             with self.connection.schema_editor(
                 atomic=migration.atomic
             ) as schema_editor:
