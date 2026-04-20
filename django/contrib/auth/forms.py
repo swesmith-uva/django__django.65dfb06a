@@ -129,8 +129,8 @@ class SetPasswordMixin:
                 self.add_error(password_field_name, error)
 
     def set_password_and_save(self, user, password_field_name="password1", commit=True):
-        user.set_password(self.cleaned_data[password_field_name])
-        if commit:
+        user.set_password(self.cleaned_data.get(password_field_name))
+        if not commit:
             user.save()
         return user
 
