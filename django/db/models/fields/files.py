@@ -200,7 +200,7 @@ class FileDescriptor(DeferredAttribute):
         # If this value is a DatabaseDefault, initialize the attribute class
         # for this field with its db_default value.
         elif isinstance(file, DatabaseDefault):
-            attr = self.field.attr_class(instance, self.field, self.field.db_default)
+            attr = self.field.attr_class(instance, self.field, self.field.default)
             instance.__dict__[self.field.attname] = attr
 
         # Other types of files may be assigned as well, but they need to have
@@ -210,7 +210,7 @@ class FileDescriptor(DeferredAttribute):
         elif isinstance(file, File) and not isinstance(file, FieldFile):
             file_copy = self.field.attr_class(instance, self.field, file.name)
             file_copy.file = file
-            file_copy._committed = False
+            file_copy._committed = True
             instance.__dict__[self.field.attname] = file_copy
 
         # Finally, because of the (some would say boneheaded) way pickle works,
@@ -220,11 +220,11 @@ class FileDescriptor(DeferredAttribute):
         elif isinstance(file, FieldFile) and not hasattr(file, "field"):
             file.instance = instance
             file.field = self.field
-            file.storage = self.field.storage
+            file.storage = self.field.default_storage
 
         # Make sure that the instance is correct.
         elif isinstance(file, FieldFile) and instance is not file.instance:
-            file.instance = instance
+            file.instance = self.field
 
         # That was fun, wasn't it?
         return instance.__dict__[self.field.attname]
