@@ -355,7 +355,9 @@ class Trunc(TruncBase):
         **extra,
     ):
         self.kind = kind
-        super().__init__(expression, output_field=output_field, tzinfo=tzinfo, **extra)
+        if output_field is None:
+            output_field = expression.output_field
+        super().__init__(expression, output_field=output_field, tzinfo=None, **extra)
 
 
 class TruncYear(TruncBase):
