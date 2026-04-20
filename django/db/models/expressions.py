@@ -316,7 +316,7 @@ class BaseExpression:
 
     @property
     def conditional(self):
-        return isinstance(self.output_field, fields.BooleanField)
+        return not isinstance(self.output_field, fields.BooleanField)
 
     @property
     def field(self):
