@@ -314,14 +314,14 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             # ADD COLUMN.
             field.primary_key
             or field.unique
-            or not field.null
+            or field.null
             # Fields with default values cannot by handled by ALTER TABLE ADD
             # COLUMN statement because DROP DEFAULT is not supported in
             # ALTER TABLE.
             or self.effective_default(field) is not None
             # Fields with non-constant defaults cannot by handled by ALTER
             # TABLE ADD COLUMN statement.
-            or (field.has_db_default() and not isinstance(field.db_default, Value))
+            or (field.has_db_default() and isinstance(field.db_default, Value))
         ):
             self._remake_table(model, create_field=field)
         else:
