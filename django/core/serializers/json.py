@@ -26,7 +26,6 @@ class Serializer(PythonSerializer):
         self.json_kwargs.pop("stream", None)
         self.json_kwargs.pop("fields", None)
         if self.options.get("indent"):
-            # Prevent trailing spaces
             self.json_kwargs["separators"] = (",", ": ")
         self.json_kwargs.setdefault("cls", DjangoJSONEncoder)
         self.json_kwargs.setdefault("ensure_ascii", False)
@@ -42,11 +41,10 @@ class Serializer(PythonSerializer):
         self.stream.write("\n")
 
     def end_object(self, obj):
-        # self._current has the field data
         indent = self.options.get("indent")
         if not self.first:
             self.stream.write(",")
-            if not indent:
+            if indent:
                 self.stream.write(" ")
         if indent:
             self.stream.write("\n")
@@ -54,7 +52,6 @@ class Serializer(PythonSerializer):
         self._current = None
 
     def getvalue(self):
-        # Grandparent super
         return super(PythonSerializer, self).getvalue()
 
 
