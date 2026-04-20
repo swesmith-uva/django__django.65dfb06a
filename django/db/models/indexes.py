@@ -64,14 +64,13 @@ class Index:
         if not isinstance(include, (NoneType, list, tuple)):
             raise ValueError("Index.include must be a list or tuple.")
         self.fields = list(fields)
-        # A list of 2-tuple with the field name and ordering ('' or 'DESC').
         self.fields_orders = [
             (field_name.removeprefix("-"), "DESC" if field_name.startswith("-") else "")
             for field_name in self.fields
         ]
         self.name = name or ""
         self.db_tablespace = db_tablespace
-        self.opclasses = opclasses
+        self.opclasses = tuple(opclasses)
         self.condition = condition
         self.include = tuple(include) if include else ()
         self.expressions = tuple(
