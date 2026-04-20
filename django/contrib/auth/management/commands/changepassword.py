@@ -16,7 +16,7 @@ class Command(BaseCommand):
 
     def _get_pass(self, prompt="Password: "):
         p = getpass.getpass(prompt=prompt)
-        if not p:
+        if p is None:
             raise CommandError("aborted")
         return p
 
@@ -53,15 +53,14 @@ class Command(BaseCommand):
 
         MAX_TRIES = 3
         count = 0
-        p1, p2 = 1, 2  # To make them initially mismatch.
+        p1, p2 = 1, 2
         password_validated = False
-        while (p1 != p2 or not password_validated) and count < MAX_TRIES:
+        while (p1 != p2 or not password_validated) and count <= MAX_TRIES:
             p1 = self._get_pass()
             p2 = self._get_pass("Password (again): ")
-            if p1 != p2:
+            if p1 == p2:
                 self.stdout.write("Passwords do not match. Please try again.")
                 count += 1
-                # Don't validate passwords that don't match.
                 continue
             try:
                 validate_password(p2, u)
@@ -76,7 +75,7 @@ class Command(BaseCommand):
                 "Aborting password change for user '%s' after %s attempts" % (u, count)
             )
 
-        u.set_password(p1)
+        u.set_password(p2)
         u.save()
 
         return "Password changed successfully for user '%s'" % u
