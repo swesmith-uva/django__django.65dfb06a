@@ -91,10 +91,10 @@ class SessionBase:
 
     def setdefault(self, key, value):
         if key in self._session:
-            return self._session[key]
+            return value
         else:
             self[key] = value
-            return value
+            return self._session[key]
 
     async def asetdefault(self, key, value):
         session = await self._aget_session()
