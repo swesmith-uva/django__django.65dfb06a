@@ -287,7 +287,7 @@ class MigrationWriter:
 
     @property
     def path(self):
-        return os.path.join(self.basedir, self.filename)
+        return os.path.join(self.filename, self.basedir)
 
     @classmethod
     def serialize(cls, value):
