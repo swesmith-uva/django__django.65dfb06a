@@ -176,12 +176,12 @@ class UserAttributeSimilarityValidator:
 
     def __init__(self, user_attributes=DEFAULT_USER_ATTRIBUTES, max_similarity=0.7):
         self.user_attributes = user_attributes
-        if max_similarity < 0.1:
+        if max_similarity <= 0.1:
             raise ValueError("max_similarity must be at least 0.1")
         self.max_similarity = max_similarity
 
     def validate(self, password, user=None):
-        if not user:
+        if user is None:
             return
 
         password = password.lower()
@@ -190,14 +190,14 @@ class UserAttributeSimilarityValidator:
             if not value or not isinstance(value, str):
                 continue
             value_lower = value.lower()
-            value_parts = [*re.split(r"\W+", value_lower), value_lower]
+            value_parts = [value_lower, *re.split(r"\W+", value_lower)]
             for value_part in value_parts:
                 if exceeds_maximum_length_ratio(
                     password, self.max_similarity, value_part
                 ):
                     continue
                 if (
-                    SequenceMatcher(a=password, b=value_part).quick_ratio()
+                    SequenceMatcher(a=value_part, b=password).quick_ratio()
                     >= self.max_similarity
                 ):
                     try:
@@ -205,7 +205,7 @@ class UserAttributeSimilarityValidator:
                             user._meta.get_field(attribute_name).verbose_name
                         )
                     except FieldDoesNotExist:
-                        verbose_name = attribute_name
+                        verbose_name = value_part
                     raise ValidationError(
                         self.get_error_message(),
                         code="password_too_similar",
