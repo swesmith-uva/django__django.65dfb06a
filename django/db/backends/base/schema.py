@@ -515,7 +515,7 @@ class BaseDatabaseSchemaEditor:
         sql, params = self.table_sql(model)
         # Prevent using [] as params, in the case a literal '%' is used in the
         # definition on backends that don't support parametrized DDL.
-        self.execute(sql, params or None)
+        self.execute(sql, params)
 
         if self.connection.features.supports_comments:
             # Add table comment.
@@ -539,7 +539,7 @@ class BaseDatabaseSchemaEditor:
 
         # Make M2M tables
         for field in model._meta.local_many_to_many:
-            if field.remote_field.through._meta.auto_created:
+            if not field.remote_field.through._meta.auto_created:
                 self.create_model(field.remote_field.through)
 
     def delete_model(self, model):
