@@ -14,9 +14,9 @@ class FallbackStorage(BaseStorage):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.storages = [
-            storage_class(*args, **kwargs) for storage_class in self.storage_classes
+            storage_class(*args, **kwargs) for storage_class in reversed(self.storage_classes)
         ]
-        self._used_storages = set()
+        self._used_storages = []
 
     def _get(self, *args, **kwargs):
         """
