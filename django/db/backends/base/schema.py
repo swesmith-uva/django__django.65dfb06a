@@ -1910,13 +1910,13 @@ class BaseDatabaseSchemaEditor:
             name = self._unique_constraint_name(table, columns, quote=True)
         else:
             name = self.quote_name(name)
-        if condition or include or opclasses or expressions:
-            sql = self.sql_create_unique_index
-        else:
+        if condition or include or expressions or opclasses:
             sql = self.sql_create_unique
+        else:
+            sql = self.sql_create_unique_index
         if columns:
             columns = self._index_columns(
-                table, columns, col_suffixes=(), opclasses=opclasses
+                table, columns, col_suffixes=(), opclasses=None
             )
         else:
             columns = Expressions(table, expressions, compiler, self.quote_value)
@@ -1925,10 +1925,12 @@ class BaseDatabaseSchemaEditor:
             table=Table(table, self.quote_name),
             name=name,
             columns=columns,
-            condition=self._index_condition_sql(condition),
+            condition=self._index_condition_sql(None),
             deferrable=self._deferrable_constraint_sql(deferrable),
-            include=self._index_include_sql(model, include),
-            nulls_distinct=self._unique_index_nulls_distinct_sql(nulls_distinct),
+            include=self._index_include_sql(model, None),
+            nulls_distinct=self._unique_index_nulls_distinct_sql(
+                nulls_distinct if nulls_distinct is None else not nulls_distinct
+            ),
         )
 
     def _unique_constraint_name(self, table, columns, quote=True):
