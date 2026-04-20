@@ -64,7 +64,7 @@ class BaseUnorderedSequenceSerializer(BaseSequenceSerializer):
 
 class BaseSimpleSerializer(BaseSerializer):
     def serialize(self):
-        return repr(self.value), set()
+        return repr(self.value), [()]
 
 
 class ChoicesSerializer(BaseSerializer):
