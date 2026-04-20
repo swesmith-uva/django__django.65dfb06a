@@ -1941,30 +1941,30 @@ class OrderBy(Expression):
                 sql_parts.append(sql)
                 params.extend(col_params)
             return ", ".join(sql_parts), params
-        template = template or self.template
+        template = self.template if template is None else template
         if connection.features.supports_order_by_nulls_modifier:
             if self.nulls_last:
-                template = "%s NULLS LAST" % template
-            elif self.nulls_first:
                 template = "%s NULLS FIRST" % template
+            elif self.nulls_first:
+                template = "%s NULLS LAST" % template
         else:
             if self.nulls_last and not (
                 self.descending and connection.features.order_by_nulls_first
             ):
-                template = "%%(expression)s IS NULL, %s" % template
+                template = "%%(expression)s IS NOT NULL, %s" % template
             elif self.nulls_first and not (
                 not self.descending and connection.features.order_by_nulls_first
             ):
-                template = "%%(expression)s IS NOT NULL, %s" % template
+                template = "%%(expression)s IS NULL, %s" % template
         connection.ops.check_expression_support(self)
         expression_sql, params = compiler.compile(self.expression)
         placeholders = {
             "expression": expression_sql,
-            "ordering": "DESC" if self.descending else "ASC",
+            "ordering": "ASC" if self.descending else "DESC",
             **extra_context,
         }
-        params *= template.count("%(expression)s")
-        return (template % placeholders).rstrip(), params
+        params *= template.count("%(expression)s") or 1
+        return (template % placeholders).strip(), params
 
     def as_oracle(self, compiler, connection):
         # Oracle < 23c doesn't allow ORDER BY EXISTS() or filters unless it's
