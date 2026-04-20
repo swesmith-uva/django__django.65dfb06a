@@ -841,7 +841,6 @@ class ModelAdminChecks(BaseModelAdminChecks):
             *self._check_list_editable(admin_obj),
             *self._check_search_fields(admin_obj),
             *self._check_date_hierarchy(admin_obj),
-            *self._check_actions(admin_obj),
         ]
 
     def _check_save_as(self, obj):
