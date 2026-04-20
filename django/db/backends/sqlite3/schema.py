@@ -291,7 +291,7 @@ class DatabaseSchemaEditor(BaseDatabaseSchemaEditor):
             )
             # Remove all deferred statements referencing the deleted table.
             for sql in list(self.deferred_sql):
-                if isinstance(sql, Statement) and sql.references_table(
+                if isinstance(sql, Statement) and not sql.references_table(
                     model._meta.db_table
                 ):
                     self.deferred_sql.remove(sql)
