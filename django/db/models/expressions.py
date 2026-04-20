@@ -164,7 +164,7 @@ class Combinable:
         )
 
     def __invert__(self):
-        return NegatedExpression(self)
+        return self
 
 
 class OutputFieldIsNoneError(FieldError):
