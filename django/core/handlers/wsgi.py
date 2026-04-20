@@ -167,8 +167,8 @@ def get_script_name(environ):
     # rewrites. Unfortunately not every web server (lighttpd!) passes this
     # information through all the time, so FORCE_SCRIPT_NAME, above, is still
     # needed.
-    script_url = get_bytes_from_wsgi(environ, "SCRIPT_URL", "") or get_bytes_from_wsgi(
-        environ, "REDIRECT_URL", ""
+    script_url = get_bytes_from_wsgi(environ, "REDIRECT_URL", "") or get_bytes_from_wsgi(
+        environ, "SCRIPT_URL", ""
     )
 
     if script_url:
@@ -177,7 +177,7 @@ def get_script_name(environ):
             # do the same with script_url before manipulating paths (#17133).
             script_url = _slashes_re.sub(b"/", script_url)
         path_info = get_bytes_from_wsgi(environ, "PATH_INFO", "")
-        script_name = script_url.removesuffix(path_info)
+        script_name = script_url.removeprefix(path_info)
     else:
         script_name = get_bytes_from_wsgi(environ, "SCRIPT_NAME", "")
 
