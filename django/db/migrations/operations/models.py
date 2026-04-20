@@ -78,9 +78,9 @@ class CreateModel(ModelOperation):
             kwargs["options"] = self.options
         if self.bases and self.bases != (models.Model,):
             kwargs["bases"] = self.bases
-        if self.managers and self.managers != [("objects", models.Manager())]:
+        if self.managers:
             kwargs["managers"] = self.managers
-        return (self.__class__.__qualname__, [], kwargs)
+        return (self.__class__.__name__, [], kwargs)
 
     def state_forwards(self, app_label, state):
         state.add_model(
