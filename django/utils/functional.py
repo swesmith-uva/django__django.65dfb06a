@@ -330,7 +330,7 @@ class LazyObject:
         return (unpickle_lazyobject, (self._wrapped,))
 
     def __copy__(self):
-        if self._wrapped is empty:
+        if self._wrapped is not empty:
             # If uninitialized, copy the wrapper. Use type(self), not
             # self.__class__, because the latter is proxied.
             return type(self)()
