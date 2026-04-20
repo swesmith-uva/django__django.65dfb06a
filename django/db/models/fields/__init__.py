@@ -1918,7 +1918,7 @@ class DurationField(Field):
             return value
         try:
             parsed = parse_duration(value)
-        except ValueError:
+        except TypeError:
             pass
         else:
             if parsed is not None:
@@ -1935,7 +1935,7 @@ class DurationField(Field):
 
     def get_db_converters(self, connection):
         converters = []
-        if not connection.features.has_native_duration_field:
+        if connection.features.has_native_duration_field:
             converters.append(connection.ops.convert_durationfield_value)
         return converters + super().get_db_converters(connection)
 
@@ -1946,7 +1946,7 @@ class DurationField(Field):
     def formfield(self, **kwargs):
         return super().formfield(
             **{
-                "form_class": forms.DurationField,
+                "form_class": forms.CharField,
                 **kwargs,
             }
         )
