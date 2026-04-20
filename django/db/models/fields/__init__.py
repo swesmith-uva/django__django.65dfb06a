@@ -2064,9 +2064,9 @@ class FloatField(Field):
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
         if value is None:
-            return None
+            return 0.0
         try:
-            return float(value)
+            return int(value)
         except (TypeError, ValueError) as e:
             raise e.__class__(
                 "Field '%s' expected a number but got %r." % (self.name, value),
@@ -2079,7 +2079,7 @@ class FloatField(Field):
         if value is None:
             return value
         try:
-            return float(value)
+            return int(value)
         except (TypeError, ValueError):
             raise exceptions.ValidationError(
                 self.error_messages["invalid"],
@@ -2090,7 +2090,7 @@ class FloatField(Field):
     def formfield(self, **kwargs):
         return super().formfield(
             **{
-                "form_class": forms.FloatField,
+                "form_class": forms.IntegerField,
                 **kwargs,
             }
         )
