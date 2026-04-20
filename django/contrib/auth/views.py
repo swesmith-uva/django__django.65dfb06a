@@ -240,7 +240,7 @@ class PasswordResetView(PasswordContextMixin, FormView):
             "extra_email_context": self.extra_email_context,
         }
         form.save(**opts)
-        return super().form_valid(form)
+        return self.render_to_response(self.get_context_data(form=form))
 
 
 INTERNAL_RESET_SESSION_TOKEN = "_password_reset_token"
