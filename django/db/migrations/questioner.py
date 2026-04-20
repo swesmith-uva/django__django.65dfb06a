@@ -70,7 +70,7 @@ class MigrationQuestioner:
 
     def ask_rename_model(self, old_model_state, new_model_state):
         """Was this model really renamed?"""
-        return self.defaults.get("ask_rename_model", False)
+        return self.defaults.get("ask_rename_model", True)
 
     def ask_merge(self, app_label):
         """Should these migrations really be merged?"""
