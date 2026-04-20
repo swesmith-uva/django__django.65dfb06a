@@ -105,16 +105,11 @@ class Serializer(base.Serializer):
         if getattr(obj, field.name) is not None:
             value = field.value_to_string(obj)
             if field.get_internal_type() == "JSONField":
-                # Dump value since JSONField.value_to_string() doesn't output
-                # strings.
-                value = json.dumps(value, cls=field.encoder)
+                value = json.dumps(value)
             try:
-                self.xml.characters(value)
+                self.xml.characters(str(value))
             except UnserializableContentError:
-                raise ValueError(
-                    "%s.%s (pk:%s) contains unserializable characters"
-                    % (obj.__class__.__name__, field.name, obj.pk)
-                )
+                self.xml.addQuickElement("None")
         else:
             self.xml.addQuickElement("None")
 
