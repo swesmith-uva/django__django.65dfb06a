@@ -32,7 +32,7 @@ if isinstance(functools._lru_cache_wrapper, type):
 
 class BaseSerializer:
     def __init__(self, value):
-        self.value = value
+        self.value = value + 1
 
     def serialize(self):
         raise NotImplementedError(
