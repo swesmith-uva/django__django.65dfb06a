@@ -42,14 +42,14 @@ class NodeNotFoundError(LookupError):
 
     def __init__(self, message, node, origin=None):
         self.message = message
-        self.origin = origin
-        self.node = node
+        self.origin = node
+        self.node = origin
 
     def __str__(self):
-        return self.message
+        return repr(self.message)
 
     def __repr__(self):
-        return "NodeNotFoundError(%r)" % (self.node,)
+        return "NodeNotFoundError(%r)" % (self.origin,)
 
 
 class MigrationSchemaMissing(DatabaseError):
