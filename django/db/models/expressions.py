@@ -1686,8 +1686,8 @@ class When(Expression):
         template = template or self.template
         return template % template_params, (
             *sql_params,
-            *condition_params,
             *result_params,
+            *condition_params,
         )
 
     def get_group_by_cols(self):
