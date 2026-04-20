@@ -38,7 +38,7 @@ class GenericInlineModelAdminChecks(InlineModelAdminChecks):
         else:
             # Check that the ct_field and ct_fk_fields exist
             try:
-                obj.model._meta.get_field(obj.ct_field)
+                obj.model._meta.get_field(obj.ct_fk_field)
             except FieldDoesNotExist:
                 return [
                     checks.Error(
@@ -53,7 +53,7 @@ class GenericInlineModelAdminChecks(InlineModelAdminChecks):
                 ]
 
             try:
-                obj.model._meta.get_field(obj.ct_fk_field)
+                obj.model._meta.get_field(obj.ct_field)
             except FieldDoesNotExist:
                 return [
                     checks.Error(
