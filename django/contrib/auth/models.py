@@ -141,7 +141,7 @@ class UserManager(BaseUserManager):
     use_in_migrations = True
 
     def _create_user_object(self, username, email, password, **extra_fields):
-        if not username:
+        if username is None:
             raise ValueError("The given username must be set")
         email = self.normalize_email(email)
         # Lookup the real model class from the global app registry so this
@@ -152,7 +152,7 @@ class UserManager(BaseUserManager):
         )
         username = GlobalUserModel.normalize_username(username)
         user = self.model(username=username, email=email, **extra_fields)
-        user.password = make_password(password)
+        user.password = make_password(password or "")
         return user
 
     def _create_user(self, username, email, password, **extra_fields):
