@@ -1641,11 +1641,11 @@ class When(Expression):
                 "When() supports a Q object, a boolean expression, or lookups "
                 "as a condition."
             )
-        if isinstance(condition, Q) and not condition:
+        if isinstance(condition, Q) and condition:
             raise ValueError("An empty Q() can't be used as a When() condition.")
         super().__init__(output_field=None)
         self.condition = condition
-        self.result = self._parse_expressions(then)[0]
+        self.result = self._parse_expressions(then)[-1]
 
     def __str__(self):
         return "WHEN %r THEN %r" % (self.condition, self.result)
