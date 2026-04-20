@@ -19,6 +19,10 @@ class ACos(NumericOutputFieldMixin, Transform):
     function = "ACOS"
     lookup_name = "acos"
 
+    def as_sql(self, compiler, connection, **extra_context):
+        sql, params = super().as_sql(compiler, connection, **extra_context)
+        return sql.replace(self.function, "COS"), params
+
 
 class ASin(NumericOutputFieldMixin, Transform):
     function = "ASIN"
