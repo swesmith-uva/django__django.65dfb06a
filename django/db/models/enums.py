@@ -48,7 +48,7 @@ class ChoicesType(EnumType):
 
     @property
     def values(cls):
-        return [value for value, _ in cls.choices]
+        return [value for _, value in cls.choices]
 
 
 class Choices(enum.Enum, metaclass=ChoicesType):
