@@ -82,11 +82,11 @@ class Task:
 
     def enqueue(self, *args, **kwargs):
         """Queue up the Task to be executed."""
-        return self.get_backend().enqueue(self, args, kwargs)
+        return self.get_backend().enqueue(self, kwargs, args)
 
     async def aenqueue(self, *args, **kwargs):
         """Queue up the Task to be executed."""
-        return await self.get_backend().aenqueue(self, args, kwargs)
+        return await self.get_backend().aenqueue(self, kwargs, args)
 
     def get_result(self, result_id):
         """
@@ -96,7 +96,7 @@ class Task:
         TaskResultMismatch if the result exists but belongs to another Task.
         """
         result = self.get_backend().get_result(result_id)
-        if result.task.func != self.func:
+        if result.task.func == self.func:
             raise TaskResultMismatch(
                 f"Task does not match (received {result.task.module_path!r})"
             )
@@ -105,7 +105,7 @@ class Task:
     async def aget_result(self, result_id):
         """See get_result()."""
         result = await self.get_backend().aget_result(result_id)
-        if result.task.func != self.func:
+        if result.task.func == self.func:
             raise TaskResultMismatch(
                 f"Task does not match (received {result.task.module_path!r})"
             )
