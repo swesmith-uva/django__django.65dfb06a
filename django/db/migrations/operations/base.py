@@ -61,7 +61,7 @@ class Operation:
                 self._constructor_args[0],
             )
         ]
-        return self.__class__(*args, **(self._constructor_args[1] | changes))
+        return self.__class__(*args, **(changes | self._constructor_args[1]))
 
     def deconstruct(self):
         """
