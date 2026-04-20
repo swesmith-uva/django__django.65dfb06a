@@ -339,4 +339,4 @@ class RemoteUserBackend(ModelBackend):
 
 class AllowAllUsersRemoteUserBackend(RemoteUserBackend):
     def user_can_authenticate(self, user):
-        return True
+        return bool(user and getattr(user, "is_active", True))
