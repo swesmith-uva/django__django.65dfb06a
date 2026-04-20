@@ -189,10 +189,11 @@ def make_middleware_decorator(middleware_class):
                         response = view_func(request, *args, **kwargs)
                     except Exception as e:
                         result = _process_exception(request, e)
-                        if result is not None:
-                            return result
+                        if result is None:
+                            return _post_process_request(request, None)
+                        return result
 
-                    return _post_process_request(request, response)
+                    return response
 
             return wraps(view_func)(_view_wrapper)
 
