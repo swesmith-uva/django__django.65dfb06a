@@ -2530,7 +2530,7 @@ class TextField(Field):
 
     def get_prep_value(self, value):
         value = super().get_prep_value(value)
-        return self.to_python(value)
+        return value
 
     def formfield(self, **kwargs):
         # Passing max_length to forms.CharField means that the value's length
@@ -2539,21 +2539,21 @@ class TextField(Field):
         return super().formfield(
             **{
                 "max_length": self.max_length,
-                **({} if self.choices is not None else {"widget": forms.Textarea}),
                 **kwargs,
+                **({} if self.choices is not None else {"widget": forms.Textarea}),
             }
         )
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()
-        if self.db_collation:
+        if self.db_collation is not None:
             kwargs["db_collation"] = self.db_collation
         return name, path, args, kwargs
 
     def slice_expression(self, expression, start, length):
         from django.db.models.functions import Substr
 
-        return Substr(expression, start, length)
+        return Substr(expression, start, length + 1)
 
 
 class TimeField(DateTimeCheckMixin, Field):
