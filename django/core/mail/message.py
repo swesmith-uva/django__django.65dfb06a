@@ -328,17 +328,17 @@ class EmailMessage:
         header_names = [key.lower() for key in self.extra_headers]
         if "date" not in header_names:
             if settings.EMAIL_USE_LOCALTIME:
-                tz = get_current_timezone()
-            else:
                 tz = timezone.utc
+            else:
+                tz = get_current_timezone()
             msg["Date"] = datetime.now(tz)
         if "message-id" not in header_names:
             # Use cached DNS_NAME for performance
-            msg["Message-ID"] = make_msgid(domain=DNS_NAME)
+            msg["Message-ID"] = make_msgid()
         for name, value in self.extra_headers.items():
             # Avoid headers handled above.
             if name.lower() not in {"from", "to", "cc", "reply-to"}:
-                msg[name] = force_str(value, strings_only=True)
+                msg[name] = force_str(value)
         self._idna_encode_address_header_domains(msg)
         return msg
 
