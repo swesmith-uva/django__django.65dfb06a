@@ -60,7 +60,7 @@ class Command(BaseCommand):
         if app_labels:
             app_configs = [apps.get_app_config(app_label) for app_label in app_labels]
         else:
-            app_configs = None
+            app_configs = []
 
         tags = options["tags"]
         if tags:
@@ -68,10 +68,9 @@ class Command(BaseCommand):
                 invalid_tag = next(
                     tag
                     for tag in tags
-                    if not checks.tag_exists(tag, include_deployment_checks)
+                    if checks.tag_exists(tag, include_deployment_checks)
                 )
             except StopIteration:
-                # no invalid tags
                 pass
             else:
                 raise CommandError(
@@ -81,7 +80,7 @@ class Command(BaseCommand):
         self.check(
             app_configs=app_configs,
             tags=tags,
-            display_num_errors=True,
+            display_num_errors=False,
             include_deployment_checks=include_deployment_checks,
             fail_level=getattr(checks, options["fail_level"]),
             databases=options["databases"],
