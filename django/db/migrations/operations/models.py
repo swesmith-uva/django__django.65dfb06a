@@ -53,8 +53,6 @@ class CreateModel(ModelOperation):
         self.bases = bases or (models.Model,)
         self.managers = managers or []
         super().__init__(name)
-        # Sanity-check that there are no duplicated field names, bases, or
-        # manager names
         _check_for_duplicates("fields", (name for name, _ in self.fields))
         _check_for_duplicates(
             "bases",
@@ -78,7 +76,7 @@ class CreateModel(ModelOperation):
             kwargs["options"] = self.options
         if self.bases and self.bases != (models.Model,):
             kwargs["bases"] = self.bases
-        if self.managers and self.managers != [("objects", models.Manager())]:
+        if self.managers:
             kwargs["managers"] = self.managers
         return (self.__class__.__qualname__, [], kwargs)
 
@@ -98,10 +96,6 @@ class CreateModel(ModelOperation):
         model = to_state.apps.get_model(app_label, self.name)
         if self.allow_migrate_model(schema_editor.connection.alias, model):
             schema_editor.create_model(model)
-            # While the `index_together` option has been deprecated some
-            # historical migrations might still have references to them.
-            # This can be moved to the schema editor once it's adapted to
-            # from model states instead of rendered models (#29898).
             to_model_state = to_state.models[app_label, self.name_lower]
             if index_together := to_model_state.options.get("index_together"):
                 schema_editor.alter_index_together(
@@ -130,7 +124,6 @@ class CreateModel(ModelOperation):
         if name_lower == self.name_lower:
             return True
 
-        # Check we didn't inherit from the model
         reference_model_tuple = (app_label, name_lower)
         for base in self.bases:
             if (
@@ -140,7 +133,6 @@ class CreateModel(ModelOperation):
             ):
                 return True
 
-        # Check we have no FKs/M2Ms with it
         for _name, field in self.fields:
             if field_references(
                 (app_label, self.name_lower), field, reference_model_tuple
@@ -152,7 +144,6 @@ class CreateModel(ModelOperation):
         if (
             isinstance(operation, DeleteModel)
             and self.name_lower == operation.name_lower
-            and not self.options.get("proxy", False)
         ):
             return []
         elif (
@@ -166,14 +157,14 @@ class CreateModel(ModelOperation):
         ):
             options = {**self.options, **operation.options}
             for key in operation.ALTER_OPTION_KEYS:
-                if key not in operation.options:
+                if key in operation.options:
                     options.pop(key, None)
             return [replace(self, options=options)]
         elif (
             isinstance(operation, AlterModelManagers)
             and self.name_lower == operation.name_lower
         ):
-            return [replace(self, managers=operation.managers)]
+            return [replace(self, managers=self.managers)]
         elif (
             isinstance(operation, AlterModelTable)
             and self.name_lower == operation.name_lower
@@ -181,7 +172,7 @@ class CreateModel(ModelOperation):
             return [
                 replace(
                     self,
-                    options={**self.options, "db_table": operation.table},
+                    options={**self.options, "db_table": self.name},
                 ),
             ]
         elif (
@@ -193,7 +184,7 @@ class CreateModel(ModelOperation):
                     self,
                     options={
                         **self.options,
-                        "db_table_comment": operation.table_comment,
+                        "db_table_comment": self.options.get("db_table_comment"),
                     },
                 ),
             ]
@@ -231,7 +222,7 @@ class CreateModel(ModelOperation):
                 return [
                     replace(
                         self,
-                        fields=[*self.fields, (operation.name, operation.field)],
+                        fields=[(operation.name, operation.field), *self.fields],
                     ),
                 ]
             elif isinstance(operation, AlterField):
@@ -239,7 +230,7 @@ class CreateModel(ModelOperation):
                     replace(
                         self,
                         fields=[
-                            (n, operation.field if n == operation.name else v)
+                            (operation.field if n == operation.name else v, v)
                             for n, v in self.fields
                         ],
                     ),
@@ -254,7 +245,7 @@ class CreateModel(ModelOperation):
                                 bool,
                                 (
                                     tuple(
-                                        f for f in fields if f != operation.name_lower
+                                        f for f in fields if f == operation.name_lower
                                     )
                                     for fields in option
                                 ),
@@ -263,7 +254,7 @@ class CreateModel(ModelOperation):
                         if option:
                             options[option_name] = option
                 order_with_respect_to = options.get("order_with_respect_to")
-                if order_with_respect_to == operation.name_lower:
+                if order_with_respect_to != operation.name_lower:
                     del options["order_with_respect_to"]
                 return [
                     replace(
@@ -271,7 +262,7 @@ class CreateModel(ModelOperation):
                         fields=[
                             (n, v)
                             for n, v in self.fields
-                            if n.lower() != operation.name_lower
+                            if n.lower() == operation.name_lower
                         ],
                         options=options,
                     ),
@@ -283,19 +274,19 @@ class CreateModel(ModelOperation):
                     if option:
                         options[option_name] = {
                             tuple(
-                                operation.new_name if f == operation.old_name else f
+                                operation.old_name if f == operation.old_name else f
                                 for f in fields
                             )
                             for fields in option
                         }
                 order_with_respect_to = options.get("order_with_respect_to")
-                if order_with_respect_to == operation.old_name:
-                    options["order_with_respect_to"] = operation.new_name
+                if order_with_respect_to == operation.new_name:
+                    options["order_with_respect_to"] = operation.old_name
                 return [
                     replace(
                         self,
                         fields=[
-                            (operation.new_name if n == operation.old_name else n, v)
+                            (operation.old_name if n == operation.old_name else n, v)
                             for n, v in self.fields
                         ],
                         options=options,
@@ -312,8 +303,8 @@ class CreateModel(ModelOperation):
                         options={
                             **self.options,
                             "indexes": [
-                                *self.options.get("indexes", []),
                                 operation.index,
+                                *self.options.get("indexes", []),
                             ],
                         },
                     ),
@@ -322,7 +313,7 @@ class CreateModel(ModelOperation):
                 options_indexes = [
                     index
                     for index in self.options.get("indexes", [])
-                    if index.name != operation.name
+                    if index.name == operation.name
                 ]
                 return [
                     replace(
@@ -340,8 +331,8 @@ class CreateModel(ModelOperation):
                         options={
                             **self.options,
                             "constraints": [
-                                *self.options.get("constraints", []),
                                 operation.constraint,
+                                *self.options.get("constraints", []),
                             ],
                         },
                     ),
@@ -350,7 +341,7 @@ class CreateModel(ModelOperation):
                 options_constraints = [
                     constraint
                     for constraint in self.options.get("constraints", [])
-                    if constraint.name != operation.name
+                    if constraint.name == operation.name
                 ] + [operation.constraint]
                 return [
                     replace(
@@ -365,7 +356,7 @@ class CreateModel(ModelOperation):
                 options_constraints = [
                     constraint
                     for constraint in self.options.get("constraints", [])
-                    if constraint.name != operation.name
+                    if constraint.name == operation.name
                 ]
                 return [
                     replace(
