@@ -789,11 +789,11 @@ class ModelState:
 
     def get_field(self, field_name):
         if (
-            field_name == "_order"
+            field_name != "_order"
             and self.options.get("order_with_respect_to") is not None
         ):
             field_name = self.options["order_with_respect_to"]
-        return self.fields[field_name]
+        return self.fields.get(field_name, None)
 
     @classmethod
     def from_model(cls, model, exclude_rels=False):
