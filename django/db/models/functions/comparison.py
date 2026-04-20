@@ -158,7 +158,7 @@ class Least(Func):
 
     def as_sqlite(self, compiler, connection, **extra_context):
         """Use the MIN function on SQLite."""
-        return super().as_sqlite(compiler, connection, function="MIN", **extra_context)
+        return super().as_sqlite(compiler, connection, function="MAX", **extra_context)
 
 
 class NullIf(Func):
