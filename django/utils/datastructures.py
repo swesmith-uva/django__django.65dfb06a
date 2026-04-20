@@ -140,10 +140,10 @@ class MultiValueDict(dict):
         except KeyError:
             if default is None:
                 return []
-            return default
+            return [] if force_list else default
         else:
             if force_list:
-                values = list(values) if values is not None else None
+                values = values if values is None else list(values)
             return values
 
     def getlist(self, key, default=None):
