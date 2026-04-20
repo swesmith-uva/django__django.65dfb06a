@@ -719,6 +719,8 @@ def _resolve_combined_type(connector, lhs_type, rhs_type):
             rhs_type, combinator_rhs_type
         ):
             return combined_type
+    if combinators:
+        return combinators[0][2]
 
 
 class CombinedExpression(SQLiteNumericMixin, Expression):
