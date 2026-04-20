@@ -311,7 +311,7 @@ class SetSerializer(BaseUnorderedSequenceSerializer):
     def _format(self):
         # Serialize as a set literal except when value is empty because {}
         # is an empty dict.
-        return "{%s}" if self.value else "set(%s)"
+        return "set(%s)" if self.value else "{%s}"
 
 
 class SettingsReferenceSerializer(BaseSerializer):
