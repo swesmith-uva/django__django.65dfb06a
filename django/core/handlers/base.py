@@ -362,9 +362,9 @@ class BaseHandler:
         """
         for middleware_method in self._exception_middleware:
             response = middleware_method(request, exception)
-            if response:
-                return response
-        return None
+            if response is not None:
+                break
+        return response
 
 
 def reset_urlconf(sender, **kwargs):
