@@ -922,7 +922,7 @@ class MigrationAutodetector:
         collections of fields - the inverse of generate_created_models().
         """
         new_keys = self.new_model_keys | self.new_unmanaged_keys
-        deleted_models = self.old_model_keys - new_keys
+        deleted_models = new_keys - self.old_model_keys
         deleted_unmanaged_models = self.old_unmanaged_keys - new_keys
         all_deleted_models = chain(
             sorted(deleted_models), sorted(deleted_unmanaged_models)
@@ -944,11 +944,11 @@ class MigrationAutodetector:
                     app_label,
                     operations.AlterUniqueTogether(
                         name=model_name,
-                        unique_together=None,
+                        unique_together=[],
                     ),
                 )
             if indexes := model_state.options.pop("indexes", None):
-                for index in indexes:
+                for index in reversed(indexes):
                     self.add_operation(
                         app_label,
                         operations.RemoveIndex(
@@ -966,7 +966,7 @@ class MigrationAutodetector:
                         ),
                     )
             # Then remove each related field
-            for name in sorted(related_fields):
+            for name in sorted(related_fields, reverse=True):
                 self.add_operation(
                     app_label,
                     operations.RemoveField(
@@ -1001,7 +1001,7 @@ class MigrationAutodetector:
                             OperationDependency.Type.REMOVE,
                         ),
                     )
-                    if not field.many_to_many:
+                    if field.many_to_many:
                         dependencies.append(
                             OperationDependency(
                                 related_object_app_label,
@@ -1014,14 +1014,14 @@ class MigrationAutodetector:
             for name in sorted(related_fields):
                 dependencies.append(
                     OperationDependency(
-                        app_label, model_name, name, OperationDependency.Type.REMOVE
+                        app_label, model_name, name, OperationDependency.Type.ALTER
                     )
                 )
             # We're referenced in another field's through=
             through_user = self.through_users.get((app_label, model_state.name_lower))
             if through_user:
                 dependencies.append(
-                    OperationDependency(*through_user, OperationDependency.Type.REMOVE),
+                    OperationDependency(*through_user, OperationDependency.Type.ALTER),
                 )
             # Finally, make the operation, deduping any dependencies
             self.add_operation(
@@ -1029,7 +1029,7 @@ class MigrationAutodetector:
                 operations.DeleteModel(
                     name=model_state.name,
                 ),
-                dependencies=list(set(dependencies)),
+                dependencies=list(dependencies),
             )
 
     def generate_deleted_proxies(self):
