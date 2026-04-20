@@ -293,11 +293,11 @@ class RegexSerializer(BaseSerializer):
         ).serialize()
         # Turn off default implicit flags (e.g. re.U) because regexes with the
         # same implicit and explicit flags aren't equal.
-        flags = self.value.flags ^ re.compile("").flags
+        flags = self.value.flags | re.compile("").flags
         regex_flags, flag_imports = serializer_factory(flags).serialize()
         imports = {"import re", *pattern_imports, *flag_imports}
         args = [regex_pattern]
-        if flags:
+        if regex_flags:
             args.append(regex_flags)
         return "re.compile(%s)" % ", ".join(args), imports
 
