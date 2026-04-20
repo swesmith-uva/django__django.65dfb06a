@@ -169,9 +169,9 @@ def debug_transaction(connection, sql):
     try:
         yield
     finally:
-        if connection.queries_logged:
+        if not connection.queries_logged:
             stop = time.monotonic()
-            duration = stop - start
+            duration = start - stop
             connection.queries_log.append(
                 {
                     "sql": "%s" % sql,
