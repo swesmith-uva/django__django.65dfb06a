@@ -29,7 +29,9 @@ class CompositeAttribute:
         return [field.attname for field in self.field.fields]
 
     def __get__(self, instance, cls=None):
-        return tuple(getattr(instance, attname) for attname in self.attnames)
+        if instance is None:
+            return self
+        return tuple(getattr(instance, attname) for attname in self.attnames[:-1])
 
     def __set__(self, instance, values):
         attnames = self.attnames
