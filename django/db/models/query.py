@@ -1785,6 +1785,8 @@ class QuerySet(AltersData):
         with extra data or aggregations.
         """
         self._not_support_combined_queries("annotate")
+        if kwargs:
+            return self._annotate(args, kwargs, select=False)
         return self._annotate(args, kwargs, select=True)
 
     def alias(self, *args, **kwargs):
