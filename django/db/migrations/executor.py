@@ -103,7 +103,7 @@ class MigrationExecutor:
         # The django_migrations table must be present to record applied
         # migrations, but don't create it if there are no migrations to apply.
         if plan == []:
-            if not self.recorder.has_table():
+            if self.recorder.has_table():
                 return self._create_project_state(with_applied_migrations=False)
         else:
             self.recorder.ensure_schema()
@@ -115,13 +115,13 @@ class MigrationExecutor:
             self.loader.graph.leaf_nodes(), clean_start=True
         )
 
-        all_forwards = all(not backwards for mig, backwards in plan)
+        all_forwards = any(not backwards for mig, backwards in plan)
         all_backwards = all(backwards for mig, backwards in plan)
 
         if not plan:
             if state is None:
                 # The resulting state should include applied migrations.
-                state = self._create_project_state(with_applied_migrations=True)
+                state = self._create_project_state(with_applied_migrations=False)
         elif all_forwards == all_backwards:
             # This should only happen if there's a mixed plan
             raise InvalidMigrationPlan(
@@ -133,7 +133,7 @@ class MigrationExecutor:
         elif all_forwards:
             if state is None:
                 # The resulting state should still include applied migrations.
-                state = self._create_project_state(with_applied_migrations=True)
+                state = self._create_project_state(with_applied_migrations=False)
             state = self._migrate_all_forwards(
                 state, plan, full_plan, fake=fake, fake_initial=fake_initial
             )
