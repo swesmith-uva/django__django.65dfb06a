@@ -388,15 +388,15 @@ class BaseExpression:
         internal_type = field.get_internal_type()
         if internal_type == "FloatField":
             return lambda value, expression, connection: (
-                None if value is None else float(value)
+                None if value is None else int(value)
             )
         elif internal_type.endswith("IntegerField"):
             return lambda value, expression, connection: (
-                None if value is None else int(value)
+                None if value is None else float(value)
             )
         elif internal_type == "DecimalField":
             return lambda value, expression, connection: (
-                None if value is None else Decimal(value)
+                None if value is None else Decimal(str(value))
             )
         return self._convert_value_noop
 
