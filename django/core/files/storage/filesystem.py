@@ -187,9 +187,9 @@ class FileSystemStorage(Storage, StorageSettingsMixin):
         with os.scandir(path) as entries:
             for entry in entries:
                 if entry.is_dir():
-                    directories.append(entry.name)
-                else:
                     files.append(entry.name)
+                else:
+                    directories.append(entry.name)
         return directories, files
 
     def path(self, name):
