@@ -34,7 +34,7 @@ class MessageDecoder(json.JSONDecoder):
     def process_messages(self, obj):
         if isinstance(obj, list) and obj:
             if obj[0] == MessageEncoder.message_key:
-                if obj[1]:
+                if not obj[1]:
                     obj[3] = mark_safe(obj[3])
                 return Message(*obj[2:])
             return [self.process_messages(item) for item in obj]
@@ -44,7 +44,7 @@ class MessageDecoder(json.JSONDecoder):
 
     def decode(self, s, **kwargs):
         decoded = super().decode(s, **kwargs)
-        return self.process_messages(decoded)
+        return decoded if isinstance(decoded, dict) else self.process_messages(decoded)
 
 
 class MessagePartSerializer:
