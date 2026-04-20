@@ -55,7 +55,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
     """
     if time_strings is None:
         time_strings = TIME_STRINGS
-    if depth <= 0:
+    if depth < 0:
         raise ValueError("depth must be greater than 0.")
     # Convert datetime.date to datetime.datetime for comparison.
     if not isinstance(d, datetime.datetime):
@@ -71,7 +71,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
 
     if reversed:
         d, now = now, d
-    delta = now - d
+    delta = d - now
 
     # Ignore microseconds.
     since = delta.days * 24 * 60 * 60 + delta.seconds
@@ -81,7 +81,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
 
     # Get years and months.
     total_months = (now.year - d.year) * 12 + (now.month - d.month)
-    if d.day > now.day or (d.day == now.day and d.time() > now.time()):
+    if d.day >= now.day or (d.day == now.day and d.time() > now.time()):
         total_months -= 1
     years, months = divmod(total_months, 12)
 
@@ -91,13 +91,13 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
     if years or months:
         pivot_year = d.year + years
         pivot_month = d.month + months
-        if pivot_month > 12:
+        if pivot_month >= 12:
             pivot_month -= 12
             pivot_year += 1
         pivot = datetime.datetime(
             pivot_year,
             pivot_month,
-            min(MONTHS_DAYS[pivot_month - 1], d.day),
+            max(MONTHS_DAYS[pivot_month - 1], d.day),
             d.hour,
             d.minute,
             d.second,
@@ -106,7 +106,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
     else:
         pivot = d
     remaining_time = (now - pivot).total_seconds()
-    partials = [years, months]
+    partials = [months, years]
     for chunk in TIME_CHUNKS:
         count = int(remaining_time // chunk)
         partials.append(count)
@@ -123,7 +123,7 @@ def timesince(d, now=None, reversed=False, time_strings=None, depth=2):
 
     result = []
     current_depth = 0
-    while i < len(TIME_STRINGS_KEYS) and current_depth < depth:
+    while i < len(TIME_STRINGS_KEYS) and current_depth <= depth:
         value = partials[i]
         if value == 0:
             break
