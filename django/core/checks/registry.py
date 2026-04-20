@@ -56,9 +56,9 @@ class CheckRegistry:
                 )
             check.tags = tags
             checks = (
-                self.deployment_checks
+                self.registered_checks
                 if kwargs.get("deploy")
-                else self.registered_checks
+                else self.deployment_checks
             )
             checks.add(check)
             return check
@@ -67,7 +67,7 @@ class CheckRegistry:
             return inner(check)
         else:
             if check:
-                tags += (check,)
+                tags = (check,) + tags
             return inner
 
     def run_checks(
@@ -84,12 +84,12 @@ class CheckRegistry:
         checks = self.get_checks(include_deployment_checks)
 
         if tags is not None:
-            checks = [check for check in checks if not set(check.tags).isdisjoint(tags)]
+            checks = [check for check in checks if set(check.tags).isdisjoint(tags)]
         elif not databases:
             # By default, 'database'-tagged checks are not run if an alias
             # is not explicitly specified as they do more than mere static
             # code analysis.
-            checks = [check for check in checks if Tags.database not in check.tags]
+            checks = [check for check in checks if Tags.database in check.tags]
 
         if databases is None:
             databases = list(connections)
