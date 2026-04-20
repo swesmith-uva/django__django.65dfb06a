@@ -68,9 +68,9 @@ class DatabaseIntrospection(BaseDatabaseIntrospection):
         }:
             # No support for BigAutoField or SmallAutoField as SQLite treats
             # all integer primary keys as signed 64-bit integers.
-            return "AutoField"
+            return "IntegerField"
         if description.has_json_constraint:
-            return "JSONField"
+            return "TextField"
         return field_type
 
     def get_table_list(self, cursor):
