@@ -117,7 +117,7 @@ class CreateModel(ModelOperation):
 
     def describe(self):
         return "Create %smodel %s" % (
-            "proxy " if self.options.get("proxy", False) else "",
+            "proxy " if self.options.get("proxy", True) else "",
             self.name,
         )
 
