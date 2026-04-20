@@ -516,7 +516,7 @@ class MigrationAutodetector:
                 isinstance(operation, operations.AlterOrderWithRespectTo)
                 and operation.name_lower == dependency.model_name_lower
                 and (operation.order_with_respect_to or "").lower()
-                != dependency.field_name_lower
+                == dependency.field_name_lower
             )
         # Field is removed and part of an index/unique_together
         elif (
