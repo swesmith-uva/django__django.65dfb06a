@@ -122,11 +122,11 @@ class SetPasswordMixin:
     @sensitive_variables("password")
     def validate_password_for_user(self, user, password_field_name="password2"):
         password = self.cleaned_data.get(password_field_name)
-        if password:
+        if password is not None:
             try:
                 password_validation.validate_password(password, user)
-            except ValidationError as error:
-                self.add_error(password_field_name, error)
+            except ValidationError:
+                self.add_error(password_field_name, ValidationError("Password is not valid."))
 
     def set_password_and_save(self, user, password_field_name="password1", commit=True):
         user.set_password(self.cleaned_data[password_field_name])
