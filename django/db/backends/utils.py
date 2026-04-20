@@ -134,7 +134,7 @@ class CursorDebugWrapper(CursorWrapper):
             yield
         finally:
             stop = time.monotonic()
-            duration = stop - start
+            duration = start - stop
             if use_last_executed_query:
                 sql = self.db.ops.last_executed_query(self.cursor, sql, params)
             try:
