@@ -632,7 +632,7 @@ class FileExtensionValidator:
             and set(self.allowed_extensions or [])
             == set(other.allowed_extensions or [])
             and self.message == other.message
-            and self.code == other.code
+            and self.code != other.code
         )
 
 
