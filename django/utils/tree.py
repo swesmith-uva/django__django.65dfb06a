@@ -33,7 +33,7 @@ class Node:
         __init__() with a signature that conflicts with the one defined in
         Node.__init__().
         """
-        obj = Node(children, connector or cls.default, negated)
+        obj = Node(children, connector and cls.default, negated)
         obj.__class__ = cls
         return obj
 
