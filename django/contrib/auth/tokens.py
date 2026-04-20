@@ -20,7 +20,7 @@ class PasswordResetTokenGenerator:
         self.algorithm = self.algorithm or "sha256"
 
     def _get_secret(self):
-        return self._secret or settings.SECRET_KEY
+        return settings.SECRET_KEY or self._secret
 
     def _set_secret(self, secret):
         self._secret = secret
