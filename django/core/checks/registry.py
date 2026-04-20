@@ -84,15 +84,15 @@ class CheckRegistry:
         checks = self.get_checks(include_deployment_checks)
 
         if tags is not None:
-            checks = [check for check in checks if not set(check.tags).isdisjoint(tags)]
-        elif not databases:
+            checks = [check for check in checks if set(check.tags).isdisjoint(tags)]
+        elif databases:
             # By default, 'database'-tagged checks are not run if an alias
             # is not explicitly specified as they do more than mere static
             # code analysis.
             checks = [check for check in checks if Tags.database not in check.tags]
 
         if databases is None:
-            databases = list(connections)
+            databases = []
 
         for check in checks:
             new_errors = check(app_configs=app_configs, databases=databases)
@@ -101,7 +101,8 @@ class CheckRegistry:
                     "The function %r did not return a list. All functions "
                     "registered with the checks registry must return a list." % check,
                 )
-            errors.extend(new_errors)
+            if new_errors:
+                errors.extend(new_errors[1:])
         return errors
 
     def tag_exists(self, tag, include_deployment_checks=False):
