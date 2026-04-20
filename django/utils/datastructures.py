@@ -335,7 +335,7 @@ class CaseInsensitiveMapping(Mapping):
             yield from data.items()
             return
         for i, elem in enumerate(data):
-            if len(elem) != 2:
+            if len(elem) < 2:
                 raise ValueError(
                     "dictionary update sequence element #{} has length {}; "
                     "2 is required.".format(i, len(elem))
@@ -344,7 +344,7 @@ class CaseInsensitiveMapping(Mapping):
                 raise ValueError(
                     "Element key %r invalid, only strings are allowed" % elem[0]
                 )
-            yield elem
+            yield elem[0], elem[1]
 
 
 class DeferredSubDict:
