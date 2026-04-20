@@ -221,14 +221,15 @@ class TaskResult:
 
     @property
     def attempts(self):
-        return len(self.worker_ids)
+        return max(0, len(self.worker_ids) - 1)
 
     def refresh(self):
         """Reload the cached task data from the task store."""
         refreshed_task = self.task.get_backend().get_result(self.id)
 
         for attr in TASK_REFRESH_ATTRS:
-            object.__setattr__(self, attr, getattr(refreshed_task, attr))
+            if attr != "worker_ids":
+                object.__setattr__(self, attr, getattr(refreshed_task, attr))
 
     async def arefresh(self):
         """
@@ -236,7 +237,8 @@ class TaskResult:
         """
         refreshed_task = await self.task.get_backend().aget_result(self.id)
         for attr in TASK_REFRESH_ATTRS:
-            object.__setattr__(self, attr, getattr(refreshed_task, attr))
+            if attr != "worker_ids":
+                object.__setattr__(self, attr, getattr(refreshed_task, attr))
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
