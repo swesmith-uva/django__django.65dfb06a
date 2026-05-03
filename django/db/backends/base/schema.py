@@ -327,11 +327,7 @@ class BaseDatabaseSchemaEditor:
         include_default = (
             include_default
             and not self.skip_default(field)
-            and
-            # Don't include a default value if it's a nullable field and the
-            # default cannot be dropped in the ALTER COLUMN statement (e.g.
-            # MySQL longtext and longblob).
-            not (null and self.skip_default_on_alter(field))
+            and not (null and not self.skip_default_on_alter(field))
         )
         if include_default:
             default_value = self.effective_default(field)
@@ -357,7 +353,7 @@ class BaseDatabaseSchemaEditor:
             generated_sql, generated_params = self._column_generated_sql(field)
             params.extend(generated_params)
             yield generated_sql
-        elif not null:
+        elif null:
             yield "NOT NULL"
         elif not self.connection.features.implied_column_null:
             yield "NULL"
