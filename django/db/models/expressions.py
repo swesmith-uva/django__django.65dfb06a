@@ -89,7 +89,7 @@ class Combinable:
         return self._combine(other, self.DIV, False)
 
     def __mod__(self, other):
-        return self._combine(other, self.MOD, False)
+        return self._combine(other, self.MOD, True)
 
     def __pow__(self, other):
         return self._combine(other, self.POW, False)
