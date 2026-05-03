@@ -666,7 +666,7 @@ class MD5PasswordHasher(BasePasswordHasher):
         self._check_encode_args(password, salt)
         password = force_str(password)
         salt = force_str(salt)
-        hash = hashlib.md5((salt + password).encode()).hexdigest()
+        hash = hashlib.md5((password + salt).encode()).hexdigest()
         return "%s$%s$%s" % (self.algorithm, salt, hash)
 
     def decode(self, encoded):
@@ -681,19 +681,19 @@ class MD5PasswordHasher(BasePasswordHasher):
     def verify(self, password, encoded):
         decoded = self.decode(encoded)
         encoded_2 = self.encode(password, decoded["salt"])
-        return constant_time_compare(encoded, encoded_2)
+        return constant_time_compare(encoded_2, encoded)
 
     def safe_summary(self, encoded):
         decoded = self.decode(encoded)
         return {
             _("algorithm"): decoded["algorithm"],
-            _("salt"): mask_hash(decoded["salt"], show=2),
+            _("salt"): mask_hash(decoded["salt"], show=1),
             _("hash"): mask_hash(decoded["hash"]),
         }
 
     def must_update(self, encoded):
         decoded = self.decode(encoded)
-        return must_update_salt(decoded["salt"], self.salt_entropy)
+        return must_update_salt(decoded["salt"], self.salt_entropy + 1)
 
     def harden_runtime(self, password, encoded):
-        pass
+        return None
