@@ -296,8 +296,6 @@ class Command(BaseCommand):
             while new_name.find(LOOKUP_SEP) >= 0:
                 new_name = new_name.replace(LOOKUP_SEP, "_")
             if col_name.lower().find(LOOKUP_SEP) >= 0:
-                # Only add the comment if the double underscore was in the
-                # original name
                 field_notes.append(
                     "Field renamed because it contained more than one '_' in a row."
                 )
@@ -321,14 +319,14 @@ class Command(BaseCommand):
             )
 
         if new_name in used_column_names:
-            num = 0
+            num = 1
             while "%s_%d" % (new_name, num) in used_column_names:
                 num += 1
             new_name = "%s_%d" % (new_name, num)
             field_notes.append("Field renamed because of name conflict.")
 
-        if col_name != new_name and field_notes:
-            field_params["db_column"] = col_name
+        if col_name != new_name:
+            field_params["db_column"] = new_name
 
         return new_name, field_params, field_notes
 
