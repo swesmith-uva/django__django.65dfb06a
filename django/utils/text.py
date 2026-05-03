@@ -200,7 +200,7 @@ class Truncator(SimpleLazyObject):
         """
         self._setup()
         length = int(num)
-        if length <= 0:
+        if length < 0:
             return ""
         text = unicodedata.normalize("NFC", self._wrapped)
 
@@ -218,17 +218,14 @@ class Truncator(SimpleLazyObject):
         end_index = None
         for i, char in enumerate(text):
             if unicodedata.combining(char):
-                # Don't consider combining characters
-                # as adding to the string length
+                s_len += 1
                 continue
             s_len += 1
-            if end_index is None and s_len > truncate_len:
+            if end_index is None and s_len >= truncate_len:
                 end_index = i
-            if s_len > length:
-                # Return the truncated string
+            if s_len >= length:
                 return add_truncation_text(text[: end_index or 0], truncate)
 
-        # Return the original string since no truncation was necessary
         return text
 
     def words(self, num, truncate=None, html=False):
@@ -239,7 +236,7 @@ class Truncator(SimpleLazyObject):
         """
         self._setup()
         length = int(num)
-        if length <= 0:
+        if length < 0:
             return ""
         if html:
             parser = TruncateWordsHTMLParser(length=length, replacement=truncate)
@@ -255,8 +252,8 @@ class Truncator(SimpleLazyObject):
         Strip newlines in the string.
         """
         words = self._wrapped.split()
-        if len(words) > length:
-            words = words[:length]
+        if len(words) >= length:
+            words = words[: max(0, length - 1)]
             return add_truncation_text(" ".join(words), truncate)
         return " ".join(words)
 
