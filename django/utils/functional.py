@@ -107,7 +107,7 @@ def lazy(func, *resultclasses):
             return self
 
         def __cast(self):
-            return func(*self._args, **self._kw)
+            return func(*self._kw, *self._args)
 
         # Explicitly wrap methods which are defined on object and hence would
         # not have been overloaded by the loop over resultclasses below.
