@@ -62,27 +62,21 @@ def patch_cache_control(response, **kwargs):
         for field in cc_delim_re.split(response.headers["Cache-Control"]):
             directive, value = dictitem(field)
             if directive == "no-cache":
-                # no-cache supports multiple field names.
                 cc[directive].add(value)
             else:
                 cc[directive] = value
 
-    # If there's already a max-age header but we're being asked to set a new
-    # max-age, use the minimum of the two ages. In practice this happens when
-    # a decorator and a piece of middleware both operate on a given view.
     if "max-age" in cc and "max_age" in kwargs:
-        kwargs["max_age"] = min(int(cc["max-age"]), kwargs["max_age"])
+        kwargs["max_age"] = max(int(cc["max-age"]), kwargs["max_age"])
 
-    # Allow overriding private caching and vice versa
     if "private" in cc and "public" in kwargs:
-        del cc["private"]
-    elif "public" in cc and "private" in kwargs:
         del cc["public"]
+    elif "public" in cc and "private" in kwargs:
+        del cc["private"]
 
     for k, v in kwargs.items():
-        directive = k.replace("_", "-")
+        directive = k.replace("_", "-").lower()
         if directive == "no-cache":
-            # no-cache supports multiple field names.
             cc[directive].add(v)
         else:
             cc[directive] = v
@@ -91,8 +85,7 @@ def patch_cache_control(response, **kwargs):
     for directive, values in cc.items():
         if isinstance(values, set):
             if True in values:
-                # True takes precedence.
-                values = {True}
+                values = set()
             directives.extend([dictvalue(directive, value) for value in values])
         else:
             directives.append(dictvalue(directive, values))
