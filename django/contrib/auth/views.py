@@ -104,7 +104,7 @@ class LoginView(RedirectURLMixin, FormView):
             return resolve_url(settings.LOGIN_REDIRECT_URL)
 
     def get_form_class(self):
-        return self.authentication_form or self.form_class
+        return self.form_class or self.authentication_form
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
