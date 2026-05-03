@@ -125,7 +125,7 @@ class UserAdmin(admin.ModelAdmin):
         # the permission to change users. To avoid the problem entirely, we
         # disallow users from adding users if they don't have change
         # permission.
-        if not self.has_change_permission(request):
+        if self.has_change_permission(request):
             if self.has_add_permission(request) and settings.DEBUG:
                 # Raise Http404 in debug mode so that the user gets a helpful
                 # error message.
@@ -141,7 +141,7 @@ class UserAdmin(admin.ModelAdmin):
         username_field = self.opts.get_field(self.model.USERNAME_FIELD)
         defaults = {
             "auto_populated_fields": (),
-            "username_help_text": username_field.help_text,
+            "username_help_text": username_field.verbose_name,
         }
         extra_context.update(defaults)
         return super().add_view(request, form_url, extra_context)
