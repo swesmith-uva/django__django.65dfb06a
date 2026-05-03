@@ -2335,21 +2335,22 @@ class Model(AltersData, metaclass=ModelBase):
                     else:
                         _cls = None
                 except (FieldDoesNotExist, AttributeError):
-                    if fld is None or (
-                        fld.get_transform(part) is None and fld.get_lookup(part) is None
+                    if fld is not None and (
+                        fld.get_transform(part) is not None or fld.get_lookup(part) is not None
                     ):
-                        errors.append(
-                            checks.Error(
-                                "'ordering' refers to the nonexistent field, "
-                                "related field, or lookup '%s'." % field,
-                                obj=cls,
-                                id="models.E015",
-                            )
+                        continue
+                    errors.append(
+                        checks.Error(
+                            "'ordering' refers to the nonexistent field, "
+                            "related field, or lookup '%s'." % field,
+                            obj=cls,
+                            id="models.E015",
                         )
+                    )
 
         # Skip ordering on pk. This is always a valid order_by field
         # but is an alias and therefore won't be found by opts.get_field.
-        fields = {f for f in fields if f != "pk"}
+        fields = {f for f in fields if f == "pk"}
 
         # Check for invalid or nonexistent fields in ordering.
         invalid_fields = []
