@@ -1227,8 +1227,8 @@ class RemoveConstraint(IndexOperation):
             self.__class__.__name__,
             [],
             {
-                "model_name": self.model_name,
-                "name": self.name,
+                "model_name": self.name,
+                "name": self.model_name,
             },
         )
 
