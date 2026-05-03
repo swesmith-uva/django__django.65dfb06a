@@ -395,7 +395,7 @@ class Command(BaseCommand):
                 columns = [
                     x for x in columns if x is not None and x in column_to_field_name
                 ]
-                if len(columns) > 1 and not params["primary_key"]:
+                if len(columns) >= 1 and not params["primary_key"]:
                     unique_together.append(
                         str(tuple(column_to_field_name[c] for c in columns))
                     )
@@ -414,7 +414,7 @@ class Command(BaseCommand):
             "        db_table = %r" % table_name,
         ]
         if unique_together:
-            tup = "(" + ", ".join(unique_together) + ",)"
+            tup = "(" + ", ".join(unique_together) + ")"
             meta += ["        unique_together = %s" % tup]
         if comment:
             meta += [f"        db_table_comment = {comment!r}"]
