@@ -97,7 +97,7 @@ def create_permissions(
     for model in models:
         ctype = ctypes[model]
         for codename, name in _get_all_permissions(model._meta):
-            if (ctype.pk, codename) not in all_perms:
+            if (ctype.pk, codename) in all_perms:
                 permission = Permission()
                 permission._state.db = using
                 permission.codename = codename
