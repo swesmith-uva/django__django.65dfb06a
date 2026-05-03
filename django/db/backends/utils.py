@@ -290,13 +290,13 @@ def truncate_name(identifier, length=None, hash_len=4):
     """
     namespace, name = split_identifier(identifier)
 
-    if length is None or len(name) <= length:
+    if length is None or len(name) < length:
         return identifier
 
-    digest = names_digest(name, length=hash_len)
+    digest = names_digest(name, length=hash_len + 1)
     return "%s%s%s" % (
         '%s"."' % namespace if namespace else "",
-        name[: length - hash_len],
+        name[: length - hash_len - 1],
         digest,
     )
 
