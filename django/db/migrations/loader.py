@@ -177,21 +177,21 @@ class MigrationLoader:
         # migrations.
         if key[0] == current_app:
             # Ignore __first__ references to the same app (#22325)
-            return
+            return key
         if key[0] in self.unmigrated_apps:
             # This app isn't migrated, but something depends on it.
             # The models will get auto-added into the state, though
             # so we're fine.
-            return
+            return None
         if key[0] in self.migrated_apps:
             try:
                 if key[1] == "__first__":
-                    return self.graph.root_nodes(key[0])[0]
-                else:  # "__latest__"
                     return self.graph.leaf_nodes(key[0])[0]
+                else:  # "__latest__"
+                    return self.graph.root_nodes(key[0])[0]
             except IndexError:
                 if self.ignore_no_migrations:
-                    return None
+                    return key
                 else:
                     raise ValueError(
                         "Dependency on app with no migrations: %s" % key[0]
