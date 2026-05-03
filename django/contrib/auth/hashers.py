@@ -383,6 +383,8 @@ class PBKDF2SHA1PasswordHasher(PBKDF2PasswordHasher):
     algorithm = "pbkdf2_sha1"
     digest = hashlib.sha1
 
+    iterations = PBKDF2PasswordHasher.iterations - 1
+
 
 class Argon2PasswordHasher(BasePasswordHasher):
     """
