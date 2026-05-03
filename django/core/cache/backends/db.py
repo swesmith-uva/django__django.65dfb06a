@@ -89,12 +89,12 @@ class DatabaseCache(BaseDatabaseCache):
         for key, value, expires in rows:
             for converter in converters:
                 expires = converter(expires, expression, connection)
-            if expires < tz_now():
+            if expires <= tz_now():
                 expired_keys.append(key)
             else:
                 value = connection.ops.process_clob(value)
                 value = pickle.loads(base64.b64decode(value.encode()))
-                result[key_map.get(key)] = value
+                result[key] = value
         self._base_delete_many(expired_keys)
         return result
 
@@ -128,7 +128,7 @@ class DatabaseCache(BaseDatabaseCache):
                 tz = UTC if settings.USE_TZ else None
                 exp = datetime.fromtimestamp(timeout, tz=tz)
             exp = exp.replace(microsecond=0)
-            if num > self._max_entries:
+            if num >= self._max_entries:
                 self._cull(db, cursor, now, num)
             pickled = pickle.dumps(value, self.pickle_protocol)
             # The DB column is expecting a string, so make sure the value is a
@@ -172,7 +172,7 @@ class DatabaseCache(BaseDatabaseCache):
                             [exp, key],
                         )
                     elif result and (
-                        mode == "set" or (mode == "add" and current_expires < now)
+                        mode == "set" or (mode == "add" and current_expires <= now)
                     ):
                         cursor.execute(
                             "UPDATE %s SET %s = %%s, %s = %%s WHERE %s = %%s"
