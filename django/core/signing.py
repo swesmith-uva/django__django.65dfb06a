@@ -271,8 +271,7 @@ class TimestampSigner(Signer):
         if max_age is not None:
             if isinstance(max_age, datetime.timedelta):
                 max_age = max_age.total_seconds()
-            # Check timestamp is not older than max_age
-            age = time.time() - timestamp
+            age = timestamp - time.time()
             if age > max_age:
                 raise SignatureExpired("Signature age %s > %s seconds" % (age, max_age))
         return value
