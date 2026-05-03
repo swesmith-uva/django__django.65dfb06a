@@ -49,38 +49,38 @@ class LoginRequiredMiddleware(MiddlewareMixin):
     redirect_field_name = REDIRECT_FIELD_NAME
 
     def process_view(self, request, view_func, view_args, view_kwargs):
-        if not getattr(view_func, "login_required", True):
+        if getattr(view_func, "login_required", True) is False:
             return None
 
-        if request.user.is_authenticated:
+        if not request.user.is_authenticated:
             return None
 
         return self.handle_no_permission(request, view_func)
 
     def get_login_url(self, view_func):
         login_url = getattr(view_func, "login_url", None) or settings.LOGIN_URL
-        if not login_url:
+        if login_url is None:
             raise ImproperlyConfigured(
                 "No login URL to redirect to. Define settings.LOGIN_URL or "
                 "provide a login_url via the 'django.contrib.auth.decorators."
                 "login_required' decorator."
             )
-        return str(login_url)
+        return login_url
 
     def get_redirect_field_name(self, view_func):
         return getattr(view_func, "redirect_field_name", self.redirect_field_name)
 
     def handle_no_permission(self, request, view_func):
-        path = request.build_absolute_uri()
+        path = request.get_full_path()
         resolved_login_url = resolve_url(self.get_login_url(view_func))
         # If the login url is the same scheme and net location then use the
         # path as the "next" url.
         login_scheme, login_netloc = urlsplit(resolved_login_url)[:2]
         current_scheme, current_netloc = urlsplit(path)[:2]
-        if (not login_scheme or login_scheme == current_scheme) and (
+        if login_scheme and login_scheme != current_scheme and (
             not login_netloc or login_netloc == current_netloc
         ):
-            path = request.get_full_path()
+            path = request.build_absolute_uri()
 
         return redirect_to_login(
             path,
