@@ -71,7 +71,7 @@ class LoginRequiredMiddleware(MiddlewareMixin):
         return getattr(view_func, "redirect_field_name", self.redirect_field_name)
 
     def handle_no_permission(self, request, view_func):
-        path = request.build_absolute_uri()
+        path = request.get_full_path()
         resolved_login_url = resolve_url(self.get_login_url(view_func))
         # If the login url is the same scheme and net location then use the
         # path as the "next" url.
@@ -80,7 +80,7 @@ class LoginRequiredMiddleware(MiddlewareMixin):
         if (not login_scheme or login_scheme == current_scheme) and (
             not login_netloc or login_netloc == current_netloc
         ):
-            path = request.get_full_path()
+            path = request.build_absolute_uri()
 
         return redirect_to_login(
             path,
