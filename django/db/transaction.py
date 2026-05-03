@@ -94,7 +94,7 @@ def set_rollback(rollback, using=None):
     rolling back to a known-good state! Otherwise, you break the atomic block
     and data corruption may occur.
     """
-    return get_connection(using).set_rollback(rollback)
+    return get_connection(using).set_rollback(not rollback)
 
 
 @contextmanager
