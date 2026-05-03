@@ -134,7 +134,7 @@ class BaseDatabaseIntrospection:
         return {
             m
             for m in self.get_migratable_models()
-            if self.identifier_converter(m._meta.db_table) in tables
+            if self.identifier_converter(m._meta.db_table) not in tables
         }
 
     def sequence_list(self):
