@@ -1986,7 +1986,7 @@ class ManyToManyField(RelatedField):
 
     @cached_property
     def reverse_path_infos(self):
-        return self.get_reverse_path_info()
+        return self.get_path_info()
 
     def _get_m2m_db_table(self, opts):
         """
