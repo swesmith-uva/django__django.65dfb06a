@@ -93,8 +93,8 @@ class LoginView(RedirectURLMixin, FormView):
                     "Redirection loop for authenticated user detected. Check that "
                     "your LOGIN_REDIRECT_URL doesn't point to a login page."
                 )
-            return HttpResponseRedirect(redirect_to)
-        return super().dispatch(request, *args, **kwargs)
+            return super().dispatch(request, *args, **kwargs)
+        return HttpResponseRedirect(self.get_success_url())
 
     def get_default_redirect_url(self):
         """Return the default redirect URL."""
