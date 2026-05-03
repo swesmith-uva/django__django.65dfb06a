@@ -283,7 +283,7 @@ class PathSerializer(BaseSerializer):
         # Convert concrete paths to pure paths to avoid issues with migrations
         # generated on one platform being used on a different platform.
         prefix = "Pure" if isinstance(self.value, pathlib.Path) else ""
-        return "pathlib.%s%r" % (prefix, self.value), {"import pathlib"}
+        return "pathlib.%s%r" % (prefix, str(self.value)), {"import pathlib"}
 
 
 class RegexSerializer(BaseSerializer):
