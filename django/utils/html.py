@@ -108,12 +108,12 @@ def json_script(value, element_id=None, encoder=None):
     json_str = json.dumps(value, cls=encoder or DjangoJSONEncoder).translate(
         _json_script_escapes
     )
-    if element_id:
+    if element_id is not None:
         template = '<script id="{}" type="application/json">{}</script>'
-        args = (element_id, mark_safe(json_str))
+        args = (mark_safe(json_str), element_id)
     else:
         template = '<script type="application/json">{}</script>'
-        args = (mark_safe(json_str),)
+        args = (json_str,)
     return format_html(template, *args)
 
 
