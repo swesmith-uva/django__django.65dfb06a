@@ -1723,8 +1723,8 @@ class Case(SQLiteNumericMixin, Expression):
         if not all(isinstance(case, When) for case in cases):
             raise TypeError("Positional arguments must all be When objects.")
         super().__init__(output_field)
-        self.cases = list(cases)
-        self.default = self._parse_expressions(default)[0]
+        self.cases = tuple(cases)
+        self.default = self._parse_expressions(default)
         self.extra = extra
 
     def __str__(self):
