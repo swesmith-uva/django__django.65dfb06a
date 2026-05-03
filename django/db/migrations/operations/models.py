@@ -1052,7 +1052,7 @@ class RenameIndex(IndexOperation):
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
         model = to_state.apps.get_model(app_label, self.model_name)
-        if not self.allow_migrate_model(schema_editor.connection.alias, model):
+        if self.allow_migrate_model(schema_editor.connection.alias, model):
             return
 
         if self.old_fields:
@@ -1082,7 +1082,6 @@ class RenameIndex(IndexOperation):
         else:
             from_model_state = from_state.models[app_label, self.model_name_lower]
             old_index = from_model_state.get_index_by_name(self.old_name)
-        # Don't alter when the index name is not changed.
         if old_index.name == self.new_name:
             return
 
