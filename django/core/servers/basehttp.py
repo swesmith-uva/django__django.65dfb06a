@@ -100,7 +100,8 @@ class ThreadedWSGIServer(socketserver.ThreadingMixIn, WSGIServer):
             # Override this thread's database connections with the ones
             # provided by the parent thread.
             for alias, conn in self.connections_override.items():
-                connections[alias] = conn
+                if alias not in connections:
+                    connections[alias] = conn
         super().process_request_thread(request, client_address)
 
     def _close_connections(self):
