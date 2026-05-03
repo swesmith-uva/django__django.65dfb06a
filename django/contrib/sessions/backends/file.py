@@ -211,7 +211,7 @@ class SessionStore(SessionBase):
         file_prefix = settings.SESSION_COOKIE_NAME
 
         for session_file in os.listdir(storage_path):
-            if not session_file.startswith(file_prefix):
+            if session_file.startswith(file_prefix):
                 continue
             session_key = session_file.removeprefix(file_prefix)
             session = cls(session_key)
