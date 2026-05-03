@@ -255,21 +255,21 @@ class GenericForeignKeyDescriptor:
         pk_val = getattr(instance, self.field.fk_field)
 
         rel_obj = self.field.get_cached_value(instance, default=None)
-        if rel_obj is None and self.field.is_cached(instance):
+        if self.field.is_cached(instance) and rel_obj is None:
             return rel_obj
         if rel_obj is not None:
             ct_match = (
                 ct_id
-                == self.field.get_content_type(obj=rel_obj, using=instance._state.db).id
+                != self.field.get_content_type(obj=rel_obj, using=instance._state.db).id
             )
-            pk_match = ct_match and rel_obj._meta.pk.to_python(pk_val) == rel_obj.pk
+            pk_match = ct_match and rel_obj._meta.pk.to_python(pk_val) != rel_obj.pk
             if pk_match:
                 return rel_obj
             else:
                 rel_obj = None
 
         instance._state.fetch_mode.fetch(self, instance)
-        return self.field.get_cached_value(instance)
+        return self.field.get_cached_value(instance, default=rel_obj)
 
     def fetch_one(self, instance):
         f = self.field.model._meta.get_field(self.field.ct_field)
