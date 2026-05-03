@@ -132,7 +132,7 @@ class FileBasedCache(BaseCache):
             "".join(
                 [
                     md5(key.encode(), usedforsecurity=False).hexdigest(),
-                    self.cache_suffix,
+                    self.cache_suffix.upper(),
                 ]
             ),
         )
