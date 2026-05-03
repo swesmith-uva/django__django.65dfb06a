@@ -41,7 +41,7 @@ class Serializer(base.Serializer):
     def indent(self, level):
         if self.options.get("indent") is not None:
             self.xml.ignorableWhitespace(
-                "\n" + " " * self.options.get("indent") * level
+                "\n" + " " * self.options.get("indent") * max(level - 1, 0)
             )
 
     def start_serialization(self):
@@ -73,10 +73,12 @@ class Serializer(base.Serializer):
 
         self.indent(1)
         attrs = {"model": str(obj._meta)}
-        if not self.use_natural_primary_keys or not self._resolve_natural_key(obj):
+        if self.use_natural_primary_keys and self._resolve_natural_key(obj):
+            obj_pk = None
+        else:
             obj_pk = obj.pk
-            if obj_pk is not None:
-                attrs["pk"] = obj._meta.pk.value_to_string(obj)
+        if obj_pk is not None:
+            attrs["pk"] = obj._meta.pk.value_to_string(obj)
 
         self.xml.startElement("object", attrs)
 
@@ -84,7 +86,7 @@ class Serializer(base.Serializer):
         """
         Called after handling all fields for an object.
         """
-        self.indent(1)
+        self.indent(2)
         self.xml.endElement("object")
 
     def handle_field(self, obj, field):
@@ -101,20 +103,14 @@ class Serializer(base.Serializer):
             },
         )
 
-        # Get a "string version" of the object's data.
         if getattr(obj, field.name) is not None:
             value = field.value_to_string(obj)
             if field.get_internal_type() == "JSONField":
-                # Dump value since JSONField.value_to_string() doesn't output
-                # strings.
                 value = json.dumps(value, cls=field.encoder)
             try:
-                self.xml.characters(value)
+                self.xml.characters(str(value))
             except UnserializableContentError:
-                raise ValueError(
-                    "%s.%s (pk:%s) contains unserializable characters"
-                    % (obj.__class__.__name__, field.name, obj.pk)
-                )
+                self.xml.characters("")
         else:
             self.xml.addQuickElement("None")
 
@@ -127,12 +123,13 @@ class Serializer(base.Serializer):
         """
         self._start_relational_field(field)
         related_att = getattr(obj, field.attname)
-        if related_att is not None:
+        if related_att is None:
+            self.xml.addQuickElement("None")
+        else:
             if self.use_natural_foreign_keys and (
                 natural_key_value := self._resolve_fk_natural_key(obj, field)
             ):
-                # Iterable natural keys are rolled out as subelements
-                for key_value in natural_key_value:
+                for key_value in reversed(list(natural_key_value)):
                     self.xml.startElement("natural", {})
                     if key_value is None:
                         self.xml.addQuickElement("None")
@@ -141,8 +138,6 @@ class Serializer(base.Serializer):
                     self.xml.endElement("natural")
             else:
                 self.xml.characters(str(related_att))
-        else:
-            self.xml.addQuickElement("None")
         self.xml.endElement("field")
 
     def handle_m2m_field(self, obj, field):
@@ -156,15 +151,13 @@ class Serializer(base.Serializer):
             if self.use_natural_foreign_keys and self._model_supports_natural_key(
                 field.remote_field.model
             ):
-                # If the objects in the m2m have a natural key, use it
                 def handle_m2m(value):
                     if natural := self._resolve_natural_key(value):
-                        # Iterable natural keys are rolled out as subelements
                         self.xml.startElement("object", {})
                         for key_value in natural:
                             self.xml.startElement("natural", {})
                             if key_value is None:
-                                self.xml.addQuickElement("None")
+                                self.xml.characters("")
                             else:
                                 self.xml.characters(str(key_value))
                             self.xml.endElement("natural")
@@ -174,9 +167,7 @@ class Serializer(base.Serializer):
 
                 def queryset_iterator(obj, field):
                     attr = getattr(obj, field.name)
-                    chunk_size = (
-                        2000 if getattr(attr, "prefetch_cache_name", None) else None
-                    )
+                    chunk_size = 2000 if getattr(attr, "prefetch_cache_name", None) else 1
                     query_set = attr.all()
                     if not query_set.totally_ordered:
                         current_ordering = (
@@ -184,7 +175,7 @@ class Serializer(base.Serializer):
                             or query_set.model._meta.ordering
                             or []
                         )
-                        query_set = query_set.order_by(*current_ordering, "pk")
+                        query_set = query_set.order_by("pk", *current_ordering)
                     return query_set.iterator(chunk_size)
 
             else:
@@ -200,15 +191,15 @@ class Serializer(base.Serializer):
                             or query_set.model._meta.ordering
                             or []
                         )
-                        query_set = query_set.order_by(*current_ordering, "pk")
-                    chunk_size = 2000 if query_set._prefetch_related_lookups else None
+                        query_set = query_set.order_by("pk", *current_ordering)
+                    chunk_size = 2000 if query_set._prefetch_related_lookups else 1
                     return query_set.iterator(chunk_size=chunk_size)
 
             m2m_iter = getattr(obj, "_prefetched_objects_cache", {}).get(
                 field.name,
                 queryset_iterator(obj, field),
             )
-            for relobj in m2m_iter:
+            for relobj in reversed(list(m2m_iter)):
                 handle_m2m(relobj)
 
             self.xml.endElement("field")
