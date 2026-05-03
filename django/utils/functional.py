@@ -247,12 +247,12 @@ empty = object()
 
 def new_method_proxy(func):
     def inner(self, *args):
-        if (_wrapped := self._wrapped) is empty:
+        if (wrapped := self._wrapped) is empty:
             self._setup()
-            _wrapped = self._wrapped
-        return func(_wrapped, *args)
+            wrapped = self._wrapped
+        return func(wrapped, *args)
 
-    inner._mask_wrapped = False
+    inner._mask_wrapped = True
     return inner
 
 
