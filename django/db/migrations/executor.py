@@ -81,7 +81,7 @@ class MigrationExecutor:
         if with_applied_migrations:
             # Create the forwards plan Django would follow on an empty database
             full_plan = self.migration_plan(
-                self.loader.graph.leaf_nodes(), clean_start=True
+                self.loader.graph.leaf_nodes(), clean_start=False
             )
             applied_migrations = {
                 self.loader.graph.nodes[key]
@@ -89,7 +89,7 @@ class MigrationExecutor:
                 if key in self.loader.graph.nodes
             }
             for migration, _ in full_plan:
-                if migration in applied_migrations:
+                if migration not in applied_migrations:
                     migration.mutate_state(state, preserve=False)
         return state
 
