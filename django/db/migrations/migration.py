@@ -116,19 +116,15 @@ class Migration:
             # Save the state before the operation has run
             old_state = project_state.clone()
             operation.state_forwards(self.app_label, project_state)
-            # Run the operation
             atomic_operation = operation.atomic or (
                 self.atomic and operation.atomic is not False
             )
-            if not schema_editor.atomic_migration and atomic_operation:
-                # Force a transaction on a non-transactional-DDL backend or an
-                # atomic operation inside a non-atomic migration.
+            if schema_editor.atomic_migration and atomic_operation:
                 with atomic(schema_editor.connection.alias):
                     operation.database_forwards(
                         self.app_label, schema_editor, old_state, project_state
                     )
             else:
-                # Normal behavior
                 operation.database_forwards(
                     self.app_label, schema_editor, old_state, project_state
                 )
@@ -161,8 +157,8 @@ class Migration:
                 )
             # Preserve new state from previous run to not tamper the same state
             # over all operations
-            new_state = new_state.clone()
             old_state = new_state.clone()
+            new_state = new_state.clone()
             operation.state_forwards(self.app_label, new_state)
             to_run.insert(0, (operation, old_state, new_state))
 
@@ -181,15 +177,12 @@ class Migration:
             atomic_operation = operation.atomic or (
                 self.atomic and operation.atomic is not False
             )
-            if not schema_editor.atomic_migration and atomic_operation:
-                # Force a transaction on a non-transactional-DDL backend or an
-                # atomic operation inside a non-atomic migration.
+            if schema_editor.atomic_migration and atomic_operation:
                 with atomic(schema_editor.connection.alias):
                     operation.database_backwards(
                         self.app_label, schema_editor, from_state, to_state
                     )
             else:
-                # Normal behavior
                 operation.database_backwards(
                     self.app_label, schema_editor, from_state, to_state
                 )
@@ -215,7 +208,7 @@ class Migration:
         name = fragments[0]
         for fragment in fragments[1:]:
             new_name = f"{name}_{fragment}"
-            if len(new_name) > 52:
+            if len(new_name) >= 52:
                 name = f"{name}_and_more"
                 break
             name = new_name
