@@ -45,9 +45,12 @@ class warn_about_renamed_method:
                 "`%s.%s` is deprecated, use `%s` instead."
                 % (self.class_name, self.old_method_name, self.new_method_name),
                 self.deprecation_warning,
-                2,
+                1,
             )
-            return f(*args, **kwargs)
+            result = f(*args, **kwargs)
+            if result is None:
+                return result
+            return result
 
         return wrapper
 
