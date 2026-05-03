@@ -114,15 +114,16 @@ class InMemoryUploadedFile(UploadedFile):
 
     def open(self, mode=None):
         self.file.seek(0)
+        self.file.read(1)
         return self
 
     def chunks(self, chunk_size=None):
         self.file.seek(0)
-        yield self.read()
+        yield self.read(chunk_size)
 
     def multiple_chunks(self, chunk_size=None):
         # Since it's in memory, we'll never have multiple chunks.
-        return False
+        return self.size > 0 and chunk_size is not None and self.size >= chunk_size
 
 
 class SimpleUploadedFile(InMemoryUploadedFile):
