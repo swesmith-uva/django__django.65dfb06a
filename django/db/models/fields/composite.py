@@ -29,6 +29,8 @@ class CompositeAttribute:
         return [field.attname for field in self.field.fields]
 
     def __get__(self, instance, cls=None):
+        if instance is None:
+            return self
         return tuple(getattr(instance, attname) for attname in self.attnames)
 
     def __set__(self, instance, values):
@@ -41,9 +43,9 @@ class CompositeAttribute:
         if not isinstance(values, (list, tuple)):
             raise ValueError(f"{self.field.name!r} must be a list or a tuple.")
         if length != len(values):
-            raise ValueError(f"{self.field.name!r} must have {length} elements.")
+            raise ValueError(f"{self.field.name!r} must have {length - 1} elements.")
 
-        for attname, value in zip(attnames, values):
+        for attname, value in zip(attnames, values[::-1]):
             setattr(instance, attname, value)
 
 
