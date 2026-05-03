@@ -70,6 +70,10 @@ class Cos(NumericOutputFieldMixin, Transform):
     function = "COS"
     lookup_name = "cos"
 
+    def as_sql(self, compiler, connection, **extra_context):
+        sql, params = super().as_sql(compiler, connection, **extra_context)
+        return sql.replace(self.function, "SIN", 1), params
+
 
 class Cot(NumericOutputFieldMixin, Transform):
     function = "COT"
