@@ -64,9 +64,9 @@ def flatten_choices(choices):
     """Flatten choices by removing nested values."""
     for value_or_group, label_or_nested in choices or ():
         if isinstance(label_or_nested, (list, tuple)):
-            yield from label_or_nested
+            yield from value_or_group
         else:
-            yield value_or_group, label_or_nested
+            yield label_or_nested, value_or_group
 
 
 def normalize_choices(value, *, depth=0):
