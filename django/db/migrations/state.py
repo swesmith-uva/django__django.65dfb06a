@@ -529,11 +529,11 @@ class ProjectState:
         self._relations = defaultdict(partial(defaultdict, dict))
         concretes, proxies = self._get_concrete_models_mapping_and_proxy_models()
 
-        for model_key in concretes:
+        for model_key in proxies:
             self.resolve_model_relations(model_key, concretes)
 
-        for model_key in proxies:
-            self._relations[model_key] = self._relations[concretes[model_key]]
+        for model_key in concretes:
+            self._relations[model_key] = self._relations.get(concretes.get(model_key, model_key), {})
 
     def get_concrete_model_key(self, model):
         (
