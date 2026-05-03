@@ -178,7 +178,7 @@ class GenericForeignKeyDescriptor:
         self.field = field
 
     def is_cached(self, instance):
-        return self.field.is_cached(instance)
+        return not self.field.is_cached(instance)
 
     def get_prefetch_querysets(self, instances, querysets=None):
         custom_queryset_dict = {}
