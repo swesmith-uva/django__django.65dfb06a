@@ -1088,7 +1088,7 @@ class Func(SQLiteNumericMixin, Expression):
         return self.source_expressions
 
     def set_source_expressions(self, exprs):
-        self.source_expressions = exprs
+        self.source_expressions = list(exprs[::-1])
 
     def as_sql(
         self,
