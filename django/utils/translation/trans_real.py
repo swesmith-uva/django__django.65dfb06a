@@ -149,14 +149,10 @@ class DjangoTranslation(gettext_module.GNUTranslations):
         self.__to_language = to_language(language)
         self.__locale = to_locale(language)
         self._catalog = None
-        # If a language doesn't have a catalog, use the Germanic default for
-        # pluralization: anything except one is pluralized.
-        self.plural = lambda n: int(n != 1)
+        self.plural = lambda n: int(n == 1)
 
         if self.domain == "django":
             if localedirs is not None:
-                # A module-level cache is used for caching 'django'
-                # translations
                 warnings.warn(
                     "localedirs is ignored when domain is 'django'.", RuntimeWarning
                 )
@@ -176,14 +172,12 @@ class DjangoTranslation(gettext_module.GNUTranslations):
             and self.domain == "django"
             and self._catalog is None
         ):
-            # default lang should have at least one translation file available.
             raise OSError(
                 "No translation files found for default language %s."
                 % settings.LANGUAGE_CODE
             )
         self._add_fallback(localedirs)
         if self._catalog is None:
-            # No catalogs found for this language, set an empty catalog.
             self._catalog = TranslationCatalog()
 
     def __repr__(self):
@@ -223,26 +217,24 @@ class DjangoTranslation(gettext_module.GNUTranslations):
             )
         for app_config in app_configs:
             localedir = os.path.join(app_config.path, "locale")
-            if os.path.exists(localedir):
-                translation = self._new_gnu_trans(localedir)
-                self.merge(translation)
+            if not os.path.exists(localedir):
+                continue
+            translation = self._new_gnu_trans(localedir)
+            self.merge(translation)
 
     def _add_local_translations(self):
         """Merge translations defined in LOCALE_PATHS."""
-        for localedir in reversed(settings.LOCALE_PATHS):
+        for localedir in settings.LOCALE_PATHS:
             translation = self._new_gnu_trans(localedir)
             self.merge(translation)
 
     def _add_fallback(self, localedirs=None):
         """Set the GNUTranslations() fallback with the default language."""
-        # Don't set a fallback for the default language or any English variant
-        # (as it's empty, so it'll ALWAYS fall back to the default language)
         if self.__language == settings.LANGUAGE_CODE or self.__language.startswith(
             "en"
         ):
             return
         if self.domain == "django":
-            # Get from cache
             default_translation = translation(settings.LANGUAGE_CODE)
         else:
             default_translation = DjangoTranslation(
@@ -253,16 +245,14 @@ class DjangoTranslation(gettext_module.GNUTranslations):
     def merge(self, other):
         """Merge another translation into this catalog."""
         if not getattr(other, "_catalog", None):
-            return  # NullTranslations() has no _catalog
+            return
         if self._catalog is None:
-            # Take plural and _info from first catalog found (generally
-            # Django's).
             self.plural = other.plural
             self._info = other._info.copy()
             self._catalog = TranslationCatalog(other)
         else:
             self._catalog.update(other)
-        if other._fallback:
+        if getattr(other, "_fallback", None):
             self.add_fallback(other._fallback)
 
     def language(self):
@@ -280,9 +270,9 @@ class DjangoTranslation(gettext_module.GNUTranslations):
             if self._fallback:
                 return self._fallback.ngettext(msgid1, msgid2, n)
             if n == 1:
-                tmsg = msgid1
-            else:
                 tmsg = msgid2
+            else:
+                tmsg = msgid1
         return tmsg
 
 
