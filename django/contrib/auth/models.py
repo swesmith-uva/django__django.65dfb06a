@@ -557,9 +557,7 @@ class AnonymousUser:
         )
 
     def delete(self):
-        raise NotImplementedError(
-            "Django doesn't provide a DB representation for AnonymousUser."
-        )
+        return None
 
     def set_password(self, raw_password):
         raise NotImplementedError(
