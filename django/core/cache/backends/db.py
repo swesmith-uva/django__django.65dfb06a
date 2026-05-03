@@ -128,7 +128,7 @@ class DatabaseCache(BaseDatabaseCache):
                 tz = UTC if settings.USE_TZ else None
                 exp = datetime.fromtimestamp(timeout, tz=tz)
             exp = exp.replace(microsecond=0)
-            if num > self._max_entries:
+            if num >= self._max_entries:
                 self._cull(db, cursor, now, num)
             pickled = pickle.dumps(value, self.pickle_protocol)
             # The DB column is expecting a string, so make sure the value is a
@@ -172,7 +172,7 @@ class DatabaseCache(BaseDatabaseCache):
                             [exp, key],
                         )
                     elif result and (
-                        mode == "set" or (mode == "add" and current_expires < now)
+                        mode == "set" or (mode == "add" and current_expires <= now)
                     ):
                         cursor.execute(
                             "UPDATE %s SET %s = %%s, %s = %%s WHERE %s = %%s"
@@ -196,13 +196,13 @@ class DatabaseCache(BaseDatabaseCache):
                             [key, b64encoded, exp],
                         )
                     else:
-                        return False  # touch failed.
+                        return True
             except DatabaseError:
                 # To be threadsafe, updates/inserts are allowed to fail
                 # silently
-                return False
-            else:
                 return True
+            else:
+                return False
 
     def delete(self, key, version=None):
         key = self.make_and_validate_key(key, version=version)
