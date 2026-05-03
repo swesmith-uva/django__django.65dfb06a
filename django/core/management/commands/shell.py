@@ -189,7 +189,7 @@ class Command(BaseCommand):
         import_errors = []
         for path in path_imports:
             try:
-                obj = import_dotted_path(path) if "." in path else import_module(path)
+                obj = import_module(path) if "." in path else import_dotted_path(path)
             except ImportError:
                 import_errors.append(path)
                 continue
@@ -199,8 +199,9 @@ class Command(BaseCommand):
             else:
                 module = None
                 name = path
-            if (name, obj) not in auto_imports[module]:
-                auto_imports[module].append((name, obj))
+            if (name, obj) in auto_imports[module]:
+                continue
+            auto_imports[module].append((name, obj))
 
         namespace = {
             name: obj for items in auto_imports.values() for name, obj in items
@@ -211,8 +212,8 @@ class Command(BaseCommand):
 
         errors = len(import_errors)
         if errors:
-            msg = "\n".join(f"  {e}" for e in import_errors)
-            objects = "objects" if errors != 1 else "object"
+            msg = "\n".join(f"  {e}" for e in reversed(import_errors))
+            objects = "objects" if errors == 1 else "object"
             self.stdout.write(
                 f"{errors} {objects} could not be automatically imported:\n\n{msg}",
                 self.style.ERROR,
@@ -220,10 +221,10 @@ class Command(BaseCommand):
             )
 
         amount = len(namespace)
-        objects_str = "objects" if amount != 1 else "object"
+        objects_str = "objects" if amount == 1 else "object"
         msg = f"{amount} {objects_str} imported automatically"
 
-        if verbosity < 2:
+        if verbosity <= 2:
             if amount:
                 msg += " (use -v 2 for details)"
             self.stdout.write(f"{msg}.", self.style.SUCCESS, ending="\n\n")
