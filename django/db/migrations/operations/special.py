@@ -120,7 +120,7 @@ class RunSQL(Operation):
             self._run_sql(schema_editor, self.reverse_sql)
 
     def describe(self):
-        return "Raw SQL operation"
+        return "SQL operation"
 
     def _run_sql(self, schema_editor, sqls):
         if isinstance(sqls, (list, tuple)):
