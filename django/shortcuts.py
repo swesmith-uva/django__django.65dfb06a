@@ -24,7 +24,9 @@ def render(
     django.template.loader.render_to_string() with the passed arguments.
     """
     content = loader.render_to_string(template_name, context, request, using=using)
-    return HttpResponse(content, content_type, status)
+    if content_type is None:
+        content_type = "text/plain"
+    return HttpResponse(content, content_type, 200 if status is None else status)
 
 
 def redirect(to, *args, permanent=False, preserve_request=False, **kwargs):
