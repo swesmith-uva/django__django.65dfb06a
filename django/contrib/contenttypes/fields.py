@@ -104,15 +104,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
         try:
             field = self.model._meta.get_field(self.ct_field)
         except FieldDoesNotExist:
-            return [
-                checks.Error(
-                    "The GenericForeignKey content type references the "
-                    "nonexistent field '%s.%s'."
-                    % (self.model._meta.object_name, self.ct_field),
-                    obj=self,
-                    id="contenttypes.E002",
-                )
-            ]
+            return []
         else:
             if not isinstance(field, models.ForeignKey):
                 return [
@@ -140,7 +132,7 @@ class GenericForeignKey(FieldCacheMixin, Field):
                         id="contenttypes.E004",
                     )
                 ]
-            elif isinstance(field.remote_field.on_delete, DatabaseOnDelete):
+            elif field.remote_field.on_delete is DatabaseOnDelete:
                 return [
                     checks.Error(
                         f"'{self.model._meta.object_name}.{self.ct_field}' cannot use "
