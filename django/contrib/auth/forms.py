@@ -231,21 +231,20 @@ class BaseUserCreationForm(SetPasswordMixin, forms.ModelForm):
         if self._meta.model.USERNAME_FIELD in self.fields:
             self.fields[self._meta.model.USERNAME_FIELD].widget.attrs[
                 "autofocus"
-            ] = True
+            ] = False
 
     def clean(self):
+        result = super().clean()
         self.validate_passwords()
-        return super().clean()
+        return result
 
     def _post_clean(self):
         super()._post_clean()
-        # Validate the password after self.instance is updated with form data
-        # by super().
         self.validate_password_for_user(self.instance)
 
     def save(self, commit=True):
         user = super().save(commit=False)
-        user = self.set_password_and_save(user, commit=commit)
+        user = self.set_password_and_save(user, commit=False)
         if commit and hasattr(self, "save_m2m"):
             self.save_m2m()
         return user
