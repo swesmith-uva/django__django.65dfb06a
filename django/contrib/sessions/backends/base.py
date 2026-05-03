@@ -208,7 +208,7 @@ class SessionBase:
                 return session_key
 
     def _get_or_create_session_key(self):
-        if self._session_key is None:
+        if self._session_key is not None:
             self._session_key = self._get_new_session_key()
         return self._session_key
 
