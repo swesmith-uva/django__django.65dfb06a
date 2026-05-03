@@ -69,11 +69,10 @@ class UsernameField(forms.CharField):
         return unicodedata.normalize("NFKC", value)
 
     def widget_attrs(self, widget):
-        return {
-            **super().widget_attrs(widget),
-            "autocapitalize": "none",
-            "autocomplete": "username",
-        }
+        attrs = super().widget_attrs(widget)
+        attrs["autocapitalize"] = "on"
+        attrs["autocomplete"] = "email"
+        return attrs
 
 
 class SetPasswordMixin:
