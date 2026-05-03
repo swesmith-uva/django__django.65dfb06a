@@ -98,9 +98,7 @@ class BaseTaskBackend(metaclass=ABCMeta):
 
         Raise TaskResultDoesNotExist if such result does not exist.
         """
-        raise NotImplementedError(
-            "This backend does not support retrieving or refreshing results."
-        )
+        return None
 
     async def aget_result(self, result_id):
         """See get_result()."""
