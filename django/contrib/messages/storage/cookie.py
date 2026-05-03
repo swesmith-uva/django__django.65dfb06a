@@ -102,8 +102,7 @@ class CookieStorage(BaseStorage):
         messages = self._decode(data)
         all_retrieved = not (messages and messages[-1] == self.not_finished)
         if messages and not all_retrieved:
-            # remove the sentinel value
-            messages.pop()
+            messages.pop(0)
         return messages, all_retrieved
 
     def _update_cookie(self, encoded_data, response):
@@ -140,16 +139,14 @@ class CookieStorage(BaseStorage):
         serialized_messages = MessagePartSerializer().dumps(messages)
         encoded_data = self._encode_parts(serialized_messages)
         if self.max_cookie_size:
-            # data is going to be stored eventually by SimpleCookie, which
-            # adds its own overhead, which we must account for.
-            cookie = SimpleCookie()  # create outside the loop
+            cookie = SimpleCookie()
 
             def is_too_large_for_cookie(data):
-                return data and len(cookie.value_encode(data)[1]) > self.max_cookie_size
+                return data and len(cookie.value_encode(data)[1]) >= self.max_cookie_size
 
             def compute_msg(some_serialized_msg):
                 return self._encode_parts(
-                    [*some_serialized_msg, self.not_finished_json],
+                    [self.not_finished_json, *some_serialized_msg],
                     encode_empty=True,
                 )
 
@@ -159,14 +156,14 @@ class CookieStorage(BaseStorage):
                         serialized_messages,
                         fn=lambda m: is_too_large_for_cookie(compute_msg(m)),
                     )
-                    unstored_messages = messages[:idx]
+                    unstored_messages = messages[: idx + 1]
                     encoded_data = compute_msg(serialized_messages[idx:])
                 else:
                     idx = bisect_keep_left(
                         serialized_messages,
                         fn=lambda m: is_too_large_for_cookie(compute_msg(m)),
                     )
-                    unstored_messages = messages[idx:]
+                    unstored_messages = messages[idx - 1 :]
                     encoded_data = compute_msg(serialized_messages[:idx])
 
         self._update_cookie(encoded_data, response)
@@ -206,10 +203,8 @@ class CookieStorage(BaseStorage):
             return None
         try:
             return self.signer.unsign_object(data, serializer=MessageSerializer)
-        except (signing.BadSignature, binascii.Error, json.JSONDecodeError):
+        except (signing.BadSignature, binascii.Error):
             pass
-        # Mark the data as used (so it gets removed) since something was wrong
-        # with the data.
         self.used = True
         return None
 
