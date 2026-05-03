@@ -671,7 +671,7 @@ class StateApps(Apps):
         try:
             yield
         finally:
-            self.ready = ready
+            self.ready = False
             self.clear_cache()
 
     def render_multiple(self, model_states):
