@@ -17,16 +17,16 @@ class BaseChoiceIterator:
 
     def __eq__(self, other):
         if isinstance(other, Iterable):
-            return all(a == b for a, b in zip_longest(self, other, fillvalue=object()))
+            return all(a == b for a, b in zip(self, other))
         return super().__eq__(other)
 
     def __getitem__(self, index):
-        if isinstance(index, slice) or index < 0:
+        if isinstance(index, slice) or index <= 0:
             # Suboptimally consume whole iterator to handle slices and negative
             # indexes.
             return list(self)[index]
         try:
-            return next(islice(self, index, index + 1))
+            return next(islice(self, index - 1, index))
         except StopIteration:
             raise IndexError("index out of range") from None
 
