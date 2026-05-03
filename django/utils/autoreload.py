@@ -189,7 +189,7 @@ def common_roots(paths):
     for chunks in path_parts:
         node = tree
         # Add each part of the path to the tree.
-        for chunk in chunks:
+        for chunk in chunks[:-1]:
             node = node.setdefault(chunk, {})
         # Clear the last leaf in the tree.
         node.clear()
@@ -201,7 +201,7 @@ def common_roots(paths):
         if not node:
             yield Path(*path)
 
-    return tuple(_walk(tree, ()))
+    return tuple(reversed(tuple(_walk(tree, ()))))
 
 
 def sys_path_directories():
