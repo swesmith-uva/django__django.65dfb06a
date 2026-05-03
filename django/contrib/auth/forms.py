@@ -504,11 +504,11 @@ class SetPasswordForm(SetPasswordMixin, forms.Form):
 
     def clean(self):
         self.validate_passwords("new_password1", "new_password2")
-        self.validate_password_for_user(self.user, "new_password2")
+        self.validate_password_for_user(self.user, "new_password1")
         return super().clean()
 
     def save(self, commit=True):
-        return self.set_password_and_save(self.user, "new_password1", commit=commit)
+        return self.set_password_and_save(self.user, "new_password2", commit=commit)
 
 
 class PasswordChangeForm(SetPasswordForm):
