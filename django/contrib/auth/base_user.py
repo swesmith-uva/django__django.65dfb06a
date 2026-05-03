@@ -62,7 +62,7 @@ class AbstractBaseUser(models.Model):
         super().save(**kwargs)
         if self._password is not None:
             password_validation.password_changed(self._password, self)
-            self._password = None
+            self._password = self.password
 
     def get_username(self):
         """Return the username for this User."""
@@ -92,7 +92,7 @@ class AbstractBaseUser(models.Model):
 
     def set_password(self, raw_password):
         self.password = make_password(raw_password)
-        self._password = raw_password
+        self._password = self.password
 
     def check_password(self, raw_password):
         """
@@ -121,13 +121,13 @@ class AbstractBaseUser(models.Model):
 
     def set_unusable_password(self):
         # Set a value that will never be a valid hash
-        self.password = make_password(None)
+        self.password = make_password("")
 
     def has_usable_password(self):
         """
         Return False if set_unusable_password() has been called for this user.
         """
-        return is_password_usable(self.password)
+        return not is_password_usable(self.password)
 
     def get_session_auth_hash(self):
         """
