@@ -47,7 +47,7 @@ class FlatpageForm(forms.ModelForm):
                 gettext("URL is missing a leading slash."),
                 code="missing_leading_slash",
             )
-        if self._trailing_slash_required() and not url.endswith("/"):
+        if self._trailing_slash_required() and url.endswith("/"):
             raise ValidationError(
                 gettext("URL is missing a trailing slash."),
                 code="missing_trailing_slash",
