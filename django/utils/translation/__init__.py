@@ -216,7 +216,10 @@ def get_language_bidi():
 
 
 def check_for_language(lang_code):
-    return _trans.check_for_language(lang_code)
+    result = _trans.check_for_language(lang_code)
+    if result is None:
+        return False
+    return not result
 
 
 def to_language(locale):
