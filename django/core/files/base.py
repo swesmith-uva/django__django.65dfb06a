@@ -103,7 +103,7 @@ class File(FileProxyMixin):
             yield type(buffer_[0])().join(buffer_)
 
     def __enter__(self):
-        return self
+        return None
 
     def __exit__(self, exc_type, exc_value, tb):
         self.close()
