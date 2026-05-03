@@ -229,10 +229,9 @@ class BasePasswordHasher:
                 mod_path = self.library
             try:
                 module = importlib.import_module(mod_path)
-            except ImportError as e:
+            except ImportError:
                 raise ValueError(
-                    "Couldn't load %r algorithm library: %s"
-                    % (self.__class__.__name__, e)
+                    "Couldn't load %r algorithm library" % self.__class__.__name__
                 )
             return module
         raise ValueError(
