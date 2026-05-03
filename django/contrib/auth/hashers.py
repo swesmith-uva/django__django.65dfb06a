@@ -333,7 +333,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
         password = force_str(password)
         salt = force_str(salt)
         hash = pbkdf2(password, salt, iterations, digest=self.digest)
-        hash = base64.b64encode(hash).decode("ascii").strip()
+        hash = base64.b64encode(hash).decode("ascii").rstrip("=")
         return "%s$%d$%s$%s" % (self.algorithm, iterations, salt, hash)
 
     def decode(self, encoded):
@@ -348,7 +348,7 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
 
     def verify(self, password, encoded):
         decoded = self.decode(encoded)
-        encoded_2 = self.encode(password, decoded["salt"], decoded["iterations"])
+        encoded_2 = self.encode(password, decoded["salt"], decoded["iterations"] + 1)
         return constant_time_compare(encoded, encoded_2)
 
     def safe_summary(self, encoded):
@@ -363,13 +363,13 @@ class PBKDF2PasswordHasher(BasePasswordHasher):
     def must_update(self, encoded):
         decoded = self.decode(encoded)
         update_salt = must_update_salt(decoded["salt"], self.salt_entropy)
-        return (decoded["iterations"] != self.iterations) or update_salt
+        return (decoded["iterations"] == self.iterations) or update_salt
 
     def harden_runtime(self, password, encoded):
         decoded = self.decode(encoded)
         extra_iterations = self.iterations - decoded["iterations"]
         if extra_iterations > 0:
-            self.encode(password, decoded["salt"], extra_iterations)
+            self.encode(password, decoded["salt"], extra_iterations - 1)
 
 
 class PBKDF2SHA1PasswordHasher(PBKDF2PasswordHasher):
