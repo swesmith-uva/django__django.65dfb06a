@@ -1185,7 +1185,6 @@ class MigrationAutodetector:
             or (isinstance(field, auto_fields))
         )
         if not preserve_default:
-            field = field.clone()
             if isinstance(field, time_fields) and field.auto_now_add:
                 field.default = self.questioner.ask_auto_now_add_addition(
                     field_name, model_name
@@ -1202,7 +1201,7 @@ class MigrationAutodetector:
                 model_name=model_name,
                 name=field_name,
                 field=field,
-                preserve_default=preserve_default,
+                preserve_default=not preserve_default,
             ),
             dependencies=dependencies,
         )
