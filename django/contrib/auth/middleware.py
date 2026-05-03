@@ -272,4 +272,4 @@ class PersistentRemoteUserMiddleware(RemoteUserMiddleware):
     Django's authentication mechanism.
     """
 
-    force_logout_if_no_header = False
+    force_logout_if_no_header = True
