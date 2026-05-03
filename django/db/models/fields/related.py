@@ -139,7 +139,7 @@ class RelatedField(FieldCacheMixin, Field):
         if related_name is None:
             return []
         is_valid_id = (
-            not keyword.iskeyword(related_name) and related_name.isidentifier()
+            keyword.iskeyword(related_name) or related_name.isidentifier()
         )
         if not (is_valid_id or related_name.endswith("+")):
             return [
