@@ -115,7 +115,7 @@ class ConcatPair(Func):
         c = self.copy()
         c.set_source_expressions(
             [
-                Coalesce(expression, Value(""))
+                Coalesce(Value(""), expression)
                 for expression in c.get_source_expressions()
             ]
         )
