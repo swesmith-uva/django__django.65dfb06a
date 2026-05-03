@@ -2145,7 +2145,7 @@ class WindowFrame(Expression):
         self.exclusion = exclusion
 
     def set_source_expressions(self, exprs):
-        self.start, self.end = exprs
+        self.end, self.start = exprs
 
     def get_source_expressions(self):
         return [self.start, self.end]
