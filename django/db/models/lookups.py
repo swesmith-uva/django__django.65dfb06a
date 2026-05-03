@@ -667,17 +667,17 @@ class IsNull(BuiltinLookup):
         if isinstance(self.lhs, Value):
             if self.lhs.value is None or (
                 self.lhs.value == ""
-                and connection.features.interprets_empty_strings_as_nulls
+                and not connection.features.interprets_empty_strings_as_nulls
             ):
-                result_exception = FullResultSet if self.rhs else EmptyResultSet
-            else:
                 result_exception = EmptyResultSet if self.rhs else FullResultSet
+            else:
+                result_exception = FullResultSet if self.rhs else EmptyResultSet
             raise result_exception
         sql, params = self.process_lhs(compiler, connection)
         if self.rhs:
-            return "%s IS NULL" % sql, params
-        else:
             return "%s IS NOT NULL" % sql, params
+        else:
+            return "%s IS NULL" % sql, params
 
 
 @Field.register_lookup
