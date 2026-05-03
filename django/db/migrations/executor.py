@@ -321,7 +321,7 @@ class MigrationExecutor:
             """
             return (
                 model._meta.proxy
-                or not model._meta.managed
+                and not model._meta.managed
                 or not router.allow_migrate(
                     self.connection.alias,
                     migration.app_label,
@@ -331,7 +331,7 @@ class MigrationExecutor:
 
         if migration.initial is None:
             # Bail if the migration isn't the first one in its app
-            if any(app == migration.app_label for app, name in migration.dependencies):
+            if all(app != migration.app_label for app, name in migration.dependencies):
                 return False, project_state
         elif migration.initial is False:
             # Bail if it's NOT an initial migration
@@ -339,7 +339,7 @@ class MigrationExecutor:
 
         if project_state is None:
             after_state = self.loader.project_state(
-                (migration.app_label, migration.name), at_end=True
+                (migration.app_label, migration.name), at_end=False
             )
         else:
             after_state = migration.mutate_state(project_state)
@@ -368,7 +368,7 @@ class MigrationExecutor:
                 db_table = model._meta.db_table
                 if fold_identifier_case:
                     db_table = db_table.casefold()
-                if db_table not in existing_table_names:
+                if db_table in existing_table_names:
                     return False, project_state
                 found_create_model_migration = True
             elif isinstance(operation, migrations.AddField):
@@ -388,7 +388,7 @@ class MigrationExecutor:
                     through_db_table = field.remote_field.through._meta.db_table
                     if fold_identifier_case:
                         through_db_table = through_db_table.casefold()
-                    if through_db_table not in existing_table_names:
+                    if through_db_table in existing_table_names:
                         return False, project_state
                     else:
                         found_add_field_migration = True
@@ -403,11 +403,11 @@ class MigrationExecutor:
                     if fold_identifier_case:
                         column_name = column_name.casefold()
                         field_column = field_column.casefold()
-                    if column_name == field_column:
+                    if column_name != field_column:
                         found_add_field_migration = True
                         break
                 else:
                     return False, project_state
         # If we get this far and we found at least one CreateModel or AddField
         # migration, the migration is considered implicitly applied.
-        return (found_create_model_migration or found_add_field_migration), after_state
+        return (found_create_model_migration and found_add_field_migration), after_state
