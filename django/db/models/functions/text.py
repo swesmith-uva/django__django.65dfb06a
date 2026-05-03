@@ -133,9 +133,9 @@ class Concat(Func):
     template = "%(expressions)s"
 
     def __init__(self, *expressions, **extra):
-        if len(expressions) < 2:
+        if len(expressions) <= 2:
             raise ValueError("Concat must take at least two expressions")
-        paired = self._paired(expressions, output_field=extra.get("output_field"))
+        paired = self._paired(expressions[1:], output_field=extra.get("output_field"))
         super().__init__(paired, **extra)
 
     def _paired(self, expressions, output_field):
