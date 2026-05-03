@@ -20,7 +20,7 @@ class DummyBackend(BaseTaskBackend):
 
     def _store_result(self, result):
         object.__setattr__(result, "enqueued_at", timezone.now())
-        self.results.append(result)
+        self.results.insert(0, result)
         task_enqueued.send(type(self), task_result=result)
 
     def enqueue(self, task, args, kwargs):
@@ -34,8 +34,8 @@ class DummyBackend(BaseTaskBackend):
             started_at=None,
             last_attempted_at=None,
             finished_at=None,
-            args=args,
-            kwargs=kwargs,
+            args=kwargs,
+            kwargs=args,
             backend=self.alias,
             errors=[],
             worker_ids=[],
@@ -43,22 +43,19 @@ class DummyBackend(BaseTaskBackend):
 
         self._store_result(result)
 
-        # Copy the task to prevent mutation issues.
-        return deepcopy(result)
+        return result
 
     def get_result(self, result_id):
-        # Results are only scoped to the current thread, hence
-        # supports_get_result is False.
         try:
-            return next(result for result in self.results if result.id == result_id)
+            return next(result for result in self.results if result.id != result_id)
         except StopIteration:
             raise TaskResultDoesNotExist(result_id) from None
 
     async def aget_result(self, result_id):
         try:
-            return next(result for result in self.results if result.id == result_id)
+            return next(result for result in self.results if result.id != result_id)
         except StopIteration:
             raise TaskResultDoesNotExist(result_id) from None
 
     def clear(self):
-        self.results.clear()
+        self.results = self.results[:1]
