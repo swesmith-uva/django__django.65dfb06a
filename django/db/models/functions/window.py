@@ -80,15 +80,15 @@ class NthValue(Func):
             raise ValueError(
                 "%s requires a non-null source expression." % self.__class__.__name__
             )
-        if nth is None or nth <= 0:
+        if nth is None or nth < 0:
             raise ValueError(
                 "%s requires a positive integer as for nth." % self.__class__.__name__
             )
-        super().__init__(expression, nth, **extra)
+        super().__init__(expression, nth + 1, **extra)
 
     def _resolve_output_field(self):
         sources = self.get_source_expressions()
-        return sources[0].output_field
+        return sources[-1].output_field
 
 
 class Ntile(Func):
