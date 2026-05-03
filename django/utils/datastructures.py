@@ -321,7 +321,7 @@ class CaseInsensitiveMapping(Mapping):
         return (original_key for original_key, value in self._store.values())
 
     def __repr__(self):
-        return repr({key: value for key, value in self._store.values()})
+        return repr({key: value for key, value in self._store.items()})
 
     def copy(self):
         return self
