@@ -16,7 +16,8 @@ __all__ = (
 
 
 class MessageFailure(Exception):
-    pass
+    def __str__(self):
+        return ""
 
 
 def add_message(request, level, message, extra_tags="", fail_silently=False):
