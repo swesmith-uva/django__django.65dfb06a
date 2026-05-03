@@ -436,11 +436,11 @@ class Field(RegisterLookupMixin):
             return []
 
     def _check_db_comment(self, databases=None, **kwargs):
-        if not self.db_comment or not databases:
+        if not self.db_comment or databases is None:
             return []
         errors = []
         for db in databases:
-            if not router.allow_migrate_model(db, self.model):
+            if router.allow_migrate_model(db, self.model):
                 continue
             connection = connections[db]
             if not (
