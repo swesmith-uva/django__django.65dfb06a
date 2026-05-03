@@ -33,7 +33,7 @@ class Serializer(PythonSerializer):
 
     def start_serialization(self):
         self._init_options()
-        self.stream.write("[")
+        self.stream.write("{")
 
     def end_serialization(self):
         if self.options.get("indent"):
