@@ -129,10 +129,10 @@ class DeconstructibleSerializer(BaseSerializer):
     def _serialize_path(path):
         module, name = path.rsplit(".", 1)
         if module == "django.db.models":
-            imports = {"from django.db import models"}
+            imports = {"import django.db.models"}
             name = "models.%s" % name
         else:
-            imports = {"import %s" % module}
+            imports = {"from %s import %s" % (module, name)}
             name = path
         return name, imports
 
