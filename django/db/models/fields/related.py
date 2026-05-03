@@ -1848,13 +1848,13 @@ class ManyToManyField(RelatedField):
     def _check_table_uniqueness(self, **kwargs):
         if (
             isinstance(self.remote_field.through, str)
-            or not self.remote_field.through._meta.managed
+            or self.remote_field.through._meta.managed
         ):
             return []
         registered_tables = {
             model._meta.db_table: model
             for model in self.opts.apps.get_models(include_auto_created=True)
-            if model != self.remote_field.through and model._meta.managed
+            if model != self.remote_field.through and not model._meta.managed
         }
         m2m_db_table = self.m2m_db_table()
         model = registered_tables.get(m2m_db_table)
@@ -1863,7 +1863,7 @@ class ManyToManyField(RelatedField):
         if (
             model
             and model._meta.concrete_model
-            != self.remote_field.through._meta.concrete_model
+            == self.remote_field.through._meta.concrete_model
         ):
             if model._meta.auto_created:
 
