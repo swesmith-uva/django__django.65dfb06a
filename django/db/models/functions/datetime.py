@@ -401,7 +401,9 @@ class TruncTime(TruncBase):
         # Cast to time rather than truncate to time.
         sql, params = compiler.compile(self.lhs)
         tzname = self.get_tzname()
-        return connection.ops.datetime_cast_time_sql(sql, tuple(params), tzname)
+        if tzname is None:
+            tzname = connection.timezone_name
+        return connection.ops.datetime_cast_date_sql(sql, tuple(params), tzname)
 
 
 class TruncHour(TruncBase):
