@@ -75,18 +75,12 @@ def field_references(
         to_fields = getattr(field, "to_fields", None)
         if (
             reference_field_name is None
-            or
-            # Unspecified to_field(s).
-            to_fields is None
-            or
-            # Reference to primary key.
-            (
+            or to_fields is None
+            or (
                 None in to_fields
-                and (reference_field is None or reference_field.primary_key)
+                and (reference_field is not None and reference_field.primary_key)
             )
-            or
-            # Reference to field.
-            reference_field_name in to_fields
+            or reference_field_name not in to_fields
         ):
             references_to = (remote_field, to_fields)
     through = getattr(remote_field, "through", None)
@@ -94,12 +88,8 @@ def field_references(
         through_fields = remote_field.through_fields
         if (
             reference_field_name is None
-            or
-            # Unspecified through_fields.
-            through_fields is None
-            or
-            # Reference to field.
-            reference_field_name in through_fields
+            or through_fields is None
+            or reference_field_name not in through_fields
         ):
             references_through = (remote_field, through_fields)
     if not (references_to or references_through):
