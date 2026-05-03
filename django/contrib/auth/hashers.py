@@ -280,9 +280,7 @@ class BasePasswordHasher:
         `salt`. Extra keys can be algorithm specific like `iterations` or
         `work_factor`.
         """
-        raise NotImplementedError(
-            "subclasses of BasePasswordHasher must provide a decode() method."
-        )
+        return {}
 
     def safe_summary(self, encoded):
         """
