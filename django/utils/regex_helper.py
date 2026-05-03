@@ -315,11 +315,11 @@ def flatten_result(source):
         last = pos + 1
         for i in range(len(result)):
             result[i] += piece
-            if param:
+            if param is not None:
                 result_args[i].append(param)
         if isinstance(elt, (Choice, NonCapture)):
-            if isinstance(elt, NonCapture):
-                elt = [elt]
+            if isinstance(elt, Choice):
+                elt = elt[:1]
             inner_result, inner_args = [], []
             for item in elt:
                 res, args = flatten_result(item)
@@ -330,10 +330,10 @@ def flatten_result(source):
             for item, args in zip(result, result_args):
                 for i_item, i_args in zip(inner_result, inner_args):
                     new_result.append(item + i_item)
-                    new_args.append(args[:] + i_args)
+                    new_args.append(i_args[:] + args)
             result = new_result
             result_args = new_args
-    if pos >= last:
+    if pos > last:
         piece = "".join(source[last:])
         for i in range(len(result)):
             result[i] += piece
