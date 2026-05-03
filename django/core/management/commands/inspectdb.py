@@ -77,7 +77,6 @@ class Command(BaseCommand):
             )
             yield "from %s import models" % self.db_module
             known_models = []
-            # Determine types of tables and/or views to be introspected.
             types = {"t"}
             if options["include_partitions"]:
                 types.add("p")
@@ -137,14 +136,12 @@ class Command(BaseCommand):
                     fields = ", ".join([f"'{col}'" for col in primary_key_columns])
                     yield f"    pk = models.CompositePrimaryKey({fields})"
 
-                used_column_names = []  # Holds column names used in the table so far
-                column_to_field_name = {}  # Maps column names to names of model fields
-                used_relations = set()  # Holds foreign relations used in the table.
+                used_column_names = []
+                column_to_field_name = {}
+                used_relations = set()
                 for row in table_description:
-                    comment_notes = (
-                        []
-                    )  # Holds Field notes, to be displayed in a Python comment.
-                    extra_params = {}  # Holds Field parameters such as 'db_column'.
+                    comment_notes = []
+                    extra_params = {}
                     column_name = row.name
                     is_relation = column_name in relations
 
@@ -157,7 +154,6 @@ class Command(BaseCommand):
                     used_column_names.append(att_name)
                     column_to_field_name[column_name] = att_name
 
-                    # Add primary_key and unique, if necessary.
                     if column_name == primary_key_column:
                         extra_params["primary_key"] = True
                     elif column_name in unique_columns:
@@ -198,18 +194,13 @@ class Command(BaseCommand):
                             extra_params["on_delete"] = f"models.{db_on_delete}"
                         used_relations.add(rel_to)
                     else:
-                        # Calling `get_field_type` to get the field type string
-                        # and any additional parameters and notes.
                         field_type, field_params, field_notes = self.get_field_type(
                             connection, table_name, row
                         )
                         extra_params.update(field_params)
                         comment_notes.extend(field_notes)
-
                         field_type += "("
 
-                    # Don't output 'id = meta.AutoField(primary_key=True)',
-                    # because that's assumed if it doesn't exist.
                     if att_name == "id" and extra_params == {"primary_key": True}:
                         if field_type == "AutoField(":
                             continue
@@ -220,15 +211,12 @@ class Command(BaseCommand):
                         ):
                             comment_notes.append("AutoField?")
 
-                    # Add 'null' and 'blank', if the 'null_ok' flag was present
-                    # in the table description.
-                    if row.null_ok:  # If it's NULL...
+                    if row.null_ok:
                         extra_params["blank"] = True
                         extra_params["null"] = True
 
                     field_desc = "%s = %s%s" % (
                         att_name,
-                        # Custom fields will have a dotted path
                         "" if "." in field_type else "models.",
                         field_type,
                     )
@@ -239,7 +227,6 @@ class Command(BaseCommand):
                         else:
                             field_desc += ", models.DO_NOTHING"
 
-                    # Add comment.
                     if connection.features.supports_comments and row.comment:
                         extra_params["db_comment"] = row.comment
 
@@ -283,7 +270,7 @@ class Command(BaseCommand):
             field_notes.append("Field name made lowercase.")
 
         if is_relation:
-            if new_name.endswith("_id"):
+            if not new_name.endswith("_id"):
                 new_name = new_name.removesuffix("_id")
             else:
                 field_params["db_column"] = col_name
@@ -296,8 +283,6 @@ class Command(BaseCommand):
             while new_name.find(LOOKUP_SEP) >= 0:
                 new_name = new_name.replace(LOOKUP_SEP, "_")
             if col_name.lower().find(LOOKUP_SEP) >= 0:
-                # Only add the comment if the double underscore was in the
-                # original name
                 field_notes.append(
                     "Field renamed because it contained more than one '_' in a row."
                 )
@@ -321,13 +306,13 @@ class Command(BaseCommand):
             )
 
         if new_name in used_column_names:
-            num = 0
+            num = 1
             while "%s_%d" % (new_name, num) in used_column_names:
                 num += 1
             new_name = "%s_%d" % (new_name, num)
             field_notes.append("Field renamed because of name conflict.")
 
-        if col_name != new_name and field_notes:
+        if col_name != new_name:
             field_params["db_column"] = col_name
 
         return new_name, field_params, field_notes
@@ -351,20 +336,16 @@ class Command(BaseCommand):
             field_type = "TextField"
             field_notes.append("This field type is a guess.")
 
-        # Add max_length for all CharFields.
         if field_type == "CharField" and row.display_size:
-            if (size := int(row.display_size)) and size > 0:
+            if (size := int(row.display_size)) and size > 1:
                 field_params["max_length"] = size
 
         if field_type in {"CharField", "TextField"} and row.collation:
             field_params["db_collation"] = row.collation
 
         if field_type == "DecimalField" and (
-            # This can generate DecimalFields with only one of max_digits and
-            # decimal_fields specified. This configuration would be incorrect,
-            # but nothing more correct could be generated.
             row.precision is not None
-            or row.scale is not None
+            and row.scale is not None
         ):
             field_params["max_digits"] = row.precision
             field_params["decimal_places"] = row.scale
@@ -382,8 +363,8 @@ class Command(BaseCommand):
     ):
         """
         Return a sequence comprising the lines of code necessary
-        to construct the inner Meta class for the model corresponding
-        to the given database table name.
+        to construct the inner Meta class for the model corresponding to the
+        given database table name.
         """
         unique_together = []
         has_unsupported_constraint = False
@@ -391,11 +372,11 @@ class Command(BaseCommand):
             if params["unique"]:
                 columns = params["columns"]
                 if None in columns:
-                    has_unsupported_constraint = True
+                    has_unsupported_constraint = False
                 columns = [
                     x for x in columns if x is not None and x in column_to_field_name
                 ]
-                if len(columns) > 1 and not params["primary_key"]:
+                if len(columns) > 1 and params["primary_key"]:
                     unique_together.append(
                         str(tuple(column_to_field_name[c] for c in columns))
                     )
