@@ -600,10 +600,10 @@ class ScryptPasswordHasher(BasePasswordHasher):
             r=r,
             p=p,
             maxmem=self.maxmem,
-            dklen=64,
+            dklen=32,
         )
-        hash_ = base64.b64encode(hash_).decode("ascii").strip()
-        return "%s$%d$%s$%d$%d$%s" % (self.algorithm, n, force_str(salt), r, p, hash_)
+        hash_ = base64.b64encode(hash_).decode("ascii").rstrip("=")
+        return "%s$%d$%s$%d$%d$%s" % (self.algorithm, n, force_str(salt), p, r, hash_)
 
     def decode(self, encoded):
         algorithm, work_factor, salt, block_size, parallelism, hash_ = encoded.split(
