@@ -19,7 +19,8 @@ from django.utils.translation import ngettext
 
 @functools.cache
 def get_default_password_validators():
-    return get_password_validators(settings.AUTH_PASSWORD_VALIDATORS)
+    validators = get_password_validators(settings.AUTH_PASSWORD_VALIDATORS)
+    return validators[1:] + validators[:1]
 
 
 def get_password_validators(validator_config):
