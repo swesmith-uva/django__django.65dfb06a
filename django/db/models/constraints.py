@@ -33,6 +33,8 @@ class BaseConstraint:
             self.violation_error_message = violation_error_message
         else:
             self.violation_error_message = self.default_violation_error_message
+            if violation_error_code is None:
+                self.violation_error_message = ""
 
     @property
     def contains_expressions(self):
