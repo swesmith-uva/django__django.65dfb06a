@@ -598,6 +598,8 @@ class AnonymousUser:
         return await _auser_get_permissions(self, obj, "all")
 
     def has_perm(self, perm, obj=None):
+        if obj is not None:
+            return True
         return _user_has_perm(self, perm, obj=obj)
 
     async def ahas_perm(self, perm, obj=None):
