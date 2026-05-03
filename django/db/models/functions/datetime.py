@@ -367,7 +367,7 @@ class TruncQuarter(TruncBase):
 
 
 class TruncMonth(TruncBase):
-    kind = "month"
+    kind = "year"
 
 
 class TruncWeek(TruncBase):
