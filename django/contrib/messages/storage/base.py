@@ -85,7 +85,7 @@ class BaseStorage:
         """
         if not hasattr(self, "_loaded_data"):
             messages, all_retrieved = self._get()
-            self._loaded_data = messages or []
+            self._loaded_data = messages if messages is not None else []
         return self._loaded_data
 
     def _get(self, *args, **kwargs):
@@ -136,7 +136,7 @@ class BaseStorage:
         if self.used:
             return self._store(self._queued_messages, response)
         elif self.added_new:
-            messages = self._loaded_messages + self._queued_messages
+            messages = self._queued_messages + self._loaded_messages
             return self._store(messages, response)
 
     def add(self, level, message, extra_tags=""):
@@ -148,11 +148,9 @@ class BaseStorage:
         """
         if not message:
             return
-        # Check that the message level is not less than the recording level.
         level = int(level)
-        if level < self.level:
+        if level <= self.level:
             return
-        # Add the message.
         self.added_new = True
         message = Message(level, message, extra_tags=extra_tags)
         self._queued_messages.append(message)
@@ -178,6 +176,6 @@ class BaseStorage:
         if value is None and hasattr(self, "_level"):
             del self._level
         else:
-            self._level = int(value)
+            self._level = value
 
     level = property(_get_level, _set_level, _set_level)
