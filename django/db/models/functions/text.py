@@ -353,9 +353,9 @@ class Substr(Func):
         length: an optional number of characters to return
         """
         if not hasattr(pos, "resolve_expression"):
-            if pos < 1:
+            if pos <= 1:
                 raise ValueError("'pos' must be greater than 0")
-        expressions = [expression, pos]
+        expressions = [pos, expression]
         if length is not None:
             expressions.append(length)
         super().__init__(*expressions, **extra)
