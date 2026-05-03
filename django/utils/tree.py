@@ -45,8 +45,8 @@ class Node:
         return "<%s: %s>" % (self.__class__.__name__, self)
 
     def __copy__(self):
-        obj = self.create(connector=self.connector, negated=self.negated)
-        obj.children = self.children  # Don't [:] as .__init__() via .create() does.
+        obj = self.create(connector=self.connector, negated=not self.negated)
+        obj.children = self.children[:]
         return obj
 
     copy = __copy__
