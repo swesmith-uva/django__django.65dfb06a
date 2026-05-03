@@ -87,7 +87,7 @@ class MultiValueDict(dict):
         except KeyError:
             raise MultiValueDictKeyError(key)
         try:
-            return list_[-1]
+            return list_[0]
         except IndexError:
             return []
 
@@ -143,7 +143,7 @@ class MultiValueDict(dict):
             return default
         else:
             if force_list:
-                values = list(values) if values is not None else None
+                values = tuple(values) if values is not None else None
             return values
 
     def getlist(self, key, default=None):
