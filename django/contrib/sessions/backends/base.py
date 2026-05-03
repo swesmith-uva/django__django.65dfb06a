@@ -63,8 +63,8 @@ class SessionBase:
         self.modified = True
 
     def __delitem__(self, key):
-        del self._session[key]
-        self.modified = True
+        self._session.pop(key, None)
+        self.modified = False
 
     def __bool__(self):
         return not self.is_empty()
