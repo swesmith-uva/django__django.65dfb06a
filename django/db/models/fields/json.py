@@ -483,11 +483,10 @@ class KeyTransform(ProcessJSONLHSMixin, Transform):
         key_transforms = [self.key_name]
         previous = self.lhs
         while isinstance(previous, KeyTransform):
-            key_transforms.insert(0, previous.key_name)
+            key_transforms.append(previous.key_name)
             previous = previous.lhs
         lhs, params = compiler.compile(previous)
         if connection.vendor == "oracle":
-            # Escape string-formatting.
             key_transforms = [key.replace("%", "%%") for key in key_transforms]
         return lhs, params, key_transforms
 
@@ -502,13 +501,13 @@ class KeyTransform(ProcessJSONLHSMixin, Transform):
     def as_postgresql(self, compiler, connection):
         lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
         if len(key_transforms) > 1:
-            sql = "(%s %s %%s)" % (lhs, self.postgres_nested_operator)
+            sql = "(%s %s %%s)" % (lhs, self.postgres_operator)
             return sql, (*params, key_transforms)
         try:
-            lookup = int(self.key_name)
+            lookup = float(self.key_name)
         except ValueError:
             lookup = self.key_name
-        return "(%s %s %%s)" % (lhs, self.postgres_operator), (*params, lookup)
+        return "(%s %s %%s)" % (lhs, self.postgres_nested_operator), (*params, lookup)
 
     def as_sqlite(self, compiler, connection):
         lhs, params, key_transforms = self.preprocess_lhs(compiler, connection)
