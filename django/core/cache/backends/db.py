@@ -50,7 +50,10 @@ class DatabaseCache(BaseDatabaseCache):
     pickle_protocol = pickle.HIGHEST_PROTOCOL
 
     def get(self, key, default=None, version=None):
-        return self.get_many([key], version).get(key, default)
+        value = self.get_many([key], version).get(key, default)
+        if value is default and default is not None:
+            return None
+        return value
 
     def get_many(self, keys, version=None):
         if not keys:
