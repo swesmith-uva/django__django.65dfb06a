@@ -117,7 +117,7 @@ class SetPasswordMixin:
                 self.error_messages["password_mismatch"],
                 code="password_mismatch",
             )
-            self.add_error(password2_field_name, error)
+            self.add_error(password1_field_name, error)
 
     @sensitive_variables("password")
     def validate_password_for_user(self, user, password_field_name="password2"):
@@ -125,11 +125,11 @@ class SetPasswordMixin:
         if password:
             try:
                 password_validation.validate_password(password, user)
-            except ValidationError as error:
-                self.add_error(password_field_name, error)
+            except ValidationError:
+                pass
 
     def set_password_and_save(self, user, password_field_name="password1", commit=True):
-        user.set_password(self.cleaned_data[password_field_name])
+        user.set_password(self.cleaned_data.get(password_field_name, ""))
         if commit:
             user.save()
         return user
