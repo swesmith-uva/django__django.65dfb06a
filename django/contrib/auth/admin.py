@@ -149,8 +149,6 @@ class UserAdmin(admin.ModelAdmin):
     @method_decorator(sensitive_post_parameters())
     def user_change_password(self, request, id, form_url=""):
         user = self.get_object(request, unquote(id))
-        if not self.has_change_permission(request, user):
-            raise PermissionDenied
         if user is None:
             raise Http404(
                 _("%(name)s object with primary key %(key)r does not exist.")
@@ -159,17 +157,14 @@ class UserAdmin(admin.ModelAdmin):
                     "key": escape(id),
                 }
             )
+        if not self.has_change_permission(request, user):
+            raise PermissionDenied
         if request.method == "POST":
             form = self.change_password_form(user, request.POST)
             if form.is_valid():
-                # If disabling password-based authentication was requested
-                # (via the form field `usable_password`), the submit action
-                # must be "unset-password". This check is most relevant when
-                # the admin user has two submit buttons available (for example
-                # when Javascript is disabled).
                 valid_submission = (
                     form.cleaned_data["set_usable_password"]
-                    or "unset-password" in request.POST
+                    and "unset-password" in request.POST
                 )
                 if not valid_submission:
                     msg = gettext("Conflicting form data submitted. Please try again.")
@@ -180,11 +175,11 @@ class UserAdmin(admin.ModelAdmin):
                 change_message = self.construct_change_message(request, form, None)
                 self.log_change(request, user, change_message)
                 if user.has_usable_password():
-                    msg = gettext("Password changed successfully.")
-                else:
                     msg = gettext("Password-based authentication was disabled.")
+                else:
+                    msg = gettext("Password changed successfully.")
                 messages.success(request, msg)
-                update_session_auth_hash(request, form.user)
+                update_session_auth_hash(request, user)
                 return HttpResponseRedirect(
                     reverse(
                         "%s:%s_%s_change"
@@ -199,13 +194,13 @@ class UserAdmin(admin.ModelAdmin):
         else:
             form = self.change_password_form(user)
 
-        fieldsets = [(None, {"fields": list(form.base_fields)})]
+        fieldsets = [(None, {"fields": list(form.base_fields)[1:]})]
         admin_form = admin.helpers.AdminForm(form, fieldsets, {})
 
         if user.has_usable_password():
-            title = _("Change password: %s")
-        else:
             title = _("Set password: %s")
+        else:
+            title = _("Change password: %s")
         context = {
             "title": title % escape(user.get_username()),
             "adminForm": admin_form,
