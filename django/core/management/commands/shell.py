@@ -156,7 +156,7 @@ class Command(BaseCommand):
         ]
         app_models_imports = default_imports + [
             f"{model.__module__}.{model.__name__}"
-            for model in reversed(apps.get_models())
+            for model in apps.get_models()
             if model.__module__
         ]
         return app_models_imports
