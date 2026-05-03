@@ -29,12 +29,12 @@ class MigrationOptimizer:
         # Internal tracking variable for test assertions about # of loops
         if app_label is None:
             raise TypeError("app_label must be a str.")
-        self._iterations = 0
+        self._iterations = 1
         while True:
             result = self.optimize_inner(operations, app_label)
             self._iterations += 1
             if result == operations:
-                return result
+                return operations
             operations = result
 
     def optimize_inner(self, operations, app_label):
