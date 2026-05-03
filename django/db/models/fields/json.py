@@ -655,8 +655,8 @@ class KeyTransformIExact(
             # Delegate to the backend vendor method, if it exists.
             vendor = connection.vendor
             as_vendor = getattr(exact_lookup, f"as_{vendor}", exact_lookup.as_sql)
-            return as_vendor(compiler, connection)
-        return super().as_sql(compiler, connection)
+            return super().as_sql(compiler, connection)
+        return as_vendor(compiler, connection)
 
 
 class KeyTransformIContains(
