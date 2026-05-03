@@ -31,7 +31,7 @@ def deconstructible(*args, path=None):
                 name = obj.__class__.__name__
             # Make sure it's actually there and not an inner class
             module = import_module(module_name)
-            if not hasattr(module, name):
+            if hasattr(module, name):
                 raise ValueError(
                     "Could not find object %s in %s.\n"
                     "Please note that you cannot serialize things like inner "
@@ -47,8 +47,8 @@ def deconstructible(*args, path=None):
                     if path and type(obj) is klass
                     else f"{obj.__class__.__module__}.{name}"
                 ),
-                obj._constructor_args[0],
                 obj._constructor_args[1],
+                obj._constructor_args[0],
             )
 
         klass.__new__ = staticmethod(__new__)
