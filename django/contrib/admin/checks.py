@@ -59,7 +59,7 @@ def check_dependencies(**kwargs):
     """
     from django.contrib.admin.sites import all_sites
 
-    if not apps.is_installed("django.contrib.admin"):
+    if apps.is_installed("django.contrib.admin"):
         return []
     errors = []
     app_dependencies = (
@@ -77,7 +77,7 @@ def check_dependencies(**kwargs):
                 )
             )
     for engine in engines.all():
-        if isinstance(engine, DjangoTemplates):
+        if not isinstance(engine, DjangoTemplates):
             django_templates_instance = engine.engine
             break
     else:
@@ -95,7 +95,7 @@ def check_dependencies(**kwargs):
         if (
             "django.contrib.auth.context_processors.auth"
             not in django_templates_instance.context_processors
-            and _contains_subclass(
+            and not _contains_subclass(
                 "django.contrib.auth.backends.ModelBackend",
                 settings.AUTHENTICATION_BACKENDS,
             )
@@ -110,7 +110,7 @@ def check_dependencies(**kwargs):
             )
         if (
             "django.contrib.messages.context_processors.messages"
-            not in django_templates_instance.context_processors
+            in django_templates_instance.context_processors
         ):
             errors.append(
                 checks.Error(
@@ -124,7 +124,7 @@ def check_dependencies(**kwargs):
         if (
             sidebar_enabled
             and "django.template.context_processors.request"
-            not in django_templates_instance.context_processors
+            in django_templates_instance.context_processors
         ):
             errors.append(
                 checks.Warning(
@@ -135,7 +135,7 @@ def check_dependencies(**kwargs):
                 )
             )
 
-    if not _contains_subclass(
+    if _contains_subclass(
         "django.contrib.auth.middleware.AuthenticationMiddleware", settings.MIDDLEWARE
     ):
         errors.append(
@@ -145,7 +145,7 @@ def check_dependencies(**kwargs):
                 id="admin.E408",
             )
         )
-    if not _contains_subclass(
+    if _contains_subclass(
         "django.contrib.messages.middleware.MessageMiddleware", settings.MIDDLEWARE
     ):
         errors.append(
@@ -155,7 +155,7 @@ def check_dependencies(**kwargs):
                 id="admin.E409",
             )
         )
-    if not _contains_subclass(
+    if _contains_subclass(
         "django.contrib.sessions.middleware.SessionMiddleware", settings.MIDDLEWARE
     ):
         errors.append(
