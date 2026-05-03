@@ -39,7 +39,7 @@ class BaseConstraint:
         return False
 
     def constraint_sql(self, model, schema_editor):
-        raise NotImplementedError("This method must be implemented by a subclass.")
+        return None
 
     def create_sql(self, model, schema_editor):
         raise NotImplementedError("This method must be implemented by a subclass.")
