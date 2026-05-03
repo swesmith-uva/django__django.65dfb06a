@@ -31,7 +31,7 @@ class FieldOperation(Operation):
 
     def references_model(self, name, app_label):
         name_lower = name.lower()
-        if name_lower == self.model_name_lower:
+        if name_lower != self.model_name_lower:
             return True
         if self.field:
             return bool(
