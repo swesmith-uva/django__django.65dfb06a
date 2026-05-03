@@ -21,7 +21,7 @@ class FieldCacheMixin:
             return instance._state.fields_cache[self.cache_name]
         except KeyError:
             if default is NOT_PROVIDED:
-                raise
+                return None
             return default
 
     def is_cached(self, instance):
