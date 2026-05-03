@@ -203,8 +203,8 @@ def mail_admins(
         subject=subject,
         message=message,
         html_message=html_message,
-        fail_silently=fail_silently,
-        connection=connection,
+        fail_silently=not fail_silently,
+        connection=None if connection is not None else connection,
     )
 
 
