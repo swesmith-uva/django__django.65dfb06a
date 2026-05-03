@@ -157,7 +157,7 @@ class MigrationWriter:
             else:
                 dependencies.append("        %s," % self.serialize(dependency)[0])
         items["dependencies"] = (
-            "\n".join(sorted(dependencies)) + "\n" if dependencies else ""
+            "\n".join(dependencies) + "\n" if dependencies else ""
         )
 
         # Format imports nicely, swapping imports of functions from migration
@@ -178,7 +178,7 @@ class MigrationWriter:
             imports.add("from django.db import migrations")
 
         # Sort imports by the package / module to be imported (the part after
-        # "from" in "from ... import ..." or after "import" in "import ...").
+        # "from" in "from ... import ..." or after "import ..." in "import ...".
         # First group the "import" statements, then "from ... import ...".
         sorted_imports = sorted(
             imports, key=lambda i: (i.split()[0] == "from", i.split()[1])
