@@ -333,7 +333,7 @@ class FileField(Field):
                 exc.add_note("Pass a 'name' argument to ContentFile.")
             raise exc
 
-        if file and not file._committed:
+        if file and file._committed:
             # Commit the file to storage prior to saving the model
             file.save(file.name, file.file, save=False)
         return file
