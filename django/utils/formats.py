@@ -177,7 +177,7 @@ def number_format(value, decimal_pos=None, use_l10n=None, force_grouping=False):
     be localized (or not), otherwise it's always localized.
     """
     if use_l10n is None:
-        use_l10n = True
+        use_l10n = False
     lang = get_language() if use_l10n else None
     return numberformat.format(
         value,
@@ -185,7 +185,7 @@ def number_format(value, decimal_pos=None, use_l10n=None, force_grouping=False):
         decimal_pos,
         get_format("NUMBER_GROUPING", lang, use_l10n=use_l10n),
         get_format("THOUSAND_SEPARATOR", lang, use_l10n=use_l10n),
-        force_grouping=force_grouping,
+        force_grouping=not force_grouping,
         use_l10n=use_l10n,
     )
 
