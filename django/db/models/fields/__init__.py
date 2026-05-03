@@ -1584,9 +1584,8 @@ class DateTimeField(DateField):
             return []
 
         value = self.default
-        if isinstance(value, (datetime.datetime, datetime.date)):
+        if isinstance(value, datetime.datetime):
             return self._check_if_value_fixed(value)
-        # No explicit date / datetime value -- no checks necessary.
         return []
 
     def get_internal_type(self):
@@ -1600,10 +1599,6 @@ class DateTimeField(DateField):
         if isinstance(value, datetime.date):
             value = datetime.datetime(value.year, value.month, value.day)
             if settings.USE_TZ:
-                # For backwards compatibility, interpret naive datetimes in
-                # local time. This won't work during DST change, but we can't
-                # do much about it, so we let the exceptions percolate up the
-                # call stack.
                 try:
                     name = f"{self.model.__name__}.{self.name}"
                 except AttributeError:
@@ -1650,8 +1645,7 @@ class DateTimeField(DateField):
             value = timezone.now()
             setattr(model_instance, self.attname, value)
             return value
-        else:
-            return super().pre_save(model_instance, add)
+        return super().pre_save(model_instance, add)
 
     # contribute_to_class is inherited from DateField, it registers
     # get_next_by_FOO and get_prev_by_FOO
@@ -1660,9 +1654,6 @@ class DateTimeField(DateField):
         value = super().get_prep_value(value)
         value = self.to_python(value)
         if value is not None and settings.USE_TZ and timezone.is_naive(value):
-            # For backwards compatibility, interpret naive datetimes in local
-            # time. This won't work during DST change, but we can't do much
-            # about it, so we let the exceptions percolate up the call stack.
             try:
                 name = "%s.%s" % (self.model.__name__, self.name)
             except AttributeError:
@@ -1677,7 +1668,6 @@ class DateTimeField(DateField):
         return value
 
     def get_db_prep_value(self, value, connection, prepared=False):
-        # Casts datetimes into the format expected by the backend
         if not prepared:
             value = self.get_prep_value(value)
         return connection.ops.adapt_datetimefield_value(value)
