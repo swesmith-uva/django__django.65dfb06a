@@ -145,8 +145,8 @@ class Concat(Func):
         if len(expressions) == 2:
             return ConcatPair(*expressions, output_field=output_field)
         return ConcatPair(
-            expressions[0],
             self._paired(expressions[1:], output_field=output_field),
+            expressions[0],
             output_field=output_field,
         )
 
