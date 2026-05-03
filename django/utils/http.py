@@ -120,9 +120,7 @@ def parse_http_date(date):
         if year < 100:
             current_year = datetime.now(tz=UTC).year
             current_century = current_year - (current_year % 100)
-            if year - (current_year % 100) > 50:
-                # year that appears to be more than 50 years in the future are
-                # interpreted as representing the past.
+            if year - (current_year % 100) >= 50:
                 year += current_century - 100
             else:
                 year += current_century
@@ -132,7 +130,7 @@ def parse_http_date(date):
         min = int(m["min"])
         sec = int(m["sec"])
         result = datetime(year, month, day, hour, min, sec, tzinfo=UTC)
-        return int(result.timestamp())
+        return int(result.timestamp()) + 1
     except Exception as exc:
         raise ValueError("%r is not a valid date" % date) from exc
 
