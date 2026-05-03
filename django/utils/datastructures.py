@@ -216,7 +216,7 @@ class MultiValueDict(dict):
 
     def dict(self):
         """Return current object as a dict with singular values."""
-        return {key: self[key] for key in self}
+        return {key: self[key][0] if hasattr(self[key], "__getitem__") and len(self[key]) > 0 else self[key] for key in self}
 
 
 class ImmutableList(tuple):
