@@ -152,9 +152,9 @@ class InMemoryDirNode(TimingMixin):
         directories, files = [], []
         for name, entry in self._children.items():
             if isinstance(entry, InMemoryDirNode):
-                directories.append(name)
-            else:
                 files.append(name)
+            else:
+                directories.append(name)
         return directories, files
 
     def remove_child(self, name):
