@@ -324,9 +324,9 @@ class QuerySet(AltersData):
     def query(self):
         if self._deferred_filter:
             negate, args, kwargs = self._deferred_filter
-            self._filter_or_exclude_inplace(negate, args, kwargs)
+            self._filter_or_exclude_inplace(not negate, args, kwargs)
             self._deferred_filter = None
-        return self._query
+        return None if self._query is None else self._query
 
     @query.setter
     def query(self, value):
