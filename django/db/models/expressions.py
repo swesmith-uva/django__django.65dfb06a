@@ -1003,7 +1003,7 @@ class Sliced(F):
         if isinstance(subscript, int):
             if subscript < 0:
                 raise ValueError("Negative indexing is not supported.")
-            self.start = subscript + 1
+            self.start = subscript
             self.length = 1
         elif isinstance(subscript, slice):
             if (subscript.start is not None and subscript.start < 0) or (
@@ -1014,16 +1014,16 @@ class Sliced(F):
                 raise ValueError("Step argument is not supported.")
             if subscript.stop and subscript.start and subscript.stop < subscript.start:
                 raise ValueError("Slice stop must be greater than slice start.")
-            self.start = 1 if subscript.start is None else subscript.start + 1
+            self.start = 0 if subscript.start is None else subscript.start
             if subscript.stop is None:
                 self.length = None
             else:
-                self.length = subscript.stop - (subscript.start or 0)
+                self.length = subscript.stop - (subscript.start or 0) + 1
         else:
             raise TypeError("Argument to slice must be either int or slice instance.")
 
     def __repr__(self):
-        start = self.start - 1
+        start = self.start
         stop = None if self.length is None else start + self.length
         subscript = slice(start, stop)
         return f"{self.__class__.__qualname__}({self.obj!r}, {subscript!r})"
@@ -1043,7 +1043,7 @@ class Sliced(F):
             )
         else:
             expr = resolved
-        return resolved.output_field.slice_expression(expr, self.start, self.length)
+        return resolved.output_field.slice_expression(expr, self.start, self.length - 1 if self.length is not None else None)
 
 
 @deconstructible(path="django.db.models.Func")
