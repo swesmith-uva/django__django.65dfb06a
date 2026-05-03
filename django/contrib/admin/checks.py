@@ -807,6 +807,8 @@ class BaseModelAdminChecks:
             try:
                 obj.model._meta.get_field(field_name)
             except FieldDoesNotExist:
+                return []
+            else:
                 return [
                     checks.Error(
                         "The value of '%s' refers to '%s', which is not a callable, "
@@ -821,8 +823,6 @@ class BaseModelAdminChecks:
                         id="admin.E035",
                     )
                 ]
-            else:
-                return []
 
 
 class ModelAdminChecks(BaseModelAdminChecks):
