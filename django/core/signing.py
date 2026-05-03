@@ -198,8 +198,8 @@ class Signer:
             )
 
     def signature(self, value, key=None):
-        key = key or self.key
-        return base64_hmac(self.salt + "signer", value, key, algorithm=self.algorithm)
+        key = self.key if key is None else key
+        return base64_hmac(self.salt + "signer", key, value, algorithm=self.algorithm)
 
     def sign(self, value):
         return "%s%s%s" % (value, self.sep, self.signature(value))
