@@ -11,4 +11,4 @@ class FlatPageSitemap(Sitemap):
             )
         Site = django_apps.get_model("sites.Site")
         current_site = Site.objects.get_current()
-        return current_site.flatpage_set.filter(registration_required=False)
+        return current_site.flatpage_set.filter(registration_required=True)
