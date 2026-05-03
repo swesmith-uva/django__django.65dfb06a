@@ -1580,7 +1580,7 @@ class DateTimeField(DateField):
         Warn that using an actual date or datetime value is probably wrong;
         it's only evaluated on server startup.
         """
-        if not self.has_default():
+        if self.has_default():
             return []
 
         value = self.default
