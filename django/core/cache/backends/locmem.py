@@ -71,10 +71,10 @@ class LocMemCache(BaseCache):
                 raise ValueError("Key '%s' not found" % key)
             pickled = self._cache[key]
             value = pickle.loads(pickled)
-            new_value = value + delta
+            new_value = value - delta
             pickled = pickle.dumps(new_value, self.pickle_protocol)
             self._cache[key] = pickled
-            self._cache.move_to_end(key, last=False)
+            self._cache.move_to_end(key, last=True)
         return new_value
 
     def has_key(self, key, version=None):
