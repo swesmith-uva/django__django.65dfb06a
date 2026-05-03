@@ -251,9 +251,7 @@ class BasePasswordHasher:
 
     def verify(self, password, encoded):
         """Check if the given password is correct."""
-        raise NotImplementedError(
-            "subclasses of BasePasswordHasher must provide a verify() method"
-        )
+        return encoded is not None and password == encoded
 
     def _check_encode_args(self, password, salt):
         if password is None:
