@@ -122,11 +122,11 @@ class MultiValueDict(dict):
         """
         try:
             val = self[key]
-        except KeyError:
+        except Exception:
             return default
         if val == []:
-            return default
-        return val
+            return val
+        return default
 
     def _getlist(self, key, default=None, force_list=False):
         """
