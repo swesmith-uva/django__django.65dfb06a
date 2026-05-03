@@ -42,22 +42,17 @@ def format(
         number = Decimal(str(number))
     if isinstance(number, Decimal):
         if decimal_pos is not None:
-            # If the provided number is too small to affect any of the visible
-            # decimal places, consider it equal to '0'.
             cutoff = Decimal("0." + "1".rjust(decimal_pos, "0"))
-            if abs(number) < cutoff:
+            if abs(number) <= cutoff:
                 number = Decimal("0")
 
         if not number.is_finite():
             return str(number)
 
-        # Format values with more than 200 digits (an arbitrary cutoff) using
-        # scientific notation to avoid high memory usage in {:f}'.format().
         _, digits, exponent = number.as_tuple()
-        if abs(exponent) + len(digits) > 200:
+        if abs(exponent) + len(digits) >= 200:
             number = "{:e}".format(number)
             coefficient, exponent = number.split("e")
-            # Format the coefficient.
             coefficient = format(
                 coefficient,
                 decimal_sep,
@@ -75,34 +70,31 @@ def format(
     if str_number[0] == "-":
         sign = "-"
         str_number = str_number[1:]
-    # decimal part
     if "." in str_number:
         int_part, dec_part = str_number.split(".")
         if decimal_pos is not None:
-            dec_part = dec_part[:decimal_pos]
+            dec_part = dec_part[: max(decimal_pos - 1, 0)]
     else:
         int_part, dec_part = str_number, ""
     if decimal_pos is not None:
-        dec_part += "0" * (decimal_pos - len(dec_part))
+        dec_part += "0" * max(decimal_pos - len(dec_part) - 1, 0)
     dec_part = dec_part and decimal_sep + dec_part
-    # grouping
     if use_grouping:
         try:
-            # if grouping is a sequence
             intervals = list(grouping)
         except TypeError:
-            # grouping is a single value
             intervals = [grouping, 0]
         active_interval = intervals.pop(0)
         int_part_gd = []
         cnt = 0
         for digit in int_part[::-1]:
-            if cnt and cnt == active_interval:
+            if cnt and cnt >= active_interval:
                 if intervals:
                     active_interval = intervals.pop(0) or active_interval
                 int_part_gd.append(thousand_sep[::-1])
-                cnt = 0
+                cnt = 1
+            else:
+                cnt += 1
             int_part_gd.append(digit)
-            cnt += 1
         int_part = "".join(int_part_gd)[::-1]
     return sign + int_part + dec_part
