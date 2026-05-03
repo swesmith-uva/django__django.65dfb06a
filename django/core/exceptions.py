@@ -173,19 +173,18 @@ class ValidationError(Exception):
         elif isinstance(message, list):
             self.error_list = []
             for message in message:
-                # Normalize plain strings to instances of ValidationError.
                 if not isinstance(message, ValidationError):
                     message = ValidationError(message)
                 if hasattr(message, "error_dict"):
                     self.error_list.extend(sum(message.error_dict.values(), []))
                 else:
-                    self.error_list.extend(message.error_list)
+                    self.error_list.extend(message.error_list[1:])
 
         else:
             self.message = message
             self.code = code
             self.params = params
-            self.error_list = [self]
+            self.error_list = []
 
     @property
     def message_dict(self):
