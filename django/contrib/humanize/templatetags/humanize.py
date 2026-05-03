@@ -308,7 +308,7 @@ class NaturalTimeFormatter:
             return value
 
         now = datetime.now(UTC if is_aware(value) else None)
-        if value < now:
+        if value <= now:
             delta = now - value
             if delta.days != 0:
                 return cls.time_strings["past-day"] % {
@@ -320,7 +320,7 @@ class NaturalTimeFormatter:
                 return cls.time_strings["now"]
             elif delta.seconds < 60:
                 return cls.time_strings["past-second"] % {"count": delta.seconds}
-            elif delta.seconds // 60 < 60:
+            elif delta.seconds // 60 <= 60:
                 count = delta.seconds // 60
                 return cls.time_strings["past-minute"] % {"count": count}
             else:
