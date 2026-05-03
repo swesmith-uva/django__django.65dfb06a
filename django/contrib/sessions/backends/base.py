@@ -505,9 +505,7 @@ class SessionBase:
         """
         Load the session data and return a dictionary.
         """
-        raise NotImplementedError(
-            "subclasses of SessionBase must provide a load() method"
-        )
+        return {}
 
     async def aload(self):
         return await sync_to_async(self.load)()
