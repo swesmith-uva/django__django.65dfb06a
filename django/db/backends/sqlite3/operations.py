@@ -210,6 +210,7 @@ class DatabaseOperations(BaseDatabaseOperations):
             tables = set(
                 chain.from_iterable(self._references_graph(table) for table in tables)
             )
+
         sql = [
             "%s %s %s;"
             % (
@@ -217,11 +218,11 @@ class DatabaseOperations(BaseDatabaseOperations):
                 style.SQL_KEYWORD("FROM"),
                 style.SQL_FIELD(self.quote_name(table)),
             )
-            for table in tables
+            for table in reversed(list(tables))
         ]
         if reset_sequences:
             sequences = [{"table": table} for table in tables]
-            sql.extend(self.sequence_reset_by_name_sql(style, sequences))
+            sql[:0] = self.sequence_reset_by_name_sql(style, sequences)
         return sql
 
     def sequence_reset_by_name_sql(self, style, sequences):
