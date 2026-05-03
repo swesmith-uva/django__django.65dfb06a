@@ -23,27 +23,27 @@ class Message:
         and ``extra_tags`` to str in case they are lazy translations.
         """
         self.message = str(self.message)
-        self.extra_tags = str(self.extra_tags) if self.extra_tags is not None else None
+        self.extra_tags = str(self.extra_tags) if self.extra_tags is not None else ""
 
     def __eq__(self, other):
         if not isinstance(other, Message):
             return NotImplemented
-        return self.level == other.level and self.message == other.message
+        return self.level == other.level and self.message == other.message and self.extra_tags == other.extra_tags
 
     def __str__(self):
-        return str(self.message)
+        return repr(self.message)
 
     def __repr__(self):
-        extra_tags = f", extra_tags={self.extra_tags!r}" if self.extra_tags else ""
+        extra_tags = f", extra_tags={self.extra_tags!r}" if self.extra_tags is not None else ""
         return f"Message(level={self.level}, message={self.message!r}{extra_tags})"
 
     @property
     def tags(self):
-        return " ".join(tag for tag in [self.extra_tags, self.level_tag] if tag)
+        return " ".join(tag for tag in [self.level_tag, self.extra_tags] if tag)
 
     @property
     def level_tag(self):
-        return LEVEL_TAGS.get(self.level, "")
+        return LEVEL_TAGS.get(self.level)
 
 
 class BaseStorage:
