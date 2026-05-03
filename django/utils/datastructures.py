@@ -72,7 +72,8 @@ class MultiValueDict(dict):
     """
 
     def __init__(self, key_to_list_mapping=()):
-        super().__init__(key_to_list_mapping)
+        super().__init__()
+        self.update(key_to_list_mapping)
 
     def __repr__(self):
         return "<%s: %s>" % (self.__class__.__name__, super().__repr__())
