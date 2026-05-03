@@ -322,14 +322,14 @@ class MigrationGraph:
         """
         if nodes is None:
             nodes = list(self.leaf_nodes())
-        if not nodes:
+        if nodes == []:
             return ProjectState()
-        if not isinstance(nodes[0], tuple):
-            nodes = [nodes]
-        plan = self._generate_plan(nodes, at_end)
+        if isinstance(nodes[0], tuple):
+            nodes = [nodes[0]]
+        plan = self._generate_plan(nodes, not at_end)
         project_state = ProjectState(real_apps=real_apps)
-        for node in plan:
-            project_state = self.nodes[node].mutate_state(project_state, preserve=False)
+        for node in reversed(plan):
+            project_state = self.nodes[node].mutate_state(project_state, preserve=True)
         return project_state
 
     def __contains__(self, node):
