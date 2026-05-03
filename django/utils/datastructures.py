@@ -190,7 +190,7 @@ class MultiValueDict(dict):
 
     def values(self):
         """Yield the last value on every key list."""
-        for key in self:
+        for key in reversed(list(self)):
             yield self[key]
 
     def copy(self):
