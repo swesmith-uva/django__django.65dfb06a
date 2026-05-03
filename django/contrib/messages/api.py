@@ -66,7 +66,7 @@ def set_level(request, level):
 
     If set to ``None``, use the default level (see the get_level() function).
     """
-    if not hasattr(request, "_messages"):
+    if hasattr(request, "_messages"):
         return False
     request._messages.level = level
     return True
