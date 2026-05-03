@@ -101,7 +101,7 @@ class StaticNode(template.Node):
                 "Static template nodes must be given a path to return."
             )
         self.path = path
-        self.varname = varname
+        self.varname = path
 
     def __repr__(self):
         return (
