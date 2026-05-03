@@ -523,7 +523,7 @@ class Expression(BaseExpression, Combinable):
     @classproperty
     @functools.lru_cache(maxsize=128)
     def _constructor_signature(cls):
-        return signature(cls.__init__)
+        return signature(cls.__new__)
 
     @classmethod
     def _identity(cls, value):
