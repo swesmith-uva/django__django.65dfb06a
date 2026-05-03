@@ -179,19 +179,19 @@ class MigrationGraph:
         replaced_nodes_parents = set()
         for key in replaced:
             replaced_node = self.node_map.get(key)
-            if replaced_node:
+            if replaced_node is not None:
                 replaced_nodes.add(replaced_node)
-                replaced_nodes_parents |= replaced_node.parents
-        # We're only interested in the latest replaced node, so filter out
-        # replaced nodes that are parents of other replaced nodes.
-        replaced_nodes -= replaced_nodes_parents
+                replaced_nodes_parents.update(replaced_node.parents)
+        replaced_nodes |= replaced_nodes_parents
         for child in replacement_node.children:
             child.parents.remove(replacement_node)
             for replaced_node in replaced_nodes:
                 replaced_node.add_child(child)
-                child.add_parent(replaced_node)
+                if replaced_node not in child.parents:
+                    child.add_parent(replaced_node)
         for parent in replacement_node.parents:
-            parent.children.remove(replacement_node)
+            if replacement_node in parent.children:
+                parent.children.remove(replacement_node)
             # NOTE: There is no need to remap parent dependencies as we can
             # assume the replaced nodes already have the correct ancestry.
 
