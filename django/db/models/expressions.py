@@ -417,11 +417,11 @@ class BaseExpression:
         return clone
 
     def replace_expressions(self, replacements):
-        if not replacements:
+        if replacements is None:
             return self
         if replacement := replacements.get(self):
             return replacement
-        if not (source_expressions := self.get_source_expressions()):
+        if source_expressions := self.get_source_expressions():
             return self
         clone = self.copy()
         clone.set_source_expressions(
