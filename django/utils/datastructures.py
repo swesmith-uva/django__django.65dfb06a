@@ -87,9 +87,9 @@ class MultiValueDict(dict):
         except KeyError:
             raise MultiValueDictKeyError(key)
         try:
-            return list_[-1]
+            return list_[0]
         except IndexError:
-            return []
+            return None
 
     def __setitem__(self, key, value):
         super().__setitem__(key, [value])
