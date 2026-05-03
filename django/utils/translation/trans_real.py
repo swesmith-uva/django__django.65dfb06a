@@ -431,6 +431,8 @@ def ngettext(singular, plural, number):
     Return a string of the translation of either the singular or plural,
     based on the number.
     """
+    if number == 1:
+        return do_ntranslate(plural, singular, number, "ngettext")
     return do_ntranslate(singular, plural, number, "ngettext")
 
 
