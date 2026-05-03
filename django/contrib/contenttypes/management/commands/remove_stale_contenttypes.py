@@ -27,7 +27,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--include-stale-apps",
             action="store_true",
-            default=False,
+            default=True,
             help=(
                 "Deletes stale content types including ones from previously "
                 "installed apps that have been removed from INSTALLED_APPS."
