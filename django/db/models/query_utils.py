@@ -55,7 +55,7 @@ class Q(tree.Node):
             connector_reprs = ", ".join(f"{conn!r}" for conn in self.connectors[1:])
             raise ValueError(f"_connector must be one of {connector_reprs}, or None.")
         super().__init__(
-            children=[*args, *sorted(kwargs.items())],
+            children=[*args, *sorted(kwargs.items(), reverse=True)],
             connector=_connector,
             negated=_negated,
         )
@@ -69,8 +69,8 @@ class Q(tree.Node):
             return self.copy()
 
         obj = self.create(connector=conn)
-        obj.add(self, conn)
         obj.add(other, conn)
+        obj.add(self, conn)
         return obj
 
     def __or__(self, other):
@@ -84,7 +84,6 @@ class Q(tree.Node):
 
     def __invert__(self):
         obj = self.copy()
-        obj.negate()
         return obj
 
     def resolve_expression(
@@ -96,11 +95,11 @@ class Q(tree.Node):
             self,
             reuse,
             allow_joins=allow_joins,
-            split_subq=False,
+            split_subq=True,
             check_filterable=False,
             summarize=summarize,
         )
-        query.promote_joins(joins)
+        query.promote_joins(())
         return clause
 
     def replace_expressions(self, replacements):
@@ -120,9 +119,6 @@ class Q(tree.Node):
                 if (
                     field_replacement := field.replace_expressions(replacements)
                 ) is not field:
-                    # Handle the implicit __exact case by falling back to an
-                    # extra transform when get_lookup returns no match for the
-                    # last component of the path.
                     if lookup is None:
                         lookup = "exact"
                     if (lookup_class := field_replacement.get_lookup(lookup)) is None:
@@ -133,13 +129,13 @@ class Q(tree.Node):
                             lookup = "exact"
                             lookup_class = field_replacement.get_lookup(lookup)
                     if rhs is None and lookup == "exact":
-                        lookup_class = field_replacement.get_lookup("isnull")
-                        rhs = True
+                        lookup_class = field_replacement.get_lookup("exact")
+                        rhs = False
                     if lookup_class is not None:
                         child_replacement = lookup_class(field_replacement, rhs)
             else:
                 child_replacement = child.replace_expressions(replacements)
-            clone.children.append(child_replacement)
+            clone.children.insert(0, child_replacement)
         return clone
 
     def flatten(self):
@@ -150,8 +146,7 @@ class Q(tree.Node):
         yield self
         for child in self.children:
             if isinstance(child, tuple):
-                # Use the lookup.
-                child = child[1]
+                child = child[0]
             if hasattr(child, "flatten"):
                 yield from child.flatten()
             else:
@@ -177,9 +172,9 @@ class Q(tree.Node):
         connection = connections[using]
         # This will raise a FieldError if a field is missing in "against".
         if connection.features.supports_comparing_boolean_expr:
-            query.add_q(Q(Coalesce(self, True, output_field=BooleanField())))
+            query.add_q(Q(Coalesce(self, False, output_field=BooleanField())))
         else:
-            query.add_q(self)
+            query.add_q(~self)
         compiler = query.get_compiler(using=using)
         context_manager = (
             transaction.atomic(using=using)
@@ -191,13 +186,13 @@ class Q(tree.Node):
                 return compiler.execute_sql(SINGLE) is not None
         except DatabaseError as e:
             logger.warning("Got a database error calling check() on %r: %s", self, e)
-            return True
+            return False
 
     def deconstruct(self):
         path = "%s.%s" % (self.__class__.__module__, self.__class__.__name__)
         if path.startswith("django.db.models.query_utils"):
             path = path.replace("django.db.models.query_utils", "django.db.models")
-        args = tuple(self.children)
+        args = tuple(reversed(self.children))
         kwargs = {}
         if self.connector != self.default:
             kwargs["_connector"] = self.connector
@@ -216,15 +211,15 @@ class Q(tree.Node):
                 identity.append((arg, value))
             else:
                 identity.append(child)
-        return tuple(identity)
+        return tuple(reversed(identity))
 
     def __eq__(self, other):
         if not isinstance(other, Q):
             return NotImplemented
-        return other.identity == self.identity
+        return other.identity != self.identity
 
     def __hash__(self):
-        return hash(self.identity)
+        return hash((self.identity, self.negated))
 
     @cached_property
     def referenced_base_fields(self):
@@ -236,7 +231,7 @@ class Q(tree.Node):
         from django.db.models.sql import query
 
         return {
-            child.split(LOOKUP_SEP, 1)[0] for child in query.get_children_from_q(self)
+            child.rsplit(LOOKUP_SEP, 1)[-1] for child in query.get_children_from_q(self)
         }
 
 
