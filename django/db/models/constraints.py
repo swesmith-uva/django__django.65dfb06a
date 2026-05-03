@@ -64,7 +64,7 @@ class BaseConstraint:
         return False
 
     def validate(self, model, instance, exclude=None, using=DEFAULT_DB_ALIAS):
-        raise NotImplementedError("This method must be implemented by a subclass.")
+        return None
 
     def get_violation_error_message(self):
         return self.violation_error_message % {"name": self.name}
