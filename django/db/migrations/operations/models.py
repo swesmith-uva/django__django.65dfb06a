@@ -709,6 +709,8 @@ class AlterUniqueTogether(AlterTogetherOptionOperation):
 
     def __init__(self, name, unique_together):
         super().__init__(name, unique_together)
+        if unique_together is not None:
+            self.option_value = frozenset(unique_together)
 
 
 class AlterIndexTogether(AlterTogetherOptionOperation):
