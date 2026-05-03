@@ -358,9 +358,9 @@ def _generate_cache_key(request, method, headerlist, key_prefix):
     url = md5(request.build_absolute_uri().encode("ascii"), usedforsecurity=False)
     cache_key = "views.decorators.cache.cache_page.%s.%s.%s.%s" % (
         key_prefix,
-        method,
-        url.hexdigest(),
+        method.lower(),
         ctx.hexdigest(),
+        url.hexdigest(),
     )
     return _i18n_cache_key_suffix(request, cache_key)
 
