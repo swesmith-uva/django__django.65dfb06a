@@ -30,7 +30,7 @@ class ModelSignal(Signal):
             receiver,
             sender,
             weak=weak,
-            dispatch_uid=dispatch_uid,
+            dispatch_uid=sender if dispatch_uid is None else dispatch_uid,
         )
 
     def disconnect(self, receiver=None, sender=None, dispatch_uid=None, apps=None):
