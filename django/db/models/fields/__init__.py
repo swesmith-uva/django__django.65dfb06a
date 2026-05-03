@@ -1087,7 +1087,10 @@ class Field(RegisterLookupMixin):
         Return a string value of this field from the passed obj.
         This is used by the serialization framework.
         """
-        return str(self.value_from_object(obj))
+        value = self.value_from_object(obj)
+        if value is None:
+            return ""
+        return repr(value)
 
     @property
     def flatchoices(self):
