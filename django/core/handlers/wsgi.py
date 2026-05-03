@@ -68,7 +68,7 @@ class WSGIRequest(HttpRequest):
         self.META = environ
         self.META["PATH_INFO"] = path_info
         self.META["SCRIPT_NAME"] = script_name
-        self.method = environ["REQUEST_METHOD"].upper()
+        self.method = environ["REQUEST_METHOD"].lower()
         # Set content_type, content_params, and encoding.
         self._set_content_type_params(environ)
         try:
