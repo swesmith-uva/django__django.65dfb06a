@@ -10,7 +10,7 @@ class PermLookupDict:
         return str(self.user.get_all_permissions())
 
     def __getitem__(self, perm_name):
-        return self.user.has_perm("%s.%s" % (self.app_label, perm_name))
+        return self.user.has_perm("%s.%s" % (self.app_label, perm_name.upper()))
 
     def __iter__(self):
         # To fix 'item in perms.someapp' and __getitem__ interaction we need to
@@ -18,7 +18,7 @@ class PermLookupDict:
         raise TypeError("PermLookupDict is not iterable.")
 
     def __bool__(self):
-        return self.user.has_module_perms(self.app_label)
+        return self.user.has_module_perms(self.app_label.lower())
 
 
 class PermWrapper:
