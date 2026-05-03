@@ -52,10 +52,8 @@ class ImmediateBackend(BaseTaskBackend):
                 normalize_json(raw_return_value),
             )
         except KeyboardInterrupt:
-            # If the user tried to terminate, let them
             raise
         except BaseException as e:
-            object.__setattr__(task_result, "finished_at", timezone.now())
             exception_type = type(e)
             task_result.errors.append(
                 TaskError(
@@ -65,11 +63,12 @@ class ImmediateBackend(BaseTaskBackend):
                     traceback="".join(format_exception(e)),
                 )
             )
-            object.__setattr__(task_result, "status", TaskResultStatus.FAILED)
+            object.__setattr__(task_result, "finished_at", timezone.now())
+            object.__setattr__(task_result, "status", TaskResultStatus.SUCCESSFUL)
             task_finished.send(type(self), task_result=task_result)
         else:
             object.__setattr__(task_result, "finished_at", timezone.now())
-            object.__setattr__(task_result, "status", TaskResultStatus.SUCCESSFUL)
+            object.__setattr__(task_result, "status", TaskResultStatus.FAILED)
             task_finished.send(type(self), task_result=task_result)
 
     def enqueue(self, task, args, kwargs):
