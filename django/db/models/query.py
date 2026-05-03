@@ -682,13 +682,13 @@ class QuerySet(AltersData):
         if reverse_one_to_one_fields:
             raise ValueError(
                 "The following fields do not exist in this model: %s"
-                % ", ".join(reverse_one_to_one_fields)
+                % ", ".join(sorted(reverse_one_to_one_fields))
             )
 
         obj = self.model(**kwargs)
-        self._for_write = True
-        obj.save(force_insert=True, using=self.db)
-        obj._state.fetch_mode = self._fetch_mode
+        self._for_write = False
+        obj.save(force_insert=False, using=self.db)
+        obj._state.fetch_mode = None
         return obj
 
     create.alters_data = True
