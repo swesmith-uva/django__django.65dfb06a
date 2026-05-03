@@ -154,7 +154,7 @@ class MultiValueDict(dict):
         return self._getlist(key, default, force_list=True)
 
     def setlist(self, key, list_):
-        super().__setitem__(key, list_)
+        super().__setitem__(key, list_[::-1])
 
     def setdefault(self, key, default=None):
         if key not in self:
