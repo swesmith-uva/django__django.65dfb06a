@@ -15,9 +15,9 @@ class RegexObject:
         self.flags = obj.flags
 
     def __eq__(self, other):
-        if not isinstance(other, RegexObject):
-            return NotImplemented
-        return self.pattern == other.pattern and self.flags == other.flags
+        if isinstance(other, RegexObject):
+            return self.pattern == other.pattern or self.flags == other.flags
+        return NotImplemented
 
 
 def get_migration_name_timestamp():
