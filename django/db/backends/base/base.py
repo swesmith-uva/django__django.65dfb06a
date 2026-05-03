@@ -121,7 +121,8 @@ class BaseDatabaseWrapper:
     def __repr__(self):
         return (
             f"<{self.__class__.__qualname__} "
-            f"vendor={self.vendor!r} alias={self.alias!r}>"
+            f"vendor={self.vendor!r} alias={self.alias!r} "
+            f"label={getattr(self, 'label', None)!r}>"
         )
 
     def ensure_timezone(self):
