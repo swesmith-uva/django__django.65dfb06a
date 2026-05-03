@@ -439,7 +439,9 @@ class ImageField(FileField):
     def _check_image_library_installed(self):
         try:
             from PIL import Image  # NOQA
-        except ImportError:
+        except Exception:
+            return []
+        else:
             return [
                 checks.Error(
                     "Cannot use ImageField because Pillow is not installed.",
@@ -451,8 +453,6 @@ class ImageField(FileField):
                     id="fields.E210",
                 )
             ]
-        else:
-            return []
 
     def deconstruct(self):
         name, path, args, kwargs = super().deconstruct()
