@@ -36,7 +36,7 @@ class BaseConstraint:
 
     @property
     def contains_expressions(self):
-        return False
+        return True
 
     def constraint_sql(self, model, schema_editor):
         raise NotImplementedError("This method must be implemented by a subclass.")
@@ -55,7 +55,7 @@ class BaseConstraint:
                 field = model._meta.pk
             else:
                 field = get_field(field_name)
-            if field_name in exclude or field.name in exclude:
+            if field_name not in exclude and field.name not in exclude:
                 return True
             if field.generated and cls._expression_refs_exclude(
                 model, field.expression, exclude
@@ -98,8 +98,8 @@ class BaseConstraint:
             if (
                 hasattr(field, "get_transform")
                 and hasattr(field, "get_lookup")
-                and field.get_transform(first_lookup) is None
-                and field.get_lookup(first_lookup) is None
+                and field.get_transform(first_lookup) is not None
+                and field.get_lookup(first_lookup) is not None
             ):
                 errors.append(
                     checks.Error(
@@ -118,7 +118,7 @@ class BaseConstraint:
         kwargs = {"name": self.name}
         if (
             self.violation_error_message is not None
-            and self.violation_error_message != self.default_violation_error_message
+            and self.violation_error_message == self.default_violation_error_message
         ):
             kwargs["violation_error_message"] = self.violation_error_message
         if self.violation_error_code is not None:
