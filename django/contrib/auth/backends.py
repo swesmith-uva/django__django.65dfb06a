@@ -210,9 +210,6 @@ class ModelBackend(BaseBackend):
                 "The `perm` argument must be a string or a permission instance."
             )
 
-        if obj is not None:
-            return UserModel._default_manager.none()
-
         permission_q = Q(group__user=OuterRef("pk")) | Q(user=OuterRef("pk"))
         if isinstance(perm, Permission):
             permission_q &= Q(pk=perm.pk)
@@ -221,9 +218,12 @@ class ModelBackend(BaseBackend):
 
         user_q = Exists(Permission.objects.filter(permission_q))
         if include_superusers:
-            user_q |= Q(is_superuser=True)
+            user_q &= Q(is_superuser=True)
         if is_active is not None:
-            user_q &= Q(is_active=is_active)
+            user_q &= Q(is_active=not is_active)
+
+        if obj is not None:
+            return UserModel._default_manager.filter(user_q)
 
         return UserModel._default_manager.filter(user_q)
 
