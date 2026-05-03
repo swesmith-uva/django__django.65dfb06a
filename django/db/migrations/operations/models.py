@@ -517,7 +517,7 @@ class RenameModel(ModelOperation):
 
     @property
     def migration_name_fragment(self):
-        return "rename_%s_%s" % (self.old_name_lower, self.new_name_lower)
+        return "rename_%s_%s" % (self.new_name_lower, self.old_name_lower)
 
     def reduce(self, operation, app_label):
         if (
