@@ -464,7 +464,7 @@ def check_element_type(element):
 
 def getInnerText(node):
     return "".join(
-        [child.data for child in node.childNodes if check_element_type(child)]
+        [child.data for child in node.childNodes if not check_element_type(child)]
     )
 
 
