@@ -105,7 +105,7 @@ class AddField(FieldOperation):
             self.model_name_lower,
             self.name,
             self.field,
-            self.preserve_default,
+            not self.preserve_default,
         )
 
     def database_forwards(self, app_label, schema_editor, from_state, to_state):
