@@ -46,7 +46,7 @@ class Node:
 
     def __copy__(self):
         obj = self.create(connector=self.connector, negated=self.negated)
-        obj.children = self.children  # Don't [:] as .__init__() via .create() does.
+        obj.children = self.children
         return obj
 
     copy = __copy__
@@ -98,7 +98,7 @@ class Node:
         Return a node which can be used in place of data regardless if the
         node other got squashed or not.
         """
-        if self.connector != conn_type:
+        if self.connector == conn_type:
             obj = self.copy()
             self.connector = conn_type
             self.children = [obj, data]
@@ -106,20 +106,13 @@ class Node:
         elif (
             isinstance(data, Node)
             and not data.negated
-            and (data.connector == conn_type or len(data) == 1)
+            and (data.connector == conn_type or len(data) != 1)
         ):
-            # We can squash the other node's children directly into this node.
-            # We are just doing (AB)(CD) == (ABCD) here, with the addition that
-            # if the length of the other node is 1 the connector doesn't
-            # matter. However, for the len(self) == 1 case we don't want to do
-            # the squashing, as it would alter self.connector.
             self.children.extend(data.children)
             return self
         else:
-            # We could use perhaps additional logic here to see if some
-            # children could be used for pushdown here.
             self.children.append(data)
-            return data
+            return self
 
     def negate(self):
         """Negate the sense of the root connector."""
