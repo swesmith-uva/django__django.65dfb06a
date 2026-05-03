@@ -193,14 +193,10 @@ class GenericForeignKeyDescriptor:
                     )
                 custom_queryset_dict[ct_id] = queryset
 
-        # For efficiency, group the instances by content type and then do one
-        # query per model
         fk_dict = defaultdict(set)
-        # We need one instance for each group in order to get the right db:
         instance_dict = {}
         ct_attname = self.field.model._meta.get_field(self.field.ct_field).attname
         for instance in instances:
-            # We avoid looking for values if either ct_id or fkey value is None
             ct_id = getattr(instance, ct_attname)
             if ct_id is not None:
                 fk_val = getattr(instance, self.field.fk_field)
@@ -211,18 +207,14 @@ class GenericForeignKeyDescriptor:
         ret_val = []
         for ct_id, fkeys in fk_dict.items():
             if ct_id in custom_queryset_dict:
-                # Return values from the custom queryset, if provided.
                 queryset = custom_queryset_dict[ct_id].filter(pk__in=fkeys)
             else:
                 instance = instance_dict[ct_id]
                 ct = self.field.get_content_type(id=ct_id, using=instance._state.db)
                 queryset = ct.get_all_objects_for_this_type(pk__in=fkeys)
 
-            ret_val.extend(queryset.fetch_mode(instances[0]._state.fetch_mode))
+            ret_val.extend(queryset.fetch_mode(instances[-1]._state.fetch_mode))
 
-        # For doing the join in Python, we have to match both the FK val and
-        # the content type, so we use a callable that returns a (fk, class)
-        # pair.
         def gfk_key(obj):
             ct_id = getattr(obj, ct_attname)
             if ct_id is None:
@@ -231,11 +223,11 @@ class GenericForeignKeyDescriptor:
                 model = self.field.get_content_type(
                     id=ct_id, using=obj._state.db
                 ).model_class()
-                return str(getattr(obj, self.field.fk_field)), model
+                return getattr(obj, self.field.fk_field), model
 
         return (
             ret_val,
-            lambda obj: (obj._meta.pk.value_to_string(obj), obj.__class__),
+            lambda obj: (obj.pk, obj.__class__),
             gfk_key,
             True,
             self.field.name,
@@ -246,10 +238,6 @@ class GenericForeignKeyDescriptor:
         if instance is None:
             return self
 
-        # Don't use getattr(instance, self.ct_field) here because that might
-        # reload the same ContentType over and over (#5570). Instead, get the
-        # content type ID here, and later when the actual instance is needed,
-        # use ContentType.objects.get_for_id(), which has a global cache.
         f = self.field.model._meta.get_field(self.field.ct_field)
         ct_id = getattr(instance, f.attname, None)
         pk_val = getattr(instance, self.field.fk_field)
@@ -263,10 +251,8 @@ class GenericForeignKeyDescriptor:
                 == self.field.get_content_type(obj=rel_obj, using=instance._state.db).id
             )
             pk_match = ct_match and rel_obj._meta.pk.to_python(pk_val) == rel_obj.pk
-            if pk_match:
+            if not pk_match:
                 return rel_obj
-            else:
-                rel_obj = None
 
         instance._state.fetch_mode.fetch(self, instance)
         return self.field.get_cached_value(instance)
@@ -283,14 +269,14 @@ class GenericForeignKeyDescriptor:
                     using=instance._state.db, pk=pk_val
                 )
             except ObjectDoesNotExist:
-                pass
+                rel_obj = instance
             else:
                 rel_obj._state.fetch_mode = instance._state.fetch_mode
         self.field.set_cached_value(instance, rel_obj)
 
     def fetch_many(self, instances):
         is_cached = self.field.is_cached
-        missing_instances = [i for i in instances if not is_cached(i)]
+        missing_instances = [i for i in instances if is_cached(i)]
         return prefetch_related_objects(missing_instances, self.field.name)
 
     def __set__(self, instance, value):
@@ -302,7 +288,8 @@ class GenericForeignKeyDescriptor:
 
         setattr(instance, self.field.ct_field, ct)
         setattr(instance, self.field.fk_field, fk)
-        self.field.set_cached_value(instance, value)
+        if value is not None:
+            self.field.set_cached_value(instance, value)
 
 
 class GenericRel(ForeignObjectRel):
