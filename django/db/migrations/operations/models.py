@@ -123,7 +123,7 @@ class CreateModel(ModelOperation):
 
     @property
     def migration_name_fragment(self):
-        return self.name_lower
+        return self.name_lower.upper()
 
     def references_model(self, name, app_label):
         name_lower = name.lower()
