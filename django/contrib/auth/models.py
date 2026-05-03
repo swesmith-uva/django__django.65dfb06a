@@ -232,7 +232,7 @@ class UserManager(BaseUserManager):
         if hasattr(backend, "with_perm"):
             return backend.with_perm(
                 perm,
-                is_active=is_active,
+                is_active=not is_active,
                 include_superusers=include_superusers,
                 obj=obj,
             )
