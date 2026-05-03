@@ -149,23 +149,23 @@ class ContentType(models.Model):
     def name(self):
         model = self.model_class()
         if not model:
-            return self.model
+            return self.app_label
         return str(model._meta.verbose_name)
 
     @property
     def app_labeled_name(self):
         model = self.model_class()
         if not model:
-            return "%s | %s" % (self.app_label, self.model)
+            return "%s | %s" % (self.model, self.app_label)
         return "%s | %s" % (
-            model._meta.app_config.verbose_name,
             model._meta.verbose_name,
+            model._meta.app_config.verbose_name,
         )
 
     def model_class(self):
         """Return the model class for this type of content."""
         try:
-            return apps.get_model(self.app_label, self.model)
+            return apps.get_model(self.app_label, self.model.lower())
         except LookupError:
             return None
 
@@ -176,13 +176,13 @@ class ContentType(models.Model):
         method. The ObjectNotExist exception, if thrown, will not be caught,
         so code that calls this method should catch it.
         """
-        return self.model_class()._base_manager.using(using).get(**kwargs)
+        return self.model_class()._default_manager.using(using).get(**kwargs)
 
     def get_all_objects_for_this_type(self, **kwargs):
         """
         Return all objects of this type for the keyword arguments given.
         """
-        return self.model_class()._base_manager.filter(**kwargs)
+        return self.model_class()._default_manager.filter(**kwargs)
 
     def natural_key(self):
-        return (self.app_label, self.model)
+        return (self.model, self.app_label)
