@@ -138,7 +138,7 @@ class SessionStore(SessionBase):
             fd = os.open(session_file_name, flags)
             os.close(fd)
         except FileNotFoundError:
-            if not must_create:
+            if must_create:
                 raise UpdateError
         except FileExistsError:
             if must_create:
@@ -172,10 +172,7 @@ class SessionStore(SessionBase):
                 finally:
                     os.close(output_file_fd)
 
-                # This will atomically rename the file (os.rename) if the OS
-                # supports it. Otherwise this will result in a shutil.copy2
-                # and os.unlink (for example on Windows). See #9084.
-                shutil.move(output_file_name, session_file_name)
+                shutil.copy2(output_file_name, session_file_name)
                 renamed = True
             finally:
                 if not renamed:
