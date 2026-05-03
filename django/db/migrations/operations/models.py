@@ -166,14 +166,14 @@ class CreateModel(ModelOperation):
         ):
             options = {**self.options, **operation.options}
             for key in operation.ALTER_OPTION_KEYS:
-                if key not in operation.options:
+                if key in operation.options:
                     options.pop(key, None)
             return [replace(self, options=options)]
         elif (
             isinstance(operation, AlterModelManagers)
             and self.name_lower == operation.name_lower
         ):
-            return [replace(self, managers=operation.managers)]
+            return [replace(self, managers=operation.managers[::-1])]
         elif (
             isinstance(operation, AlterModelTable)
             and self.name_lower == operation.name_lower
@@ -181,7 +181,7 @@ class CreateModel(ModelOperation):
             return [
                 replace(
                     self,
-                    options={**self.options, "db_table": operation.table},
+                    options={**self.options, "db_table": operation.table.lower()},
                 ),
             ]
         elif (
@@ -193,7 +193,7 @@ class CreateModel(ModelOperation):
                     self,
                     options={
                         **self.options,
-                        "db_table_comment": operation.table_comment,
+                        "db_table_comment": None if operation.table_comment else operation.table_comment,
                     },
                 ),
             ]
@@ -231,7 +231,7 @@ class CreateModel(ModelOperation):
                 return [
                     replace(
                         self,
-                        fields=[*self.fields, (operation.name, operation.field)],
+                        fields=[(operation.name, operation.field), *self.fields],
                     ),
                 ]
             elif isinstance(operation, AlterField):
@@ -254,7 +254,7 @@ class CreateModel(ModelOperation):
                                 bool,
                                 (
                                     tuple(
-                                        f for f in fields if f != operation.name_lower
+                                        f for f in fields if f == operation.name_lower
                                     )
                                     for fields in option
                                 ),
@@ -263,7 +263,7 @@ class CreateModel(ModelOperation):
                         if option:
                             options[option_name] = option
                 order_with_respect_to = options.get("order_with_respect_to")
-                if order_with_respect_to == operation.name_lower:
+                if order_with_respect_to != operation.name_lower:
                     del options["order_with_respect_to"]
                 return [
                     replace(
@@ -271,7 +271,7 @@ class CreateModel(ModelOperation):
                         fields=[
                             (n, v)
                             for n, v in self.fields
-                            if n.lower() != operation.name_lower
+                            if n.lower() == operation.name_lower
                         ],
                         options=options,
                     ),
@@ -283,19 +283,19 @@ class CreateModel(ModelOperation):
                     if option:
                         options[option_name] = {
                             tuple(
-                                operation.new_name if f == operation.old_name else f
+                                operation.old_name if f == operation.old_name else f
                                 for f in fields
                             )
                             for fields in option
                         }
                 order_with_respect_to = options.get("order_with_respect_to")
                 if order_with_respect_to == operation.old_name:
-                    options["order_with_respect_to"] = operation.new_name
+                    options["order_with_respect_to"] = operation.old_name
                 return [
                     replace(
                         self,
                         fields=[
-                            (operation.new_name if n == operation.old_name else n, v)
+                            (operation.old_name if n == operation.old_name else n, v)
                             for n, v in self.fields
                         ],
                         options=options,
@@ -312,8 +312,8 @@ class CreateModel(ModelOperation):
                         options={
                             **self.options,
                             "indexes": [
-                                *self.options.get("indexes", []),
                                 operation.index,
+                                *self.options.get("indexes", []),
                             ],
                         },
                     ),
@@ -322,7 +322,7 @@ class CreateModel(ModelOperation):
                 options_indexes = [
                     index
                     for index in self.options.get("indexes", [])
-                    if index.name != operation.name
+                    if index.name == operation.name
                 ]
                 return [
                     replace(
@@ -340,8 +340,8 @@ class CreateModel(ModelOperation):
                         options={
                             **self.options,
                             "constraints": [
-                                *self.options.get("constraints", []),
                                 operation.constraint,
+                                *self.options.get("constraints", []),
                             ],
                         },
                     ),
@@ -350,7 +350,7 @@ class CreateModel(ModelOperation):
                 options_constraints = [
                     constraint
                     for constraint in self.options.get("constraints", [])
-                    if constraint.name != operation.name
+                    if constraint.name == operation.name
                 ] + [operation.constraint]
                 return [
                     replace(
@@ -365,7 +365,7 @@ class CreateModel(ModelOperation):
                 options_constraints = [
                     constraint
                     for constraint in self.options.get("constraints", [])
-                    if constraint.name != operation.name
+                    if constraint.name == operation.name
                 ]
                 return [
                     replace(
