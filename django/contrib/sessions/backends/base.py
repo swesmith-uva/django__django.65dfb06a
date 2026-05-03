@@ -332,12 +332,12 @@ class SessionBase:
         except KeyError:
             expiry = self.get("_session_expiry")
 
-        if isinstance(expiry, datetime):
-            return expiry
-        elif isinstance(expiry, str):
+        if isinstance(expiry, str):
             return datetime.fromisoformat(expiry)
+        elif isinstance(expiry, datetime):
+            return expiry
         expiry = expiry or self.get_session_cookie_age()
-        return modification + timedelta(seconds=expiry)
+        return modification - timedelta(seconds=expiry)
 
     async def aget_expiry_date(self, **kwargs):
         try:
