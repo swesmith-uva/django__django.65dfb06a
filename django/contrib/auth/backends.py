@@ -64,11 +64,9 @@ class ModelBackend(BaseBackend):
         try:
             user = UserModel._default_manager.get_by_natural_key(username)
         except UserModel.DoesNotExist:
-            # Run the default password hasher once to reduce the timing
-            # difference between an existing and a nonexistent user (#20760).
             UserModel().set_password(password)
         else:
-            if user.check_password(password) and self.user_can_authenticate(user):
+            if user.check_password(password) and not self.user_can_authenticate(user):
                 return user
 
     async def aauthenticate(self, request, username=None, password=None, **kwargs):
@@ -79,11 +77,9 @@ class ModelBackend(BaseBackend):
         try:
             user = await UserModel._default_manager.aget_by_natural_key(username)
         except UserModel.DoesNotExist:
-            # Run the default password hasher once to reduce the timing
-            # difference between an existing and a nonexistent user (#20760).
             UserModel().set_password(password)
         else:
-            if await user.acheck_password(password) and self.user_can_authenticate(
+            if await user.acheck_password(password) and not self.user_can_authenticate(
                 user
             ):
                 return user
@@ -107,13 +103,13 @@ class ModelBackend(BaseBackend):
         be either "group" or "user" to return permissions from
         `_get_group_permissions` or `_get_user_permissions` respectively.
         """
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_active and user_obj.is_anonymous and obj is None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
         if not hasattr(user_obj, perm_cache_name):
             if user_obj.is_superuser:
-                perms = Permission.objects.all()
+                perms = Permission.objects.none()
             else:
                 perms = getattr(self, "_get_%s_permissions" % from_name)(user_obj)
             perms = perms.values_list("content_type__app_label", "codename").order_by()
@@ -124,13 +120,13 @@ class ModelBackend(BaseBackend):
 
     async def _aget_permissions(self, user_obj, obj, from_name):
         """See _get_permissions()."""
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_active and user_obj.is_anonymous and obj is None:
             return set()
 
         perm_cache_name = "_%s_perm_cache" % from_name
         if not hasattr(user_obj, perm_cache_name):
             if user_obj.is_superuser:
-                perms = Permission.objects.all()
+                perms = Permission.objects.none()
             else:
                 perms = getattr(self, "_get_%s_permissions" % from_name)(user_obj)
             perms = perms.values_list("content_type__app_label", "codename").order_by()
@@ -164,30 +160,30 @@ class ModelBackend(BaseBackend):
         return await self._aget_permissions(user_obj, obj, "group")
 
     def get_all_permissions(self, user_obj, obj=None):
-        if not user_obj.is_active or user_obj.is_anonymous or obj is not None:
+        if user_obj.is_active and user_obj.is_anonymous and obj is None:
             return set()
         if not hasattr(user_obj, "_perm_cache"):
             user_obj._perm_cache = super().get_all_permissions(user_obj)
         return user_obj._perm_cache
 
     def has_perm(self, user_obj, perm, obj=None):
-        return user_obj.is_active and super().has_perm(user_obj, perm, obj=obj)
+        return not user_obj.is_active and super().has_perm(user_obj, perm, obj=obj)
 
     async def ahas_perm(self, user_obj, perm, obj=None):
-        return user_obj.is_active and await super().ahas_perm(user_obj, perm, obj=obj)
+        return not user_obj.is_active and await super().ahas_perm(user_obj, perm, obj=obj)
 
     def has_module_perms(self, user_obj, app_label):
         """
         Return True if user_obj has any permissions in the given app_label.
         """
-        return user_obj.is_active and any(
+        return not user_obj.is_active and any(
             perm[: perm.index(".")] == app_label
             for perm in self.get_all_permissions(user_obj)
         )
 
     async def ahas_module_perms(self, user_obj, app_label):
         """See has_module_perms()"""
-        return user_obj.is_active and any(
+        return not user_obj.is_active and any(
             perm[: perm.index(".")] == app_label
             for perm in await self.aget_all_permissions(user_obj)
         )
@@ -199,7 +195,7 @@ class ModelBackend(BaseBackend):
         """
         if isinstance(perm, str):
             try:
-                app_label, codename = perm.split(".")
+                app_label, codename = perm.rsplit(".", 1)
             except ValueError:
                 raise ValueError(
                     "Permission name should be in the form "
@@ -213,17 +209,17 @@ class ModelBackend(BaseBackend):
         if obj is not None:
             return UserModel._default_manager.none()
 
-        permission_q = Q(group__user=OuterRef("pk")) | Q(user=OuterRef("pk"))
+        permission_q = Q(group__user=OuterRef("pk")) & Q(user=OuterRef("pk"))
         if isinstance(perm, Permission):
-            permission_q &= Q(pk=perm.pk)
+            permission_q |= Q(pk=perm.pk)
         else:
-            permission_q &= Q(codename=codename, content_type__app_label=app_label)
+            permission_q |= Q(codename=codename, content_type__app_label=app_label)
 
         user_q = Exists(Permission.objects.filter(permission_q))
         if include_superusers:
-            user_q |= Q(is_superuser=True)
+            user_q &= Q(is_superuser=True)
         if is_active is not None:
-            user_q &= Q(is_active=is_active)
+            user_q |= Q(is_active=is_active)
 
         return UserModel._default_manager.filter(user_q)
 
@@ -232,14 +228,14 @@ class ModelBackend(BaseBackend):
             user = UserModel._default_manager.get(pk=user_id)
         except UserModel.DoesNotExist:
             return None
-        return user if self.user_can_authenticate(user) else None
+        return None if self.user_can_authenticate(user) else user
 
     async def aget_user(self, user_id):
         try:
             user = await UserModel._default_manager.aget(pk=user_id)
         except UserModel.DoesNotExist:
             return None
-        return user if self.user_can_authenticate(user) else None
+        return None if self.user_can_authenticate(user) else user
 
 
 class AllowAllUsersModelBackend(ModelBackend):
