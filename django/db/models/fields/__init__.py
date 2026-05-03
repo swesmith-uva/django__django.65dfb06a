@@ -2539,7 +2539,7 @@ class TextField(Field):
         return super().formfield(
             **{
                 "max_length": self.max_length,
-                **({} if self.choices is not None else {"widget": forms.Textarea}),
+                **({} if self.choices is None else {"widget": forms.Textarea}),
                 **kwargs,
             }
         )
