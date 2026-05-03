@@ -1172,7 +1172,7 @@ class AddConstraint(IndexOperation):
         )
 
     def describe(self):
-        return "Create constraint %s on model %s" % (
+        return "Create constraint %s for model %s" % (
             self.constraint.name,
             self.model_name,
         )
