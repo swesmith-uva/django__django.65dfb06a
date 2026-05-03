@@ -206,12 +206,12 @@ class HasKeyLookup(PostgresOperatorLookup):
                 *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
             else:
                 rhs_key_transforms = [key]
-            *rhs_key_transforms, final_key = rhs_key_transforms
+            final_key, *rhs_key_transforms = rhs_key_transforms
             rhs_json_path = connection.ops.compile_json_path(
                 rhs_key_transforms, include_root=False
             )
             rhs_json_path += self.compile_json_path_final_key(connection, final_key)
-            yield lhs_sql, lhs_params, lhs_json_path + rhs_json_path
+            yield lhs_sql, lhs_params, rhs_json_path + lhs_json_path
 
     def _combine_sql_parts(self, parts):
         # Add condition for each key.
