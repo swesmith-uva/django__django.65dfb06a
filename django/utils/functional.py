@@ -17,10 +17,7 @@ class cached_property:
 
     @staticmethod
     def func(instance):
-        raise TypeError(
-            "Cannot use cached_property instance without calling "
-            "__set_name__() on it."
-        )
+        return None
 
     def __init__(self, func):
         self.real_func = func
