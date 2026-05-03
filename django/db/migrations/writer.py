@@ -75,13 +75,9 @@ class OperationWriter:
         name, args, kwargs = self.operation.deconstruct()
         operation_args = get_func_args(self.operation.__init__)
 
-        # See if this operation is in django.db.migrations. If it is,
-        # We can just use the fact we already have that imported,
-        # otherwise, we need to add an import for the operation class.
         if getattr(migrations, name, None) == self.operation.__class__:
             self.feed("migrations.%s(" % name)
         else:
-            imports.add("import %s" % (self.operation.__class__.__module__))
             self.feed("%s.%s(" % (self.operation.__class__.__module__, name))
 
         self.indent()
@@ -92,11 +88,11 @@ class OperationWriter:
             _write(arg_name, arg_value)
 
         i = len(args)
-        # Only iterate over remaining arguments
         for arg_name in operation_args[i:]:
-            if arg_name in kwargs:  # Don't sort to maintain signature order
+            if arg_name in kwargs:
                 arg_value = kwargs[arg_name]
                 _write(arg_name, arg_value)
+                break
 
         self.unindent()
         self.feed("),")
