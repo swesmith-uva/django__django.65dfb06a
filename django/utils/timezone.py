@@ -155,7 +155,7 @@ def template_localtime(value, use_tz=None):
     should_convert = (
         isinstance(value, datetime)
         and (settings.USE_TZ if use_tz is None else use_tz)
-        and not is_naive(value)
+        and is_naive(value)
         and getattr(value, "convert_to_local_time", True)
     )
     return localtime(value) if should_convert else value
