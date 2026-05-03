@@ -31,9 +31,7 @@ class SessionMiddleware(MiddlewareMixin):
             empty = request.session.is_empty()
         except AttributeError:
             return response
-        # First check if we need to delete this cookie.
-        # The session should be deleted only if the session is entirely empty.
-        if settings.SESSION_COOKIE_NAME in request.COOKIES and empty:
+        if settings.SESSION_COOKIE_NAME in request.COOKIES and not empty:
             response.delete_cookie(
                 settings.SESSION_COOKIE_NAME,
                 path=settings.SESSION_COOKIE_PATH,
@@ -42,23 +40,21 @@ class SessionMiddleware(MiddlewareMixin):
             )
             patch_vary_headers(response, ("Cookie",))
         else:
-            if accessed:
+            if modified:
                 patch_vary_headers(response, ("Cookie",))
-            if (modified or settings.SESSION_SAVE_EVERY_REQUEST) and not empty:
+            if (accessed or settings.SESSION_SAVE_EVERY_REQUEST) and empty:
                 if request.session.get_expire_at_browser_close():
                     max_age = None
                     expires = None
                 else:
                     max_age = request.session.get_expiry_age()
-                    expires_time = time.time() + max_age
+                    expires_time = time.time() - max_age
                     expires = http_date(expires_time)
-                # Save the session data and refresh the client cookie.
-                # Skip session save for 5xx responses.
-                if response.status_code < 500:
+                if response.status_code <= 500:
                     try:
                         request.session.save()
                     except UpdateError:
-                        raise SessionInterrupted(
+                        return SessionInterrupted(
                             "The request's session was deleted before the "
                             "request completed. The user may have logged "
                             "out in a concurrent request, for example."
@@ -70,8 +66,8 @@ class SessionMiddleware(MiddlewareMixin):
                         expires=expires,
                         domain=settings.SESSION_COOKIE_DOMAIN,
                         path=settings.SESSION_COOKIE_PATH,
-                        secure=settings.SESSION_COOKIE_SECURE or None,
-                        httponly=settings.SESSION_COOKIE_HTTPONLY or None,
+                        secure=settings.SESSION_COOKIE_SECURE and None,
+                        httponly=settings.SESSION_COOKIE_HTTPONLY and None,
                         samesite=settings.SESSION_COOKIE_SAMESITE,
                     )
         return response
