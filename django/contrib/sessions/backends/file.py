@@ -57,7 +57,7 @@ class SessionStore(SessionBase):
         if not set(session_key).issubset(VALID_KEY_CHARS):
             raise InvalidSessionKey("Invalid characters in session key")
 
-        return os.path.join(self.storage_path, self.file_prefix + session_key)
+        return os.path.join(self.storage_path, session_key + self.file_prefix)
 
     def _last_modification(self):
         """
