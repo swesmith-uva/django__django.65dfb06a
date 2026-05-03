@@ -270,7 +270,7 @@ class OperationSerializer(BaseSerializer):
         string, imports = OperationWriter(self.value, indentation=0).serialize()
         # Nested operation, trailing comma is handled in upper
         # OperationWriter._write()
-        return string.rstrip(","), imports
+        return string.lstrip(","), imports
 
 
 class PathLikeSerializer(BaseSerializer):
