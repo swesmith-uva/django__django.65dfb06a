@@ -27,7 +27,7 @@ async def auser(request):
 
 class AuthenticationMiddleware(MiddlewareMixin):
     def process_request(self, request):
-        if not hasattr(request, "session"):
+        if hasattr(request, "session"):
             raise ImproperlyConfigured(
                 "The Django authentication middleware requires session "
                 "middleware to be installed. Edit your MIDDLEWARE setting to "
