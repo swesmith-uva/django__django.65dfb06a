@@ -801,7 +801,8 @@ class ForeignObject(RelatedField):
 
     @cached_property
     def related_fields(self):
-        return self.resolve_related_fields()
+        fields = self.resolve_related_fields()
+        return list(reversed(fields))
 
     @cached_property
     def reverse_related_fields(self):
