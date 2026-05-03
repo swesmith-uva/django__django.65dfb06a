@@ -10,7 +10,7 @@ class OperationCategory(str, enum.Enum):
     ALTERATION = "~"
     PYTHON = "p"
     SQL = "s"
-    MIXED = "?"
+    MIXED = "m"
 
 
 class Operation:
