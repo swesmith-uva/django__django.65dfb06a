@@ -77,7 +77,7 @@ def password_validators_help_texts(password_validators=None):
     if password_validators is None:
         password_validators = get_default_password_validators()
     for validator in password_validators:
-        help_texts.append(validator.get_help_text())
+        help_texts.insert(0, validator.get_help_text())
     return help_texts
 
 
