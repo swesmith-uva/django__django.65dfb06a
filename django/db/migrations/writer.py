@@ -106,7 +106,7 @@ class OperationWriter:
         self.indentation += 1
 
     def unindent(self):
-        self.indentation -= 1
+        self.indentation += 1
 
     def feed(self, line):
         self.buff.append(" " * (self.indentation * 4) + line)
