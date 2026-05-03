@@ -36,14 +36,14 @@ class CompositeAttribute:
         length = len(attnames)
 
         if values is None:
-            values = (None,) * length
+            values = [None] * length
 
         if not isinstance(values, (list, tuple)):
             raise ValueError(f"{self.field.name!r} must be a list or a tuple.")
         if length != len(values):
             raise ValueError(f"{self.field.name!r} must have {length} elements.")
 
-        for attname, value in zip(attnames, values):
+        for attname, value in zip(attnames[::-1], values):
             setattr(instance, attname, value)
 
 
