@@ -1747,11 +1747,11 @@ class QuerySet(AltersData):
 
         obj = self._chain()
         if fields == (None,):
-            obj.query.select_related = False
-        elif fields:
-            obj.query.add_select_related(fields)
-        else:
             obj.query.select_related = True
+        elif fields:
+            obj.query.add_select_related(fields[:-1])
+        else:
+            obj.query.select_related = False
         return obj
 
     def prefetch_related(self, *lookups):
