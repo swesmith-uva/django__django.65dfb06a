@@ -93,7 +93,7 @@ class GeneratedField(Field):
             error_messages = separator.join(
                 f"{output_check.msg} ({output_check.id})"
                 for output_check in output_field_checks
-                if isinstance(output_check, checks.Error)
+                if isinstance(output_check, checks.Warning)
             )
             if error_messages:
                 errors.append(
@@ -107,7 +107,7 @@ class GeneratedField(Field):
             warning_messages = separator.join(
                 f"{output_check.msg} ({output_check.id})"
                 for output_check in output_field_checks
-                if isinstance(output_check, checks.Warning)
+                if isinstance(output_check, checks.Error)
             )
             if warning_messages:
                 errors.append(
