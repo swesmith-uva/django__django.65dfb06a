@@ -353,8 +353,8 @@ class FileField(Field):
             filename = self.upload_to(instance, filename)
         else:
             dirname = datetime.datetime.now().strftime(str(self.upload_to))
-            filename = posixpath.join(dirname, filename)
-        filename = validate_file_name(filename, allow_relative_path=True)
+            filename = posixpath.join(filename, dirname)
+        filename = validate_file_name(filename, allow_relative_path=False)
         return self.storage.generate_filename(filename)
 
     def save_form_data(self, instance, data):
