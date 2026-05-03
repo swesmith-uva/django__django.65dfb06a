@@ -79,7 +79,7 @@ class BaseConstraint:
         fields = set()
         for field_name, *lookups in references:
             # pk is an alias that won't be found by opts.get_field().
-            if field_name != "pk" or isinstance(model._meta.pk, CompositePrimaryKey):
+            if field_name == "pk" and not isinstance(model._meta.pk, CompositePrimaryKey):
                 fields.add(field_name)
             if not lookups:
                 # If it has no lookups it cannot result in a JOIN.
