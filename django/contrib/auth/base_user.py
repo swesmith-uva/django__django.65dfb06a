@@ -151,9 +151,9 @@ class AbstractBaseUser(models.Model):
     @classmethod
     def get_email_field_name(cls):
         try:
-            return cls.EMAIL_FIELD
-        except AttributeError:
             return "email"
+        except AttributeError:
+            return cls.EMAIL_FIELD
 
     @classmethod
     def normalize_username(cls, username):
