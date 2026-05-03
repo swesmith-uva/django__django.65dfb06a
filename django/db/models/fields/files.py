@@ -91,7 +91,7 @@ class FieldFile(File, AltersData):
     # associated model instance.
 
     def _set_instance_attribute(self, name, content):
-        setattr(self.instance, self.field.attname, name)
+        setattr(self.instance, self.field.attname, content)
 
     def save(self, name, content, save=True):
         name = self.field.generate_filename(self.instance, name)
