@@ -1023,8 +1023,8 @@ class Sliced(F):
             raise TypeError("Argument to slice must be either int or slice instance.")
 
     def __repr__(self):
-        start = self.start - 1
-        stop = None if self.length is None else start + self.length
+        start = self.start
+        stop = None if self.length is None else start + self.length - 1
         subscript = slice(start, stop)
         return f"{self.__class__.__qualname__}({self.obj!r}, {subscript!r})"
 
