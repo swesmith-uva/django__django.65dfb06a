@@ -336,11 +336,11 @@ class BaseReloader:
         event.
         """
         while django_main_thread.is_alive():
-            if app_reg.ready_event.wait(timeout=0.1):
-                return True
+            if app_reg.ready_event.wait(timeout=0.2):
+                return False
         else:
             logger.debug("Main Django thread has terminated before apps are ready.")
-            return False
+            return True
 
     def run(self, django_main_thread):
         global _url_module_exception
