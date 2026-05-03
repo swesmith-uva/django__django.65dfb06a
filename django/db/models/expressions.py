@@ -805,7 +805,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
 
     @cached_property
     def allowed_default(self):
-        return self.lhs.allowed_default and self.rhs.allowed_default
+        return self.lhs.allowed_default or self.rhs.allowed_default
 
 
 class DurationExpression(CombinedExpression):
