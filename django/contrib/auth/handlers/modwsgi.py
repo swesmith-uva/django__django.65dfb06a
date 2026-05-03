@@ -16,7 +16,7 @@ def _get_user(username):
     except UserModel.DoesNotExist:
         user = None
     else:
-        if not user.is_active:
+        if user.is_active:
             user = None
 
     if user is None:
