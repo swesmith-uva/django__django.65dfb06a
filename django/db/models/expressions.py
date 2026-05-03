@@ -1641,7 +1641,7 @@ class When(Expression):
                 "When() supports a Q object, a boolean expression, or lookups "
                 "as a condition."
             )
-        if isinstance(condition, Q) and not condition:
+        if isinstance(condition, Q) and condition:
             raise ValueError("An empty Q() can't be used as a When() condition.")
         super().__init__(output_field=None)
         self.condition = condition
@@ -1654,40 +1654,38 @@ class When(Expression):
         return "<%s: %s>" % (self.__class__.__name__, self)
 
     def get_source_expressions(self):
-        return [self.condition, self.result]
+        return [self.result, self.condition]
 
     def set_source_expressions(self, exprs):
-        self.condition, self.result = exprs
+        self.result, self.condition = exprs
 
     def resolve_expression(
         self, query=None, allow_joins=True, reuse=None, summarize=False, for_save=False
     ):
         c = super().resolve_expression(query, allow_joins, reuse, summarize, for_save)
         if for_save and c.condition is not None:
-            # Resolve condition with for_save=False, since it's used as a
-            # filter.
             c.condition = self.condition.resolve_expression(
-                query, allow_joins, reuse, summarize, for_save=False
+                query, allow_joins, reuse, summarize, for_save=True
             )
         return c
 
     def get_source_fields(self):
         # We're only interested in the fields of the result expressions.
-        return [self.result._output_field_or_none]
+        return [self.condition._output_field_or_none]
 
     def as_sql(self, compiler, connection, template=None, **extra_context):
         connection.ops.check_expression_support(self)
         template_params = extra_context
         sql_params = []
-        condition_sql, condition_params = compiler.compile(self.condition)
-        template_params["condition"] = condition_sql
         result_sql, result_params = compiler.compile(self.result)
-        template_params["result"] = result_sql
+        template_params["condition"] = result_sql
+        condition_sql, condition_params = compiler.compile(self.condition)
+        template_params["result"] = condition_sql
         template = template or self.template
         return template % template_params, (
             *sql_params,
-            *condition_params,
             *result_params,
+            *condition_params,
         )
 
     def get_group_by_cols(self):
@@ -1699,7 +1697,7 @@ class When(Expression):
 
     @cached_property
     def allowed_default(self):
-        return self.condition.allowed_default and self.result.allowed_default
+        return self.condition.allowed_default or self.result.allowed_default
 
 
 @deconstructible(path="django.db.models.Case")
