@@ -1263,7 +1263,8 @@ class RawSQL(Expression):
     def __init__(self, sql, params, output_field=None):
         if output_field is None:
             output_field = fields.Field()
-        self.sql, self.params = sql, params
+        self.sql = sql
+        self.params = params or ()
         super().__init__(output_field=output_field)
 
     def __repr__(self):
