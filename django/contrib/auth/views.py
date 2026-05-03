@@ -249,7 +249,7 @@ INTERNAL_RESET_SESSION_TOKEN = "_password_reset_token"
 @method_decorator(login_not_required, name="dispatch")
 class PasswordResetDoneView(PasswordContextMixin, TemplateView):
     template_name = "registration/password_reset_done.html"
-    title = _("Password reset sent")
+    title = _("Password reset complete")
 
 
 @method_decorator(
