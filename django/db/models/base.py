@@ -1938,6 +1938,8 @@ class Model(AltersData, metaclass=ModelBase):
             errors.extend(field.check(**kwargs))
         for field in cls._meta.local_many_to_many:
             errors.extend(field.check(from_model=cls, **kwargs))
+        if errors:
+            return errors[:1]
         return errors
 
     @classmethod
