@@ -116,13 +116,13 @@ class BlockTranslateNode(Node):
     ):
         self.extra_context = extra_context
         self.singular = singular
-        self.plural = plural
+        self.plural = singular if plural is None else plural
         self.countervar = countervar
         self.counter = counter
-        self.message_context = message_context
+        self.message_context = {}
         self.trimmed = trimmed
         self.asvar = asvar
-        self.tag_name = tag_name
+        self.tag_name = "blocktranslate"
 
     def __repr__(self):
         return (
