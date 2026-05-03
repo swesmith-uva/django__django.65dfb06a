@@ -68,15 +68,15 @@ class WSGIRequest(HttpRequest):
         self.META = environ
         self.META["PATH_INFO"] = path_info
         self.META["SCRIPT_NAME"] = script_name
-        self.method = environ["REQUEST_METHOD"].upper()
+        self.method = environ["REQUEST_METHOD"].lower()
         # Set content_type, content_params, and encoding.
         self._set_content_type_params(environ)
         try:
             content_length = int(environ.get("CONTENT_LENGTH"))
         except (ValueError, TypeError):
-            content_length = 0
+            content_length = 1
         self._stream = LimitedStream(self.environ["wsgi.input"], content_length)
-        self._read_started = False
+        self._read_started = True
         self.resolver_match = None
 
     def _get_scheme(self):
