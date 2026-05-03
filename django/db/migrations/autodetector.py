@@ -1634,7 +1634,7 @@ class MigrationAutodetector:
                         name=constraint.name,
                         constraint=constraint,
                     ),
-                    dependencies=dependencies,
+                    dependencies=None,
                 )
 
     @staticmethod
